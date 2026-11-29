@@ -4,7 +4,7 @@
 
 ### Done
 - Tooling installed (Flutter 3.50.1, OrbStack, Supabase CLI 3.4.0, gh, Android SDK + `lowend_api35` / `pixel7_api35` emulators).
-- Project at `~/Downloads/Project/GetYourServices`, git initialised (no commits yet: git identity not set).
+- Project at `~/Downloads/Project/GetYourServices`, pushed to github.com/Anindya-Kumar-Patro/GetYourServices (`main`).
 - `CLAUDE.md`, `PRODUCT.md` (via `/impeccable init`), `docs/SPEC.md`, `docs/sections/SECTION_1.md`, living docs.
 - Pub workspace: apps customer / partner / admin / gallery; packages core / design_system / l10n. `very_good_analysis` lints.
 - Design tokens (colours, type, spacing, radius, motion) as ThemeExtensions with lerp; full Material 3 light/dark themes; bundled fonts.
@@ -20,4 +20,3 @@
 - Analyzer: placeholder `main.dart` files in the 4 apps have 4 info-level lints (replaced in step 7).
 - Hindi not rendered yet (no Hindi fixture copy until l10n lands).
 - Impeccable's auto-hook is not active for this folder; detector runs manually.
-- No commits until git user.name/email are set.
