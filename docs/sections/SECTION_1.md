@@ -214,4 +214,5 @@ Do not start Section 2 (database & backend) until I say so.
 
 - Contrast check: all stated ratios verified. Found: accentText #8A6420 on accentSoft #F3E7CF = 4.37 : 1 (fails 4.5). Badges on accentSoft use ink text + gold icon instead.
 - Section 1 order agreed: PLAN.md now covers architecture/structure; full schema SQL deferred to Section 2.
-- Palette variations shown as an HTML mock (before Flutter tokens were built) at the user's request.
+- Palette variations shown as an HTML mock (before Flutter tokens were built) at the user's request. User picked A · Maroon-forward.
+- AppToast renders as a bottom Material snackbar (user confirmed), not a top toast.

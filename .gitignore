@@ -22,3 +22,11 @@ build/
 .impeccable/questions/
 .impeccable/mocks/
 .impeccable/review/
+
+# Third-party agent skills and local agent settings (reinstall: see CLAUDE.md)
+.agents/
+.claude/skills/
+.claude/agents/
+.claude/settings.local.json
+.codex/
+.impeccable/hook.cache.json

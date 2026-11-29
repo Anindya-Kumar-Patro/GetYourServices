@@ -60,5 +60,6 @@ Every non-obvious decision, why, and every skill-vs-brief conflict. Newest at th
 - Preview copy lives in `apps/gallery/lib/preview/fixtures.dart` until `packages/l10n` lands; Odia is a machine draft marked TODO(l10n-review). Shop names are explicitly "Sample"/"ନମୁନା".
 - Partner-card photo placeholder: ikat motif at 9% plus a captioned pill (caption never sits on the motif's lines).
 
-## Open questions for the user (raised at the step-4 review)
-- **Toast vs snackbar.** The brief asks for a top toast; Material/Android guidance says transient feedback uses a bottom snackbar. Recommendation: Material snackbar (bottom, above nav), keep "AppToast" as the API name.
+### Resolved at the step-4 review
+- **Snackbar, not a top toast** (user confirmed 2026-11-30). The brief asked for a top toast; Android/Material guidance puts transient feedback in a bottom snackbar above the navigation bar. The component keeps the API name `AppToast` but renders a floating Material snackbar.
+- **Skills installed into the project** (user confirmed): taste-skill, Emil Kowalski skills, Supabase skills, Impeccable. Installed folders are git-ignored; `skills-lock.json` is committed. The gamedev skills stay only in `~/Downloads`.

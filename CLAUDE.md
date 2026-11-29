@@ -29,12 +29,24 @@ Tailoring & garment-care marketplace for Bhubaneswar. Flutter monorepo (Android-
 
 ## Skills to use
 
-- `impeccable` — shape before each component group; audit + polish at section end. Launcher: `/Users/anindya/Downloads/.claude/skills/impeccable/scripts/impeccable` (skills live in `~/Downloads/.claude/skills`).
+- `impeccable` — shape before each component group; audit + polish at section end. Launcher: `.claude/skills/impeccable/scripts/impeccable`.
 - `design-taste-frontend` — anti-generic rules + final checklist on components and gallery.
 - `emil-design-eng`, `animate`, `review-animations` — every motion decision; review all motion code before finishing.
 - `dart-flutter:*` — all Flutter/Dart code, tests, l10n, routing.
 - `supabase`, `supabase-postgres-best-practices` — every schema, RLS policy, migration, Edge Function.
 - These design skills are web-oriented: translate (cubic-bezier → `Cubic`, CSS vars → ThemeExtension, hover → pressed/focused, prefers-reduced-motion → `MediaQuery.disableAnimationsOf`) and record translations in DECISIONS.md.
+
+### Installing the skills (not committed; versions pinned in `skills-lock.json`)
+
+```sh
+npx skills add Leonxlnx/taste-skill
+npx skills add emilkowalski/skills
+npx skills add supabase/agent-skills
+npx impeccable install          # project scope; wires the design hook
+# Flutter/Dart: Claude Code plugin  /plugin install dart-flutter@dart-flutter
+```
+
+The Impeccable hook only scans web files (.html/.css/.tsx…), so it rarely fires on Dart. Design checks here are the golden screenshots, the contrast test and manual Impeccable audits.
 
 ## Commands
 
