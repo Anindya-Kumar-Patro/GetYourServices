@@ -15,9 +15,10 @@ void main() {
     required Widget Function(PreviewCopy) screen,
     required String lang,
     required bool dark,
+    double height = 844,
   }) async {
     tester.view
-      ..physicalSize = const Size(390 * 3, 844 * 3)
+      ..physicalSize = Size(390 * 3, height * 3)
       ..devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     final locale = Locale(lang);
@@ -41,6 +42,9 @@ void main() {
         await shoot(t, name: 'home', screen: (c) => HomePreview(copy: c), lang: lang, dark: dark);
       });
     }
+    testWidgets('home preview full length ${dark ? 'dark' : 'light'} en', (t) async {
+      await shoot(t, name: 'home_full', screen: (c) => HomePreview(copy: c), lang: 'en', dark: dark, height: 1640);
+    });
     testWidgets('order preview ${dark ? 'dark' : 'light'} en', (t) async {
       await shoot(t, name: 'order', screen: (c) => OrderPreview(copy: c), lang: 'en', dark: dark);
     });

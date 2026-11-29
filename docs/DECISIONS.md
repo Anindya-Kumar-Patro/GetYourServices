@@ -63,3 +63,16 @@ Every non-obvious decision, why, and every skill-vs-brief conflict. Newest at th
 ### Resolved at the step-4 review
 - **Snackbar, not a top toast** (user confirmed 2026-11-30). The brief asked for a top toast; Android/Material guidance puts transient feedback in a bottom snackbar above the navigation bar. The component keeps the API name `AppToast` but renders a floating Material snackbar.
 - **Skills installed into the project** (user confirmed): taste-skill, Emil Kowalski skills, Supabase skills, Impeccable. Installed folders are git-ignored; `skills-lock.json` is committed. The gamedev skills stay only in `~/Downloads`.
+
+### Impeccable critique of home + order previews (2026-11-30)
+Score 24/36 (Acceptable). User priority: live order first; scope: all issues; heading: place-led.
+- **Live order first on home.** New `OrderCard` (item · shop, status pill, step track = real progress through the state machine, ready date) sits directly under the area picker.
+- **Compare, don't scroll.** `PartnerCard` now has `row` (3–4 shops per screen) and `portrait` (carousel) layouts; price and ready date always together. The 16:9 hero card is gone from lists; the big photo belongs to the partner profile.
+- **No CTA on list cards.** Booking happens on the shop profile, which holds the one maroon action. Keeps the one-maroon-action rule true with many shops.
+- **Quiet placeholder.** New `PhotoPlaceholder` (sunken tile + image glyph). The ikat motif is reserved for empty states, splash/onboarding and the profile header.
+- **Place-led heading** "Clothes care near you"; filter chips moved off home (they belong to search results).
+- **Category tiles carry the price promise** (`CategoryTile`: icon, label, "from ₹350"), horizontally scrollable.
+- **Less maroon up top:** area pin is ink2, not maroon.
+- **Dark selected chip** is rose-tinted (`primarySoft` + `primary` text) instead of a solid light-pink fill; light keeps solid maroon.
+- **Order screen:** item name in display type, order code in small tabular sans; revised badge appends the word "revised" (never colour-only); shop avatar + Call + WhatsApp icon buttons; one secondary "Get help with this order".
+- Image tiles in cards use radius md (14), not lg (20): at 96 dp wide, lg looks blobby. lg stays for large images and sheets.

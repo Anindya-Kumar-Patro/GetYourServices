@@ -10,7 +10,8 @@
 - Design tokens (colours, type, spacing, radius, motion) as ThemeExtensions with lerp; full Material 3 light/dark themes; bundled fonts.
 - Contrast test: 88 checks, both themes, all passing.
 - First components: AppButton, AppChip + FilterChipRow, StatusPill, ReadyDateBadge, PartnerCard, StatusTimeline, PressScale, IkatMotif, AppIcons (Lucide 300).
-- Variation A picked; rendered in real Flutter: `docs/screens/section1/` (home light/dark × en/or, order detail light/dark).
+- Variation A picked; rendered in real Flutter: `docs/screens/section1/`.
+- Impeccable critique (24/36) → home and order screens reworked: OrderCard, compact PartnerCard (row/portrait), PhotoPlaceholder, CategoryTile, SectionHeader; revised-date wording; dark chip.
 
 ### Next (after review)
 - Step 5: remaining components and every state; golden matrix light/dark × en/or/hi × 1.0/2.0 text scale.

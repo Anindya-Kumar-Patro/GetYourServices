@@ -15,31 +15,65 @@ class OrderPreview extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(onPressed: () {}, tooltip: 'Back', icon: const Icon(AppIcons.back)),
+        leading: IconButton(onPressed: () {}, tooltip: copy['back'], icon: const Icon(AppIcons.back)),
         title: Text(copy['orderDetail']),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.s8, AppSpacing.screen, AppSpacing.s32),
         children: [
-          Text(copy['orderTitle'], style: t.h2),
-          const SizedBox(height: AppSpacing.s4),
-          Text(copy['shopName'], style: t.body.copyWith(color: c.ink2)),
+          Text(copy['orderItem'], style: t.h1),
+          Text(copy['orderCode'], style: AppTypography.tabular(t.bodySm).copyWith(color: c.ink3)),
           const SizedBox(height: AppSpacing.s16),
-          Row(
+          Wrap(
+            spacing: AppSpacing.s8,
+            runSpacing: AppSpacing.s8,
             children: [
-              ReadyDateBadge(label: copy['orderReady'], revised: true),
-              const SizedBox(width: AppSpacing.s8),
+              ReadyDateBadge(label: copy['orderReady'], revised: true, revisedLabel: copy['revised']),
               StatusPill(label: copy['inProgress'], tone: StatusTone.info),
             ],
           ),
-          const SizedBox(height: AppSpacing.s24),
+          const SizedBox(height: AppSpacing.s20),
+
+          // Who is making it, and how to reach them.
+          Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: c.primarySoft, shape: BoxShape.circle),
+                child: Text('SL', style: t.label.copyWith(color: c.primary)),
+              ),
+              const SizedBox(width: AppSpacing.s12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(copy['shop1'], style: t.label, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    Text(copy['shop1Area'], style: t.bodySm.copyWith(color: c.ink2)),
+                  ],
+                ),
+              ),
+              IconButton.outlined(
+                onPressed: () {},
+                tooltip: copy['callShop'],
+                style: IconButton.styleFrom(side: BorderSide(color: c.border)),
+                icon: const Icon(AppIcons.phone, size: 20),
+              ),
+              const SizedBox(width: AppSpacing.s8),
+              IconButton.outlined(
+                onPressed: () {},
+                tooltip: copy['whatsappShop'],
+                style: IconButton.styleFrom(side: BorderSide(color: c.border)),
+                icon: const Icon(AppIcons.whatsapp, size: 20),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.s20),
+
           Container(
             padding: const EdgeInsets.all(AppSpacing.card),
-            decoration: BoxDecoration(
-              color: c.surface,
-              borderRadius: AppRadius.mdAll,
-              border: Border.all(color: c.border),
-            ),
+            decoration: BoxDecoration(color: c.surface, borderRadius: AppRadius.mdAll, border: Border.all(color: c.border)),
             child: StatusTimeline(
               steps: [
                 TimelineStep(label: copy['stepRequested'], dateLabel: copy['stepRequestedDate'], state: TimelineStepState.done),
@@ -58,7 +92,7 @@ class OrderPreview extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.s16),
+          const SizedBox(height: AppSpacing.s12),
           Container(
             padding: const EdgeInsets.all(AppSpacing.card),
             decoration: BoxDecoration(color: c.surfaceSunken, borderRadius: AppRadius.mdAll),
@@ -78,27 +112,11 @@ class OrderPreview extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.s24),
-          Row(
-            children: [
-              Expanded(
-                child: AppButton(
-                  label: copy['callShop'],
-                  icon: AppIcons.phone,
-                  variant: AppButtonVariant.secondary,
-                  onPressed: () {},
-                  expand: true,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.s12),
-              Expanded(
-                child: AppButton(
-                  label: copy['getHelp'],
-                  variant: AppButtonVariant.ghost,
-                  onPressed: () {},
-                  expand: true,
-                ),
-              ),
-            ],
+          AppButton(
+            label: copy['getHelp'],
+            variant: AppButtonVariant.secondary,
+            onPressed: () {},
+            expand: true,
           ),
         ],
       ),

@@ -2,7 +2,11 @@ import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_gallery/preview/fixtures.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Customer home, built from real design-system pieces, for design review.
+/// Customer home for a returning customer, built from design-system pieces.
+///
+/// Order of the page answers the customer's questions in turn:
+/// "is my order ready?" → "what can I get done near me, at what price?" →
+/// "which shop keeps its promise?" → "who's closest?"
 class HomePreview extends StatelessWidget {
   const new({required this.copy, super.key});
 
@@ -17,16 +21,17 @@ class HomePreview extends StatelessWidget {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsets.only(top: AppSpacing.s8, bottom: AppSpacing.s24),
+          padding: const EdgeInsets.only(top: AppSpacing.s4, bottom: AppSpacing.s32),
           children: [
+            // Area + notifications.
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen - 8),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8),
               child: Row(
                 children: [
                   TextButton.icon(
                     onPressed: () {},
                     style: TextButton.styleFrom(foregroundColor: c.ink, textStyle: t.label),
-                    icon: Icon(AppIcons.pin, size: 20, color: c.primary),
+                    icon: Icon(AppIcons.pin, size: 20, color: c.ink2),
                     label: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -37,17 +42,31 @@ class HomePreview extends StatelessWidget {
                     ),
                   ),
                   const Spacer(),
-                  IconButton(
-                    onPressed: () {},
-                    tooltip: copy['notifications'],
-                    icon: const Icon(AppIcons.bell, size: 22),
-                  ),
+                  IconButton(onPressed: () {}, tooltip: copy['notifications'], icon: const Icon(AppIcons.bell, size: 22)),
                 ],
               ),
             ),
+
+            // Live order first.
             Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.s8, AppSpacing.screen, AppSpacing.s16),
-              child: Text(copy['greeting'], style: t.h1),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.s4, AppSpacing.screen, 0),
+              child: OrderCard(
+                title: copy['orderItem'],
+                shopName: copy['shop1'],
+                statusLabel: copy['inProgress'],
+                statusTone: StatusTone.info,
+                readyLabel: copy['orderReady'],
+                stepsDone: 4,
+                stepsTotal: 7,
+                progressLabel: copy['stepProgress'],
+                onTap: () {},
+              ),
+            ),
+
+            // Discovery.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.s32, AppSpacing.screen, AppSpacing.s16),
+              child: Text(copy['heading'], style: t.h1),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
@@ -58,82 +77,81 @@ class HomePreview extends StatelessWidget {
                 padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: AppSpacing.s16)),
               ),
             ),
-            const SizedBox(height: AppSpacing.s24),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
+            const SizedBox(height: AppSpacing.s16),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (final (icon, key) in [
+                  for (final (i, (icon, key)) in [
                     (AppIcons.stitching, 'stitching'),
                     (AppIcons.alteration, 'alteration'),
                     (AppIcons.laundry, 'laundry'),
                     (AppIcons.embroidery, 'embroidery'),
                     (AppIcons.fabric, 'fabric'),
-                  ])
-                    Expanded(child: _GroupTile(icon: icon, label: copy[key])),
+                  ].indexed) ...[
+                    if (i > 0) const SizedBox(width: AppSpacing.s8),
+                    CategoryTile(icon: icon, label: copy[key], priceLabel: copy['${key}From'], onTap: () {}),
+                  ],
                 ],
               ),
             ),
-            const SizedBox(height: AppSpacing.s16),
-            FilterChipRow(
-              children: [
-                AppChip(label: copy['womenTailors'], selected: true, onSelected: (_) {}),
-                AppChip(label: copy['openNow'], selected: false, onSelected: (_) {}),
-                AppChip(label: copy['express'], selected: false, onSelected: (_) {}),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.s20),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 0, AppSpacing.s8, AppSpacing.s4),
+
+            const SizedBox(height: AppSpacing.s24),
+            SectionHeader(title: copy['champions'], actionLabel: copy['seeAll'], onAction: () {}),
+            const SizedBox(height: AppSpacing.s4),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: Text(copy['champions'], style: t.h3)),
-                  TextButton(onPressed: () {}, child: Text(copy['seeAll'])),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
-              child: PartnerCard(
-                name: copy['shopName'],
-                meta: copy['shopMeta'],
-                coverPlaceholder: copy['photoPlaceholder'],
-                verified: true,
-                verifiedLabel: copy['verified'],
-                rating: '4.8 (126)',
-                onTimeLabel: copy['onTime'],
-                readyDateLabel: copy['readyBy'],
-                action: AppButton(label: copy['bookVisit'], onPressed: () {}),
-                onTap: () {},
-              ),
-            ),
-            const SizedBox(height: AppSpacing.s16),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s12),
-                decoration: BoxDecoration(
-                  color: c.surface,
-                  borderRadius: AppRadius.mdAll,
-                  border: Border.all(color: c.border),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(copy['orderTitle'], style: t.label),
-                          Text(copy['orderReady'], style: AppTypography.tabular(t.caption).copyWith(color: c.ink3)),
-                        ],
+                  for (final (i, (shop, onTime)) in [('shop1', 'onTime96'), ('shop2', 'onTime91'), ('shop3', 'onTime98')].indexed) ...[
+                    if (i > 0) const SizedBox(width: AppSpacing.s12),
+                    SizedBox(
+                      width: 152,
+                      child: PartnerCard(
+                        layout: PartnerCardLayout.portrait,
+                        name: copy[shop],
+                        area: copy['${shop}Area'],
+                        photoPlaceholderLabel: copy['noPhotos'],
+                        verified: true,
+                        verifiedLabel: copy['verified'],
+                        onTimeLabel: copy[onTime],
+                        priceLabel: copy['${shop}Price'],
+                        readyDateLabel: copy['${shop}Ready'],
+                        onTap: () {},
                       ),
                     ),
-                    const SizedBox(width: AppSpacing.s8),
-                    StatusPill(label: copy['inProgress'], tone: StatusTone.info),
                   ],
-                ),
+                ],
               ),
             ),
+
+            const SizedBox(height: AppSpacing.s24),
+            SectionHeader(title: copy['nearYou'], actionLabel: copy['seeAll'], onAction: () {}),
+            const SizedBox(height: AppSpacing.s4),
+            for (final (shop, rating, onTime) in [
+              ('shop3', '4.6 (88)', 'onTime98'),
+              ('shop1', '4.8 (126)', 'onTime96'),
+              ('shop4', '4.7 (41)', null),
+            ])
+              Padding(
+                padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 0, AppSpacing.screen, AppSpacing.s12),
+                child: PartnerCard(
+                  name: copy[shop],
+                  area: copy['${shop}Area'],
+                  photoPlaceholderLabel: copy['noPhotos'],
+                  verified: shop != 'shop4',
+                  verifiedLabel: copy['verified'],
+                  rating: rating,
+                  onTimeLabel: onTime == null ? null : copy[onTime],
+                  priceLabel: copy['${shop}Price'],
+                  readyDateLabel: copy['${shop}Ready'],
+                  onTap: () {},
+                ),
+              ),
           ],
         ),
       ),
@@ -144,40 +162,6 @@ class HomePreview extends StatelessWidget {
           NavigationDestination(icon: const Icon(AppIcons.orders), label: copy['orders']),
           NavigationDestination(icon: const Icon(AppIcons.profile), label: copy['profile']),
         ],
-      ),
-    );
-  }
-}
-
-class _GroupTile extends StatelessWidget {
-  const new({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = AppColors.of(context);
-    final t = AppTypography.of(context);
-    return PressScale(
-      child: InkWell(
-        onTap: () {},
-        borderRadius: AppRadius.mdAll,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.s4),
-          child: Column(
-            children: [
-              Container(
-                width: 52,
-                height: 52,
-                decoration: BoxDecoration(color: c.primarySoft, shape: BoxShape.circle),
-                child: Icon(icon, size: 24, color: c.primary),
-              ),
-              const SizedBox(height: AppSpacing.s8 - 2),
-              Text(label, style: t.caption, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis),
-            ],
-          ),
-        ),
       ),
     );
   }

@@ -69,41 +69,50 @@ class StatusPill extends StatelessWidget {
   }
 }
 
-/// "Ready by Fri, 12 Dec". In Variation A it sits in maroon on maroon-soft;
-/// a revised date switches to the warning tone and shows the revised icon.
+/// "Ready by Fri, 12 Dec". Maroon on maroon-soft (Variation A); a revised
+/// date switches to the warning tone, the revised icon and an explicit
+/// "revised" word, so the change is never signalled by colour alone.
 class ReadyDateBadge extends StatelessWidget {
-  const new({required this.label, this.revised = false, super.key});
+  const new({required this.label, this.revised = false, this.revisedLabel, this.compact = false, super.key});
 
   /// Fully formatted, localised text, e.g. "Ready by Fri, 12 Dec".
   final String label;
 
-  /// The partner moved the date; style it as a warning.
+  /// The partner moved the date.
   final bool revised;
+
+  /// Localised "revised", appended when [revised] is true.
+  final String? revisedLabel;
+
+  /// Inline icon + text with no pill, for cards and lists.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
     final t = AppTypography.of(context);
     final fg = revised ? c.warning : c.primary;
-    final bg = revised ? c.warningSoft : c.primarySoft;
+    final text = revised && revisedLabel != null ? '$label · $revisedLabel' : label;
+    final row = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(revised ? AppIcons.dateRevised : AppIcons.calendar, size: compact ? 14 : 16, color: fg),
+        SizedBox(width: compact ? AppSpacing.s4 : AppSpacing.s8 - 2),
+        Flexible(
+          child: Text(
+            text,
+            style: AppTypography.tabular(t.bodySm).copyWith(color: fg, fontWeight: FontWeight.w600),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 2,
+          ),
+        ),
+      ],
+    );
+    if (compact) return row;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12, vertical: AppSpacing.s8 - 2),
-      decoration: BoxDecoration(color: bg, borderRadius: AppRadius.fullAll),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(revised ? AppIcons.dateRevised : AppIcons.calendar, size: 16, color: fg),
-          const SizedBox(width: AppSpacing.s8 - 2),
-          Flexible(
-            child: Text(
-              label,
-              style: AppTypography.tabular(t.bodySm).copyWith(color: fg, fontWeight: FontWeight.w600),
-              overflow: TextOverflow.ellipsis,
-              maxLines: 2,
-            ),
-          ),
-        ],
-      ),
+      decoration: BoxDecoration(color: revised ? c.warningSoft : c.primarySoft, borderRadius: AppRadius.fullAll),
+      child: row,
     );
   }
 }

@@ -18,7 +18,11 @@ class AppChip extends StatelessWidget {
     final c = AppColors.of(context);
     final t = AppTypography.of(context);
     final m = AppMotion.of(context);
-    final fg = selected ? c.onPrimary : c.ink;
+    // Light: solid maroon (Variation A). Dark: a solid light-pink fill would
+    // be the brightest thing on screen, so selected is rose-tinted instead.
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final selBg = dark ? c.primarySoft : c.primary;
+    final fg = selected ? (dark ? c.primary : c.onPrimary) : c.ink;
     return Semantics(
       selected: selected,
       button: true,
@@ -39,7 +43,7 @@ class AppChip extends StatelessWidget {
                   constraints: const BoxConstraints(minHeight: 40),
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16 - 2),
                   decoration: BoxDecoration(
-                    color: selected ? c.primary : c.surface,
+                    color: selected ? selBg : c.surface,
                     borderRadius: AppRadius.smAll,
                     border: Border.all(color: selected ? c.primary : c.border),
                   ),

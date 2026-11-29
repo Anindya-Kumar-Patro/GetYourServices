@@ -3,7 +3,10 @@ library;
 
 export 'src/components/app_button.dart';
 export 'src/components/app_chip.dart';
+export 'src/components/category_tile.dart';
+export 'src/components/order_card.dart';
 export 'src/components/partner_card.dart';
+export 'src/components/photo_placeholder.dart';
 export 'src/components/status.dart';
 export 'src/components/status_timeline.dart';
 export 'src/foundation/app_icons.dart';
