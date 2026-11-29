@@ -1,0 +1,14 @@
+name: gys_workspace
+publish_to: none
+environment:
+  sdk: ^3.14.0
+workspace:
+  - apps/customer
+  - apps/partner
+  - apps/admin
+  - apps/gallery
+  - packages/core
+  - packages/design_system
+  - packages/l10n
+dev_dependencies:
+  very_good_analysis: ^11.0.0

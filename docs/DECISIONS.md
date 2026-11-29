@@ -1,0 +1,64 @@
+# Decisions
+
+Every non-obvious decision, why, and every skill-vs-brief conflict. Newest at the bottom.
+
+## 2026-11-30 · Section 1
+
+### Project & tooling
+- **Pub workspaces, not melos.** Built into Dart 3.6+; one lockfile, no extra tool.
+- **Material is the `material_ui` package.** Flutter 3.50 decoupled Material (and Cupertino) from the SDK. All code imports `package:material_ui/material_ui.dart`. `CupertinoPageTransitionsBuilder` is not available without `cupertino_ui`, so the iOS page transition is left at default until iOS is in scope.
+- **Lints: `very_good_analysis` ^11.0.0** (maintained by Very Good Ventures, current). Two rules off: `public_member_api_docs` (noise in app code) and `lines_longer_than_80_chars` (formatter handles width). Strict casts/inference/raw types on.
+- **Dart 3.14 constructor syntax.** The analyzer prefers `const new(...)` over repeating the class name; adopted via `dart fix`.
+- **`AppMotion.of` stays a static method** with a lint suppression: matches the Flutter `X.of(context)` convention.
+- **Package IDs** `in.getyourservices.customer` / `.partner`. Default chosen; user may change before first Play upload. The Kotlin `namespace` stays `in.getyourservices.gys_*` (code package, not user-visible).
+
+### Dependencies
+| Package | Version | Why | Last publish |
+|---|---|---|---|
+| material_ui | ^1.11.1 | Official Material library (decoupled from SDK) | current |
+| lucide_icons_flutter | ^4.0.5 | One outline icon set with stroke weights; 160/160 pub points | 2026-11-27 |
+| very_good_analysis | ^11.0.0 | Strict lint set | current |
+
+- **Lucide over Phosphor.** `phosphor_flutter` was last published 2024-05-10 (stale, 55/160 points). Lucide offers weights 100–600; **weight 300** renders closest to the brief's 1.75 px stroke at 20–24 dp (400 = Lucide's standard 2 px). All icons go through `AppIcons`, so the weight is one import to change. TODO: call `LucideIcons.forceCompileTimeTreeShaking()` in each app's `main()` so unused weights are stripped.
+
+### Colour
+- Light values kept exactly as the brief. Recomputed every stated ratio: all match.
+- **Found failing pair:** `accentText #8A6420` on `accentSoft #F3E7CF` = 4.37 : 1. Rule: text on `accentSoft` is always `ink` (14 : 1) with a gold icon. A test asserts this pair stays unused-and-failing so nobody "fixes" it by accident.
+- **Derived values** (all verified in `contrast_test.dart`, 88 checks, both themes):
+  - Light soft tints = status at 10% over white: infoSoft `#E9EBEE`, successSoft `#EAF0ED`, warningSoft `#F4EEE6`, errorSoft `#F8E9E8`.
+  - Dark ink3 `#8C847B` (5.06 : 1 on bg).
+  - Dark status colours picked by hand, not by mixing with white (mixing made them grey and they failed on their soft tints at ~4.4): info `#9DB0D8`, success `#7DC2A0`, warning `#E2B25E`, error `#F2968C`. Soft tints = 14% over dark surface.
+  - Dark primarySoft `#3F2E2D`, accentSoft `#392F23`; dark accentText = accent `#D9B26A` (usable as text in dark per brief).
+- **Variation A · Maroon-forward** chosen by the user. Maroon: primary button, active tab, selected chip, category icons on primarySoft circles, links, ready-date badge.
+- **No Material Dynamic Color.** Impeccable's Android guidance suggests wallpaper-derived colour; the brief pins the palette, and the brief wins on colour.
+
+### Typography
+- **Fonts bundled** as variable TTFs from google/fonts (OFL licences shipped alongside): Fraunces, Plus Jakarta Sans, Noto Sans Oriya, Noto Sans Devanagari. ~1.8 MB total; subsetting deferred to the performance pass.
+- Variable weights are set with both `fontWeight` and `FontVariation('wght')`; Fraunces also gets `opsz` = font size, `SOFT` 50, `WONK` 0.
+- `fontFamilyFallback` = [Jakarta, Oriya, Devanagari] on every style, so mixed-script strings render per run.
+- Odia/Hindi locales use their Noto face for every role, line height ×1.2, +1 sp on bodySm and caption, no letter-spacing or uppercase on overline.
+- **Skill conflict (logged):** Impeccable lists Fraunces, Plus Jakarta Sans and "ivory + serif display" as over-used AI defaults. Its own rule is that a brief-pinned world wins, and the user's brief pins them. Mitigation: draw on the full textile range (stepped ikat lozenges, Bomkai temple border, kansa gold) rather than a generic cream-and-serif rendition.
+
+### Motion (web skill → Flutter translations)
+| Web (skills) | Flutter |
+|---|---|
+| `cubic-bezier(0.2,0,0,1)` | `Cubic(0.2, 0, 0, 1)` |
+| `cubic-bezier(0.32,0.72,0,1)` drawer curve | `Cubic(0.32, 0.72, 0, 1)` |
+| CSS custom properties | `ThemeExtension` tokens with `lerp` |
+| `:hover` | none on mobile; `:active` → `PressScale` (0.97, micro) |
+| `prefers-reduced-motion` | `MediaQuery.disableAnimationsOf` → `AppMotion.of(context).reduced` → zero durations |
+
+- Press scale applies on press and releases at 80% of the press duration (exits faster than entrances).
+- Page transitions: `PredictiveBackPageTransitionsBuilder` on Android for now; shared-axis / fade-through land with the routing work.
+
+### Impeccable process
+- `PRODUCT.md` written via `/impeccable init` after a 3-question interview (no real shops/photos yet; a designer is making the logo; Android conventions now, iOS later). Platform recorded as `android`.
+- **DESIGN.md timing:** Impeccable writes DESIGN.md at the end of a build from what was built (its documenter agent). The brief's DoD lists it; it will be delivered at the end of Section 1.
+- Impeccable's auto-hook is installed for `~/Downloads`, not this project, so detector runs are manual here.
+
+### Placeholders
+- Preview copy lives in `apps/gallery/lib/preview/fixtures.dart` until `packages/l10n` lands; Odia is a machine draft marked TODO(l10n-review). Shop names are explicitly "Sample"/"ନମୁନା".
+- Partner-card photo placeholder: ikat motif at 9% plus a captioned pill (caption never sits on the motif's lines).
+
+## Open questions for the user (raised at the step-4 review)
+- **Toast vs snackbar.** The brief asks for a top toast; Material/Android guidance says transient feedback uses a bottom snackbar. Recommendation: Material snackbar (bottom, above nav), keep "AppToast" as the API name.
