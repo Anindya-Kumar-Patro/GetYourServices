@@ -17,12 +17,14 @@
 - Gallery app (`apps/gallery`): 7 component pages + 2 screens, with theme, language (en/or/hi), text size (100/130/200%) and reduce-motion switches.
 - Golden matrix: 7 pages × light/dark × en/or/hi × 100/200% = 84 goldens; a11y guideline tests (tap targets, labels) on every page; 21 behaviour tests (OTP paste/backspace, ranges, steppers, search, rating, viewer dismiss…). 210 tests green.
 
+- Step 6: `packages/l10n` — 61 strings en/or/hi (ARB, generated code committed), `GysFormat` (₹ lakh grouping from paise, IST days/times, "Ready today/tomorrow/by …"), `Measurements` (mm ↔ in/cm). `packages/core` — `AppConfig` (validated `--dart-define`s), PII-safe `Log`, `AppFailure` + `Result`, Supabase and connectivity Riverpod providers. Gallery wired to both. 26 new tests (236 total).
+
 ### Next (after review)
-- Steps 6–8: l10n + core packages, app shells + flavors + icons/splash, local Supabase `app_config`, CI, audits, DESIGN.md, device perf run.
+- Steps 7–8: app shells + flavors + icons/splash, local Supabase `app_config`, CI, audits, DESIGN.md, device perf run.
 
 ### Known issues
 - Analyzer: placeholder `main.dart` files in customer/partner/admin have 3 info-level lints (replaced in step 7).
-- Gallery Odia/Hindi copy is a machine draft (TODO(l10n-review)); real strings move to ARB in step 6.
+- All Odia/Hindi text (ARB + gallery samples) is a machine draft: needs a native-speaker review.
 - Pressed state isn't in the static goldens (it's a live press animation); try it in the gallery app.
 - Goldens are macOS-rendered; CI must match (step 8).
 - Impeccable's auto-hook is not active for this folder; detector runs manually.

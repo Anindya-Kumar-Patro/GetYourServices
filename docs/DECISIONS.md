@@ -95,3 +95,18 @@ Score 24/36 (Acceptable). User priority: live order first; scope: all issues; he
 - **Formatter width pinned to 120** in `analysis_options.yaml` (it had been applied by hand).
 - New dependency: none. Gallery now depends on `lucide_icons_flutter` directly for `forceCompileTimeTreeShaking()`.
 
+### Step 6 · l10n and core packages (2026-11-30)
+- **`gys_l10n`**: 61 ARB strings (en template with descriptions; or/hi each flagged `TODO(l10n-review): machine draft`). Generated Dart is committed (`cd packages/l10n && flutter gen-l10n`) so apps and CI need no codegen step. `nullable-getter: false` so `context.l10n.x` needs no `!`.
+- **Delegates**: our own `GysLocales.delegates` = `AppLocalizations.delegate` + `material_ui`'s `GlobalMaterialLocalizations.delegates`. The generated list points at the pre-split SDK Material delegate, which `material_ui` widgets don't read. Material ships Odia and Hindi, so date pickers and TalkBack hints localise too.
+- **Digits stay Latin** in Odia and Hindi: that's what customers type, what shops print, and what the drafts use. Revisit with the native-speaker review.
+- **Money**: our own lakh grouping (`₹1,23,456`) instead of `intl`'s `en_IN` NumberFormat: deterministic across locales (`intl` has thin `or` data) and trivially tested. Whole rupees unless there are paise.
+- **IST without a timezone package**: India has a single zone and no daylight saving, so IST = UTC + 05:30, applied after `toUtc()`. "Today"/"Tomorrow" compare IST calendar days.
+- **Weekday/month names** are our own short tables (en/or/hi), not `intl` date symbols: consistent with the copy drafts and no async symbol loading. Odia/Hindi times say the part of the day first ("ସନ୍ଧ୍ୟା 6:05", "शाम 6:05"), as people say it.
+- **Measurements**: stored in mm; shown rounded to tape marks (¼ in, ½ cm). The stored mm changes only when the customer edits, so switching units never drifts. `MeasurementField` stays unit-agnostic; callers use `Measurements`.
+- **`gys_core`** dependencies (all checked on pub.dev 2026-11-30): `flutter_riverpod` 3.5.0 (6 Nov 2026, state + DI, brief names Riverpod), `supabase_flutter` 2.18.3 (12 Oct 2026, official client), `connectivity_plus` 7.3.2 (1 Oct 2026, Flutter Favorite). No logging package: `dart:developer` + our redaction is enough.
+- **Supabase publishable key**: the SDK deprecated `anonKey` for `publishableKey`; config key is now `SUPABASE_PUBLISHABLE_KEY` (`.env.example` updated). Plain `http` is accepted only for a local dev stack (localhost / 10.0.2.2).
+- **Failures** are a sealed `AppFailure` family; repositories return `Result<T>` (`Ok`/`Err`) instead of throwing. Server error text never enters a failure (it can echo user data); Postgres codes map to kinds (42501 → forbidden, 23505 → conflict, PGRST116 → not found…).
+- **Logger**: free text scrubbed of emails, phone-like and 6+ digit numbers; structured fields dropped unless allow-listed (ids and technical facts only); exceptions logged by type only; release keeps warn+.
+- **Connectivity** is a hint ("has a network"), not proof of internet: request failures (`NetworkFailure`) stay the source of truth.
+- Gallery now takes UI strings from ARB and prices/dates from `GysFormat` with a fixed preview "now" (Fri 4 Dec 2026, 10:00 IST); hand-typed weekdays were wrong (12 Dec 2026 is a Saturday).
+

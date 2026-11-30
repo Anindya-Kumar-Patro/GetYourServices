@@ -5,6 +5,7 @@ import 'package:gys_gallery/gallery/groups.dart';
 import 'package:gys_gallery/gallery/specimen.dart';
 import 'package:gys_gallery/main.dart';
 import 'package:gys_gallery/preview/fixtures.dart';
+import 'package:gys_l10n/gys_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Golden matrix: every gallery page × light/dark × en/or/hi × 1.0/2.0 text.
@@ -32,6 +33,9 @@ void main() {
     final locale = Locale(lang);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      locale: locale,
+      supportedLocales: GysLocales.supported,
+      localizationsDelegates: GysLocales.delegates,
       theme: dark ? AppTheme.dark(locale) : AppTheme.light(locale),
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale), disableAnimations: true),

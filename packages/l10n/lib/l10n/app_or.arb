@@ -1,0 +1,247 @@
+{
+  "@@locale": "or",
+  "home": "ହୋମ",
+  "@home": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "search": "ଖୋଜନ୍ତୁ",
+  "@search": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "orders": "ଅର୍ଡର",
+  "@orders": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "profile": "ପ୍ରୋଫାଇଲ",
+  "@profile": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "back": "ଫେରନ୍ତୁ",
+  "@back": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "close": "ବନ୍ଦ କରନ୍ତୁ",
+  "@close": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "seeAll": "ସବୁ ଦେଖନ୍ତୁ",
+  "@seeAll": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifications": "ବିଜ୍ଞପ୍ତି",
+  "@notifications": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "verified": "ଯାଞ୍ଚ ହୋଇଛି",
+  "@verified": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookVisit": "ଭିଜିଟ ବୁକ କରନ୍ତୁ",
+  "@bookVisit": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sendQuote": "ଦର ପଠାନ୍ତୁ",
+  "@sendQuote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancelOrder": "ଅର୍ଡର ବାତିଲ କରନ୍ତୁ",
+  "@cancelOrder": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "keepOrder": "ଅର୍ଡର ରଖନ୍ତୁ",
+  "@keepOrder": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addPhoto": "ଫଟୋ ଯୋଡନ୍ତୁ",
+  "@addPhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "callShop": "ଦୋକାନକୁ କଲ କରନ୍ତୁ",
+  "@callShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "whatsappShop": "ଦୋକାନକୁ ହ୍ୱାଟସଆପ କରନ୍ତୁ",
+  "@whatsappShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "retry": "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
+  "@retry": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "undo": "ପୂର୍ବବତ୍",
+  "@undo": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "getHelp": "ଏହି ଅର୍ଡରରେ ସହାୟତା ନିଅନ୍ତୁ",
+  "@getHelp": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusWord": "ସ୍ଥିତି",
+  "@statusWord": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "inProgress": "କାମ ଚାଲିଛି",
+  "@inProgress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusRequested": "ଅନୁରୋଧ ହେଲା",
+  "@statusRequested": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusReady": "ପ୍ରସ୍ତୁତ",
+  "@statusReady": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "revised": "ବଦଳିଛି",
+  "@revised": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "payAtShop": "ଦୋକାନରେ ଦେୟ",
+  "@payAtShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseArea": "ଆପଣଙ୍କ ଅଞ୍ଚଳ ବାଛନ୍ତୁ",
+  "@chooseArea": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "areaSheetTitle": "ଆପଣଙ୍କ ଅଞ୍ଚଳ",
+  "@areaSheetTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "areaSearch": "ଅଞ୍ଚଳ ବା PIN ଖୋଜନ୍ତୁ",
+  "@areaSearch": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "areaNoResults": "କୌଣସି ଅଞ୍ଚଳ ମିଳିଲା ନାହିଁ। ପାଖ ଅଞ୍ଚଳ ବା PIN ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@areaNoResults": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldName": "ଆପଣଙ୍କ ନାମ",
+  "@fieldName": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldPhone": "ମୋବାଇଲ ନମ୍ବର",
+  "@fieldPhone": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldPhoneError": "10 ଅଙ୍କର ମୋବାଇଲ ନମ୍ବର ଦିଅନ୍ତୁ।",
+  "@fieldPhoneError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "otpError": "କୋଡଟି ଭୁଲ। SMS ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@otpError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "emptyOrdersTitle": "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଅର୍ଡର ନାହିଁ",
+  "@emptyOrdersTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "emptyOrdersBody": "ଏକ ଦୋକାନରେ ଭିଜିଟ ବୁକ କରନ୍ତୁ, ଆପଣଙ୍କ ଅର୍ଡର ଏଠାରେ ଦେଖାଯିବ।",
+  "@emptyOrdersBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "findShop": "ଦୋକାନ ଖୋଜନ୍ତୁ",
+  "@findShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "errorTitle": "ଦୋକାନ ଲୋଡ ହେଲା ନାହିଁ",
+  "@errorTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "errorBody": "ସଂଯୋଗ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ। ଆପଣଙ୍କ ସେଭ ହୋଇଥିବା ତଥ୍ୟ ସୁରକ୍ଷିତ।",
+  "@errorBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "offline": "ଆପଣ ଅଫଲାଇନ ଅଛନ୍ତି। ସେଭ ହୋଇଥିବା ତଥ୍ୟ ଦେଖାଉଛି।",
+  "@offline": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "loadingShops": "ଦୋକାନ ଲୋଡ ହେଉଛି",
+  "@loadingShops": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "settingsLanguage": "ଭାଷା",
+  "@settingsLanguage": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "settingsHelp": "ସହାୟତା",
+  "@settingsHelp": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "logout": "ଲଗ ଆଉଟ",
+  "@logout": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeOne": "ଗୋଟିଏ କମାନ୍ତୁ",
+  "@removeOne": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addOne": "ଗୋଟିଏ ଯୋଡନ୍ତୁ",
+  "@addOne": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "closePhotos": "ଫଟୋ ବନ୍ଦ କରନ୍ତୁ",
+  "@closePhotos": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noPhotos": "ଏପର୍ଯ୍ୟନ୍ତ ଫଟୋ ନାହିଁ",
+  "@noPhotos": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "unitIn": "ଇଞ୍ଚ",
+  "@unitIn": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "unitCm": "ସେ.ମି",
+  "@unitCm": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "kgUnit": "କି.ଗ୍ରା",
+  "@kgUnit": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "today": "ଆଜି",
+  "@today": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "tomorrow": "ଆସନ୍ତାକାଲି",
+  "@tomorrow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "readyBy": "{date} ସୁଦ୍ଧା ପ୍ରସ୍ତୁତ",
+  "@readyBy": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fromPrice": "{price}ରୁ",
+  "@fromPrice": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "perKg": "{price}/କି.ଗ୍ରା",
+  "@perKg": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "stepOfTotal": "ପଦକ୍ଷେପ {step}/{total}",
+  "@stepOfTotal": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ratedOutOf5": "5ରୁ {rating} ରେଟିଂ",
+  "@ratedOutOf5": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "otpSentTo": "{phone}କୁ ପଠାଯାଇଥିବା 6 ଅଙ୍କର କୋଡ ଦିଅନ୍ତୁ",
+  "@otpSentTo": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "morePhotos": "{count, plural, other{ଆଉ {count}ଟି ଫଟୋ}}",
+  "@morePhotos": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "readyToday": "ଆଜି ପ୍ରସ୍ତୁତ",
+  "@readyToday": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "readyTomorrow": "ଆସନ୍ତାକାଲି ପ୍ରସ୍ତୁତ",
+  "@readyTomorrow": {
+    "description": "TODO(l10n-review): machine draft"
+  }
+}

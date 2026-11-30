@@ -323,7 +323,7 @@ List<Widget> _media(BuildContext context, PreviewCopy k) {
           PhotoGrid(
             photos: photos(9),
             heroTagPrefix: 'g2',
-            moreLabel: (n) => k.count('morePhotos', n),
+            moreLabel: k.morePhotos,
             onOpen: (i) => PhotoViewer.open(
               context,
               photos: photos(9),

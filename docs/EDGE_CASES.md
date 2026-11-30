@@ -19,7 +19,7 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S1-11 | TalkBack labels; status reads "Status: Ready" | handled — Android labeled-tap-target guideline passes on every gallery page | `packages/design_system/test/components/behaviour_test.dart` `status_pill_reads_as_status`, `apps/gallery/test/gallery_matrix_test.dart` `a11y guidelines *` |
 | S1-12 | Tap targets ≥ 48 dp even when visually smaller | handled — Android tap-target guideline on every page at 100% and 200% | `apps/gallery/test/gallery_matrix_test.dart` `a11y guidelines *` |
 | S1-13 | Theme switch animates without jank (ThemeExtension lerp) | partial — all extensions implement `lerp` | test todo |
-| S1-14 | Locale switch updates text without restart | todo (l10n package) | |
+| S1-14 | Locale switch updates text without restart | handled — `GysLocales.delegates` on MaterialApp; switching `locale` rebuilds our strings and Material's | `packages/l10n/test/format_test.dart` `locale_switch_updates_text_without_restart` |
 | S1-15 | No layout assumes LTR | partial — `AlignmentDirectional`/`EdgeInsetsDirectional` used | Directionality test todo |
 
 ## Discovered while building
@@ -33,3 +33,8 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | D-6 | Out-of-range measurement still marked its body-diagram point done | handled — done only when in range |
 | D-7 | Loading primary button looked disabled | handled — keeps enabled colours, ignores taps |
 | D-8 | Area search "no results" clipped on short sheets / large text | handled — message scrolls |
+| D-9 | "Ready by Today" reads wrong | handled — `readyBy` says "Ready today" / "Ready tomorrow" (`format_test.dart`) |
+| D-10 | Day boundary must be IST, not the phone's zone (a 19:00 UTC instant is tomorrow in India) | handled — `ist_day_boundary_not_device_zone` |
+| D-11 | Converting mm ↔ in/cm back and forth must not drift | handled — display rounds to tape marks, stored mm changes only on edit (`display_to_mm_round_trip_is_stable`, 200–1600 mm) |
+| D-12 | Logs must not carry phone numbers, OTPs, emails or measurements | handled — redaction + field allowlist + errors by type only (`packages/core/test/core_test.dart` `log_*`) |
+

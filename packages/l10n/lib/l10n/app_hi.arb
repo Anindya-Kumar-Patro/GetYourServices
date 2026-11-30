@@ -1,0 +1,247 @@
+{
+  "@@locale": "hi",
+  "home": "होम",
+  "@home": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "search": "खोजें",
+  "@search": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "orders": "ऑर्डर",
+  "@orders": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "profile": "प्रोफ़ाइल",
+  "@profile": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "back": "वापस",
+  "@back": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "close": "बंद करें",
+  "@close": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "seeAll": "सब देखें",
+  "@seeAll": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifications": "सूचनाएँ",
+  "@notifications": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "verified": "सत्यापित",
+  "@verified": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookVisit": "विज़िट बुक करें",
+  "@bookVisit": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sendQuote": "कोटेशन भेजें",
+  "@sendQuote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancelOrder": "ऑर्डर रद्द करें",
+  "@cancelOrder": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "keepOrder": "ऑर्डर रखें",
+  "@keepOrder": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addPhoto": "फ़ोटो जोड़ें",
+  "@addPhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "callShop": "दुकान को कॉल करें",
+  "@callShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "whatsappShop": "दुकान को व्हाट्सऐप करें",
+  "@whatsappShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "retry": "फिर कोशिश करें",
+  "@retry": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "undo": "वापस लें",
+  "@undo": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "getHelp": "इस ऑर्डर में मदद लें",
+  "@getHelp": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusWord": "स्थिति",
+  "@statusWord": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "inProgress": "काम चल रहा है",
+  "@inProgress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusRequested": "अनुरोध किया",
+  "@statusRequested": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusReady": "तैयार",
+  "@statusReady": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "revised": "बदला गया",
+  "@revised": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "payAtShop": "दुकान पर भुगतान",
+  "@payAtShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseArea": "अपना इलाका चुनें",
+  "@chooseArea": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "areaSheetTitle": "आपका इलाका",
+  "@areaSheetTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "areaSearch": "इलाका या PIN खोजें",
+  "@areaSearch": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "areaNoResults": "कोई इलाका नहीं मिला। पास का इलाका या PIN आज़माएँ।",
+  "@areaNoResults": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldName": "आपका नाम",
+  "@fieldName": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldPhone": "मोबाइल नंबर",
+  "@fieldPhone": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldPhoneError": "10 अंकों का मोबाइल नंबर डालें।",
+  "@fieldPhoneError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "otpError": "कोड गलत है। SMS देखकर फिर कोशिश करें।",
+  "@otpError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "emptyOrdersTitle": "अभी कोई ऑर्डर नहीं",
+  "@emptyOrdersTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "emptyOrdersBody": "किसी दुकान पर विज़िट बुक करें, आपका ऑर्डर यहाँ दिखेगा।",
+  "@emptyOrdersBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "findShop": "दुकान खोजें",
+  "@findShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "errorTitle": "दुकानें लोड नहीं हुईं",
+  "@errorTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "errorBody": "कनेक्शन जाँचकर फिर कोशिश करें। आपकी सेव जानकारी सुरक्षित है।",
+  "@errorBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "offline": "आप ऑफ़लाइन हैं। सेव की गई जानकारी दिखा रहे हैं।",
+  "@offline": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "loadingShops": "दुकानें लोड हो रही हैं",
+  "@loadingShops": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "settingsLanguage": "भाषा",
+  "@settingsLanguage": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "settingsHelp": "मदद",
+  "@settingsHelp": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "logout": "लॉग आउट",
+  "@logout": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeOne": "एक कम करें",
+  "@removeOne": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addOne": "एक जोड़ें",
+  "@addOne": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "closePhotos": "फ़ोटो बंद करें",
+  "@closePhotos": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noPhotos": "अभी कोई फ़ोटो नहीं",
+  "@noPhotos": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "unitIn": "इंच",
+  "@unitIn": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "unitCm": "सेमी",
+  "@unitCm": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "kgUnit": "कि.ग्रा",
+  "@kgUnit": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "today": "आज",
+  "@today": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "tomorrow": "कल",
+  "@tomorrow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "readyBy": "{date} तक तैयार",
+  "@readyBy": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fromPrice": "{price} से",
+  "@fromPrice": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "perKg": "{price}/कि.ग्रा",
+  "@perKg": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "stepOfTotal": "{total} में से चरण {step}",
+  "@stepOfTotal": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ratedOutOf5": "5 में से {rating} रेटिंग",
+  "@ratedOutOf5": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "otpSentTo": "{phone} पर भेजा गया 6 अंकों का कोड डालें",
+  "@otpSentTo": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "morePhotos": "{count, plural, other{{count} और फ़ोटो}}",
+  "@morePhotos": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "readyToday": "आज तैयार",
+  "@readyToday": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "readyTomorrow": "कल तैयार",
+  "@readyTomorrow": {
+    "description": "TODO(l10n-review): machine draft"
+  }
+}

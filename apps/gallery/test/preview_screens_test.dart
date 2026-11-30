@@ -4,6 +4,7 @@ import 'package:gys_design_system/testing.dart';
 import 'package:gys_gallery/preview/fixtures.dart';
 import 'package:gys_gallery/preview/home_preview.dart';
 import 'package:gys_gallery/preview/order_preview.dart';
+import 'package:gys_l10n/gys_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -25,6 +26,9 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         debugShowCheckedModeBanner: false,
+        locale: locale,
+        supportedLocales: GysLocales.supported,
+        localizationsDelegates: GysLocales.delegates,
         theme: dark ? AppTheme.dark(locale) : AppTheme.light(locale),
         home: screen(PreviewCopy.of(lang)),
       ),

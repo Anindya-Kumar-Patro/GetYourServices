@@ -4,6 +4,7 @@ import 'package:gys_gallery/gallery/specimen.dart';
 import 'package:gys_gallery/preview/fixtures.dart';
 import 'package:gys_gallery/preview/home_preview.dart';
 import 'package:gys_gallery/preview/order_preview.dart';
+import 'package:gys_l10n/gys_l10n.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -61,6 +62,9 @@ class _GalleryAppState extends State<GalleryApp> {
           theme: AppTheme.light(locale),
           darkTheme: AppTheme.dark(locale),
           themeMode: s.dark ? ThemeMode.dark : ThemeMode.light,
+          locale: locale,
+          supportedLocales: GysLocales.supported,
+          localizationsDelegates: GysLocales.delegates,
           builder: (context, child) {
             final mq = MediaQuery.of(context);
             return MediaQuery(

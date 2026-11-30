@@ -1,5 +1,10 @@
-/// A Calculator.
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
-}
+/// GetYourServices app plumbing: config, logging without personal data,
+/// failures and results, and the Supabase and connectivity providers.
+library;
+
+export 'src/app_config.dart';
+export 'src/app_failure.dart';
+export 'src/connectivity.dart';
+export 'src/log.dart';
+export 'src/result.dart';
+export 'src/supabase.dart';

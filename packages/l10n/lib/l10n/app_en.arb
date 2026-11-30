@@ -1,0 +1,290 @@
+{
+  "@@locale": "en",
+  "home": "Home",
+  "@home": {
+    "description": "Bottom nav tab"
+  },
+  "search": "Search",
+  "@search": {
+    "description": "Bottom nav tab"
+  },
+  "orders": "Orders",
+  "@orders": {
+    "description": "Bottom nav tab"
+  },
+  "profile": "Profile",
+  "@profile": {
+    "description": "Bottom nav tab"
+  },
+  "back": "Back",
+  "@back": {
+    "description": "Back button label for TalkBack"
+  },
+  "close": "Close",
+  "@close": {
+    "description": "Close button label"
+  },
+  "seeAll": "See all",
+  "@seeAll": {
+    "description": "Section action that opens the full list"
+  },
+  "notifications": "Notifications",
+  "@notifications": {
+    "description": "Bell icon label"
+  },
+  "verified": "Verified",
+  "@verified": {
+    "description": "Badge: the shop's documents were checked"
+  },
+  "bookVisit": "Book visit",
+  "@bookVisit": {
+    "description": "Primary action on a shop page: book a visit to the shop"
+  },
+  "sendQuote": "Send quote",
+  "@sendQuote": {
+    "description": "Partner action: send the price quote to the customer"
+  },
+  "cancelOrder": "Cancel order",
+  "@cancelOrder": {
+    "description": "Destructive action on an order"
+  },
+  "keepOrder": "Keep order",
+  "@keepOrder": {
+    "description": "Dismisses the cancel-order dialog without cancelling"
+  },
+  "addPhoto": "Add photo",
+  "@addPhoto": {
+    "description": "Partner: add a work photo"
+  },
+  "callShop": "Call shop",
+  "@callShop": {
+    "description": "Icon button label: phone the shop"
+  },
+  "whatsappShop": "WhatsApp shop",
+  "@whatsappShop": {
+    "description": "Icon button label: message the shop on WhatsApp"
+  },
+  "retry": "Try again",
+  "@retry": {
+    "description": "Retry after an error"
+  },
+  "undo": "Undo",
+  "@undo": {
+    "description": "Toast action that reverses the last change"
+  },
+  "getHelp": "Get help with this order",
+  "@getHelp": {
+    "description": "Secondary action on the order screen"
+  },
+  "statusWord": "Status",
+  "@statusWord": {
+    "description": "Prefix TalkBack reads before a status pill, e.g. 'Status: Ready'"
+  },
+  "inProgress": "In progress",
+  "@inProgress": {
+    "description": "Order status"
+  },
+  "statusRequested": "Requested",
+  "@statusRequested": {
+    "description": "Order status: request sent, shop has not replied"
+  },
+  "statusReady": "Ready",
+  "@statusReady": {
+    "description": "Order status: ready for pickup"
+  },
+  "revised": "revised",
+  "@revised": {
+    "description": "Appended to a ready date the shop has changed: 'Ready by Tue, 9 Dec · revised'"
+  },
+  "payAtShop": "Pay at shop",
+  "@payAtShop": {
+    "description": "Payment is made in person at the shop"
+  },
+  "chooseArea": "Choose your area",
+  "@chooseArea": {
+    "description": "Area picker when no area is chosen"
+  },
+  "areaSheetTitle": "Your area",
+  "@areaSheetTitle": {
+    "description": "Title of the area picker sheet"
+  },
+  "areaSearch": "Search area or PIN",
+  "@areaSearch": {
+    "description": "Search hint in the area picker"
+  },
+  "areaNoResults": "No area matches. Try a nearby locality or PIN.",
+  "@areaNoResults": {
+    "description": "Area search found nothing"
+  },
+  "fieldName": "Your name",
+  "@fieldName": {
+    "description": "Name field label"
+  },
+  "fieldPhone": "Mobile number",
+  "@fieldPhone": {
+    "description": "Phone field label"
+  },
+  "fieldPhoneError": "Enter a 10-digit mobile number.",
+  "@fieldPhoneError": {
+    "description": "Phone validation error"
+  },
+  "otpError": "That code is wrong. Check the SMS and try again.",
+  "@otpError": {
+    "description": "Wrong one-time code"
+  },
+  "emptyOrdersTitle": "No orders yet",
+  "@emptyOrdersTitle": {
+    "description": "Orders tab, empty"
+  },
+  "emptyOrdersBody": "Book a visit with a shop and your order will show here.",
+  "@emptyOrdersBody": {
+    "description": "Orders tab, empty, explanation"
+  },
+  "findShop": "Find a shop",
+  "@findShop": {
+    "description": "Empty-state action"
+  },
+  "errorTitle": "Couldn’t load shops",
+  "@errorTitle": {
+    "description": "Shop list failed to load"
+  },
+  "errorBody": "Check your connection and try again. Your saved details are safe.",
+  "@errorBody": {
+    "description": "Generic load failure, reassures nothing was lost"
+  },
+  "offline": "You’re offline. Showing saved details.",
+  "@offline": {
+    "description": "Offline banner"
+  },
+  "loadingShops": "Loading shops",
+  "@loadingShops": {
+    "description": "TalkBack label while shop skeletons show"
+  },
+  "settingsLanguage": "Language",
+  "@settingsLanguage": {
+    "description": "Settings row"
+  },
+  "settingsHelp": "Help",
+  "@settingsHelp": {
+    "description": "Settings row"
+  },
+  "logout": "Log out",
+  "@logout": {
+    "description": "Settings row"
+  },
+  "removeOne": "Remove one",
+  "@removeOne": {
+    "description": "Quantity stepper minus button"
+  },
+  "addOne": "Add one",
+  "@addOne": {
+    "description": "Quantity stepper plus button"
+  },
+  "closePhotos": "Close photos",
+  "@closePhotos": {
+    "description": "Photo viewer close button"
+  },
+  "noPhotos": "No photos yet",
+  "@noPhotos": {
+    "description": "Shop has not uploaded work photos"
+  },
+  "unitIn": "in",
+  "@unitIn": {
+    "description": "Inches, short"
+  },
+  "unitCm": "cm",
+  "@unitCm": {
+    "description": "Centimetres, short"
+  },
+  "kgUnit": "kg",
+  "@kgUnit": {
+    "description": "Kilograms, short"
+  },
+  "today": "Today",
+  "@today": {
+    "description": "Relative day"
+  },
+  "tomorrow": "Tomorrow",
+  "@tomorrow": {
+    "description": "Relative day"
+  },
+  "readyBy": "Ready by {date}",
+  "@readyBy": {
+    "description": "Promised ready date. {date} is already formatted: 'Fri, 12 Dec', 'Today'.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Fri, 12 Dec"
+      }
+    }
+  },
+  "fromPrice": "from {price}",
+  "@fromPrice": {
+    "description": "Starting price. {price} is formatted rupees: '₹450'.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "₹450"
+      }
+    }
+  },
+  "perKg": "{price}/kg",
+  "@perKg": {
+    "description": "Laundry rate per kilogram.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "₹80"
+      }
+    }
+  },
+  "stepOfTotal": "Step {step} of {total}",
+  "@stepOfTotal": {
+    "description": "Order progress.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ratedOutOf5": "Rated {rating} out of 5",
+  "@ratedOutOf5": {
+    "description": "TalkBack label for star rating.",
+    "placeholders": {
+      "rating": {
+        "type": "String",
+        "example": "4.5"
+      }
+    }
+  },
+  "otpSentTo": "Enter the 6-digit code sent to {phone}",
+  "@otpSentTo": {
+    "description": "OTP field label. {phone} is masked: 98xxxxxx21.",
+    "placeholders": {
+      "phone": {
+        "type": "String",
+        "example": "98xxxxxx21"
+      }
+    }
+  },
+  "morePhotos": "{count, plural, =1{1 more photo} other{{count} more photos}}",
+  "@morePhotos": {
+    "description": "Last photo tile when more are hidden.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readyToday": "Ready today",
+  "@readyToday": {
+    "description": "Ready date is today (instead of 'Ready by Today')"
+  },
+  "readyTomorrow": "Ready tomorrow",
+  "@readyTomorrow": {
+    "description": "Ready date is tomorrow"
+  }
+}
