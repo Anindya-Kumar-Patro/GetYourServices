@@ -66,9 +66,7 @@ class AppRadius extends ThemeExtension<AppRadius> {
 
 /// The one soft shadow token. Prefer no shadow: surface vs bg + hairline.
 abstract final class AppElevation {
-  static List<BoxShadow> soft(Color shadow) => [
-    BoxShadow(color: shadow, offset: const Offset(0, 6), blurRadius: 24),
-  ];
+  static List<BoxShadow> soft(Color shadow) => [BoxShadow(color: shadow, offset: const Offset(0, 6), blurRadius: 24)];
 }
 
 /// Motion tokens (docs/sections/SECTION_1.md §1.5), translated from the
@@ -94,11 +92,7 @@ class AppMotion extends ThemeExtension<AppMotion> {
   static const Curve emphasisCurve = Cubic(0.32, 0.72, 0, 1);
 
   /// Drag-to-dismiss spring for sheets.
-  static const SpringDescription sheetSpring = SpringDescription(
-    mass: 1,
-    stiffness: 400,
-    damping: 36,
-  );
+  static const SpringDescription sheetSpring = SpringDescription(mass: 1, stiffness: 400, damping: 36);
 
   /// Scale applied while a tappable is pressed.
   static const double pressScale = 0.97;

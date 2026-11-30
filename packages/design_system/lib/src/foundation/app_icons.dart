@@ -13,6 +13,7 @@ abstract final class AppIcons {
   static const IconData close = LucideIcons300.x;
   static const IconData chevronDown = LucideIcons300.chevronDown;
   static const IconData chevronRight = LucideIcons300.chevronRight;
+  static const IconData chevronLeft = LucideIcons300.chevronLeft;
   static const IconData bell = LucideIcons300.bell;
 
   // Places & contact
@@ -33,6 +34,7 @@ abstract final class AppIcons {
   static const IconData calendar = LucideIcons300.calendarCheck;
   static const IconData clock = LucideIcons300.clock;
   static const IconData check = LucideIcons300.check;
+  static const IconData radioOff = LucideIcons300.circle;
   static const IconData checkCircle = LucideIcons300.circleCheck;
   static const IconData alert = LucideIcons300.triangleAlert;
   static const IconData error = LucideIcons300.circleAlert;
@@ -49,4 +51,43 @@ abstract final class AppIcons {
   static const IconData language = LucideIcons300.languages;
   static const IconData retry = LucideIcons300.rotateCw;
   static const IconData settings = LucideIcons300.settings;
+  static const IconData logout = LucideIcons300.logOut;
+  static const IconData edit = LucideIcons300.pencil;
+  static const IconData delete = LucideIcons300.trash2;
+  static const IconData addPhoto = LucideIcons300.imagePlus;
+  static const IconData weight = LucideIcons300.weight;
+  static const IconData noResults = LucideIcons300.searchX;
+  static const IconData serverError = LucideIcons300.cloudOff;
+  static const IconData user = LucideIcons300.user;
+  static const IconData garment = LucideIcons300.shirt;
+
+  // Gallery and display settings
+  static const IconData lightMode = LucideIcons300.sun;
+  static const IconData darkMode = LucideIcons300.moon;
+  static const IconData textSize = LucideIcons300.type;
+  static const IconData tune = LucideIcons300.slidersHorizontal;
+}
+
+/// An icon that sits in a line of text and grows with the text scale
+/// (capped at 1.6×), so at 200% font size it does not shrink to a speck
+/// beside the words it labels.
+class InlineIcon extends StatelessWidget {
+  const new(this.icon, {required this.size, this.color, this.semanticLabel, super.key});
+
+  final IconData icon;
+
+  /// Size at 100% text.
+  final double size;
+  final Color? color;
+  final String? semanticLabel;
+
+  static const double maxScale = 1.6;
+
+  /// [base] scaled the way [InlineIcon] scales.
+  static double scaled(BuildContext context, double base) =>
+      MediaQuery.textScalerOf(context).clamp(maxScaleFactor: maxScale).scale(base);
+
+  @override
+  Widget build(BuildContext context) =>
+      Icon(icon, size: scaled(context, size), color: color, semanticLabel: semanticLabel);
 }

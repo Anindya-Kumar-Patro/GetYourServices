@@ -79,7 +79,10 @@ class PartnerCard extends StatelessWidget {
     Widget image = AspectRatio(
       aspectRatio: 4 / 5,
       child: photo != null
-          ? ClipRRect(borderRadius: AppRadius.mdAll, child: Image(image: photo!, fit: BoxFit.cover))
+          ? ClipRRect(
+              borderRadius: AppRadius.mdAll,
+              child: Image(image: photo!, fit: BoxFit.cover),
+            )
           : PhotoPlaceholder(label: photoPlaceholderLabel),
     );
     if (heroTag != null) image = Hero(tag: heroTag!, child: image);
@@ -109,26 +112,33 @@ class PartnerCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text.rich(
-          TextSpan(
-            children: [
-              TextSpan(text: name),
-              if (verified && !portrait)
-                WidgetSpan(
-                  alignment: PlaceholderAlignment.middle,
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.only(start: AppSpacing.s4),
-                    child: Icon(AppIcons.verified, size: 16, color: c.success, semanticLabel: verifiedLabel),
-                  ),
-                ),
-            ],
-          ),
-          style: t.label.copyWith(fontSize: portrait ? 15 : 16),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
+        // The tick sits outside the text so an ellipsized long name can
+        // never cut it off.
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Flexible(
+              child: Text(
+                name,
+                style: t.label.copyWith(fontSize: portrait ? 15 : 16),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            if (verified && !portrait)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: AppSpacing.s4, top: 3),
+                child: InlineIcon(AppIcons.verified, size: 16, color: c.success, semanticLabel: verifiedLabel),
+              ),
+          ],
         ),
         const SizedBox(height: AppSpacing.s2),
-        Text(area, style: t.bodySm.copyWith(color: c.ink2), maxLines: 1, overflow: TextOverflow.ellipsis),
+        Text(
+          area,
+          style: t.bodySm.copyWith(color: c.ink2),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         if (rating != null || onTimeLabel != null) ...[
           const SizedBox(height: AppSpacing.s4 + 2),
           Wrap(
@@ -140,7 +150,7 @@ class PartnerCard extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(AppIcons.star, size: 14, color: c.accent),
+                    InlineIcon(AppIcons.star, size: 14, color: c.accent),
                     const SizedBox(width: AppSpacing.s4),
                     Text(rating!, style: AppTypography.tabular(t.bodySm).copyWith(color: c.ink)),
                   ],
@@ -149,7 +159,7 @@ class PartnerCard extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(AppIcons.checkCircle, size: 14, color: c.success),
+                    InlineIcon(AppIcons.checkCircle, size: 14, color: c.success),
                     const SizedBox(width: AppSpacing.s4),
                     Text(onTimeLabel!, style: AppTypography.tabular(t.bodySm).copyWith(color: c.success)),
                   ],
@@ -159,8 +169,7 @@ class PartnerCard extends StatelessWidget {
         ],
         if (priceLabel != null || readyDateLabel != null) ...[
           SizedBox(height: portrait ? AppSpacing.s8 : AppSpacing.s12),
-          if (priceLabel != null)
-            Text(priceLabel!, style: AppTypography.tabular(t.label).copyWith(color: c.ink)),
+          if (priceLabel != null) Text(priceLabel!, style: AppTypography.tabular(t.label).copyWith(color: c.ink)),
           if (readyDateLabel != null) ReadyDateBadge(label: readyDateLabel!, compact: true),
         ],
       ],
@@ -169,7 +178,11 @@ class PartnerCard extends StatelessWidget {
     final body = portrait
         ? Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [image, const SizedBox(height: AppSpacing.s8 + 2), details],
+            children: [
+              image,
+              const SizedBox(height: AppSpacing.s8 + 2),
+              details,
+            ],
           )
         : Padding(
             padding: const EdgeInsets.all(AppSpacing.s12),
@@ -189,7 +202,10 @@ class PartnerCard extends StatelessWidget {
         color: portrait ? const Color(0x00000000) : c.surface,
         shape: portrait
             ? const RoundedRectangleBorder(borderRadius: AppRadius.mdAll)
-            : RoundedRectangleBorder(borderRadius: AppRadius.mdAll, side: BorderSide(color: c.border)),
+            : RoundedRectangleBorder(
+                borderRadius: AppRadius.mdAll,
+                side: BorderSide(color: c.border),
+              ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(onTap: onTap, child: body),
       ),

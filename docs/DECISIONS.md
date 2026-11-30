@@ -76,3 +76,22 @@ Score 24/36 (Acceptable). User priority: live order first; scope: all issues; he
 - **Dark selected chip** is rose-tinted (`primarySoft` + `primary` text) instead of a solid light-pink fill; light keeps solid maroon.
 - **Order screen:** item name in display type, order code in small tabular sans; revised badge appends the word "revised" (never colour-only); shop avatar + Call + WhatsApp icon buttons; one secondary "Get help with this order".
 - Image tiles in cards use radius md (14), not lg (20): at 96 dp wide, lg looks blobby. lg stays for large images and sheets.
+
+### Step 5 · full component set (2026-11-30)
+- **Labels above inputs, not floating.** A floating label shrinks to caption size, too small for Odia matras and for many of our users. Errors carry an icon (not colour-only) and are a live region.
+- **OtpField = one invisible TextField over six drawn boxes.** Platform paste, caret and backspace come for free; a formatter keeps digits only (so "12 34 56" and "Your code is 123456" both work); `autofillHints: []` turns SMS autofill off as the brief asks. Digits use Jakarta tabular figures: Fraunces' old-style numerals read as decoration, and a code must be read exactly.
+- **MeasurementField is unit-agnostic.** The caller converts mm ↔ in/cm (l10n package, step 6) and passes the range in display units. Out-of-range is flagged, not blocked: bodies vary.
+- **BodyDiagram is a tailor's dress form**, not a human figure: fits the trade, avoids body-shape representation questions. Static placeholder for Section 1, as the brief allows.
+- **Stars are painted**, not a font glyph: exact half stars, kansa gold fill (decorative), the number is always in text or the semantic label.
+- **PhotoViewer is always dark** (own `AppTheme.dark`) in both themes; drag-down dismiss wins the gesture arena over pinch (18 dp vs 36 dp slop); paging and dismiss are disabled while zoomed.
+- **AppToast = bottom floating snackbar** (agreed earlier). 4 s, 7 s with an action. Icon differs per tone, not colour alone (snackbars are inverted, so tone colour would fail contrast).
+- **AppDialog only for protected-focus confirmations** (cancel order, delete measurements); everything else is a sheet or inline. Actions stack on overflow.
+- **Skeletons pulse from one shared controller** (one ticker per loading region), colour only, `RepaintBoundary`; stop with reduced motion.
+- **AppBottomNav caps label scaling at 1.5× and grows the bar** rather than clipping; `AppNavScaffold` switches to a NavigationRail at 600 dp (Material compact/medium boundary).
+- **AppTopBar** is a custom large-title sliver: Fraunces h1 expanded, h3 collapsed, cross-fading around the midpoint so the title never shows twice; a hairline fades in as it collapses. Allows two lines once text is large.
+- **FocusRing**: a 2 dp maroon ring 4 dp outside the control, only in keyboard/switch-access highlight mode, overlaid so layout never shifts. Translation of the skills' `:focus-visible` rule.
+- **InlineIcon** scales icons that sit in a line of text with the text scale, capped at 1.6×.
+- **Golden matrix at 1× density** (84 images, ~13 MB) to keep the repo small; sharper 2× review copies via `--dart-define=GOLDEN_DPR=2 --dart-define=GOLDEN_DIR=review` into git-ignored `test/review/`. Goldens are rendered on macOS; CI must run them on macOS too (or tag them) because font rasterisation differs on Linux.
+- **Formatter width pinned to 120** in `analysis_options.yaml` (it had been applied by hand).
+- New dependency: none. Gallery now depends on `lucide_icons_flutter` directly for `forceCompileTimeTreeShaking()`.
+

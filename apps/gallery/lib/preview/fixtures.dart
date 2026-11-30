@@ -1,3 +1,5 @@
+import 'package:gys_gallery/preview/gallery_strings.dart';
+
 /// Sample content for design previews only — not app copy.
 ///
 /// App strings live in ARB files (packages/l10n). These fixtures exist so the
@@ -5,13 +7,23 @@
 /// machine draft: TODO(l10n-review) by a native speaker.
 /// Shop names, prices and numbers are placeholders, never presented as real.
 class PreviewCopy {
-  const new _(this._m);
+  const new _(this.languageCode, this._m);
 
-  factory of(String languageCode) => PreviewCopy._(languageCode == 'or' ? _or : _en);
+  factory of(String languageCode) => PreviewCopy._(languageCode, switch (languageCode) {
+    'or' => {..._or, ...galleryOr},
+    'hi' => galleryHi,
+    _ => {..._en, ...galleryEn},
+  });
+
+  /// "en", "or" or "hi".
+  final String languageCode;
 
   final Map<String, String> _m;
 
-  String operator [](String key) => _m[key] ?? _en[key] ?? key;
+  String operator [](String key) => _m[key] ?? _en[key] ?? galleryEn[key] ?? key;
+
+  /// Fills a "{n}" placeholder.
+  String count(String key, int n) => this[key].replaceAll('{n}', '$n');
 
   static const _en = <String, String>{
     'area': 'Saheed Nagar',

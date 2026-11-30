@@ -27,7 +27,10 @@ class CategoryTile extends StatelessWidget {
         enabled: onTap != null,
         child: Material(
           color: c.surface,
-          shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll, side: BorderSide(color: c.border)),
+          shape: RoundedRectangleBorder(
+            borderRadius: AppRadius.mdAll,
+            side: BorderSide(color: c.border),
+          ),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
@@ -78,7 +81,9 @@ class SectionHeader extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: AppSpacing.minTouch),
         child: Row(
           children: [
-            Expanded(child: Semantics(header: true, child: Text(title, style: t.h3))),
+            Expanded(
+              child: Semantics(header: true, child: Text(title, style: t.h3)),
+            ),
             if (actionLabel != null) TextButton(onPressed: onAction, child: Text(actionLabel!)),
           ],
         ),

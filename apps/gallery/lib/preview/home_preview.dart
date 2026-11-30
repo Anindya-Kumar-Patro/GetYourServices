@@ -42,7 +42,11 @@ class HomePreview extends StatelessWidget {
                     ),
                   ),
                   const Spacer(),
-                  IconButton(onPressed: () {}, tooltip: copy['notifications'], icon: const Icon(AppIcons.bell, size: 22)),
+                  IconButton(
+                    onPressed: () {},
+                    tooltip: copy['notifications'],
+                    icon: const Icon(AppIcons.bell, size: 22),
+                  ),
                 ],
               ),
             ),
@@ -107,7 +111,11 @@ class HomePreview extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (final (i, (shop, onTime)) in [('shop1', 'onTime96'), ('shop2', 'onTime91'), ('shop3', 'onTime98')].indexed) ...[
+                  for (final (i, (shop, onTime)) in [
+                    ('shop1', 'onTime96'),
+                    ('shop2', 'onTime91'),
+                    ('shop3', 'onTime98'),
+                  ].indexed) ...[
                     if (i > 0) const SizedBox(width: AppSpacing.s12),
                     SizedBox(
                       width: 152,

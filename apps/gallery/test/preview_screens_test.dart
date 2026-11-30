@@ -39,14 +39,33 @@ void main() {
   for (final dark in [false, true]) {
     for (final lang in ['en', 'or']) {
       testWidgets('home preview ${dark ? 'dark' : 'light'} $lang', (t) async {
-        await shoot(t, name: 'home', screen: (c) => HomePreview(copy: c), lang: lang, dark: dark);
+        await shoot(
+          t,
+          name: 'home',
+          screen: (c) => HomePreview(copy: c),
+          lang: lang,
+          dark: dark,
+        );
       });
     }
     testWidgets('home preview full length ${dark ? 'dark' : 'light'} en', (t) async {
-      await shoot(t, name: 'home_full', screen: (c) => HomePreview(copy: c), lang: 'en', dark: dark, height: 1640);
+      await shoot(
+        t,
+        name: 'home_full',
+        screen: (c) => HomePreview(copy: c),
+        lang: 'en',
+        dark: dark,
+        height: 1640,
+      );
     });
     testWidgets('order preview ${dark ? 'dark' : 'light'} en', (t) async {
-      await shoot(t, name: 'order', screen: (c) => OrderPreview(copy: c), lang: 'en', dark: dark);
+      await shoot(
+        t,
+        name: 'order',
+        screen: (c) => OrderPreview(copy: c),
+        lang: 'en',
+        dark: dark,
+      );
     });
   }
 }

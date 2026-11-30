@@ -1,3 +1,4 @@
+import 'package:gys_design_system/src/foundation/app_icons.dart';
 import 'package:gys_design_system/src/foundation/press_scale.dart';
 import 'package:gys_design_system/src/tokens/app_colors.dart';
 import 'package:gys_design_system/src/tokens/app_metrics.dart';
@@ -22,10 +23,12 @@ class AppChip extends StatelessWidget {
     // be the brightest thing on screen, so selected is rose-tinted instead.
     final dark = Theme.of(context).brightness == Brightness.dark;
     final selBg = dark ? c.primarySoft : c.primary;
-    final fg = selected ? (dark ? c.primary : c.onPrimary) : c.ink;
+    final enabled = onSelected != null;
+    final fg = !enabled ? c.ink3 : (selected ? (dark ? c.primary : c.onPrimary) : c.ink);
     return Semantics(
       selected: selected,
       button: true,
+      enabled: enabled,
       child: PressScale(
         enabled: onSelected != null,
         child: ConstrainedBox(
@@ -43,14 +46,17 @@ class AppChip extends StatelessWidget {
                   constraints: const BoxConstraints(minHeight: 40),
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16 - 2),
                   decoration: BoxDecoration(
-                    color: selected ? selBg : c.surface,
+                    color: !enabled ? c.surfaceSunken : (selected ? selBg : c.surface),
                     borderRadius: AppRadius.smAll,
-                    border: Border.all(color: selected ? c.primary : c.border),
+                    border: Border.all(color: selected && enabled ? c.primary : c.border),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (icon != null) ...[Icon(icon, size: 16, color: fg), const SizedBox(width: AppSpacing.s4 + 2)],
+                      if (icon != null) ...[
+                        InlineIcon(icon!, size: 16, color: fg),
+                        const SizedBox(width: AppSpacing.s4 + 2),
+                      ],
                       Text(label, style: t.label.copyWith(color: fg)),
                     ],
                   ),
@@ -77,10 +83,7 @@ class FilterChipRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
       child: Row(
         children: [
-          for (var i = 0; i < children.length; i++) ...[
-            if (i > 0) const SizedBox(width: AppSpacing.s8),
-            children[i],
-          ],
+          for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(width: AppSpacing.s8), children[i]],
         ],
       ),
     );

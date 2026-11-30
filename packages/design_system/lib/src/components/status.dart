@@ -53,7 +53,7 @@ class StatusPill extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon ?? tone.icon, size: 14, color: fg),
+            InlineIcon(icon ?? tone.icon, size: 14, color: fg),
             const SizedBox(width: AppSpacing.s4 + 2),
             Flexible(
               child: Text(
@@ -93,10 +93,15 @@ class ReadyDateBadge extends StatelessWidget {
     final t = AppTypography.of(context);
     final fg = revised ? c.warning : c.primary;
     final text = revised && revisedLabel != null ? '$label · $revisedLabel' : label;
+    // Icon aligned with the first line when the date wraps.
     final row = Row(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(revised ? AppIcons.dateRevised : AppIcons.calendar, size: compact ? 14 : 16, color: fg),
+        Padding(
+          padding: EdgeInsets.only(top: InlineIcon.scaled(context, 2)),
+          child: InlineIcon(revised ? AppIcons.dateRevised : AppIcons.calendar, size: compact ? 14 : 16, color: fg),
+        ),
         SizedBox(width: compact ? AppSpacing.s4 : AppSpacing.s8 - 2),
         Flexible(
           child: Text(

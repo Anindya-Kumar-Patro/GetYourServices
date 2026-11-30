@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 
 /// Font family names, already prefixed for use from inside this package.
@@ -87,10 +86,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
         fontSize: size,
         height: (line * lineFactor) / size,
         leadingDistribution: TextLeadingDistribution.even,
-        fontWeight: FontWeight.values.firstWhere(
-          (w) => w.value == weight,
-          orElse: () => FontWeight.w400,
-        ),
+        fontWeight: FontWeight.values.firstWhere((w) => w.value == weight, orElse: () => FontWeight.w400),
         fontVariations: variations,
         fontFeatures: [if (tabular) const FontFeature.tabularFigures()],
         letterSpacing: letterSpacing,
@@ -111,12 +107,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
       caption: style(size: 12 + smallBump, line: 16, weight: 500),
       price: style(size: 18, line: 24, weight: 700, tabular: true),
       // Uppercase + tracking is Latin only; see [overlineText].
-      overline: style(
-        size: 11,
-        line: 16,
-        weight: 600,
-        letterSpacing: script.isIndic ? 0 : 0.6,
-      ),
+      overline: style(size: 11, line: 16, weight: 600, letterSpacing: script.isIndic ? 0 : 0.6),
     );
   }
 
@@ -139,11 +130,9 @@ class AppTypography extends ThemeExtension<AppTypography> {
   String overlineText(String text) => script.isIndic ? text : text.toUpperCase();
 
   /// Tabular-figure version of any style, for prices, dates and OTP digits.
-  static TextStyle tabular(TextStyle s) =>
-      s.copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+  static TextStyle tabular(TextStyle s) => s.copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
 
-  static AppTypography of(BuildContext context) =>
-      Theme.of(context).extension<AppTypography>()!;
+  static AppTypography of(BuildContext context) => Theme.of(context).extension<AppTypography>()!;
 
   @override
   AppTypography copyWith({

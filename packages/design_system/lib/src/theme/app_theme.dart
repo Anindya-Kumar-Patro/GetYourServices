@@ -106,17 +106,9 @@ abstract final class AppTheme {
       splashColor: c.ink.withValues(alpha: 0.06),
       materialTapTargetSize: MaterialTapTargetSize.padded,
       visualDensity: VisualDensity.standard,
-      extensions: <ThemeExtension<dynamic>>[
-        c,
-        t,
-        const AppSpacing(),
-        const AppRadius(),
-        const AppMotion(),
-      ],
+      extensions: <ThemeExtension<dynamic>>[c, t, const AppSpacing(), const AppRadius(), const AppMotion()],
       pageTransitionsTheme: const PageTransitionsTheme(
-        builders: {
-          TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
-        },
+        builders: {TargetPlatform.android: PredictiveBackPageTransitionsBuilder()},
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: c.bg,
@@ -152,9 +144,7 @@ abstract final class AppTheme {
           textStyle: buttonText,
           shape: const WidgetStatePropertyAll(stadium),
           padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: AppSpacing.s24)),
-          foregroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.disabled) ? c.ink3 : c.ink,
-          ),
+          foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.disabled) ? c.ink3 : c.ink),
           side: WidgetStateProperty.resolveWith(
             (s) => BorderSide(color: s.contains(WidgetState.disabled) ? c.border : c.ink3),
           ),
@@ -208,7 +198,10 @@ abstract final class AppTheme {
           borderRadius: AppRadius.smAll,
           borderSide: BorderSide(color: c.primary, width: 1.5),
         ),
-        errorBorder: OutlineInputBorder(borderRadius: AppRadius.smAll, borderSide: BorderSide(color: c.error)),
+        errorBorder: OutlineInputBorder(
+          borderRadius: AppRadius.smAll,
+          borderSide: BorderSide(color: c.error),
+        ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: AppRadius.smAll,
           borderSide: BorderSide(color: c.error, width: 1.5),
@@ -284,9 +277,7 @@ abstract final class AppTheme {
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
       ),
       switchTheme: SwitchThemeData(
-        thumbColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? c.onPrimary : c.ink3,
-        ),
+        thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.onPrimary : c.ink3),
         trackColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.selected) ? c.primary : c.surfaceSunken,
         ),
@@ -303,9 +294,7 @@ abstract final class AppTheme {
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(4))),
       ),
       radioTheme: RadioThemeData(
-        fillColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? c.primary : c.ink3,
-        ),
+        fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.primary : c.ink3),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: c.primary,
@@ -346,9 +335,7 @@ abstract final class AppTheme {
           backgroundColor: WidgetStateProperty.resolveWith(
             (s) => s.contains(WidgetState.selected) ? c.primarySoft : c.surface,
           ),
-          foregroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? c.primary : c.ink,
-          ),
+          foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.primary : c.ink),
           side: WidgetStatePropertyAll(hairline),
           textStyle: buttonText,
         ),

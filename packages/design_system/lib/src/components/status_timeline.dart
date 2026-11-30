@@ -71,12 +71,7 @@ class _StepRow extends StatelessWidget {
 
     return Semantics(
       container: true,
-      label: [
-        step.label,
-        if (done) 'done' else if (current) 'current step',
-        ?step.dateLabel,
-        ?step.note,
-      ].join(', '),
+      label: [step.label, if (done) 'done' else if (current) 'current step', ?step.dateLabel, ?step.note].join(', '),
       excludeSemantics: true,
       child: IntrinsicHeight(
         child: Row(
@@ -88,10 +83,7 @@ class _StepRow extends StatelessWidget {
                 children: [
                   const SizedBox(height: 2),
                   dot,
-                  if (!isLast)
-                    Expanded(
-                      child: Container(width: 1.5, color: done ? c.primary : c.border),
-                    ),
+                  if (!isLast) Expanded(child: Container(width: 1.5, color: done ? c.primary : c.border)),
                 ],
               ),
             ),
@@ -115,7 +107,7 @@ class _StepRow extends StatelessWidget {
                         child: Row(
                           children: [
                             if (step.revised) ...[
-                              Icon(AppIcons.dateRevised, size: 14, color: c.warning),
+                              InlineIcon(AppIcons.dateRevised, size: 14, color: c.warning),
                               const SizedBox(width: AppSpacing.s4),
                             ],
                             Flexible(

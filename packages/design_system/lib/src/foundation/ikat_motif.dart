@@ -102,6 +102,5 @@ class _IkatPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_IkatPainter old) =>
-      old.lozenge != lozenge || old.border != border || old.borders != borders;
+  bool shouldRepaint(_IkatPainter old) => old.lozenge != lozenge || old.border != border || old.borders != borders;
 }

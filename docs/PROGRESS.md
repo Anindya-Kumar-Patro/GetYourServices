@@ -13,11 +13,16 @@
 - Variation A picked; rendered in real Flutter: `docs/screens/section1/`.
 - Impeccable critique (24/36) → home and order screens reworked: OrderCard, compact PartnerCard (row/portrait), PhotoPlaceholder, CategoryTile, SectionHeader; revised-date wording; dark chip.
 
+- Step 5: full component set with every state — AppTextField, OtpField, MeasurementField, BodyDiagram, QuantityStepper, KgInput, ServicePriceRow/PriceListSection, RatingStars (display + input), ReviewCard, PhotoGrid, PhotoViewer, AreaPicker, LanguageSwitcher, AppBottomSheet, AppDialog, AppToast, EmptyState, ErrorState, OfflineBanner, Skeletons, SettingsTile/Group, AppBottomNav/AppNavScaffold (rail ≥600 dp), AppTopBar, AppIconButton, AppAvatar, FocusRing, InlineIcon.
+- Gallery app (`apps/gallery`): 7 component pages + 2 screens, with theme, language (en/or/hi), text size (100/130/200%) and reduce-motion switches.
+- Golden matrix: 7 pages × light/dark × en/or/hi × 100/200% = 84 goldens; a11y guideline tests (tap targets, labels) on every page; 21 behaviour tests (OTP paste/backspace, ranges, steppers, search, rating, viewer dismiss…). 210 tests green.
+
 ### Next (after review)
-- Step 5: remaining components and every state; golden matrix light/dark × en/or/hi × 1.0/2.0 text scale.
 - Steps 6–8: l10n + core packages, app shells + flavors + icons/splash, local Supabase `app_config`, CI, audits, DESIGN.md, device perf run.
 
 ### Known issues
-- Analyzer: placeholder `main.dart` files in the 4 apps have 4 info-level lints (replaced in step 7).
-- Hindi not rendered yet (no Hindi fixture copy until l10n lands).
+- Analyzer: placeholder `main.dart` files in customer/partner/admin have 3 info-level lints (replaced in step 7).
+- Gallery Odia/Hindi copy is a machine draft (TODO(l10n-review)); real strings move to ARB in step 6.
+- Pressed state isn't in the static goldens (it's a live press animation); try it in the gallery app.
+- Goldens are macOS-rendered; CI must match (step 8).
 - Impeccable's auto-hook is not active for this folder; detector runs manually.

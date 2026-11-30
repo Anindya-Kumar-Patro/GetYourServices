@@ -30,3 +30,4 @@ build/
 .claude/settings.local.json
 .codex/
 .impeccable/hook.cache.json
+apps/gallery/test/review/

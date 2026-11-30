@@ -38,8 +38,8 @@ Permanent once uploaded to Play. They can still change before the first upload.
 | 2 | Workspace, lints (very_good_analysis) | done · flavors, pre-commit hook, CI pending |
 | 3 | Tokens, themes, bundled fonts, contrast test | done |
 | 4 | Variation pick + real Flutter render | done (A chosen) — **waiting for review** |
-| 5 | Full component set with all states + golden matrix | next |
-| 6 | l10n + core packages | |
+| 5 | Full component set with all states + golden matrix | done |
+| 6 | l10n + core packages | next |
 | 7 | App shells, icons, splash, local Supabase `app_config` | |
 | 8 | Impeccable audit/polish, taste checklist, review-animations, DESIGN.md, perf run on device | |
 

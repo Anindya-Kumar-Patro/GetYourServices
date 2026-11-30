@@ -73,12 +73,28 @@ class OrderPreview extends StatelessWidget {
 
           Container(
             padding: const EdgeInsets.all(AppSpacing.card),
-            decoration: BoxDecoration(color: c.surface, borderRadius: AppRadius.mdAll, border: Border.all(color: c.border)),
+            decoration: BoxDecoration(
+              color: c.surface,
+              borderRadius: AppRadius.mdAll,
+              border: Border.all(color: c.border),
+            ),
             child: StatusTimeline(
               steps: [
-                TimelineStep(label: copy['stepRequested'], dateLabel: copy['stepRequestedDate'], state: TimelineStepState.done),
-                TimelineStep(label: copy['stepConfirmed'], dateLabel: copy['stepConfirmedDate'], state: TimelineStepState.done),
-                TimelineStep(label: copy['stepMeasured'], dateLabel: copy['stepMeasuredDate'], state: TimelineStepState.done),
+                TimelineStep(
+                  label: copy['stepRequested'],
+                  dateLabel: copy['stepRequestedDate'],
+                  state: TimelineStepState.done,
+                ),
+                TimelineStep(
+                  label: copy['stepConfirmed'],
+                  dateLabel: copy['stepConfirmedDate'],
+                  state: TimelineStepState.done,
+                ),
+                TimelineStep(
+                  label: copy['stepMeasured'],
+                  dateLabel: copy['stepMeasuredDate'],
+                  state: TimelineStepState.done,
+                ),
                 TimelineStep(
                   label: copy['stepInProgress'],
                   dateLabel: copy['stepInProgressDate'],
@@ -112,12 +128,7 @@ class OrderPreview extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.s24),
-          AppButton(
-            label: copy['getHelp'],
-            variant: AppButtonVariant.secondary,
-            onPressed: () {},
-            expand: true,
-          ),
+          AppButton(label: copy['getHelp'], variant: AppButtonVariant.secondary, onPressed: () {}, expand: true),
         ],
       ),
     );

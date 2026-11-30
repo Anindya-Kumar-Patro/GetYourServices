@@ -146,8 +146,7 @@ class AppColors extends ThemeExtension<AppColors> {
     scrim: Color(0x99000000),
   );
 
-  static AppColors of(BuildContext context) =>
-      Theme.of(context).extension<AppColors>() ?? light;
+  static AppColors of(BuildContext context) => Theme.of(context).extension<AppColors>() ?? light;
 
   @override
   AppColors copyWith({

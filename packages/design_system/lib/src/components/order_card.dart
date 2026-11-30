@@ -60,12 +60,20 @@ class OrderCard extends StatelessWidget {
         enabled: onTap != null,
         child: Material(
           color: c.surface,
-          shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll, side: BorderSide(color: c.border)),
+          shape: RoundedRectangleBorder(
+            borderRadius: AppRadius.mdAll,
+            side: BorderSide(color: c.border),
+          ),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpacing.card, AppSpacing.s12 + 2, AppSpacing.s8, AppSpacing.s12 + 2),
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.card,
+                AppSpacing.s12 + 2,
+                AppSpacing.s8,
+                AppSpacing.s12 + 2,
+              ),
               child: Row(
                 children: [
                   Expanded(
@@ -76,20 +84,19 @@ class OrderCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Expanded(
-                              child: Text.rich(
-                                TextSpan(
-                                  children: [
-                                    TextSpan(text: title, style: t.label),
-                                    TextSpan(text: '  ·  $shopName', style: t.bodySm.copyWith(color: c.ink2)),
-                                  ],
-                                ),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                              ),
+                              child: Text(title, style: t.label, maxLines: 2, overflow: TextOverflow.ellipsis),
                             ),
                             const SizedBox(width: AppSpacing.s8),
                             StatusPill(label: statusLabel, tone: statusTone),
                           ],
+                        ),
+                        // Shop on its own line: joined to the title with a dot,
+                        // it broke badly once text was large.
+                        Text(
+                          shopName,
+                          style: t.bodySm.copyWith(color: c.ink2),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(height: AppSpacing.s12),
                         _StepTrack(done: stepsDone, total: stepsTotal, colors: c),
