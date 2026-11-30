@@ -1,0 +1,79 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gys_design_system/gys_design_system.dart';
+import 'package:gys_l10n/gys_l10n.dart';
+import 'package:gys_shell/src/locale_controller.dart';
+import 'package:gys_shell/src/screens.dart';
+import 'package:gys_shell/src/startup.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// The whole app frame for the customer and partner apps.
+///
+/// splash → (config error | maintenance | update required) → language
+/// picker on first launch → home with bottom nav. Theme follows the system
+/// light/dark setting; language follows the saved choice.
+class GysShellApp extends ConsumerWidget {
+  const new({required this.title, required this.packageName, required this.tabs, super.key});
+
+  /// Task-switcher title, e.g. "GetYourServices".
+  final String title;
+
+  /// Play Store id for the update screen.
+  final String packageName;
+  final List<ShellTab> tabs;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final chosen = ref.watch(localeProvider);
+    final locale = chosen ?? deviceLocale(context);
+    return MaterialApp(
+      title: title,
+      debugShowCheckedModeBanner: false,
+      locale: locale,
+      supportedLocales: GysLocales.supported,
+      localizationsDelegates: GysLocales.delegates,
+      theme: AppTheme.light(locale),
+      darkTheme: AppTheme.dark(locale),
+      home: _StartupGate(packageName: packageName, tabs: tabs),
+    );
+  }
+}
+
+class _StartupGate extends ConsumerWidget {
+  const new({required this.packageName, required this.tabs});
+
+  final String packageName;
+  final List<ShellTab> tabs;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Restore the saved language once start-up has read it.
+    ref.listen(startupProvider, (_, next) {
+      if (next.value case StartupReady(:final languageCode)) {
+        ref.read(localeProvider.notifier).restore(languageCode);
+      }
+    });
+    final startup = ref.watch(startupProvider);
+    final chosen = ref.watch(localeProvider);
+    final m = AppMotion.of(context);
+
+    final page = switch (startup) {
+      AsyncData(value: StartupConfigError(:final message)) => ConfigErrorScreen(message: message),
+      AsyncData(value: StartupMaintenance()) => const MaintenanceScreen(),
+      AsyncData(value: StartupUpdateRequired()) => UpdateRequiredScreen(packageName: packageName),
+      AsyncData(value: StartupReady(:final languageCode)) when chosen == null && languageCode == null =>
+        LanguagePickerScreen(initial: deviceLocale(context)),
+      AsyncData(value: StartupReady()) when chosen != null => ShellHome(tabs: tabs),
+      // Unexpected start-up error: treat as an outage, offer retry.
+      AsyncError() => const MaintenanceScreen(),
+      _ => const Scaffold(body: BrandSplash()),
+    };
+
+    // A quick cross-fade between start-up states; none with reduced motion.
+    return AnimatedSwitcher(
+      duration: m.emphasis,
+      reverseDuration: m.exitFor(m.emphasis),
+      switchInCurve: AppMotion.emphasisCurve,
+      child: KeyedSubtree(key: ValueKey(page.runtimeType), child: page),
+    );
+  }
+}

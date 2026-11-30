@@ -40,15 +40,38 @@ Permanent once uploaded to Play. They can still change before the first upload.
 | 4 | Variation pick + real Flutter render | done (A chosen) — **waiting for review** |
 | 5 | Full component set with all states + golden matrix | done |
 | 6 | l10n + core packages | done |
-| 7 | App shells, icons, splash, local Supabase `app_config` | next |
-| 8 | Impeccable audit/polish, taste checklist, review-animations, DESIGN.md, perf run on device | |
+| 7 | App shells, icons, splash, local Supabase `app_config` | done (Supabase run + APKs blocked on disk space) |
+| 8 | CI, Impeccable audit/polish, taste checklist, review-animations, DESIGN.md, perf run on device | |
 
 ## Commands
 
 ```sh
 dart pub get                                   # whole workspace, from repo root
-flutter analyze                                # whole workspace
-(cd packages/design_system && flutter test)    # tokens, contrast
-(cd apps/gallery && flutter test)              # preview goldens
-(cd apps/gallery && flutter test --update-goldens)   # re-render previews
+flutter analyze                                # whole workspace (expect zero issues)
+for d in packages/* apps/gallery apps/customer apps/partner; do (cd $d && flutter test); done
+
+# Goldens
+(cd apps/gallery && flutter test --update-goldens)          # gallery + previews
+(cd packages/shell && flutter test --update-goldens)         # splash, picker, gates
+# Sharper 2x review copies (git-ignored test/review/):
+(cd apps/gallery && flutter test test/gallery_matrix_test.dart --update-goldens \
+  --dart-define=GOLDEN_DPR=2 --dart-define=GOLDEN_DIR=review --plain-name gallery)
+
+# Strings: edit packages/l10n/lib/l10n/*.arb, then
+(cd packages/l10n && flutter gen-l10n)
+
+# Local backend (needs OrbStack running)
+supabase start                     # first run pulls images (~several GB)
+supabase status                    # local URL + publishable key -> .env.dev (git-ignored)
+supabase db reset                  # re-apply migrations
+supabase test db                   # pgTAP tests in supabase/tests/database
+
+# Run an app (customer or partner) on the phone
+cp .env.example .env.dev           # fill SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY, APP_FLAVOR=dev
+cd apps/customer && flutter run --flavor dev --dart-define-from-file=../../.env.dev
+flutter build apk --flavor dev --debug --dart-define-from-file=../../.env.dev
+
+# Placeholder icons/splash (until the real logo)
+(cd packages/design_system && flutter test test/tool/brand_assets_test.dart --dart-define=RENDER_BRAND=true)
+(cd apps/customer && dart run flutter_launcher_icons && dart run flutter_native_splash:create)
 ```

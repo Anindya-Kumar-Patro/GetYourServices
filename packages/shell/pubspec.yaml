@@ -1,0 +1,24 @@
+name: gys_shell
+description: The start-up flow shared by the customer and partner apps — splash, language picker, maintenance and force-update gates, home with bottom nav.
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  gys_core: any
+  gys_design_system: any
+  gys_l10n: any
+  material_ui: ^1.11.1
+  package_info_plus: ^10.2.2
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

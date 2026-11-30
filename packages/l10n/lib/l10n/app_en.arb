@@ -286,5 +286,61 @@
   "readyTomorrow": "Ready tomorrow",
   "@readyTomorrow": {
     "description": "Ready date is tomorrow"
+  },
+  "chooseLanguage": "Choose your language",
+  "@chooseLanguage": {
+    "description": "Language picker title (shown in all three languages at once)"
+  },
+  "continueLabel": "Continue",
+  "@continueLabel": {
+    "description": "Primary button that moves to the next step"
+  },
+  "changeLaterHint": "You can change this later in Profile.",
+  "@changeLaterHint": {
+    "description": "Under the language picker"
+  },
+  "shop": "Shop",
+  "@shop": {
+    "description": "Partner bottom nav tab: the shop's profile, prices and photos"
+  },
+  "customerHomeTitle": "Shops near you are on their way",
+  "@customerHomeTitle": {
+    "description": "Customer home before any shops are listed"
+  },
+  "customerHomeBody": "We’re adding tailors, laundries and fabric shops in your area. Check back soon.",
+  "@customerHomeBody": {
+    "description": "Customer home empty-state body"
+  },
+  "partnerHomeTitle": "No requests yet",
+  "@partnerHomeTitle": {
+    "description": "Partner home with no customer requests"
+  },
+  "partnerHomeBody": "When a customer books a visit, it shows up here.",
+  "@partnerHomeBody": {
+    "description": "Partner home empty-state body"
+  },
+  "comingSoon": "Coming soon",
+  "@comingSoon": {
+    "description": "Placeholder for a tab built in a later section"
+  },
+  "maintenanceTitle": "We’re doing some upkeep",
+  "@maintenanceTitle": {
+    "description": "Maintenance screen title"
+  },
+  "maintenanceBody": "The app will be back shortly. Your orders and saved details are safe.",
+  "@maintenanceBody": {
+    "description": "Maintenance screen body"
+  },
+  "updateTitle": "Update needed",
+  "@updateTitle": {
+    "description": "Force-update screen title"
+  },
+  "updateBody": "This version is too old to use. Update from the Play Store to continue.",
+  "@updateBody": {
+    "description": "Force-update screen body"
+  },
+  "updateAction": "Update",
+  "@updateAction": {
+    "description": "Opens the Play Store listing"
   }
 }

@@ -458,6 +458,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ready tomorrow'**
   String get readyTomorrow;
+
+  /// Language picker title (shown in all three languages at once)
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get chooseLanguage;
+
+  /// Primary button that moves to the next step
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueLabel;
+
+  /// Under the language picker
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this later in Profile.'**
+  String get changeLaterHint;
+
+  /// Partner bottom nav tab: the shop's profile, prices and photos
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get shop;
+
+  /// Customer home before any shops are listed
+  ///
+  /// In en, this message translates to:
+  /// **'Shops near you are on their way'**
+  String get customerHomeTitle;
+
+  /// Customer home empty-state body
+  ///
+  /// In en, this message translates to:
+  /// **'We’re adding tailors, laundries and fabric shops in your area. Check back soon.'**
+  String get customerHomeBody;
+
+  /// Partner home with no customer requests
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet'**
+  String get partnerHomeTitle;
+
+  /// Partner home empty-state body
+  ///
+  /// In en, this message translates to:
+  /// **'When a customer books a visit, it shows up here.'**
+  String get partnerHomeBody;
+
+  /// Placeholder for a tab built in a later section
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoon;
+
+  /// Maintenance screen title
+  ///
+  /// In en, this message translates to:
+  /// **'We’re doing some upkeep'**
+  String get maintenanceTitle;
+
+  /// Maintenance screen body
+  ///
+  /// In en, this message translates to:
+  /// **'The app will be back shortly. Your orders and saved details are safe.'**
+  String get maintenanceBody;
+
+  /// Force-update screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Update needed'**
+  String get updateTitle;
+
+  /// Force-update screen body
+  ///
+  /// In en, this message translates to:
+  /// **'This version is too old to use. Update from the Play Store to continue.'**
+  String get updateBody;
+
+  /// Opens the Play Store listing
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateAction;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

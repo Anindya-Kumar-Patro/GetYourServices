@@ -1,16 +1,18 @@
+import 'package:gys_design_system/gys_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() {
-  runApp(const MainApp());
-}
+/// Admin web app: built in a later section. For now it shows the brand
+/// splash so the workspace builds and lints cleanly.
+void main() => runApp(const AdminPlaceholder());
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class AdminPlaceholder extends StatelessWidget {
+  const new({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
-    );
-  }
+  Widget build(BuildContext context) => MaterialApp(
+    title: 'GetYourServices Admin',
+    debugShowCheckedModeBanner: false,
+    theme: AppTheme.light(const Locale('en')),
+    home: const Scaffold(body: BrandSplash()),
+  );
 }

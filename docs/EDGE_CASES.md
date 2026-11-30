@@ -14,7 +14,7 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S1-6 | Reduced motion degrades gracefully | handled — durations zero via `AppMotion.of`; sheets/dialogs `AnimationStyle.noAnimation`; skeleton pulse stops; viewer snaps back | `packages/design_system/test/components/behaviour_test.dart` `skeleton_static_with_reduced_motion` |
 | S1-7 | Low-end device: gallery at 60 fps (profile run) | todo — on the user's phone | |
 | S1-8 | 360×640, 412×915, foldable, split-screen, landscape | todo | |
-| S1-9 | Fonts load offline, no fallback flash | handled by design — fonts bundled as assets | cold-start check todo |
+| S1-9 | Fonts load offline, no fallback flash | handled by design — fonts bundled; native splash hands over to the Flutter splash at the same mark size/position | cold-start check on device pending (disk space) |
 | S1-10 | OTP: paste 6 digits, paste with spaces, non-digits ignored, backspace moves back | handled | `packages/design_system/test/components/behaviour_test.dart` `otp_*` (5 tests) |
 | S1-11 | TalkBack labels; status reads "Status: Ready" | handled — Android labeled-tap-target guideline passes on every gallery page | `packages/design_system/test/components/behaviour_test.dart` `status_pill_reads_as_status`, `apps/gallery/test/gallery_matrix_test.dart` `a11y guidelines *` |
 | S1-12 | Tap targets ≥ 48 dp even when visually smaller | handled — Android tap-target guideline on every page at 100% and 200% | `apps/gallery/test/gallery_matrix_test.dart` `a11y guidelines *` |
@@ -37,4 +37,8 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | D-10 | Day boundary must be IST, not the phone's zone (a 19:00 UTC instant is tomorrow in India) | handled — `ist_day_boundary_not_device_zone` |
 | D-11 | Converting mm ↔ in/cm back and forth must not drift | handled — display rounds to tape marks, stored mm changes only on edit (`display_to_mm_round_trip_is_stable`, 200–1600 mm) |
 | D-12 | Logs must not carry phone numbers, OTPs, emails or measurements | handled — redaction + field allowlist + errors by type only (`packages/core/test/core_test.dart` `log_*`) |
+| D-13 | Supabase project paused / backend down while phone is online | handled — maintenance screen with retry (`packages/shell/test/startup_flow_test.dart` `backend_down_while_online_shows_maintenance`) |
+| D-14 | Phone offline at launch must not lock people out | handled — app opens, offline banner shows (`offline_phone_still_gets_in`) |
+| D-15 | App older than `app_config.min_version` | handled — force-update screen (`old_version_forces_update`) |
+| D-16 | Dark-mode phones flashing an ivory native splash | handled — dark native splash variant |
 

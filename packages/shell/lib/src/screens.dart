@@ -1,0 +1,266 @@
+import 'dart:async' show unawaited;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gys_core/gys_core.dart';
+import 'package:gys_design_system/gys_design_system.dart';
+import 'package:gys_l10n/gys_l10n.dart';
+import 'package:gys_shell/src/locale_controller.dart';
+import 'package:gys_shell/src/startup.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+const _languages = [
+  LanguageOption(code: 'or', nativeName: 'ଓଡ଼ିଆ', englishName: 'Odia'),
+  LanguageOption(code: 'hi', nativeName: 'हिन्दी', englishName: 'Hindi'),
+  LanguageOption(code: 'en', nativeName: 'English', englishName: 'English'),
+];
+
+/// First launch: pick a language. The title is in all three languages
+/// because the person has not chosen yet; the button and hint switch to
+/// the selected language as they tap, so they see what they are choosing.
+class LanguagePickerScreen extends ConsumerStatefulWidget {
+  const new({required this.initial, super.key});
+
+  final Locale initial;
+
+  @override
+  ConsumerState<LanguagePickerScreen> createState() => _LanguagePickerScreenState();
+}
+
+class _LanguagePickerScreenState extends ConsumerState<LanguagePickerScreen> {
+  late String _code = widget.initial.languageCode;
+  bool _saving = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    final picked = lookupAppLocalizations(Locale(_code));
+    final pickedType = AppTypography.forLocale(Locale(_code), ink: c.ink);
+    final titles = [for (final o in _languages) lookupAppLocalizations(Locale(o.code)).chooseLanguage];
+
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.s40, AppSpacing.screen, AppSpacing.s24),
+          children: [
+            const Align(alignment: AlignmentDirectional.centerStart, child: BrandMark(size: 48)),
+            const SizedBox(height: AppSpacing.s24),
+            Semantics(
+              header: true,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final (i, title) in titles.indexed)
+                    Text(title, style: AppTypography.forLocale(Locale(_languages[i].code), ink: c.ink).h2),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.s24),
+            LanguageSwitcher(options: _languages, selected: _code, onChanged: (code) => setState(() => _code = code)),
+            const SizedBox(height: AppSpacing.s16),
+            Text(picked.changeLaterHint, style: pickedType.bodySm.copyWith(color: c.ink2)),
+          ],
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.s8, AppSpacing.screen, AppSpacing.s16),
+          child: AppButton(
+            label: picked.continueLabel,
+            expand: true,
+            haptic: true,
+            loading: _saving,
+            onPressed: () async {
+              setState(() => _saving = true);
+              await ref.read(localeProvider.notifier).choose(_code);
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Maintenance or backend outage. Retry reruns start-up.
+class MaintenanceScreen extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final retrying = ref.watch(startupProvider).isLoading;
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            child: ErrorState(
+              icon: AppIcons.settings,
+              title: l.maintenanceTitle,
+              body: l.maintenanceBody,
+              retryLabel: l.retry,
+              retrying: retrying,
+              onRetry: () => ref.invalidate(startupProvider),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// This build is below `app_config.min_version`.
+class UpdateRequiredScreen extends StatelessWidget {
+  const new({required this.packageName, super.key});
+
+  /// Play Store id, e.g. "in.getyourservices.customer".
+  final String packageName;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            child: EmptyState(
+              title: l.updateTitle,
+              body: l.updateBody,
+              actionLabel: l.updateAction,
+              onAction: () => unawaited(
+                launchUrl(
+                  Uri.parse('https://play.google.com/store/apps/details?id=$packageName'),
+                  mode: LaunchMode.externalApplication,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Developer-facing only: the build was run without its env file.
+class ConfigErrorScreen extends StatelessWidget {
+  const new({required this.message, super.key});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppTypography.forLocale(const Locale('en'), ink: AppColors.of(context).ink);
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.screen),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Build config missing', style: t.h2),
+              const SizedBox(height: AppSpacing.s8),
+              Text(message, style: t.body),
+              const SizedBox(height: AppSpacing.s16),
+              Text('Run with: flutter run --flavor dev --dart-define-from-file=../../.env.dev', style: t.bodySm),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// One top-level tab.
+@immutable
+class ShellTab {
+  const new({required this.icon, required this.label, required this.builder});
+
+  final IconData icon;
+  final String Function(AppLocalizations l) label;
+
+  /// Null = a "coming soon" placeholder (built in a later section).
+  final WidgetBuilder? builder;
+}
+
+/// Home: bottom nav (a rail on wide screens), the offline banner, and each
+/// tab's page.
+class ShellHome extends ConsumerStatefulWidget {
+  const new({required this.tabs, super.key});
+
+  final List<ShellTab> tabs;
+
+  @override
+  ConsumerState<ShellHome> createState() => _ShellHomeState();
+}
+
+class _ShellHomeState extends ConsumerState<ShellHome> {
+  int _index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final online = ref.watch(isOnlineProvider).value ?? true;
+    final tab = widget.tabs[_index];
+    return AppNavScaffold(
+      selectedIndex: _index,
+      onSelected: (i) => setState(() => _index = i),
+      destinations: [for (final t in widget.tabs) AppNavDestination(icon: t.icon, label: t.label(l))],
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            OfflineBanner(visible: !online, message: l.offline),
+            Expanded(
+              child:
+                  tab.builder?.call(context) ??
+                  Center(
+                    child: EmptyState(title: tab.label(l), body: l.comingSoon),
+                  ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Profile tab for Section 1: just the language setting. Changing it
+/// rebuilds the whole app in the new language, no restart.
+class ProfilePlaceholder extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final code = Localizations.localeOf(context).languageCode;
+    final current = _languages.firstWhere((o) => o.code == code, orElse: () => _languages.last);
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.screen),
+      children: [
+        SettingsGroup(
+          children: [
+            SettingsTile(
+              icon: AppIcons.language,
+              title: l.settingsLanguage,
+              value: current.nativeName,
+              onTap: () => showAppBottomSheet<void>(
+                context,
+                builder: (sheet) => AppBottomSheet(
+                  title: l.settingsLanguage,
+                  closeLabel: l.close,
+                  child: LanguageSwitcher(
+                    options: _languages,
+                    selected: code,
+                    onChanged: (c) async {
+                      Navigator.of(sheet).pop();
+                      await ref.read(localeProvider.notifier).choose(c);
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

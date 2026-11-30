@@ -243,5 +243,61 @@
   "readyTomorrow": "कल तैयार",
   "@readyTomorrow": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseLanguage": "भाषा चुनें",
+  "@chooseLanguage": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "continueLabel": "आगे बढ़ें",
+  "@continueLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "changeLaterHint": "इसे बाद में प्रोफ़ाइल में बदल सकते हैं।",
+  "@changeLaterHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shop": "दुकान",
+  "@shop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "customerHomeTitle": "आपके पास की दुकानें जल्द आ रही हैं",
+  "@customerHomeTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "customerHomeBody": "हम आपके इलाके के दर्ज़ी, लॉन्ड्री और कपड़े की दुकानें जोड़ रहे हैं। जल्द फिर देखें।",
+  "@customerHomeBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "partnerHomeTitle": "अभी कोई अनुरोध नहीं",
+  "@partnerHomeTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "partnerHomeBody": "कोई ग्राहक विज़िट बुक करेगा तो यहाँ दिखेगा।",
+  "@partnerHomeBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "comingSoon": "जल्द आ रहा है",
+  "@comingSoon": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "maintenanceTitle": "हम कुछ सुधार कर रहे हैं",
+  "@maintenanceTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "maintenanceBody": "ऐप जल्द वापस आएगा। आपके ऑर्डर और सेव जानकारी सुरक्षित हैं।",
+  "@maintenanceBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "updateTitle": "अपडेट ज़रूरी है",
+  "@updateTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "updateBody": "यह वर्ज़न पुराना है। आगे बढ़ने के लिए Play Store से अपडेट करें।",
+  "@updateBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "updateAction": "अपडेट करें",
+  "@updateAction": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

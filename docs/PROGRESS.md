@@ -19,11 +19,15 @@
 
 - Step 6: `packages/l10n` — 61 strings en/or/hi (ARB, generated code committed), `GysFormat` (₹ lakh grouping from paise, IST days/times, "Ready today/tomorrow/by …"), `Measurements` (mm ↔ in/cm). `packages/core` — `AppConfig` (validated `--dart-define`s), PII-safe `Log`, `AppFailure` + `Result`, Supabase and connectivity Riverpod providers. Gallery wired to both. 26 new tests (236 total).
 
+- Step 7: `packages/shell` (splash → maintenance / force-update gates → language picker → home with bottom nav + offline banner, profile language switch); customer + partner apps on it with dev/staging/prod flavors; placeholder icons (adaptive + monochrome) and native splash (light + dark); admin placeholder; `supabase init`, `app_config` migration + RLS + pgTAP test. Analyzer: zero issues workspace-wide.
+
+### Blocked
+- Disk is 99% full (≈4 GB free). OrbStack stopped while pulling Supabase images, so `supabase start`, `supabase test db`, dev APK builds and the device run wait until ~15 GB is free.
+
 ### Next (after review)
 - Steps 7–8: app shells + flavors + icons/splash, local Supabase `app_config`, CI, audits, DESIGN.md, device perf run.
 
 ### Known issues
-- Analyzer: placeholder `main.dart` files in customer/partner/admin have 3 info-level lints (replaced in step 7).
 - All Odia/Hindi text (ARB + gallery samples) is a machine draft: needs a native-speaker review.
 - Pressed state isn't in the static goldens (it's a live press animation); try it in the gallery app.
 - Goldens are macOS-rendered; CI must match (step 8).

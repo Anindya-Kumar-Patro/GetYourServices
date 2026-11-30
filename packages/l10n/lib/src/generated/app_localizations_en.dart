@@ -206,4 +206,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readyTomorrow => 'Ready tomorrow';
+
+  @override
+  String get chooseLanguage => 'Choose your language';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get changeLaterHint => 'You can change this later in Profile.';
+
+  @override
+  String get shop => 'Shop';
+
+  @override
+  String get customerHomeTitle => 'Shops near you are on their way';
+
+  @override
+  String get customerHomeBody => 'We’re adding tailors, laundries and fabric shops in your area. Check back soon.';
+
+  @override
+  String get partnerHomeTitle => 'No requests yet';
+
+  @override
+  String get partnerHomeBody => 'When a customer books a visit, it shows up here.';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get maintenanceTitle => 'We’re doing some upkeep';
+
+  @override
+  String get maintenanceBody => 'The app will be back shortly. Your orders and saved details are safe.';
+
+  @override
+  String get updateTitle => 'Update needed';
+
+  @override
+  String get updateBody => 'This version is too old to use. Update from the Play Store to continue.';
+
+  @override
+  String get updateAction => 'Update';
 }

@@ -11,11 +11,46 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  material_ui: ^1.1.0
+  flutter_riverpod: ^3.5.0
+  gys_core: any
+  gys_design_system: any
+  gys_l10n: any
+  gys_shell: any
+  lucide_icons_flutter: ^4.0.5
+  material_ui: ^1.11.1
 
 dev_dependencies:
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.8
   flutter_test:
     sdk: flutter
 
 flutter:
+  # Some Material widgets draw with the Material icon font; release builds
+  # tree-shake it to the few glyphs used.
   uses-material-design: true
+
+# PLACEHOLDER brand assets, rendered from the code mark until the designer's
+# logo arrives (packages/design_system/test/tool/brand_assets_test.dart).
+# Regenerate:  dart run flutter_launcher_icons && dart run flutter_native_splash:create
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/brand/icon.png
+  adaptive_icon_background: "#FAF6EF"
+  adaptive_icon_foreground: assets/brand/icon_foreground.png
+  adaptive_icon_monochrome: assets/brand/icon_monochrome.png
+  min_sdk_android: 24
+
+flutter_native_splash:
+  color: "#FAF6EF"
+  image: assets/brand/splash.png
+  color_dark: "#151210"
+  image_dark: assets/brand/splash_dark.png
+  android_12:
+    color: "#FAF6EF"
+    image: assets/brand/splash.png
+    color_dark: "#151210"
+    image_dark: assets/brand/splash_dark.png
+  ios: false
+  web: false

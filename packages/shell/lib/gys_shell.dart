@@ -1,0 +1,7 @@
+/// The start-up flow shared by the customer and partner apps.
+library;
+
+export 'src/locale_controller.dart';
+export 'src/screens.dart';
+export 'src/shell_app.dart';
+export 'src/startup.dart';

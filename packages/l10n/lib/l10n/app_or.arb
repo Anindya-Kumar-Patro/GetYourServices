@@ -243,5 +243,61 @@
   "readyTomorrow": "ଆସନ୍ତାକାଲି ପ୍ରସ୍ତୁତ",
   "@readyTomorrow": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseLanguage": "ଭାଷା ବାଛନ୍ତୁ",
+  "@chooseLanguage": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "continueLabel": "ଆଗକୁ ବଢନ୍ତୁ",
+  "@continueLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "changeLaterHint": "ଏହାକୁ ପରେ ପ୍ରୋଫାଇଲରେ ବଦଳାଇପାରିବେ।",
+  "@changeLaterHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shop": "ଦୋକାନ",
+  "@shop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "customerHomeTitle": "ଆପଣଙ୍କ ପାଖର ଦୋକାନ ଶୀଘ୍ର ଆସୁଛି",
+  "@customerHomeTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "customerHomeBody": "ଆପଣଙ୍କ ଅଞ୍ଚଳର ଟେଲର, ଲଣ୍ଡ୍ରି ଓ କପଡ଼ା ଦୋକାନ ଯୋଡୁଛୁ। ଶୀଘ୍ର ପୁଣି ଦେଖନ୍ତୁ।",
+  "@customerHomeBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "partnerHomeTitle": "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଅନୁରୋଧ ନାହିଁ",
+  "@partnerHomeTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "partnerHomeBody": "ଜଣେ ଗ୍ରାହକ ଭିଜିଟ ବୁକ କଲେ ଏଠାରେ ଦେଖାଯିବ।",
+  "@partnerHomeBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "comingSoon": "ଶୀଘ୍ର ଆସୁଛି",
+  "@comingSoon": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "maintenanceTitle": "ଆମେ କିଛି ସୁଧାର କରୁଛୁ",
+  "@maintenanceTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "maintenanceBody": "ଆପ ଶୀଘ୍ର ଫେରିବ। ଆପଣଙ୍କ ଅର୍ଡର ଓ ସେଭ ତଥ୍ୟ ସୁରକ୍ଷିତ।",
+  "@maintenanceBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "updateTitle": "ଅପଡେଟ ଆବଶ୍ୟକ",
+  "@updateTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "updateBody": "ଏହି ସଂସ୍କରଣ ପୁରୁଣା। ଆଗକୁ ବଢିବା ପାଇଁ Play Storeରୁ ଅପଡେଟ କରନ୍ତୁ।",
+  "@updateBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "updateAction": "ଅପଡେଟ କରନ୍ତୁ",
+  "@updateAction": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

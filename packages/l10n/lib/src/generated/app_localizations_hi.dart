@@ -206,4 +206,46 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get readyTomorrow => 'कल तैयार';
+
+  @override
+  String get chooseLanguage => 'भाषा चुनें';
+
+  @override
+  String get continueLabel => 'आगे बढ़ें';
+
+  @override
+  String get changeLaterHint => 'इसे बाद में प्रोफ़ाइल में बदल सकते हैं।';
+
+  @override
+  String get shop => 'दुकान';
+
+  @override
+  String get customerHomeTitle => 'आपके पास की दुकानें जल्द आ रही हैं';
+
+  @override
+  String get customerHomeBody => 'हम आपके इलाके के दर्ज़ी, लॉन्ड्री और कपड़े की दुकानें जोड़ रहे हैं। जल्द फिर देखें।';
+
+  @override
+  String get partnerHomeTitle => 'अभी कोई अनुरोध नहीं';
+
+  @override
+  String get partnerHomeBody => 'कोई ग्राहक विज़िट बुक करेगा तो यहाँ दिखेगा।';
+
+  @override
+  String get comingSoon => 'जल्द आ रहा है';
+
+  @override
+  String get maintenanceTitle => 'हम कुछ सुधार कर रहे हैं';
+
+  @override
+  String get maintenanceBody => 'ऐप जल्द वापस आएगा। आपके ऑर्डर और सेव जानकारी सुरक्षित हैं।';
+
+  @override
+  String get updateTitle => 'अपडेट ज़रूरी है';
+
+  @override
+  String get updateBody => 'यह वर्ज़न पुराना है। आगे बढ़ने के लिए Play Store से अपडेट करें।';
+
+  @override
+  String get updateAction => 'अपडेट करें';
 }

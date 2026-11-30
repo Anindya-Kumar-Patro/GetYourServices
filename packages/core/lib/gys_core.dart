@@ -5,6 +5,8 @@ library;
 export 'src/app_config.dart';
 export 'src/app_failure.dart';
 export 'src/connectivity.dart';
+export 'src/language_preference.dart';
 export 'src/log.dart';
+export 'src/remote_app_config.dart';
 export 'src/result.dart';
 export 'src/supabase.dart';

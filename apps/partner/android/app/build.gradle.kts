@@ -15,7 +15,6 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "in.getyourservices.partner"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -29,10 +28,32 @@ android {
         versionName = flutter.versionName
     }
 
+    // dev / staging / prod install side by side; each gets its env file:
+    //   flutter run --flavor dev --dart-define-from-file=../../.env.dev
+    flavorDimensions += "env"
+    productFlavors {
+        create("dev") {
+            dimension = "env"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            resValue("string", "app_name", "GYS Partner Dev")
+        }
+        create("staging") {
+            dimension = "env"
+            applicationIdSuffix = ".staging"
+            versionNameSuffix = "-staging"
+            resValue("string", "app_name", "GYS Partner Staging")
+        }
+        create("prod") {
+            dimension = "env"
+            resValue("string", "app_name", "GYS Partner")
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Release signing lands with Play Store prep (spec M10); debug
+            // keys until then so `flutter run --release` works locally.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
