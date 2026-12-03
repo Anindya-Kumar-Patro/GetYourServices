@@ -49,7 +49,7 @@ Permanent once uploaded to Play. They can still change before the first upload.
 dart pub get                                   # whole workspace, from repo root
 flutter analyze                                # whole workspace (expect zero issues)
 for d in packages/* apps/gallery apps/customer apps/partner; do (cd $d && flutter test); done
-# CI runs the same with --dart-define=GOLDEN_TOLERANCE=0.5 (Linux vs macOS anti-aliasing)
+# CI runs the tests on a macOS runner, exact (Linux text anti-aliasing differs 0.6-6 %)
 dart format --set-exit-if-changed --output=none .   # CI fails on unformatted code
 git config core.hooksPath .githooks                  # once per clone: pre-commit format + analyze
 

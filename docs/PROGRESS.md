@@ -22,7 +22,7 @@
 - Step 7: `packages/shell` (splash → maintenance / force-update gates → language picker → home with bottom nav + offline banner, profile language switch); customer + partner apps on it with dev/staging/prod flavors; placeholder icons (adaptive + monochrome) and native splash (light + dark); admin placeholder; `supabase init`, `app_config` migration + RLS + pgTAP test. Analyzer: zero issues workspace-wide.
 
 - Step 8 (2026-12-03, in progress):
-  - CI: `.github/workflows/ci.yml` (format, analyze, l10n check, all tests with 0.5 % golden tolerance on Linux, release split-per-ABI dev APKs as artifacts). Not run on GitHub yet: needs `gh auth login` for the two secrets, then a push.
+  - CI: `.github/workflows/ci.yml`: format/analyze/l10n on Linux, all tests (goldens exact) on macOS, release split-per-ABI dev APKs on Linux as artifacts. Secrets set. First run: goldens failed on Linux (0.6–6.2 %), so tests moved to macOS.
   - Pre-commit hook `.githooks/pre-commit` (enabled locally).
   - `packages/test_support`: tolerance-aware golden comparator (exact locally) + tests.
   - Impeccable audit 16/20 (Good) → all findings fixed: Back on other tabs returns Home; SettingsTile 200 % layout; `PressScale` crash after fling; landscape width cap (`AppSpacing.contentMaxWidth`); raw durations → `AppMotion`. Report: `.impeccable/audit/`.
@@ -41,12 +41,12 @@
 - Supabase CLI upgraded 3.4.0 → 3.5.0; re-checked link, migration list, push dry-run, `tool/db_test.sh` (pass + deliberate fail), advisors, api-keys: all unchanged.
 
 ### Next
-- User: `gh auth login` → set `DEV_SUPABASE_URL` / `DEV_SUPABASE_PUBLISHABLE_KEY` secrets → push → CI green (tune golden tolerance only if Linux exceeds 0.5 %).
+- CI green on the macOS test job (tune `GOLDEN_TOLERANCE` only with evidence if GitHub's macOS differs from the dev Mac).
 - Low-end emulator perf run when ~12 GB disk is free.
 - Then Section 1 review, and the list of questions before Section 2.
 
 ### Known issues
 - All Odia/Hindi text (ARB + gallery samples) is a machine draft: needs a native-speaker review.
 - Pressed state isn't in the static goldens (it's a live press animation); try it in the gallery app.
-- Goldens are macOS-rendered; CI compares with a 0.5 % tolerance (not yet proven on a real CI run).
+- Goldens are macOS-rendered; CI runs them on a macOS runner (exact).
 - Impeccable's auto-hook is not active for this folder; detector runs manually.

@@ -14,10 +14,10 @@ env:
   FLUTTER_VERSION: 3.50.1
 
 jobs:
-  analyze-and-test:
-    name: Format, analyze, test
+  checks:
+    name: Format, analyze, l10n
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -41,15 +41,31 @@ jobs:
       - name: Analyze
         run: flutter analyze
 
-      # Goldens are rendered on macOS; Linux anti-aliases text slightly
-      # differently, so CI allows up to 0.5 % differing pixels (exact locally).
-      - name: Test (incl. goldens)
+  # Goldens are rendered on macOS and Linux anti-aliases text 0.6-6 % differently
+  # (first CI run), so all tests run on macOS (free for public repos), exact.
+  test:
+    name: Test (incl. goldens, macOS)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Test
         run: |
           status=0
           for d in packages/* apps/gallery apps/customer apps/partner; do
             [ -d "$d/test" ] || continue
             echo "::group::$d"
-            (cd "$d" && flutter test --dart-define=GOLDEN_TOLERANCE=0.5) || status=1
+            (cd "$d" && flutter test) || status=1
             echo "::endgroup::"
           done
           exit $status
@@ -67,7 +83,7 @@ jobs:
     name: Build dev APKs
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    needs: analyze-and-test
+    needs: [checks, test]
     steps:
       - uses: actions/checkout@v4
 

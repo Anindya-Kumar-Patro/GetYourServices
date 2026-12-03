@@ -164,3 +164,8 @@ Reviewed and kept: bottom sheet 280 ms on `Cubic(0.32, 0.72, 0, 1)` (STANDARDS d
 
 New tests: `otp_active_box_snaps`, `photo_viewer_flick_dismisses_without_reaching_threshold`, `photo_viewer_catch_mid_spring_follows_finger` (both viewer tests fail on the old code); `photo_viewer_drag_down_dismisses` now uses timed drags and covers the jiggle case.
 
+### CI goldens move to macOS (2026-12-03, user decision)
+- First CI run (#47149266443): format, analyze, l10n and every non-golden test passed on Linux; **113 goldens failed at 0.6–6.2 % differing pixels** (median 3.5 %): Linux anti-aliases text differently and every screen is text-heavy. A tolerance that wide (~6.5 %) would hide real regressions (a whole button recolouring is < 1 % of a page), so the Linux-tolerance plan is dropped.
+- Correction: macOS runner minutes are only metered on private repos; this repo is public, so they're free. Tests now run on `macos-latest`, exact; format/analyze/l10n and the APK builds stay on `ubuntu-latest`.
+- `packages/test_support` stays: if GitHub's macOS version anti-aliases slightly differently from the dev Mac (macOS 26.7), a small, evidence-based tolerance can be set there with `--dart-define=GOLDEN_TOLERANCE`.
+
