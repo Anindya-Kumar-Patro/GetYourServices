@@ -28,6 +28,11 @@ android {
         versionName = flutter.versionName
     }
 
+    // AGP 9 turns resValue off by default; flavors use it for the launcher name.
+    buildFeatures {
+        resValues = true
+    }
+
     // dev / staging / prod install side by side; each gets its env file:
     //   flutter run --flavor dev --dart-define-from-file=../../.env.dev
     flavorDimensions += "env"

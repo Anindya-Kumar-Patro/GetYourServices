@@ -22,7 +22,9 @@
 - Step 7: `packages/shell` (splash → maintenance / force-update gates → language picker → home with bottom nav + offline banner, profile language switch); customer + partner apps on it with dev/staging/prod flavors; placeholder icons (adaptive + monochrome) and native splash (light + dark); admin placeholder; `supabase init`, `app_config` migration + RLS + pgTAP test. Analyzer: zero issues workspace-wide.
 
 ### Blocked
-- Disk is 99% full (≈4 GB free). OrbStack stopped while pulling Supabase images, so `supabase start`, `supabase test db`, dev APK builds and the device run wait until ~15 GB is free.
+- Switched to Supabase cloud (2026-12-01): dev project `gys-dev` (`dkehjmdkydsdjxffzsgs`, Mumbai ap-south-1), no local stack. Linked; `app_config` migration pushed; pgTAP 12/12 via `tool/db_test.sh`; advisors clean; REST check: publishable key reads `app_config`, PATCH → 401. `.env.dev` written (git-ignored).
+- Dev debug APKs build for customer and partner (after the AGP 9 `resValues` fix).
+- Device run: emulator needs ~12 GB (only ~3.6 GB free), so it moves to a real phone over USB. Waiting for the phone; APKs must be rebuilt first (`.env.dev` changed to the Mumbai project).
 
 ### Next (after review)
 - Steps 7–8: app shells + flavors + icons/splash, local Supabase `app_config`, CI, audits, DESIGN.md, device perf run.

@@ -40,7 +40,7 @@ Permanent once uploaded to Play. They can still change before the first upload.
 | 4 | Variation pick + real Flutter render | done (A chosen) — **waiting for review** |
 | 5 | Full component set with all states + golden matrix | done |
 | 6 | l10n + core packages | done |
-| 7 | App shells, icons, splash, local Supabase `app_config` | done (Supabase run + APKs blocked on disk space) |
+| 7 | App shells, icons, splash, Supabase `app_config` | done (cloud push + pgTAP run + APKs pending) |
 | 8 | CI, Impeccable audit/polish, taste checklist, review-animations, DESIGN.md, perf run on device | |
 
 ## Commands
@@ -60,11 +60,14 @@ for d in packages/* apps/gallery apps/customer apps/partner; do (cd $d && flutte
 # Strings: edit packages/l10n/lib/l10n/*.arb, then
 (cd packages/l10n && flutter gen-l10n)
 
-# Local backend (needs OrbStack running)
-supabase start                     # first run pulls images (~several GB)
-supabase status                    # local URL + publishable key -> .env.dev (git-ignored)
-supabase db reset                  # re-apply migrations
-supabase test db                   # pgTAP tests in supabase/tests/database
+# Backend: Supabase cloud, dev project dkehjmdkydsdjxffzsgs (no local Docker stack)
+supabase login                     # once per machine
+supabase link --project-ref dkehjmdkydsdjxffzsgs
+supabase migration new <name>      # write SQL in supabase/migrations/
+supabase db push --remote          # apply new migrations to the linked dev project (CLI 3.x defaults to local)
+tool/db_test.sh                    # pgTAP tests in supabase/tests/database, no Docker (each rolls back)
+supabase db advisors --remote      # security + performance lints
+# Dashboard > Project Settings > API: URL + publishable key -> .env.dev (git-ignored)
 
 # Run an app (customer or partner) on the phone
 cp .env.example .env.dev           # fill SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY, APP_FLAVOR=dev
