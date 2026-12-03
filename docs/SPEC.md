@@ -32,13 +32,14 @@ Core promise to partners: "Free digital order book + new customers. You only pay
 | Role | App | Description |
 |---|---|---|
 | customer | Customer app (Android) | Books services, manages family profiles & measurements |
-| partner_owner | Partner app (Android) | Owns a shop; manages services, prices, staff, orders, payouts/commission |
-| partner_staff | Partner app | Works at a shop; can update orders but cannot change prices, bank details or see commission |
-| delivery_agent | Partner app (limited mode) | Optional, later: pickup/drop tasks only |
-| admin | Admin web panel | Our team: verifies partners, handles disputes, invoices, content |
-| support | Admin web panel | Read-mostly; can message users, add notes, cannot change commission or delete data |
+| partner_owner | Partner app (Android) | Owns a shop (exactly one owner per shop); everything in the shop: profile, prices, catalogue, staff, statements. Sees commission but cannot change it |
+| partner_manager | Partner app | Staff preset: runs the shop day to day (requests, quotes, orders, hours, prices if the owner allows); no statements, documents, agreement or staff management |
+| partner_staff | Partner app | Staff preset: works orders (status, measurements, notes, photos); answers requests and sends quotes only if the owner allows |
+| partner_runner | Partner app (limited mode) | Staff preset, later: only the measurement visits / pickups / drops assigned to them |
+| super_admin | Admin web panel | Master admin (one for now): approve, edit, suspend and remove partners; set commission; verify badges; content; grants admin roles. Granted only by SQL, never from an app |
+| support | Admin web panel | Later (schema ready, unused in v1): read-mostly; notes and messages; cannot change commission or delete data |
 
-One phone/email can be both a customer and a partner (a tailor may also be a customer). Roles are per account, switchable in-app if both exist.
+One phone/email can be both a customer and a partner (a tailor may also be a customer). Roles are per account, switchable in-app if both exist. A person can be staff at more than one shop and picks the shop after login. Full roles and permissions model: `docs/DECISIONS.md`, "Section 2 decisions".
 
 ## 3. SERVICE GROUPS & THE THREE ORDER FLOWS
 
@@ -117,20 +118,20 @@ Copy tone: warm, short, plain; English with Odia/Hindi translations reviewed by 
 ## 6. CUSTOMER APP — SCREENS & FLOWS
 
 - Splash → Language pick (English / ଓଡ଼ିଆ / हिन्दी) → 3-card onboarding (skippable): price before you go · ready-date promise · saved measurements.
-- Login: email → 6-digit OTP. Name + area on first login. Optional phone number (for WhatsApp updates) with explicit consent checkbox for WhatsApp messages.
+- Login: email → 6-digit OTP. Name + area + mobile number on first login; the mobile number is required and verified by WhatsApp OTP (decided 2026-12-04). WhatsApp updates stay a separate, explicit consent checkbox.
 - Home:
   - Area selector at top (persisted).
   - Search bar ("Blouse stitching", "Pico", "Dry clean saree", "Sambalpuri fabric").
   - Group tiles (Stitching, Alterations, Laundry, Embroidery, Fabrics).
   - "Ready-date champions" (partners with best on-time record), "Near you", "New on GetYourServices".
   - Active orders strip (if any) with live status.
-- Search & listing: filters — group, service, area/distance, price range, rating, women tailors only, home measurement available, pickup available, open now, express available, languages spoken. Sort — recommended, nearest, price low→high, rating, on-time %.
-- Partner profile: cover + work gallery (filter by garment), about, specialities, serves (women/men/kids), languages, hours & holidays, address with "Open in Google Maps" (external intent, no SDK), call/WhatsApp buttons (masked rules in §11), full price list grouped by service, turnaround days, on-time %, ratings & reviews with photos, verified badge, "Report this shop".
+- Search & listing: filters — group, service, area/distance, price range, rating, women tailors only, home measurement available, pickup available, open now, express available, languages spoken. Sort — recommended, nearest, price low→high, rating, on-time %, reply rate. Every shop card shows its reply rate and typical reply time ("Replies to 92% · usually within 20 min"); "recommended" ranks responsive shops higher.
+- Partner profile: cover + work gallery (filter by garment), about, specialities, serves (women/men/kids), languages, hours & holidays, address with "Open in Google Maps" (external intent, no SDK), call/WhatsApp buttons (masked rules in §11), full price list grouped by service, each service's turnaround days and earliest ready date, on-time %, reply rate + typical reply time, ratings & reviews with photos, verified badge, "Report this shop".
 - Booking — Flow A (custom order):
-  - Choose garment(s) + quantity → pick who it's for (self / family profile) → measurements: use saved / take at shop / home measurement visit / "I'll give a sample garment" → upload design references (camera/gallery, up to 10, with notes) → fabric: I have it / buying from a shop on the app (hand-off) / tailor provides → choose visit slot (shop visit or home visit if offered) → notes → review & submit request.
+  - Choose garment(s) + quantity → pick who it's for (self / family profile) → measurements: use saved / take at shop / home measurement visit / "I'll give a sample garment" → upload design references (camera/gallery, up to 10, with notes) → fabric: I have it / buying from a shop on the app (hand-off) / tailor provides → choose visit slot (shop visit or home visit if offered) → ready date is filled in automatically (see §10 capacity rule); the customer can pick a later date, never an earlier one except through express → notes → review & submit request.
   - Partner then sends a quote (price + ready date + any advance they'll collect at shop) → customer accepts / asks to change / declines → order confirmed.
 - Booking — Flow B (quick job): pick items from price list with quantity/kg estimate → drop-off at shop or pickup (if offered, with pickup fee shown) → choose slot → submit. Final amount confirmed by partner on receipt (weight/count may differ — see edge cases).
-- Booking — Flow C (catalogue): browse items (photos, price per metre/piece, stock status) → reserve (hold for N hours, default 24) → collect at shop / send to my tailor (hand-off flow).
+- Booking — Flow C (catalogue): browse items (photos, price per metre/piece, stock status) → pick the slot when they will come to the shop (prebooking is required) → if the shop asks for a token amount, pay it to the shop to confirm → collect at shop / send to my tailor (hand-off flow). The item is held until the end of the chosen slot. No returns on catalogue items: shown clearly before booking.
 - Orders tab: active / past. Order detail = status timeline with timestamps, items, measurements used, photos, quote history, promised ready date (and any revised date with reason), amount, paid status, partner contact, help, cancel (rules §11), reschedule, rate & review after completion, reorder.
 - Family & measurements: profiles (name, relation, gender, age band), measurement sets per garment type with diagram, unit toggle (inches/cm), history (versioned, never overwritten), "measured by [shop] on [date]" stamp, share a measurement set with a partner for one order only.
 - Favourites (shops and specific work photos).
@@ -143,15 +144,15 @@ Copy tone: warm, short, plain; English with Odia/Hindi translations reviewed by 
 - Onboarding (self-serve + admin verification): phone/email OTP → shop name, owner name, groups offered, address + area, landmark, hours, holidays, languages, who they serve, home measurement (y/n + radius + fee), pickup/drop (y/n + radius + fee), express (y/n + surcharge %), shop photos (front, inside), work photos (min 5 before going live), ID proof + shop proof upload (private bucket), optional GST/Udyam number, bank/UPI for refunds-to-customers? (NO — v1 holds no money; skip), commission agreement acceptance (versioned, timestamped, IP/device stored). Status: draft → submitted → under_review → live / rejected (reason) / suspended.
 - Simple mode toggle: large buttons, fewer fields, Odia-first labels, voice-note option for notes — many tailors are not tech-savvy. Must be usable one-handed in a busy shop.
 - Dashboard: today's work — new requests (with SLA timer to respond), due today, overdue, ready for pickup, this month's completed orders & commission due.
-- Requests inbox: accept / decline (reason required) / ask a question. Auto-expire if no response in X hours (configurable, default 6 working hours) → customer notified and offered alternatives.
+- Requests inbox: accept / decline (reason required) / ask a question. Auto-expire if no response in X hours (configurable by admin, default 1 hour, decided 2026-12-03) → customer notified and offered alternatives.
 - Quote builder (Flow A): line items from their price list (editable), extras, express surcharge, ready date (date picker that respects their holidays + current load), advance to collect at shop (optional), validity of quote, note. Send → customer.
 - Order workspace: update status with one tap; add photos at each stage (received garment, in-progress, ready); record measurements (structured form + photo of their notebook as fallback); revise ready date (reason required → customer notified, counts against on-time %); mark trial done; mark ready; mark delivered + amount collected + payment mode (cash/UPI) → completes order.
 - Quick job counter (Flow B): receive items (count/weigh, photo of items with tags — damage-on-receipt photos to protect the shop), set final amount, tag numbers, ready date.
-- Catalogue manager (Flow C): add fabric/items with photos, price/unit, stock (in stock / low / out), reserve rules.
-- Price list manager: services with price (fixed / from-price / per kg / per metre / quote-only), turnaround days, express availability. Changes apply to new orders only.
-- Calendar & capacity: daily capacity per service group; when full, new requests show "earliest ready date" further out; holidays & leave (auto-notify customers with active orders).
+- Catalogue manager (Flow C): add fabric/items with photos, price/unit, stock (in stock / low / out), reserve rules: per shop (optionally per item) either "hold without payment" or "token amount required" (fixed ₹, non-refundable if the customer doesn't come; always refunded if the shop cancels or the item is gone).
+- Price list manager: services with price (fixed / from-price / per kg / per metre / quote-only), turnaround days, daily capacity (how many orders of this service the shop can take per day), express availability. Changes apply to new orders only.
+- Calendar & capacity: daily capacity per service (set with each service); when a day is full, the earliest ready date moves out a day at a time; the partner can override capacity for a single day (festival rush, leave); holidays & leave (auto-notify customers with active orders).
 - Customers: list of customers who ordered via the app, their shared measurement sets (only while sharing consent is active), order history with that shop.
-- Staff: invite staff by phone/email, roles (staff can't see commission or change prices), remove staff (revokes access immediately).
+- Staff: invite by mobile number (one-time invite code, 48 h); each person signs in with their own verified number and gets a shop employee ID (`EMP-01`, `EMP-02`…) shown on every action they take. Preset roles Manager / Staff (/ Runner later) plus three owner toggles: edit prices, send quotes, see customer phone numbers. Pause or remove staff (revokes access on the next request). Activity log per employee; the owner can revert a staff status change within 30 min.
 - Earnings & commission: monthly statement — completed orders, gross value, commission rate, commission due, invoice PDF, payment status, how to pay (UPI ID/QR of our business shown; partner pays us; admin marks paid). Dispute a line item.
 - Reviews: see and reply publicly once per review; report abusive reviews.
 - Shop status: open / closed today / on leave (with date range) / paused (stops new requests).
@@ -166,7 +167,8 @@ Copy tone: warm, short, plain; English with Odia/Hindi translations reviewed by 
 - Content: areas list, service catalogue taxonomy (garment types, measurement templates), banners, FAQs, WhatsApp template registry, feature flags.
 - Reviews moderation queue (flagged reviews).
 - Metrics dashboard (section 18).
-- Role-based access (admin vs support), every admin action audited.
+- Role-based access (super_admin now; support later), every admin action audited with a reason. Admin sign-in needs a second factor (authenticator app, Supabase MFA).
+- Partner management: edit any partner field (audited), change the owner's mobile/email or transfer ownership after an ID check (lost-phone recovery), set each partner's commission rate with an effective-from date, verify the "women tailors" badge.
 
 ## 9. DATA MODEL (Postgres — design properly, this is a guide not the final schema)
 
@@ -176,11 +178,11 @@ Core tables (refine in PLAN.md):
 
 - profiles (auth user ↔ app profile, display_name, phone, email, language, area_id, roles[], whatsapp_opt_in + timestamp, push tokens table separate)
 - areas (name_en, name_or, name_hi, city, lat, lng, active)
-- partners (owner_id, shop_name, slug, description, groups[] service_group, address, area_id, lat/lng, landmark, hours jsonb, languages[], serves[], home_measurement {enabled, radius_km, fee_paise}, pickup {enabled, radius_km, fee_paise}, express {enabled, surcharge_pct}, status, verified_at, commission_plan_id, on_time_pct (materialised), rating_avg, rating_count, response_time_p50)
+- partners (owner_id, shop_name, slug, description, groups[] service_group, address, area_id, lat/lng, landmark, hours jsonb, languages[], serves[], home_measurement {enabled, radius_km, fee_paise}, pickup {enabled, radius_km, fee_paise}, express {enabled, surcharge_pct}, status, verified_at, commission_plan_id, on_time_pct (materialised), rating_avg, rating_count, response_time_p50, reply_rate_pct (materialised, last 30 days))
 - partner_staff (partner_id, user_id, role, invited_by, active)
 - partner_documents (private storage paths, type, review status)
 - partner_holidays (date ranges)
-- partner_capacity (group, per-day capacity)
+- service_capacity (service_id, per-day capacity) + capacity_overrides (partner_id, date, service_id nullable, capacity) + a per-day booked count derived from orders
 - commission_plans (rate_bps, min_fee_paise, flat_monthly_paise, effective_from) + partner_agreements (version, accepted_at, device_info)
 - garment_types (group, name i18n, measurement_template_id, flow_type)
 - measurement_templates (fields jsonb: key, label i18n, unit, min, max, required, diagram hotspot)
@@ -220,15 +222,19 @@ completed triggers: commission_ledger accrual, review request (after 2 h), on-ti
 
 ## 11. BUSINESS RULES
 
-- Commission: default rate stored per partner plan (start: configurable, e.g. 8–12% of amount_final), with optional minimum per order. Accrues only on completed orders that originated on the app. Monthly statement on the 1st; due in 10 days; reminders day 7, 10, 15; auto-pause new requests at 30 days overdue (admin can override).
+- Commission: rate per partner, set only by the master admin after talking to the shop: 8–12 % of amount_final, default 10 % (decided 2026-12-03). Changes apply from an effective date to new orders only; the partner is notified and must re-accept the agreement if the rate goes up. Minimum fee per order and a flat monthly plan are undecided: admin settings, off by default. Accrues only on completed orders that originated on the app. Monthly statement on the 1st; due in 10 days; reminders day 7, 10, 15; auto-pause new requests at 30 days overdue (admin can override).
 - Pricing transparency: customer always sees estimate before submitting. If final > estimate by more than 15% (configurable), partner must get customer approval in-app before marking received/confirmed.
+- Capacity rule: earliest ready date = first day D, counting from the drop-off/visit day + the service's turnaround days and skipping holidays and closed days, on which that service still has free capacity. Shown before the customer submits; the customer may choose any later date. The shop can still change it in the quote.
+- Reply rate: requests answered (accepted, declined or asked a question) before they expired ÷ all requests, last 30 days; typical reply time = median. Shown once the shop has ≥ 5 requests, otherwise "New shop".
 - Ready-date promise: partner sets it; each revision requires a reason and notifies the customer; on-time % = delivered/ready on or before the original promised date ÷ completed orders (last 90 days). Shown on profile once ≥ 5 orders.
 - Cancellation (customer): free before confirmed (A) / before received (B). After that, the app shows "the shop may charge for work done — discuss with the shop", and the partner records any amount collected. No money moves through us.
 - Cancellation (partner): reason required; counts against partner reliability; 3 in 30 days → admin review.
+- Catalogue token: v1 still holds no money. The token is paid straight to the shop's UPI ID through a UPI app link; the shop marks it received, which confirms the reservation. Before paying, the customer sees the amount, "non-refundable if you don't come" and the no-returns rule, and must tick to agree. Unconfirmed token reservations release after 30 min.
+- Catalogue hold without payment: shown on the shop and on each item as "Holds without payment · subject to demand" (icon + text). Such a hold is a request, not automatic: the customer sees "Waiting for the shop to confirm" and the shop accepts or declines under the same reply timer as service requests (1 hour of opening time). Declined or expired → customer notified with similar items. Counts toward the shop's reply rate.
 - Contact privacy: customer phone number is visible to the partner only for active orders and for 7 days after completion; partners can always reach customers through in-app WhatsApp deep link via our template where possible. Partner shop phone is public.
 - Reviews: only for completed orders, within 30 days, one per order, editable for 7 days. Partner can reply once. No incentives for reviews.
 - Off-platform leakage: do not block it (impossible); instead make on-app valuable (measurements, reminders, on-time badge). Track source on orders; partners can add walk-in orders to use the app as their order book (no commission on source = walk_in).
-- Minors & safety: women-only tailor filter; home measurement visits show the visitor's name & photo in advance; customer can request a female measurer where the shop offers it.
+- Minors & safety: women-only tailor filter (the shop declares "women tailors available"; admin verifies it and the shop gets a "Verified" badge with icon + text; unverified declarations still show, labelled as declared); home measurement visits show the visitor's name & photo in advance; customer can request a female measurer where the shop offers it.
 
 ## 12. NOTIFICATIONS
 

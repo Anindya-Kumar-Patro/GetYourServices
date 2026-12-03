@@ -169,3 +169,55 @@ New tests: `otp_active_box_snaps`, `photo_viewer_flick_dismisses_without_reachin
 - Correction: macOS runner minutes are only metered on private repos; this repo is public, so they're free. Tests now run on `macos-latest`, exact; format/analyze/l10n and the APK builds stay on `ubuntu-latest`.
 - `packages/test_support` stays: if GitHub's macOS version anti-aliases slightly differently from the dev Mac (macOS 26.7), a small, evidence-based tolerance can be set there with `--dart-define=GOLDEN_TOLERANCE`.
 
+
+## 2026-12-03 · Section 2 decisions (user answers)
+
+| # | Topic | Decision |
+|---|---|---|
+| 1 | Commission | 8–12 % per partner, default 10 %, set only by the master admin after talking to the shop. Minimum fee and flat monthly plan: not decided yet (user, 2026-12-04); built as admin settings that default to off, so they can be switched on later without a schema change. |
+| 2 | Areas | Claude drafts ~40 Bhubaneswar localities in en/or/hi: `docs/seed/areas_draft.md`, user checks before it becomes a seed migration. |
+| 3 | OTP email | Supabase's built-in email sender for now. Limits: a few emails an hour, and it only delivers to addresses of the Supabase project's team members, so it works for our own testing only. A real provider (Resend / SES + our domain) is a release-prep task. |
+| 4 | Admins | One master admin (`super_admin`) on the web dashboard (`apps/admin`). Granted by a SQL script that reads the email from a local env var, never committed (the repo is public) and never from an app. |
+| 5 | Mobile number | Required for customers and partners (owners and staff), verified by **WhatsApp OTP** (user, 2026-12-04): Meta WhatsApp Cloud API authentication template, sent from a Supabase Send SMS Hook Edge Function (no Twilio fee; no DLT needed). ~₹0.115 per delivered code + GST. Dev uses Supabase test phone numbers (nothing sent). Meta business verification at release prep; SMS fallback only if users without WhatsApp show up. Login stays email OTP for now. |
+| 6 | Timers | (user, 2026-12-04) Shop must answer a request: 1 hour of shop opening time (pauses while closed). Customer must accept a quote: 24 h. Catalogue: no fixed hold; the customer prebooks the slot they'll come in, and the item is held until that slot ends; a shop may require a non-refundable token (paid to the shop's UPI, v1 holds no money). 15 % over-estimate approval confirmed. All admin-configurable. |
+| 7 | Order code | `BBS-YYMM-NNNN`, number restarts each month. |
+| 8 | Women tailors | Shop declares it; admin verifies → "Verified" badge (icon + text, never colour only). |
+| 9 | Environments | Dev project only for Section 2; staging/prod at release prep. |
+| 10 | App names | **DwaarTak** (customer) and **DwaarTak Pro** (partner), user 2026-12-04. Domains dwaartak.com / dwaartak.in were free on 2026-12-04 (registry whois); web + app-store search found no conflicting brand. Formal IP India search (classes 9, 35, 37, 40, 42, 45) still to be done by the user before launch. Code still says GetYourServices; rename (labels, applicationId `in.getyourservices.*`) must happen before the first Play upload because the applicationId can never change afterwards. |
+
+### Roles and permissions (user brief + how similar apps do it)
+User brief: one master admin on a website who can edit and remove sellers; a partner admin (owner) who runs their own shop and changes contact details but not commission; employees with IDs who see and do only their job.
+
+What comparable products do and what we take from each:
+- **Food-delivery partner apps (Zomato / Swiggy style):** one owner per outlet; owner adds staff by mobile number with preset roles; money and contract screens are owner-only. → preset roles, invite by mobile.
+- **Shopify staff accounts / Square Team:** every person has their own login; owner picks a role and can toggle a few extra permissions; every action is attributed to a person; removing someone ends access at once. → own login per employee, a few toggles on top of presets, activity log.
+- **Marketplace admin practice (Urban Company, Amazon Seller):** sensitive changes (bank details, shop name/address, ownership) need re-verification; admin edits are audited with a reason; admin uses a second factor; lost-phone recovery goes through support with an ID check, never a self-service bypass. → same rules.
+
+Model:
+- **Platform:** `super_admin` (one person now) does everything; `support` exists in the schema for later but grants nothing in v1. Admin login requires MFA (aal2) and RLS checks it. No impersonation: admin gets a read-only "view as partner".
+- **Shop:** exactly one `owner` (ownership transfer only through admin). Staff presets `manager`, `staff`, later `runner`, plus three owner toggles: edit prices, send quotes, see customer phone numbers.
+
+| Action | Owner | Manager | Staff | Runner (later) |
+|---|---|---|---|---|
+| Accept / decline requests | ✓ | ✓ | ✓ | — |
+| Send quotes | ✓ | ✓ | toggle | — |
+| Update order status, measurements, notes, photos | ✓ | ✓ | ✓ | assigned only |
+| Edit prices / catalogue | ✓ | toggle | — | — |
+| Hours, holidays, shop open/closed | ✓ | ✓ | — | — |
+| Shop profile, photos | ✓ | ✓ (re-review if name/address change) | — | — |
+| See customer phone (active orders) | ✓ | toggle | toggle | assigned only |
+| Earnings, commission, statements | ✓ (read; rate set by admin) | — | — | — |
+| Documents, agreement | ✓ | — | — | — |
+| Invite / pause / remove staff, activity log | ✓ | — | — | — |
+| Change own mobile / email (OTP on the new one) | ✓ | ✓ | ✓ | ✓ |
+| Delete shop | ✓ (blocked while orders active or commission unpaid) | — | — | — |
+
+- **Employee IDs:** not a username/password (shared passwords leak and can't be revoked per person). Each employee signs in with their own verified mobile; the shop gives them an employee ID `EMP-01…` shown in the activity log and order history ("Marked ready · Ravi · EMP-03"). Invites are a one-time code valid 48 h.
+- **Enforcement:** permissions live in the database (`partner_members` with role + toggles; helper `has_shop_permission(shop, perm)` used by RLS and by `transition_order`), so a modified app can't bypass them. Every role × table combination gets a pgTAP test.
+- **Re-verification:** changing shop name or address on a live shop sends it back to admin review (listing stays up); changing a mobile or email needs an OTP on the new one; a commission increase needs the owner to re-accept the agreement.
+
+### Capacity, ready dates and reply rate (user, 2026-12-04)
+- Each service has its own turnaround days and daily capacity. The ready date is computed, not typed: drop-off day + turnaround, then the first open day with free capacity for that service. Customer can only push it later (earlier = express). Partner can override a day's capacity.
+- Reply rate (30 days) + typical reply time are shown on every shop card and feed "recommended" sorting, so responsive shops win customers.
+- Catalogue token: non-refundable only when the customer doesn't come; refunded whenever the shop cancels or the item is gone, and shown + agreed before paying. This keeps it fair to customers and in line with India's e-commerce consumer rules, which don't allow keeping money when the seller is at fault.
+- Hold without payment (user, 2026-12-04): labelled "Holds without payment · subject to demand"; the shopkeeper must confirm each hold (same 1-opening-hour reply timer); customer sees "Waiting for the shop to confirm" until then.

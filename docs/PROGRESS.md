@@ -1,5 +1,16 @@
 # Progress
 
+## Section 2 — Database, security and sign-in (in progress)
+
+### Done
+- Step 0 (2026-12-04): plan `docs/sections/SECTION_2.md`, schema design `docs/SCHEMA.md`. **Waiting for approval.**
+- Decisions recorded: roles/permissions, commission, WhatsApp OTP, timers, capacity and ready dates, reply rate, catalogue holds/tokens, app name DwaarTak.
+
+### Next
+- After approval: step 1 (rename to DwaarTak), then migrations step by step.
+- Areas list `docs/seed/areas_draft.md` needs your check before step 2 seeds it.
+
+
 ## Section 1 — Foundation & design system (in progress)
 
 ### Done
@@ -42,19 +53,13 @@
 
 ### Next
 - **Section 1 is done, pending your review.** Still owed: the low-end emulator perf run (needs ~12 GB free disk) and the native-speaker review of Odia/Hindi.
-- Do not start Section 2 until you say so.
+- Do not start Section 2 until you say so (answers recorded; two small confirmations and app names open).
 
-### Questions before Section 2 (database & backend)
-1. **Commission:** default rate (spec says 8–12 %), minimum fee per order, and is the flat-monthly plan real for v1?
-2. **Areas:** which Bhubaneswar localities go in the seed list? I can draft ~40 (en/or/hi) for you to check.
-3. **Login email:** Supabase's built-in email sender is limited to a few emails an hour, too few for OTP. Which provider (e.g. Resend, Amazon SES) and which sending domain?
-4. **Admins:** who are the first admin accounts (emails), and should admin access be granted only by migration/SQL, never from the app?
-5. **Phone numbers:** login is by email OTP; is a phone number required at signup for customers and partners, and must it be verified?
-6. **Timers:** defaults for request expiry, quote validity and catalogue reservation (hours), and the "final > estimate" approval threshold (spec: 15 %).
-7. **Order codes:** `BBS-YYMM-NNNN` with the number restarting each month?
-8. **Women-only filter:** does a shop self-declare "women tailors available", or does admin verify it?
-9. **Environments:** keep everything on the dev project through Section 2, and create staging/prod (Mumbai, Pro plan) at release prep?
-10. **Prod app names:** "GetYourServices" and "GYS Partner" (launcher labels cut off at about 12 characters)?
+### Section 2 answers (2026-12-03)
+Recorded in `docs/DECISIONS.md` ("Section 2 decisions", including the roles and permissions model) and `docs/SPEC.md`. Area list draft: `docs/seed/areas_draft.md` (to review).
+
+Still open before Section 2 starts:
+- Timers: which clock each of the three timers uses (explained to user 2026-12-04).
 
 ### Known issues
 - All Odia/Hindi text (ARB + gallery samples) is a machine draft: needs a native-speaker review.
