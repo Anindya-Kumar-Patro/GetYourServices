@@ -41,7 +41,7 @@ Permanent once uploaded to Play. They can still change before the first upload.
 | 5 | Full component set with all states + golden matrix | done |
 | 6 | l10n + core packages | done |
 | 7 | App shells, icons, splash, Supabase `app_config` | done (cloud push + pgTAP run + APKs pending) |
-| 8 | CI, Impeccable audit/polish, taste checklist, review-animations, DESIGN.md, perf run on device | done locally · CI run waits on `gh auth login` + push |
+| 8 | CI, Impeccable audit/polish, taste checklist, review-animations, DESIGN.md, perf run on device | done · CI green |
 
 ## Commands
 

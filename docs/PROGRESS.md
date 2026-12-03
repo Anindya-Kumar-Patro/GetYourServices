@@ -21,8 +21,8 @@
 
 - Step 7: `packages/shell` (splash → maintenance / force-update gates → language picker → home with bottom nav + offline banner, profile language switch); customer + partner apps on it with dev/staging/prod flavors; placeholder icons (adaptive + monochrome) and native splash (light + dark); admin placeholder; `supabase init`, `app_config` migration + RLS + pgTAP test. Analyzer: zero issues workspace-wide.
 
-- Step 8 (2026-12-03, in progress):
-  - CI: `.github/workflows/ci.yml`: format/analyze/l10n on Linux, all tests (goldens exact) on macOS, release split-per-ABI dev APKs on Linux as artifacts. Secrets set. First run: goldens failed on Linux (0.6–6.2 %), so tests moved to macOS.
+- Step 8 (2026-12-03, done):
+  - CI: `.github/workflows/ci.yml`: format/analyze/l10n on Linux, all tests (goldens exact) on macOS, release split-per-ABI dev APKs on Linux as artifacts. Secrets set. First run: goldens failed on Linux (0.6–6.2 %), so tests moved to macOS. **CI green** on run 47150657470 (checks 1.5 min, 332 tests exact on macOS 7 min, dev APKs 6 min).
   - Pre-commit hook `.githooks/pre-commit` (enabled locally).
   - `packages/test_support`: tolerance-aware golden comparator (exact locally) + tests.
   - Impeccable audit 16/20 (Good) → all findings fixed: Back on other tabs returns Home; SettingsTile 200 % layout; `PressScale` crash after fling; landscape width cap (`AppSpacing.contentMaxWidth`); raw durations → `AppMotion`. Report: `.impeccable/audit/`.
@@ -41,9 +41,20 @@
 - Supabase CLI upgraded 3.4.0 → 3.5.0; re-checked link, migration list, push dry-run, `tool/db_test.sh` (pass + deliberate fail), advisors, api-keys: all unchanged.
 
 ### Next
-- CI green on the macOS test job (tune `GOLDEN_TOLERANCE` only with evidence if GitHub's macOS differs from the dev Mac).
-- Low-end emulator perf run when ~12 GB disk is free.
-- Then Section 1 review, and the list of questions before Section 2.
+- **Section 1 is done, pending your review.** Still owed: the low-end emulator perf run (needs ~12 GB free disk) and the native-speaker review of Odia/Hindi.
+- Do not start Section 2 until you say so.
+
+### Questions before Section 2 (database & backend)
+1. **Commission:** default rate (spec says 8–12 %), minimum fee per order, and is the flat-monthly plan real for v1?
+2. **Areas:** which Bhubaneswar localities go in the seed list? I can draft ~40 (en/or/hi) for you to check.
+3. **Login email:** Supabase's built-in email sender is limited to a few emails an hour, too few for OTP. Which provider (e.g. Resend, Amazon SES) and which sending domain?
+4. **Admins:** who are the first admin accounts (emails), and should admin access be granted only by migration/SQL, never from the app?
+5. **Phone numbers:** login is by email OTP; is a phone number required at signup for customers and partners, and must it be verified?
+6. **Timers:** defaults for request expiry, quote validity and catalogue reservation (hours), and the "final > estimate" approval threshold (spec: 15 %).
+7. **Order codes:** `BBS-YYMM-NNNN` with the number restarting each month?
+8. **Women-only filter:** does a shop self-declare "women tailors available", or does admin verify it?
+9. **Environments:** keep everything on the dev project through Section 2, and create staging/prod (Mumbai, Pro plan) at release prep?
+10. **Prod app names:** "GetYourServices" and "GYS Partner" (launcher labels cut off at about 12 characters)?
 
 ### Known issues
 - All Odia/Hindi text (ARB + gallery samples) is a machine draft: needs a native-speaker review.
