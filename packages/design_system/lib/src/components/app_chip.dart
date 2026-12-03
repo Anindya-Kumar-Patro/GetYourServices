@@ -41,8 +41,8 @@ class AppChip extends StatelessWidget {
                 borderRadius: AppRadius.smAll,
                 onTap: onSelected == null ? null : () => onSelected!(!selected),
                 child: AnimatedContainer(
-                  duration: m.standard,
-                  curve: AppMotion.standardCurve,
+                  duration: m.micro,
+                  curve: AppMotion.microCurve,
                   constraints: const BoxConstraints(minHeight: 40),
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16 - 2),
                   decoration: BoxDecoration(

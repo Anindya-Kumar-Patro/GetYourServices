@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/gys_core.dart';
+import 'package:gys_design_system/gys_design_system.dart' show AppMotion;
 import 'package:package_info_plus/package_info_plus.dart';
 
 /// Where the app goes once start-up work is done.
@@ -52,7 +53,7 @@ final remoteAppConfigProvider = FutureProvider<Result<RemoteAppConfig>>(
 
 /// How long the splash shows at least, so it reads as a moment rather than
 /// a flicker. Zero in tests.
-final minimumSplashProvider = Provider<Duration>((ref) => const Duration(milliseconds: 900));
+final minimumSplashProvider = Provider<Duration>((ref) => AppMotion.splashMinimum);
 
 final startupProvider = FutureProvider<StartupResult>((ref) async {
   final minimum = Future<void>.delayed(ref.watch(minimumSplashProvider));

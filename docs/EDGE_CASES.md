@@ -12,15 +12,15 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S1-4 | Very long shop names, ₹1,00,000+ prices, long Odia words in chips/cards | handled — long-name / ₹1,25,000 specimens; price never wraps; verified tick kept outside ellipsized names | `apps/gallery/test/gallery_matrix_test.dart` (`cards_*`) |
 | S1-5 | Dark mode designed for every component; contrast passes; images not inverted | handled — every page in dark; photo viewer always dark; images never filtered | `contrast_test.dart`, `apps/gallery/test/gallery_matrix_test.dart` (`*_dark_*`) |
 | S1-6 | Reduced motion degrades gracefully | handled — durations zero via `AppMotion.of`; sheets/dialogs `AnimationStyle.noAnimation`; skeleton pulse stops; viewer snaps back | `packages/design_system/test/components/behaviour_test.dart` `skeleton_static_with_reduced_motion` |
-| S1-7 | Low-end device: gallery at 60 fps (profile run) | todo — on the user's phone | |
-| S1-8 | 360×640, 412×915, foldable, split-screen, landscape | todo | |
-| S1-9 | Fonts load offline, no fallback flash | handled by design — fonts bundled; native splash hands over to the Flutter splash at the same mark size/position | cold-start check on device pending (disk space) |
+| S1-7 | Low-end device: gallery at 60 fps (profile run) | partial — profile run on the user's mid-range phone (OnePlus CPH2649, Android 17): scrolling all 9 pages, 9,931 frames, p99 build 2.2 ms / raster 4.5 ms, 1 frame over 16.7 ms. Low-end emulator run still owed (needs ~12 GB disk) | `apps/gallery/integration_test/perf_test.dart`; results `docs/perf/2026-12-03_oneplus-cph2649_profile.json` |
+| S1-8 | 360×640, 412×915, foldable, split-screen, landscape | handled — start-up flow (picker → home → tab switch) at 360×640, 412×915, 915×412, 412×440 split-screen and 840×900 unfolded, each at 100 % and 200 % text; rail from 600 dp; lists capped at 600 dp and centred; landscape checked on the phone | `packages/shell/test/startup_flow_test.dart` `screen_sizes_no_overflow *` (10 tests) |
+| S1-9 | Fonts load offline, no fallback flash | handled by design — fonts bundled; native splash hands over to the Flutter splash at the same mark size/position. Phone run: picker renders Odia, Hindi and English correctly on first launch | frame-by-frame handover not captured |
 | S1-10 | OTP: paste 6 digits, paste with spaces, non-digits ignored, backspace moves back | handled | `packages/design_system/test/components/behaviour_test.dart` `otp_*` (5 tests) |
 | S1-11 | TalkBack labels; status reads "Status: Ready" | handled — Android labeled-tap-target guideline passes on every gallery page | `packages/design_system/test/components/behaviour_test.dart` `status_pill_reads_as_status`, `apps/gallery/test/gallery_matrix_test.dart` `a11y guidelines *` |
 | S1-12 | Tap targets ≥ 48 dp even when visually smaller | handled — Android tap-target guideline on every page at 100% and 200% | `apps/gallery/test/gallery_matrix_test.dart` `a11y guidelines *` |
-| S1-13 | Theme switch animates without jank (ThemeExtension lerp) | partial — all extensions implement `lerp` | test todo |
+| S1-13 | Theme switch animates without jank (ThemeExtension lerp) | handled on the test phone — 4 switches, 296 frames, p99 build 13.3 ms, 1 frame over budget; watch on low-end (≈3× slower CPU would push p99 past budget) | `perf_test.dart` `theme_switch` |
 | S1-14 | Locale switch updates text without restart | handled — `GysLocales.delegates` on MaterialApp; switching `locale` rebuilds our strings and Material's | `packages/l10n/test/format_test.dart` `locale_switch_updates_text_without_restart` |
-| S1-15 | No layout assumes LTR | partial — `AlignmentDirectional`/`EdgeInsetsDirectional` used | Directionality test todo |
+| S1-15 | No layout assumes LTR | handled — every gallery page lays out under `TextDirection.rtl` at 200 % text without overflow | `apps/gallery/test/gallery_matrix_test.dart` `rtl_directionality_lays_out *` (7 tests) |
 
 ## Discovered while building
 | # | Edge case | Status |
@@ -41,4 +41,10 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | D-14 | Phone offline at launch must not lock people out | handled — app opens, offline banner shows (`offline_phone_still_gets_in`) |
 | D-15 | App older than `app_config.min_version` | handled — force-update screen (`old_version_forces_update`) |
 | D-16 | Dark-mode phones flashing an ivory native splash | handled — dark native splash variant |
+| D-4 | Settings row at 200 % text broke the title mid-word; value + chevron didn't reach the edge (seen on the phone) | handled — `settings_value_flush_end`, `settings_value_stacks_at_large_text` |
+| D-5 | Android Back on Orders/Profile closed the app instead of going Home | handled — `back_on_other_tab_returns_home` |
+| D-6 | Lifting a finger after a fling scrolled the pressed card away threw in `PressScale` (setState after unmount; found by the device perf run) | handled — `press_scale_pointer_up_after_removed_does_not_throw` |
+| D-7 | Settings rows stretched edge to edge in landscape | handled — `AppSpacing.contentMaxWidth` (600 dp), checked on the phone |
+| D-8 | Re-grabbing a photo while it sprang back made the spring fight the finger | handled — `photo_viewer_catch_mid_spring_follows_finger` |
+| D-9 | A quick short flick didn't close the photo viewer; a tiny jiggle must not either | handled — `photo_viewer_flick_dismisses_without_reaching_threshold`, `photo_viewer_drag_down_dismisses` |
 

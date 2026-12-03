@@ -43,7 +43,8 @@ void main() {
                   localizationsDelegates: GysLocales.delegates,
                   theme: dark ? AppTheme.dark(locale) : AppTheme.light(locale),
                   builder: (context, child) => MediaQuery(
-                    data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale), disableAnimations: true),
+                    data: MediaQuery.of(context)
+                        .copyWith(textScaler: TextScaler.linear(scale), disableAnimations: true),
                     child: child!,
                   ),
                   home: screen(),

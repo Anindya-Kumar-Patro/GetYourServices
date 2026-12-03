@@ -29,7 +29,7 @@ void main() {
   const dir = String.fromEnvironment('GOLDEN_DIR', defaultValue: 'goldens/gallery');
   final contentKey = GlobalKey();
 
-  Widget app(GalleryGroup g, {required bool dark, required String lang, required double scale}) {
+  Widget app(GalleryGroup g, {required bool dark, required String lang, required double scale, bool rtl = false}) {
     final locale = Locale(lang);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -39,7 +39,7 @@ void main() {
       theme: dark ? AppTheme.dark(locale) : AppTheme.light(locale),
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale), disableAnimations: true),
-        child: child!,
+        child: rtl ? Directionality(textDirection: TextDirection.rtl, child: child!) : child!,
       ),
       home: Align(
         alignment: Alignment.topCenter,
@@ -94,5 +94,19 @@ void main() {
         handle.dispose();
       });
     }
+  }
+
+  // Edge case S1-15: RTL isn't a target, but nothing may assume LTR in a way
+  // that breaks under a right-to-left Directionality (overflow throws here).
+  for (final g in galleryGroups) {
+    testWidgets('rtl_directionality_lays_out ${g.id}', (tester) async {
+      tester.view
+        ..physicalSize = const Size(width * dpr, 12000 * dpr)
+        ..devicePixelRatio = dpr;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(app(g, dark: false, lang: 'en', scale: 2, rtl: true));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(tester.takeException(), isNull);
+    });
   }
 }

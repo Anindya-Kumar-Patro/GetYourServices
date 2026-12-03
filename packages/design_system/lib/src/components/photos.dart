@@ -1,5 +1,4 @@
-import 'dart:async' show unawaited;
-
+import 'package:flutter/physics.dart' show SpringSimulation;
 import 'package:gys_design_system/src/components/app_button.dart';
 import 'package:gys_design_system/src/components/photo_placeholder.dart';
 import 'package:gys_design_system/src/foundation/app_icons.dart';
@@ -261,12 +260,23 @@ class _PhotoViewerState extends State<PhotoViewer> with SingleTickerProviderStat
   static const _backdrop = Color(0xFF151210);
   static const _onBackdrop = Color(0xFFF3EDE4);
 
-  /// Past this drag, or a fast fling, the viewer closes.
+  /// Past this drag, or a flick faster than 0.11 px/ms on average over the
+  /// whole drag, the viewer closes: a flick is enough, no threshold to reach.
   static const _dismissDistance = 120.0;
-  static const _dismissVelocity = 700.0;
+  static const _dismissPxPerMs = 0.11;
+
+  /// A flick still has to travel this far, so a jiggle doesn't close it.
+  static const _flickMinDistance = 24.0;
 
   late final PageController _pages = PageController(initialPage: widget.initialIndex);
-  late final AnimationController _settle = AnimationController(vsync: this);
+
+  /// Unbounded: drives [_dragY] back to 0 with a spring that keeps the
+  /// release velocity. Stopped the moment a new drag starts.
+  late final AnimationController _settle = AnimationController.unbounded(vsync: this)
+    ..addListener(() => setState(() => _dragY = _settle.value));
+  // Gesture timestamps (not wall-clock), so drag speed is the finger's.
+  Duration? _dragStartedAt;
+  Duration? _dragLastAt;
   final Map<int, TransformationController> _zoom = {};
   late int _index = widget.initialIndex;
   double _dragY = 0;
@@ -291,22 +301,34 @@ class _PhotoViewerState extends State<PhotoViewer> with SingleTickerProviderStat
     super.dispose();
   }
 
+  void _dragStart(DragStartDetails d) {
+    // Catch the photo mid-settle: the finger takes over from where it is.
+    _settle.stop();
+    _dragStartedAt = _dragLastAt = d.sourceTimeStamp;
+  }
+
+  void _dragUpdate(DragUpdateDetails d) {
+    _dragLastAt = d.sourceTimeStamp ?? _dragLastAt;
+    setState(() => _dragY += d.delta.dy);
+  }
+
   void _dragEnd(DragEndDetails d) {
-    if (_dragY.abs() > _dismissDistance || d.primaryVelocity!.abs() > _dismissVelocity) {
+    final start = _dragStartedAt;
+    final last = _dragLastAt;
+    final ms = (start == null || last == null) ? 1 << 30 : (last - start).inMilliseconds.clamp(1, 1 << 30);
+    final flick = _dragY.abs() >= _flickMinDistance && _dragY.abs() / ms > _dismissPxPerMs;
+    if (_dragY.abs() > _dismissDistance || flick) {
       Navigator.of(context).maybePop();
       return;
     }
-    // Spring back. Reduced motion: snap.
-    final m = AppMotion.of(context);
-    final from = _dragY;
+    // Spring back, keeping the release velocity. Reduced motion: snap.
+    if (AppMotion.of(context).reduced) {
+      setState(() => _dragY = 0);
+      return;
+    }
     _settle
-      ..duration = m.standard
-      ..reset();
-    final anim = CurvedAnimation(parent: _settle, curve: AppMotion.standardCurve);
-    void tick() => setState(() => _dragY = from * (1 - anim.value));
-    _settle.addListener(tick);
-    unawaited(_settle.forward().whenComplete(() => _settle.removeListener(tick)));
-    if (m.reduced) setState(() => _dragY = 0);
+      ..value = _dragY
+      ..animateWith(SpringSimulation(AppMotion.sheetSpring, _dragY, 0, d.primaryVelocity ?? 0));
   }
 
   @override
@@ -329,7 +351,8 @@ class _PhotoViewerState extends State<PhotoViewer> with SingleTickerProviderStat
         body: Stack(
           children: [
             GestureDetector(
-              onVerticalDragUpdate: _zoomed ? null : (d) => setState(() => _dragY += d.delta.dy),
+              onVerticalDragStart: _zoomed ? null : _dragStart,
+              onVerticalDragUpdate: _zoomed ? null : _dragUpdate,
               onVerticalDragEnd: _zoomed ? null : _dragEnd,
               child: Transform.translate(
                 offset: Offset(0, _dragY),

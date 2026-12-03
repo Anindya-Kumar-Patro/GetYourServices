@@ -200,23 +200,31 @@ class _ShellHomeState extends ConsumerState<ShellHome> {
     final l = context.l10n;
     final online = ref.watch(isOnlineProvider).value ?? true;
     final tab = widget.tabs[_index];
-    return AppNavScaffold(
-      selectedIndex: _index,
-      onSelected: (i) => setState(() => _index = i),
-      destinations: [for (final t in widget.tabs) AppNavDestination(icon: t.icon, label: t.label(l))],
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          children: [
-            OfflineBanner(visible: !online, message: l.offline),
-            Expanded(
-              child:
-                  tab.builder?.call(context) ??
-                  Center(
-                    child: EmptyState(title: tab.label(l), body: l.comingSoon),
-                  ),
-            ),
-          ],
+    // Android: Back on another tab returns to the first tab; Back there
+    // leaves the app.
+    return PopScope(
+      canPop: _index == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) setState(() => _index = 0);
+      },
+      child: AppNavScaffold(
+        selectedIndex: _index,
+        onSelected: (i) => setState(() => _index = i),
+        destinations: [for (final t in widget.tabs) AppNavDestination(icon: t.icon, label: t.label(l))],
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              OfflineBanner(visible: !online, message: l.offline),
+              Expanded(
+                child:
+                    tab.builder?.call(context) ??
+                    Center(
+                      child: EmptyState(title: tab.label(l), body: l.comingSoon),
+                    ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -233,34 +241,41 @@ class ProfilePlaceholder extends ConsumerWidget {
     final l = context.l10n;
     final code = Localizations.localeOf(context).languageCode;
     final current = _languages.firstWhere((o) => o.code == code, orElse: () => _languages.last);
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.screen),
-      children: [
-        SettingsGroup(
+    return LayoutBuilder(
+      builder: (context, box) {
+        // Centre the column on wide windows (landscape, tablets) instead of
+        // stretching rows edge to edge.
+        final side = ((box.maxWidth - AppSpacing.contentMaxWidth) / 2).clamp(AppSpacing.screen, double.infinity);
+        return ListView(
+          padding: EdgeInsets.fromLTRB(side, AppSpacing.screen, side, AppSpacing.screen),
           children: [
-            SettingsTile(
-              icon: AppIcons.language,
-              title: l.settingsLanguage,
-              value: current.nativeName,
-              onTap: () => showAppBottomSheet<void>(
-                context,
-                builder: (sheet) => AppBottomSheet(
+            SettingsGroup(
+              children: [
+                SettingsTile(
+                  icon: AppIcons.language,
                   title: l.settingsLanguage,
-                  closeLabel: l.close,
-                  child: LanguageSwitcher(
-                    options: _languages,
-                    selected: code,
-                    onChanged: (c) async {
-                      Navigator.of(sheet).pop();
-                      await ref.read(localeProvider.notifier).choose(c);
-                    },
+                  value: current.nativeName,
+                  onTap: () => showAppBottomSheet<void>(
+                    context,
+                    builder: (sheet) => AppBottomSheet(
+                      title: l.settingsLanguage,
+                      closeLabel: l.close,
+                      child: LanguageSwitcher(
+                        options: _languages,
+                        selected: code,
+                        onChanged: (c) async {
+                          Navigator.of(sheet).pop();
+                          await ref.read(localeProvider.notifier).choose(c);
+                        },
+                      ),
+                    ),
                   ),
                 ),
-              ),
+              ],
             ),
           ],
-        ),
-      ],
+        );
+      },
     );
   }
 }

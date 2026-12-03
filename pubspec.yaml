@@ -11,5 +11,6 @@ workspace:
   - packages/design_system
   - packages/l10n
   - packages/shell
+  - packages/test_support
 dev_dependencies:
   very_good_analysis: ^11.0.0

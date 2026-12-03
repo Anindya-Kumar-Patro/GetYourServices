@@ -84,7 +84,6 @@ class _OtpFieldState extends State<OtpField> {
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
     final t = AppTypography.of(context);
-    final m = AppMotion.of(context);
     final text = _controller.text;
     final focused = _focus.hasFocus;
     final hasError = widget.error != null;
@@ -95,9 +94,9 @@ class _OtpFieldState extends State<OtpField> {
         for (var i = 0; i < widget.length; i++) ...[
           if (i > 0) const SizedBox(width: AppSpacing.s8),
           Expanded(
-            child: AnimatedContainer(
-              duration: m.micro,
-              curve: AppMotion.microCurve,
+            // No tween: the active box follows every keystroke, and
+            // keyboard-driven motion should snap.
+            child: Container(
               constraints: const BoxConstraints(minHeight: 56, maxWidth: 52),
               alignment: Alignment.center,
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.s8),

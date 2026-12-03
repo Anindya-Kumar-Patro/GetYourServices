@@ -1,5 +1,6 @@
 import 'dart:ui' show Tristate;
 
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gys_design_system/gys_design_system.dart';
@@ -32,6 +33,11 @@ void main() {
       for (final d in '482913'.split('')) {
         expect(find.text(d), findsOneWidget);
       }
+    });
+
+    testWidgets('otp_active_box_snaps: typing never tweens the boxes', (tester) async {
+      await pump(tester);
+      expect(find.descendant(of: find.byType(OtpField), matching: find.byType(AnimatedContainer)), findsNothing);
     });
 
     testWidgets('otp_paste_with_spaces keeps only digits', (tester) async {
@@ -236,14 +242,80 @@ void main() {
     expect(find.byType(PhotoViewer), findsOneWidget);
     expect(find.text('1 / 2'), findsOneWidget);
 
-    // A short drag springs back.
-    await tester.drag(find.byType(PageView), const Offset(0, 60));
+    // A slow, short drag (60 px over 800 ms) springs back.
+    await tester.timedDrag(find.byType(PageView), const Offset(0, 60), const Duration(milliseconds: 800));
     await tester.pumpAndSettle();
     expect(find.byType(PhotoViewer), findsOneWidget);
 
-    await tester.drag(find.byType(PageView), const Offset(0, 300));
+    // A small jiggle, however fast, doesn't close it.
+    await tester.timedDrag(find.byType(PageView), const Offset(0, 12), const Duration(milliseconds: 40));
+    await tester.pumpAndSettle();
+    expect(find.byType(PhotoViewer), findsOneWidget);
+
+    // Past 120 px closes it.
+    await tester.timedDrag(find.byType(PageView), const Offset(0, 300), const Duration(milliseconds: 800));
     await tester.pumpAndSettle();
     expect(find.byType(PhotoViewer), findsNothing);
+  });
+
+  testWidgets('photo_viewer_flick_dismisses_without_reaching_threshold', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark(const Locale('en')),
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () => PhotoViewer.open(
+                context,
+                photos: const [AppPhoto(semanticLabel: 'Photo 1')],
+                heroTagPrefix: 'f',
+                closeLabel: 'Close photos',
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    // 50 px in 150 ms = 0.33 px/ms > 0.11: a flick is enough.
+    await tester.timedDrag(find.byType(PageView), const Offset(0, 50), const Duration(milliseconds: 150));
+    await tester.pumpAndSettle();
+    expect(find.byType(PhotoViewer), findsNothing);
+  });
+
+  testWidgets('photo_viewer_catch_mid_spring_follows_finger', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark(const Locale('en')),
+        home: const PhotoViewer(
+          photos: [AppPhoto(semanticLabel: 'Photo 1')],
+          heroTagPrefix: 'c',
+          closeLabel: 'Close photos',
+        ),
+      ),
+    );
+    double y() => tester
+        .widget<Transform>(find.ancestor(of: find.byType(PageView), matching: find.byType(Transform)).first)
+        .transform
+        .getTranslation()
+        .y;
+    await tester.timedDrag(find.byType(PageView), const Offset(0, 80), const Duration(milliseconds: 900));
+    await tester.pump(const Duration(milliseconds: 30)); // springing back
+    final caught = y();
+    expect(caught, inExclusiveRange(0, 80));
+    // Grab it again mid-spring: the spring stops and the photo stays under
+    // the finger (checked inside the old 200 ms tween's window).
+    final g = await tester.startGesture(tester.getCenter(find.byType(PageView)));
+    await g.moveBy(const Offset(0, 30));
+    await tester.pump(const Duration(milliseconds: 16));
+    final held = y();
+    await tester.pump(const Duration(milliseconds: 16));
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(y(), held, reason: 'no spring fighting the finger');
+    await g.up();
+    await tester.pumpAndSettle();
   });
 
   testWidgets('photo_viewer_swipe_changes_counter', (tester) async {
@@ -293,6 +365,74 @@ void main() {
     await tester.tap(find.text('Order updates on WhatsApp'));
     await tester.pump();
     expect(on, isTrue);
+  });
+
+  group('SettingsTile value layout', () {
+    Future<void> pump(WidgetTester tester, double scale) async {
+      tester.view.physicalSize = const Size(412, 915);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(const Locale('en')),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
+            child: child!,
+          ),
+          home: Scaffold(
+            body: ListView(
+              padding: const EdgeInsets.all(20),
+              children: [SettingsTile(icon: AppIcons.language, title: 'Language', value: 'English', onTap: () {})],
+            ),
+          ),
+        ),
+      );
+    }
+
+    testWidgets('settings_value_flush_end: value sits next to the chevron at 1.0', (tester) async {
+      await pump(tester, 1);
+      final value = tester.getRect(find.text('English'));
+      final chevron = tester.getRect(find.byIcon(AppIcons.chevronRight));
+      final title = tester.getRect(find.text('Language'));
+      expect(chevron.left - value.right, lessThanOrEqualTo(AppSpacing.s4 + 0.5));
+      expect((value.center.dy - title.center.dy).abs(), lessThan(2), reason: 'same line');
+    });
+
+    testWidgets('settings_value_stacks_at_large_text: no mid-word break at 2.0', (tester) async {
+      await pump(tester, 2);
+      final title = tester.getRect(find.text('Language'));
+      final value = tester.getRect(find.text('English'));
+      expect(value.top, greaterThanOrEqualTo(title.bottom - 0.5), reason: 'value under the title');
+      final para = tester.renderObject<RenderParagraph>(find.text('Language'));
+      // Fits on one line: the widest unbroken layout is no wider than it got.
+      expect(
+        para.getMaxIntrinsicWidth(double.infinity),
+        lessThanOrEqualTo(para.size.width + 0.5),
+        reason: 'title on one line',
+      );
+    });
+  });
+
+  testWidgets('press_scale_pointer_up_after_removed_does_not_throw', (tester) async {
+    final show = ValueNotifier(true);
+    addTearDown(show.dispose);
+    await tester.pumpWidget(
+      _app(
+        ValueListenableBuilder(
+          valueListenable: show,
+          builder: (_, visible, _) => visible
+              ? const PressScale(child: SizedBox(width: 100, height: 100, child: Text('Card')))
+              : const SizedBox.shrink(),
+        ),
+      ),
+    );
+    final gesture = await tester.startGesture(tester.getCenter(find.text('Card')));
+    await tester.pump();
+    show.value = false; // scrolled away / removed mid-press
+    await tester.pump();
+    await gesture.up();
+    await tester.pump();
+    expect(tester.takeException(), isNull);
   });
 
   test('avatar initials take the first two words', () {

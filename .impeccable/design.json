@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T12:50:51.327065+00:00",
+  "title": "Design System: GetYourServices",
+  "extensions": {
+    "colorMeta": {
+      "sambalpuri-maroon": {
+        "role": "primary",
+        "displayName": "Sambalpuri Maroon",
+        "canonical": "#7B1E2E",
+        "tonalRamp": [
+          "#34191D",
+          "#5B252E",
+          "#862D3C",
+          "#B43148",
+          "#D06275",
+          "#DAA4AD",
+          "#EBD6DA",
+          "#F6EFF0"
+        ]
+      },
+      "maroon-wash": {
+        "role": "primary",
+        "displayName": "Maroon Wash",
+        "canonical": "#F4E4E2",
+        "tonalRamp": [
+          "#301E1C",
+          "#54302C",
+          "#7A4038",
+          "#A34D42",
+          "#C17A71",
+          "#D3B0AB",
+          "#E8DBD9",
+          "#F5F0F0"
+        ]
+      },
+      "kansa-gold": {
+        "role": "secondary",
+        "displayName": "Kansa Gold",
+        "canonical": "#A67C2E",
+        "tonalRamp": [
+          "#332A1A",
+          "#594726",
+          "#836630",
+          "#B08536",
+          "#CCA866",
+          "#D9C7A6",
+          "#EAE3D7",
+          "#F6F3EF"
+        ]
+      },
+      "kansa-gold-text": {
+        "role": "secondary",
+        "displayName": "Kansa Gold Text",
+        "canonical": "#8A6420",
+        "tonalRamp": [
+          "#342A18",
+          "#5C4824",
+          "#87662C",
+          "#B6862F",
+          "#D1A961",
+          "#DBC7A3",
+          "#EBE3D6",
+          "#F6F3EF"
+        ]
+      },
+      "gold-wash": {
+        "role": "secondary",
+        "displayName": "Gold Wash",
+        "canonical": "#F3E7CF",
+        "tonalRamp": [
+          "#342B19",
+          "#5B4925",
+          "#85682D",
+          "#B38832",
+          "#CFAB63",
+          "#DAC8A4",
+          "#EAE4D6",
+          "#F6F3EF"
+        ]
+      },
+      "linen-ivory": {
+        "role": "neutral",
+        "displayName": "Linen Ivory",
+        "canonical": "#FAF6EF",
+        "tonalRamp": [
+          "#32291B",
+          "#574628",
+          "#806433",
+          "#AB823A",
+          "#C8A66A",
+          "#D7C6A8",
+          "#E9E3D8",
+          "#F5F3EF"
+        ]
+      },
+      "surface-white": {
+        "role": "neutral",
+        "displayName": "Surface White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#999999",
+          "#BFBFBF",
+          "#E0E0E0",
+          "#F2F2F2"
+        ]
+      },
+      "sunken-linen": {
+        "role": "neutral",
+        "displayName": "Sunken Linen",
+        "canonical": "#F3EDE4",
+        "tonalRamp": [
+          "#2F281E",
+          "#51432F",
+          "#755F3D",
+          "#9C7B49",
+          "#BCA076",
+          "#D0C3AE",
+          "#E7E2DA",
+          "#F5F3F0"
+        ]
+      },
+      "thread-border": {
+        "role": "neutral",
+        "displayName": "Thread Border",
+        "canonical": "#E5DDD2",
+        "tonalRamp": [
+          "#2C2720",
+          "#4C4234",
+          "#6D5C46",
+          "#907756",
+          "#B19D81",
+          "#CBC1B3",
+          "#E5E1DC",
+          "#F4F2F1"
+        ]
+      },
+      "lamp-black-ink": {
+        "role": "neutral",
+        "displayName": "Lamp-black Ink",
+        "canonical": "#1F1A17",
+        "tonalRamp": [
+          "#2A2523",
+          "#463E39",
+          "#64574E",
+          "#836F63",
+          "#A6968C",
+          "#C6BEB9",
+          "#E3E0DE",
+          "#F3F2F1"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#5A524B",
+        "tonalRamp": [
+          "#282624",
+          "#443F3C",
+          "#605953",
+          "#7D7269",
+          "#A19891",
+          "#C3BFBB",
+          "#E2E0DF",
+          "#F3F2F2"
+        ]
+      },
+      "ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Ink Tertiary",
+        "canonical": "#6F655C",
+        "tonalRamp": [
+          "#282624",
+          "#44403C",
+          "#605952",
+          "#7D7269",
+          "#A19991",
+          "#C3BFBB",
+          "#E2E0DF",
+          "#F3F2F2"
+        ]
+      },
+      "indigo-info": {
+        "role": "status",
+        "displayName": "Indigo Info",
+        "canonical": "#24365A",
+        "tonalRamp": [
+          "#1D2330",
+          "#2D3953",
+          "#3A4F79",
+          "#4563A1",
+          "#738CBF",
+          "#ACB9D2",
+          "#D9DEE8",
+          "#F0F1F5"
+        ]
+      },
+      "leaf-success": {
+        "role": "status",
+        "displayName": "Leaf Success",
+        "canonical": "#2E6A4C",
+        "tonalRamp": [
+          "#1D2F26",
+          "#2E5140",
+          "#3C7659",
+          "#489D73",
+          "#76BC99",
+          "#AED1BF",
+          "#DAE7E0",
+          "#F0F5F2"
+        ]
+      },
+      "turmeric-warning": {
+        "role": "status",
+        "displayName": "Turmeric Warning",
+        "canonical": "#8F5A00",
+        "tonalRamp": [
+          "#3C2C10",
+          "#6C4B13",
+          "#A26C10",
+          "#DF8F07",
+          "#F3B03F",
+          "#ECCB93",
+          "#F1E5D0",
+          "#F8F4EC"
+        ]
+      },
+      "vermilion-error": {
+        "role": "status",
+        "displayName": "Vermilion Error",
+        "canonical": "#B42318",
+        "tonalRamp": [
+          "#371815",
+          "#62221E",
+          "#912921",
+          "#C52C20",
+          "#DE5E54",
+          "#E1A29D",
+          "#EDD5D4",
+          "#F7EEEE"
+        ]
+      },
+      "night-bg": {
+        "role": "neutral",
+        "displayName": "Night Background",
+        "canonical": "#151210",
+        "tonalRamp": [
+          "#292623",
+          "#463F3A",
+          "#63574F",
+          "#817064",
+          "#A5978D",
+          "#C5BEB9",
+          "#E3E0DE",
+          "#F3F2F1"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface",
+        "canonical": "#1F1A17",
+        "tonalRamp": [
+          "#2A2523",
+          "#463E39",
+          "#64574E",
+          "#836F63",
+          "#A6968C",
+          "#C6BEB9",
+          "#E3E0DE",
+          "#F3F2F1"
+        ]
+      },
+      "night-border": {
+        "role": "neutral",
+        "displayName": "Night Border",
+        "canonical": "#3A322C",
+        "tonalRamp": [
+          "#292623",
+          "#463F3A",
+          "#63584F",
+          "#827164",
+          "#A5978D",
+          "#C5BEB9",
+          "#E3E0DE",
+          "#F3F2F1"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#F3EDE4",
+        "tonalRamp": [
+          "#2F281E",
+          "#51432F",
+          "#755F3D",
+          "#9C7B49",
+          "#BCA076",
+          "#D0C3AE",
+          "#E7E2DA",
+          "#F5F3F0"
+        ]
+      },
+      "night-maroon": {
+        "role": "primary",
+        "displayName": "Night Maroon",
+        "canonical": "#E59AA3",
+        "tonalRamp": [
+          "#33191C",
+          "#5A252C",
+          "#842E38",
+          "#B23342",
+          "#CE6471",
+          "#DAA5AB",
+          "#EAD7D9",
+          "#F6EFF0"
+        ]
+      },
+      "night-gold": {
+        "role": "secondary",
+        "displayName": "Night Gold",
+        "canonical": "#D9B26A",
+        "tonalRamp": [
+          "#332A19",
+          "#5A4825",
+          "#85662E",
+          "#B38633",
+          "#CEA964",
+          "#DAC7A5",
+          "#EAE3D7",
+          "#F6F3EF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "One per screen at most: splash wordmark, welcome titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Large top-bar titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section and sheet titles."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Card titles, shop names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Supporting lines, settings values."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, chips, field labels."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Navigation labels, timestamps."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Rupee amounts, dates and OTP digits (tabular figures)."
+      },
+      "overline": {
+        "displayName": "Overline",
+        "purpose": "Small section labels; uppercase in English only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating",
+        "value": "0 4px 24px rgba(31,26,23,0.06)",
+        "purpose": "Bottom sheets and snackbars only; cards never have shadows."
+      },
+      {
+        "name": "scrim",
+        "value": "rgba(31,26,23,0.40)",
+        "purpose": "Behind sheets and dialogs (60 % black in dark)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "micro",
+        "value": "120ms cubic-bezier(0.215,0.61,0.355,1)",
+        "purpose": "Press feedback (scale 0.97), small state changes."
+      },
+      {
+        "name": "standard",
+        "value": "200ms cubic-bezier(0.2,0,0,1)",
+        "purpose": "Default state transitions."
+      },
+      {
+        "name": "emphasis",
+        "value": "280ms cubic-bezier(0.32,0.72,0,1)",
+        "purpose": "Sheets, start-up cross-fades, larger moves."
+      },
+      {
+        "name": "exit",
+        "value": "0.8 × entrance",
+        "purpose": "Exits are faster than entrances."
+      },
+      {
+        "name": "sheet-spring",
+        "value": "mass 1, stiffness 400, damping 36",
+        "purpose": "Bottom sheet drag release."
+      },
+      {
+        "name": "reduced",
+        "value": "0ms",
+        "purpose": "Remove animations: every duration becomes zero; shimmer stops."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "rail",
+        "value": "600dp"
+      },
+      {
+        "name": "content-max-width",
+        "value": "600dp"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one maroon action on a screen.",
+      "html": "<button class=\"ds-btn-primary\">Book visit</button>",
+      "css": ".ds-btn-primary{font-family:'Plus Jakarta Sans',sans-serif;background:#7B1E2E;color:#fff;border:0;border-radius:999px;height:48px;padding:0 24px;font-weight:600;font-size:14px;transition:transform .12s cubic-bezier(.2,0,0,1)}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid #7B1E2E;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every other action: white with a thread border.",
+      "html": "<button class=\"ds-btn-secondary\">Call shop</button>",
+      "css": ".ds-btn-secondary{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#1F1A17;border:1px solid #6F655C;border-radius:999px;height:48px;padding:0 24px;font-weight:600;font-size:14px;transition:transform .12s cubic-bezier(.2,0,0,1)}.ds-btn-secondary:active{transform:scale(.97)}.ds-btn-secondary:focus-visible{outline:2px solid #7B1E2E;outline-offset:2px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label above, hairline border, maroon on focus.",
+      "html": "<label class=\"ds-field\"><span>Waist</span><input value=\"32\" /><small>in</small></label>",
+      "css": ".ds-field{font-family:'Plus Jakarta Sans',sans-serif;display:grid;gap:6px;font-size:14px;font-weight:600;color:#1F1A17;position:relative}.ds-field input{font-family:'Plus Jakarta Sans',sans-serif;height:56px;border:1px solid #E5DDD2;border-radius:8px;padding:0 44px 0 16px;font-size:15px;background:#fff;color:#1F1A17}.ds-field input:focus{outline:none;border:1.5px solid #7B1E2E}.ds-field small{position:absolute;right:16px;bottom:18px;color:#5A524B;font-weight:400}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Scrollable filters; selected is a maroon fill.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-on\">Tailoring</button><button class=\"ds-chip\">Laundry</button><button class=\"ds-chip\">Fabric</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px}.ds-chip{font-family:'Plus Jakarta Sans',sans-serif;height:40px;padding:0 14px;border:1px solid #E5DDD2;border-radius:8px;background:#fff;color:#1F1A17;font-weight:600;font-size:14px}.ds-chip-on{background:#7B1E2E;border-color:#7B1E2E;color:#fff}.ds-chip:focus-visible{outline:2px solid #7B1E2E;outline-offset:2px}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White surface, 14dp corners, hairline border, no shadow.",
+      "html": "<article class=\"ds-card\"><h3>Sample Ladies Tailors</h3><p>Saheed Nagar · Blouse from <b>₹450</b></p><span class=\"ds-pill\">Ready by Fri, 12 Dec</span></article>",
+      "css": ".ds-card{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;border:1px solid #E5DDD2;border-radius:14px;padding:16px;color:#1F1A17;max-width:320px}.ds-card h3{font-family:Fraunces,serif;font-weight:600;font-size:18px;margin:0 0 4px}.ds-card p{margin:0 0 12px;color:#5A524B;font-size:13px}.ds-card b{color:#1F1A17;font-variant-numeric:tabular-nums}.ds-pill{display:inline-block;background:#EAF0ED;color:#2E6A4C;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}"
+    },
+    {
+      "name": "Bottom Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Four tabs, labels always visible, maroon-wash pill on the active tab.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-on\"><i></i>Home</a><a><i></i>Search</a><a><i></i>Orders</a><a><i></i>Profile</a></nav>",
+      "css": ".ds-nav{font-family:'Plus Jakarta Sans',sans-serif;display:flex;background:#fff;border-top:1px solid #E5DDD2;padding:8px 0}.ds-nav a{flex:1;display:grid;justify-items:center;gap:4px;font-size:12px;font-weight:500;color:#5A524B}.ds-nav i{width:56px;height:28px;border-radius:999px;display:block;background:transparent;border:1.5px solid currentColor;box-sizing:border-box;transform:scale(.45)}.ds-nav a.ds-on{color:#7B1E2E}.ds-nav a.ds-on i{background:#F4E4E2;border:0;transform:none}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Handloom Boutique",
+    "overview": "The app should feel like stepping into a calm, well-kept handloom shop in Bhubaneswar: linen-paper light, warm wood-and-stone neutrals, one confident maroon thread running through it, and kansa (bell-metal) gold used only as trim. Nothing shouts. Prices, ready dates and measurements are set out plainly, like a good shopkeeper writing in an order book: quietly premium because it is careful, not because it is decorated.\n\nDensity is relaxed but not sparse. Screens are built from hairline-bordered surfaces on an ivory ground, with generous 20 dp side margins and 32 dp between sections. Structure and behaviour are Material 3 (navigation bar, bottom sheets, snackbars, predictive Back, edge-to-edge); the brand comes through colour, type, shape and one textile motif. Odia and Hindi are first-class: their scripts get their own Noto faces, taller lines and no uppercase.\n\nWhat it is not: a discount app, a flashy fintech, a generic SaaS template, a purple-gradient AI app, an Urban Company clone, a neon delivery app, glassmorphism, emoji-heavy UI or stock-photo heroes.",
+    "keyCharacteristics": [
+      "Ivory ground, white surfaces, hairline thread-coloured borders; no drop-shadow cards.",
+      "Maroon is rare and meaningful: one primary action per screen, selection, the active tab.",
+      "Gold is trim, never a button; when it must be text it uses the darker `kansa-gold-text`.",
+      "Fraunces (a warm serif) for headings only; Plus Jakarta Sans for everything people read and tap.",
+      "One ikat motif, at 4–6 % strength, on splash, onboarding and empty states, never behind text.",
+      "Motion is short, eased-out and skippable; Remove animations turns it off."
+    ],
+    "rules": [
+      {
+        "name": "The One Thread Rule",
+        "body": "Maroon covers no more than about 10 % of any screen, and each screen has at most one maroon primary action. Its rarity is what makes it mean \"this is the thing to do\".",
+        "section": "colors"
+      },
+      {
+        "name": "The Trim, Not Cloth Rule",
+        "body": "Gold is decoration. It never fills a button or carries body text; when gold must be read, use `kansa-gold-text`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never Colour Alone Rule",
+        "body": "Every status (order states, errors, ratings) shows an icon and words as well as colour. TalkBack reads pills as \"Status: Ready\".",
+        "section": "colors"
+      },
+      {
+        "name": "The Script Respect Rule",
+        "body": "Odia and Hindi use their Noto face for every role, with line height ×1.2 and +1 sp on body-small and caption so stacked vowel signs never clip. Never uppercase or letter-space them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Grows-With-You Rule",
+        "body": "All sizes are sp and follow the system font size. Every screen must survive 200 % text in all three languages: wrap or move content under its label rather than clipping or ellipsizing it into nothing.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline, Not Shadow Rule",
+        "body": "Cards and fields are separated by a 1 dp thread border, never by a drop shadow. A shadow means \"this is floating above the page\" and nothing else.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "use tokens only: `AppColors`, `AppTypography`, `AppSpacing`, `AppRadius`, `AppMotion`. No raw hex, sizes or durations in app code.",
+      "keep one maroon primary action per screen and keep maroon to about 10 % of the screen.",
+      "show status as icon + words + colour.",
+      "test every screen at 200 % text in English, Odia and Hindi, in light and dark.",
+      "keep motion at or under 300 ms, eased out on the way in (`Cubic(0.2, 0, 0, 1)` standard, `Cubic(0.32, 0.72, 0, 1)` emphasis), exits about 20 % faster than entrances, and none at all when Remove animations is on.",
+      "write dates as \"Ready by Fri, 12 Dec\" and money in rupees with lakh grouping (₹1,23,456)."
+    ],
+    "donts": [
+      "use gold as a button fill or as body text (use `kansa-gold-text` when gold must be read).",
+      "add drop shadows to cards, or blur/glass effects anywhere.",
+      "uppercase or letter-space Odia or Hindi text.",
+      "put the ikat motif behind text, or use more than one motif.",
+      "use emoji in the UI, stock-photo heroes or purple gradients.",
+      "use `Curves.easeIn` for anything entering the screen.",
+      "invent shop names, ratings, reviews or statistics presented as real; placeholders are labelled as placeholders."
+    ]
+  }
+}

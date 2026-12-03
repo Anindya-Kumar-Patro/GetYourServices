@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.1
+
+jobs:
+  analyze-and-test:
+    name: Format, analyze, test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Generated l10n is up to date
+        run: |
+          (cd packages/l10n && flutter gen-l10n)
+          git diff --exit-code -- packages/l10n
+
+      - name: Format
+        run: dart format --set-exit-if-changed --output=none .
+
+      - name: Analyze
+        run: flutter analyze
+
+      # Goldens are rendered on macOS; Linux anti-aliases text slightly
+      # differently, so CI allows up to 0.5 % differing pixels (exact locally).
+      - name: Test (incl. goldens)
+        run: |
+          status=0
+          for d in packages/* apps/gallery apps/customer apps/partner; do
+            [ -d "$d/test" ] || continue
+            echo "::group::$d"
+            (cd "$d" && flutter test --dart-define=GOLDEN_TOLERANCE=0.5) || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: Upload golden failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: "**/test/**/failures/"
+          if-no-files-found: ignore
+          retention-days: 7
+
+  build-dev-apks:
+    name: Build dev APKs
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: analyze-and-test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install packages
+        run: flutter pub get
+
+      # Dev Supabase config from repository secrets; never echoed.
+      - name: Write .env.dev
+        env:
+          SUPABASE_URL: ${{ secrets.DEV_SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.DEV_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error::DEV_SUPABASE_URL / DEV_SUPABASE_PUBLISHABLE_KEY secrets are not set"
+            exit 1
+          fi
+          printf 'SUPABASE_URL=%s\nSUPABASE_PUBLISHABLE_KEY=%s\nAPP_FLAVOR=dev\n' \
+            "$SUPABASE_URL" "$SUPABASE_PUBLISHABLE_KEY" > .env.dev
+
+      - name: Build customer
+        working-directory: apps/customer
+        run: flutter build apk --flavor dev --release --split-per-abi --dart-define-from-file=../../.env.dev
+
+      - name: Build partner
+        working-directory: apps/partner
+        run: flutter build apk --flavor dev --release --split-per-abi --dart-define-from-file=../../.env.dev
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-apks-${{ github.sha }}
+          path: |
+            apps/customer/build/app/outputs/flutter-apk/*.apk
+            apps/partner/build/app/outputs/flutter-apk/*.apk
+          retention-days: 14

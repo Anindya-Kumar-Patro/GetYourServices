@@ -1,0 +1,15 @@
+name: gys_test_support
+description: Test-only helpers shared across the workspace (golden comparator). Never a runtime dependency.
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter

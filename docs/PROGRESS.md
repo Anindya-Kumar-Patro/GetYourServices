@@ -21,18 +21,32 @@
 
 - Step 7: `packages/shell` (splash → maintenance / force-update gates → language picker → home with bottom nav + offline banner, profile language switch); customer + partner apps on it with dev/staging/prod flavors; placeholder icons (adaptive + monochrome) and native splash (light + dark); admin placeholder; `supabase init`, `app_config` migration + RLS + pgTAP test. Analyzer: zero issues workspace-wide.
 
-### Blocked
+- Step 8 (2026-12-03, in progress):
+  - CI: `.github/workflows/ci.yml` (format, analyze, l10n check, all tests with 0.5 % golden tolerance on Linux, release split-per-ABI dev APKs as artifacts). Not run on GitHub yet: needs `gh auth login` for the two secrets, then a push.
+  - Pre-commit hook `.githooks/pre-commit` (enabled locally).
+  - `packages/test_support`: tolerance-aware golden comparator (exact locally) + tests.
+  - Impeccable audit 16/20 (Good) → all findings fixed: Back on other tabs returns Home; SettingsTile 200 % layout; `PressScale` crash after fling; landscape width cap (`AppSpacing.contentMaxWidth`); raw durations → `AppMotion`. Report: `.impeccable/audit/`.
+  - New tests: screen sizes ×2 text scales (10), RTL Directionality (7), SettingsTile layout (2), Back (1), PressScale (1), comparator (4). Total 331 tests green; analyzer zero issues; goldens exact locally.
+  - `DESIGN.md` + `.impeccable/design.json` (North Star "The Handloom Boutique").
+  - Taste-skill checklist applied by hand (web scripts don't run on Flutter): passes.
+  - Profile run on the user's phone (OnePlus CPH2649): scroll p99 build 2.2 ms / raster 4.5 ms, 1 of 9,931 frames over budget; theme switch 1/296; language switch 5/296. `docs/perf/`.
+  - OrbStack uninstalled.
+  - `/review-animations`: 8 findings (OTP keyboard motion, weak micro curve, chip timing, dead AnimatedPadding, pure-fade icon swap, dialog curve, non-interruptible viewer drag, flick dismissal) all fixed; table in DECISIONS.md. 332 tests green.
+
+### Step 7b · Supabase cloud and phone run
 - Switched to Supabase cloud (2026-12-01): dev project `gys-dev` (`dkehjmdkydsdjxffzsgs`, Mumbai ap-south-1), no local stack. Linked; `app_config` migration pushed; pgTAP 12/12 via `tool/db_test.sh`; advisors clean; REST check: publishable key reads `app_config`, PATCH → 401. `.env.dev` written (git-ignored).
 - Dev debug APKs build for customer and partner (after the AGP 9 `resValues` fix).
 - Device run on a real phone (OnePlus CPH2649, Android 17, USB; the emulator needs ~12 GB and only ~4 GB is free): customer and partner dev debug APKs rebuilt against Mumbai, install and start; fresh install → splash → language picker (preselects English) → Continue → home with bottom nav, no offline/maintenance screen; partner the same with its own tabs.
 - Debug-build launch times (`am start -W`, warm-ish JIT, not representative): customer 1.1–3.0 s, partner 1.6 s. The real cold-start measurement needs a profile/release build: step 8.
 - Supabase CLI upgraded 3.4.0 → 3.5.0; re-checked link, migration list, push dry-run, `tool/db_test.sh` (pass + deliberate fail), advisors, api-keys: all unchanged.
 
-### Next (after review)
-- Steps 7–8: app shells + flavors + icons/splash, local Supabase `app_config`, CI, audits, DESIGN.md, device perf run.
+### Next
+- User: `gh auth login` → set `DEV_SUPABASE_URL` / `DEV_SUPABASE_PUBLISHABLE_KEY` secrets → push → CI green (tune golden tolerance only if Linux exceeds 0.5 %).
+- Low-end emulator perf run when ~12 GB disk is free.
+- Then Section 1 review, and the list of questions before Section 2.
 
 ### Known issues
 - All Odia/Hindi text (ARB + gallery samples) is a machine draft: needs a native-speaker review.
 - Pressed state isn't in the static goldens (it's a live press animation); try it in the gallery app.
-- Goldens are macOS-rendered; CI must match (step 8).
+- Goldens are macOS-rendered; CI compares with a 0.5 % tolerance (not yet proven on a real CI run).
 - Impeccable's auto-hook is not active for this folder; detector runs manually.

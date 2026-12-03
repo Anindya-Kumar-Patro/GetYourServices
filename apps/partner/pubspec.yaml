@@ -24,6 +24,7 @@ dev_dependencies:
   flutter_native_splash: ^2.4.8
   flutter_test:
     sdk: flutter
+  gys_test_support: any
 
 flutter:
   # Some Material widgets draw with the Material icon font; release builds

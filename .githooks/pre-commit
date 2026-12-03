@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Enable once per clone:  git config core.hooksPath .githooks
+# Formats check + analyzer on staged Dart files. Tests stay in CI (too slow here).
+set -euo pipefail
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR -- '*.dart')
+[ -z "$staged" ] && exit 0
+
+# shellcheck disable=SC2086
+if ! dart format --set-exit-if-changed --output=none $staged >/dev/null; then
+  echo "pre-commit: unformatted Dart files. Run: dart format $staged" >&2
+  exit 1
+fi
+
+if ! flutter analyze --no-pub >/dev/null; then
+  echo "pre-commit: flutter analyze found issues. Run: flutter analyze" >&2
+  exit 1
+fi

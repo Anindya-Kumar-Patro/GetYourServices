@@ -20,7 +20,9 @@ class _PressScaleState extends State<PressScale> {
   bool _down = false;
 
   void _set(bool v) {
-    if (!widget.enabled || _down == v) return;
+    // The finger can lift after the widget is gone: a fling that starts on a
+    // card scrolls it out of a lazy list before the pointer-up arrives.
+    if (!mounted || !widget.enabled || _down == v) return;
     setState(() => _down = v);
   }
 

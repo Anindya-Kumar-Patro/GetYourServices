@@ -43,6 +43,14 @@ class SettingsTile extends StatelessWidget {
   final bool? switchValue;
   final ValueChanged<bool>? onSwitch;
 
+  /// Most of the row the end value may take before it ellipsizes.
+  static const double _valueShare = 0.45;
+
+  /// From 1.5× text the value moves under the title.
+  static const double _stackAtScale = 1.5;
+
+  static bool _stacked(BuildContext context) => MediaQuery.textScalerOf(context).scale(1) >= _stackAtScale;
+
   @override
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
@@ -51,50 +59,59 @@ class SettingsTile extends StatelessWidget {
     final enabled = isToggle ? onSwitch != null : onTap != null;
     final fg = destructive ? c.error : (enabled || !isToggle ? c.ink : c.ink3);
 
+    final titleBlock = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: t.body.copyWith(color: fg, fontWeight: FontWeight.w500),
+        ),
+        // Large text: the value goes under the title so neither has to
+        // break mid-word or ellipsize into nothing.
+        if (value != null && _stacked(context)) Text(value!, style: t.bodySm.copyWith(color: c.ink2)),
+        if (subtitle != null) Text(subtitle!, style: t.bodySm.copyWith(color: c.ink2)),
+      ],
+    );
+
     final row = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.card, vertical: AppSpacing.s12),
-        child: Row(
-          children: [
-            if (icon != null) ...[
-              Icon(icon, size: 22, color: destructive ? c.error : c.ink2),
-              const SizedBox(width: AppSpacing.s16),
-            ],
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: t.body.copyWith(color: fg, fontWeight: FontWeight.w500),
+        child: LayoutBuilder(
+          builder: (context, box) => Row(
+            children: [
+              if (icon != null) ...[
+                Icon(icon, size: 22, color: destructive ? c.error : c.ink2),
+                const SizedBox(width: AppSpacing.s16),
+              ],
+              // The title takes what's left; the value keeps its own width up
+              // to a cap and sits flush at the end, next to the chevron.
+              Expanded(child: titleBlock),
+              if (value != null && !_stacked(context)) ...[
+                const SizedBox(width: AppSpacing.s12),
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: box.maxWidth * _valueShare),
+                  child: Text(
+                    value!,
+                    style: t.bodySm.copyWith(color: c.ink2),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.end,
                   ),
-                  if (subtitle != null) Text(subtitle!, style: t.bodySm.copyWith(color: c.ink2)),
-                ],
-              ),
-            ),
-            if (value != null) ...[
-              const SizedBox(width: AppSpacing.s12),
-              Flexible(
-                child: Text(
-                  value!,
-                  style: t.bodySm.copyWith(color: c.ink2),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.end,
                 ),
-              ),
+              ],
+              if (isToggle) ...[
+                const SizedBox(width: AppSpacing.s12),
+                ExcludeSemantics(
+                  child: Switch(value: switchValue!, onChanged: onSwitch),
+                ),
+              ] else if (onTap != null && !destructive) ...[
+                const SizedBox(width: AppSpacing.s4),
+                Icon(AppIcons.chevronRight, size: 20, color: c.ink3),
+              ],
             ],
-            if (isToggle) ...[
-              const SizedBox(width: AppSpacing.s12),
-              ExcludeSemantics(
-                child: Switch(value: switchValue!, onChanged: onSwitch),
-              ),
-            ] else if (onTap != null && !destructive) ...[
-              const SizedBox(width: AppSpacing.s4),
-              Icon(AppIcons.chevronRight, size: 20, color: c.ink3),
-            ],
-          ],
+          ),
         ),
       ),
     );

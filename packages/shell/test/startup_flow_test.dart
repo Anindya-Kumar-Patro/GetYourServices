@@ -86,6 +86,47 @@ void main() {
     expect(find.text('होम'), findsWidgets);
   });
 
+  testWidgets('back_on_other_tab_returns_home', (tester) async {
+    await pumpApp(tester, savedLanguage: 'en');
+    int selected() => tester.widget<AppNavScaffold>(find.byType(AppNavScaffold)).selectedIndex;
+    await tester.tap(find.text('Orders'));
+    await tester.pumpAndSettle();
+    expect(selected(), 1);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(selected(), 0, reason: 'Back goes to the first tab, not out of the app');
+    expect(find.byType(ShellHome), findsOneWidget);
+  });
+
+  // Edge case S1-8: no overflow on small, large, landscape, split-screen and
+  // unfolded sizes, at 100 % and 200 % text. Overflow throws in tests.
+  const sizes = {
+    'small_360x640': Size(360, 640),
+    'large_412x915': Size(412, 915),
+    'landscape_915x412': Size(915, 412),
+    'split_screen_412x440': Size(412, 440),
+    'unfolded_840x900': Size(840, 900),
+  };
+  for (final MapEntry(key: name, value: size) in sizes.entries) {
+    for (final scale in [1.0, 2.0]) {
+      testWidgets('screen_sizes_no_overflow $name text ${scale}x', (tester) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await pumpApp(tester);
+        expect(find.byType(LanguagePickerScreen), findsOneWidget);
+        await tester.tap(find.text('Continue'));
+        await tester.pumpAndSettle();
+        expect(find.byType(ShellHome), findsOneWidget);
+        await tester.tap(find.text('Orders'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
   testWidgets('maintenance_mode_shows_maintenance_with_retry', (tester) async {
     await pumpApp(tester, remote: const Ok(RemoteAppConfig(minVersion: '0.1.0', maintenanceMode: true)));
     expect(find.byType(MaintenanceScreen), findsOneWidget);
@@ -93,10 +134,7 @@ void main() {
   });
 
   testWidgets('old_version_forces_update', (tester) async {
-    await pumpApp(
-      tester,
-      remote: const Ok(RemoteAppConfig(minVersion: '0.2.0', maintenanceMode: false)),
-    );
+    await pumpApp(tester, remote: const Ok(RemoteAppConfig(minVersion: '0.2.0', maintenanceMode: false)));
     expect(find.byType(UpdateRequiredScreen), findsOneWidget);
   });
 

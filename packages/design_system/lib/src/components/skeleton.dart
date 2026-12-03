@@ -19,9 +19,8 @@ class SkeletonScope extends StatefulWidget {
 
 class _SkeletonScopeState extends State<SkeletonScope> with SingleTickerProviderStateMixin {
   /// A slow breath, not a flicker.
-  static const _period = Duration(milliseconds: 1400);
 
-  late final AnimationController _pulse = AnimationController(vsync: this, duration: _period);
+  late final AnimationController _pulse = AnimationController(vsync: this, duration: AppMotion.shimmerPeriod);
 
   @override
   void didChangeDependencies() {

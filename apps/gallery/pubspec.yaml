@@ -17,7 +17,12 @@ dependencies:
   material_ui: ^1.11.1
 
 dev_dependencies:
+  flutter_driver:
+    sdk: flutter
   flutter_test:
+    sdk: flutter
+  gys_test_support: any
+  integration_test:
     sdk: flutter
 
 flutter:

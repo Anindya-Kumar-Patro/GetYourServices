@@ -285,8 +285,7 @@ class LanguageSwitcher extends StatelessWidget {
                     child: InkWell(
                       borderRadius: AppRadius.mdAll,
                       onTap: () => onChanged(o.code),
-                      child: AnimatedPadding(
-                        duration: m.micro,
+                      child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.card, vertical: AppSpacing.s12),
                         child: Row(
                           children: [
@@ -301,6 +300,14 @@ class LanguageSwitcher extends StatelessWidget {
                             ),
                             AnimatedSwitcher(
                               duration: m.micro,
+                              switchInCurve: AppMotion.microCurve,
+                              transitionBuilder: (child, a) => FadeTransition(
+                                opacity: a,
+                                child: ScaleTransition(
+                                  scale: Tween<double>(begin: 0.9, end: 1).animate(a),
+                                  child: child,
+                                ),
+                              ),
                               child: sel
                                   ? Icon(AppIcons.checkCircle, key: const ValueKey(true), color: c.primary)
                                   : Icon(AppIcons.radioOff, key: const ValueKey(false), color: c.ink3),

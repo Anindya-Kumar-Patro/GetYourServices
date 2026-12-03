@@ -152,7 +152,11 @@ class AppDialog extends StatelessWidget {
       context: context,
       animationStyle: m.reduced
           ? AnimationStyle.noAnimation
-          : AnimationStyle(duration: m.standard, reverseDuration: m.exitFor(m.standard)),
+          : AnimationStyle(
+              duration: m.standard,
+              reverseDuration: m.exitFor(m.standard),
+              curve: AppMotion.standardCurve,
+            ),
       builder: (_) => dialog,
     );
     return result ?? false;

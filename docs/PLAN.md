@@ -41,7 +41,7 @@ Permanent once uploaded to Play. They can still change before the first upload.
 | 5 | Full component set with all states + golden matrix | done |
 | 6 | l10n + core packages | done |
 | 7 | App shells, icons, splash, Supabase `app_config` | done (cloud push + pgTAP run + APKs pending) |
-| 8 | CI, Impeccable audit/polish, taste checklist, review-animations, DESIGN.md, perf run on device | |
+| 8 | CI, Impeccable audit/polish, taste checklist, review-animations, DESIGN.md, perf run on device | done locally · CI run waits on `gh auth login` + push |
 
 ## Commands
 
@@ -49,6 +49,14 @@ Permanent once uploaded to Play. They can still change before the first upload.
 dart pub get                                   # whole workspace, from repo root
 flutter analyze                                # whole workspace (expect zero issues)
 for d in packages/* apps/gallery apps/customer apps/partner; do (cd $d && flutter test); done
+# CI runs the same with --dart-define=GOLDEN_TOLERANCE=0.5 (Linux vs macOS anti-aliasing)
+dart format --set-exit-if-changed --output=none .   # CI fails on unformatted code
+git config core.hooksPath .githooks                  # once per clone: pre-commit format + analyze
+
+# Frame timings on a connected phone (profile mode)
+(cd apps/gallery && flutter drive --profile --no-dds -d <device> \
+  --driver=test_driver/perf_driver.dart --target=integration_test/perf_test.dart)
+# -> apps/gallery/build/integration_response_data.json
 
 # Goldens
 (cd apps/gallery && flutter test --update-goldens)          # gallery + previews

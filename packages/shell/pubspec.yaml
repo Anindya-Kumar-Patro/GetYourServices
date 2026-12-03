@@ -22,3 +22,4 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  gys_test_support: any

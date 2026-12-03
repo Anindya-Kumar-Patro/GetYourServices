@@ -25,6 +25,10 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
   /// Gap between page sections.
   static const double section = s32;
 
+  /// Widest a single-column list or form gets; centred beyond that, so a
+  /// settings row doesn't stretch across a landscape phone or tablet.
+  static const double contentMaxWidth = 600;
+
   /// Minimum touch target, whatever the visual size.
   static const double minTouch = 48;
 
@@ -83,7 +87,7 @@ class AppMotion extends ThemeExtension<AppMotion> {
   static const Duration _emphasis = Duration(milliseconds: 280);
 
   /// Press states, toggles, checkbox.
-  static const Curve microCurve = Curves.easeOutCubic;
+  static const Curve microCurve = Cubic(0.23, 1, 0.32, 1);
 
   /// Chips, tabs, small reveals.
   static const Curve standardCurve = Cubic(0.2, 0, 0, 1);
@@ -92,6 +96,14 @@ class AppMotion extends ThemeExtension<AppMotion> {
   static const Curve emphasisCurve = Cubic(0.32, 0.72, 0, 1);
 
   /// Drag-to-dismiss spring for sheets.
+  /// One skeleton shimmer cycle. A slow loop, not a transition, so it sits
+  /// outside the 300 ms rule; it stops entirely with reduced motion.
+  static const Duration shimmerPeriod = Duration(milliseconds: 1400);
+
+  /// Shortest time the start-up splash stays up, so it reads as a moment
+  /// rather than a flicker.
+  static const Duration splashMinimum = Duration(milliseconds: 900);
+
   static const SpringDescription sheetSpring = SpringDescription(mass: 1, stiffness: 400, damping: 36);
 
   /// Scale applied while a tappable is pressed.
