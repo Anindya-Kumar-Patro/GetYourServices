@@ -24,7 +24,9 @@
 ### Blocked
 - Switched to Supabase cloud (2026-12-01): dev project `gys-dev` (`dkehjmdkydsdjxffzsgs`, Mumbai ap-south-1), no local stack. Linked; `app_config` migration pushed; pgTAP 12/12 via `tool/db_test.sh`; advisors clean; REST check: publishable key reads `app_config`, PATCH → 401. `.env.dev` written (git-ignored).
 - Dev debug APKs build for customer and partner (after the AGP 9 `resValues` fix).
-- Device run: emulator needs ~12 GB (only ~3.6 GB free), so it moves to a real phone over USB. Waiting for the phone; APKs must be rebuilt first (`.env.dev` changed to the Mumbai project).
+- Device run on a real phone (OnePlus CPH2649, Android 17, USB; the emulator needs ~12 GB and only ~4 GB is free): customer and partner dev debug APKs rebuilt against Mumbai, install and start; fresh install → splash → language picker (preselects English) → Continue → home with bottom nav, no offline/maintenance screen; partner the same with its own tabs.
+- Debug-build launch times (`am start -W`, warm-ish JIT, not representative): customer 1.1–3.0 s, partner 1.6 s. The real cold-start measurement needs a profile/release build: step 8.
+- Supabase CLI upgraded 3.4.0 → 3.5.0; re-checked link, migration list, push dry-run, `tool/db_test.sh` (pass + deliberate fail), advisors, api-keys: all unchanged.
 
 ### Next (after review)
 - Steps 7–8: app shells + flavors + icons/splash, local Supabase `app_config`, CI, audits, DESIGN.md, device perf run.
