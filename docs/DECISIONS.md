@@ -238,3 +238,5 @@ Model:
 - **Capacity counts the ready date**, per service: booked = items whose (revised or promised) ready date is that day and whose order is still live. A day with nothing booked accepts any quantity, so a big order is never refused outright; it just takes the whole day. Concurrent requests to one shop are serialised (row lock on the shop) so two customers cannot both take the last slot.
 - **Customer name on orders is a snapshot**, so shops never read customer profiles; the phone comes only through `get_customer_phone` (permission + 7-day window).
 - **Flow A final amount vs quote** (15 % rule at delivery) is not enforced yet: delivery records what was collected. Revisit in the Flow A section with the delivery screen.
+- **Reply rate excludes** requests still waiting for an answer and requests the customer withdrew before any answer, so a shop is never marked down for a request that is not yet due. Typical reply time is the median, not the mean (one slow day does not dominate).
+- **On-time % uses the original promised date**, so revising the date never improves the score (spec §11).
