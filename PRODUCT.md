@@ -15,7 +15,7 @@ android
 
 ## Product Purpose
 
-GetYourServices is a two-sided marketplace for clothing services in Bhubaneswar. Customers discover, compare and book local shops, see real price lists, save family measurements, track orders and get a promised ready date. Partners get a free digital order book, customer measurement records, WhatsApp updates and new customers. The business earns a commission on completed orders that came through the app, invoiced to partners monthly.
+DwaarTak is a two-sided marketplace for clothing services in Bhubaneswar. Customers discover, compare and book local shops, see real price lists, save family measurements, track orders and get a promised ready date. Partners get a free digital order book, customer measurement records, WhatsApp updates and new customers. The business earns a commission on completed orders that came through the app, invoiced to partners monthly.
 
 Success for customers: "Know the price before you go, know the date it'll be ready, and never re-explain your measurements."
 Success for partners: "Free digital order book + new customers. You only pay a small commission on orders that come through us."
@@ -47,7 +47,7 @@ Success for partners: "Free digital order book + new customers. You only pay a s
 
 ## Brand Commitments
 
-- Name: GetYourServices.
+- Name: DwaarTak.
 - Logo: a designer is making one. Until it arrives, use a temporary wordmark and app mark, built so they can be swapped without touching screens.
 - Voice: warm, short, plain. Buttons are verbs ("Book visit", "Send quote", "Mark ready"). Errors say what happened and what to do. Dates read like "Ready by Fri, 12 Dec".
 - Feeling: a handloom boutique that happens to be an app. Calm, warm, trustworthy, quietly premium. Not a discount app, flashy fintech or generic SaaS template.

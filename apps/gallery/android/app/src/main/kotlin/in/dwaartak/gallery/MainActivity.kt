@@ -1,4 +1,4 @@
-package `in`.getyourservices.gys_customer
+package `in`.dwaartak.gallery
 
 import io.flutter.embedding.android.FlutterActivity
 

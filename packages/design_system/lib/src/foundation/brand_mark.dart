@@ -94,7 +94,7 @@ class BrandMarkPainter extends CustomPainter {
   bool shouldRepaint(BrandMarkPainter old) => old.color != color || old.eye != eye;
 }
 
-/// "GetYourServices" set in Fraunces. The name is Latin in every language.
+/// "DwaarTak" set in Fraunces. The name is Latin in every language.
 class Wordmark extends StatelessWidget {
   const new({this.size = 32, this.color, super.key});
 
@@ -106,11 +106,11 @@ class Wordmark extends StatelessWidget {
     final c = AppColors.of(context);
     final style = AppTypography.forLocale(const Locale('en'), ink: color ?? c.ink).display;
     return Semantics(
-      label: 'GetYourServices',
+      label: 'DwaarTak',
       header: true,
       excludeSemantics: true,
       child: Text(
-        'GetYourServices',
+        'DwaarTak',
         textScaler: TextScaler.noScaling,
         style: style.copyWith(fontSize: size, height: 1.1, letterSpacing: -0.01 * size),
       ),

@@ -10,7 +10,7 @@ class AdminPlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'GetYourServices Admin',
+    title: 'DwaarTak Admin',
     debugShowCheckedModeBanner: false,
     theme: AppTheme.light(const Locale('en')),
     home: const Scaffold(body: BrandSplash()),

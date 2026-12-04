@@ -16,7 +16,7 @@ void main() {
     'splash': () => const Scaffold(body: BrandSplash()),
     'language_picker': () => const LanguagePickerScreen(initial: Locale('or')),
     'maintenance': () => const MaintenanceScreen(),
-    'update_required': () => const UpdateRequiredScreen(packageName: 'in.getyourservices.customer'),
+    'update_required': () => const UpdateRequiredScreen(packageName: 'in.dwaartak.app'),
   };
 
   for (final MapEntry(key: name, value: screen) in screens.entries) {

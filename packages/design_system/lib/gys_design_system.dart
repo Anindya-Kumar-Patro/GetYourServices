@@ -1,4 +1,4 @@
-/// GetYourServices design system: tokens, theme and components.
+/// DwaarTak design system: tokens, theme and components.
 library;
 
 export 'src/components/app_button.dart';

@@ -56,7 +56,7 @@ void main() {
           languagePreferenceProvider.overrideWithValue(pref),
           isOnlineProvider.overrideWith((ref) => Stream.value(true)),
         ],
-        child: const GysShellApp(title: 'Test', packageName: 'in.getyourservices.customer', tabs: _tabs),
+        child: const GysShellApp(title: 'Test', packageName: 'in.dwaartak.app', tabs: _tabs),
       ),
     );
     await tester.pumpAndSettle();

@@ -1,4 +1,4 @@
-# GetYourServices — working rules
+# DwaarTak — working rules
 
 Tailoring & garment-care marketplace for Bhubaneswar. Flutter monorepo (Android-first) + Supabase.
 

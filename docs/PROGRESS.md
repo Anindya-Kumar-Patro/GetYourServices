@@ -4,6 +4,8 @@
 
 ### Done
 - Step 0 (2026-12-04): plan `docs/sections/SECTION_2.md`, schema design `docs/SCHEMA.md`. **Waiting for approval.**
+- Step 0 approved (2026-12-04).
+- Step 1: renamed to **DwaarTak** / **DwaarTak Pro**: Android `applicationId` + namespace `in.dwaartak.app` / `in.dwaartak.pro` (gallery `in.dwaartak.gallery`), iOS bundle ids, launcher names per flavor, wordmark, docs. Dev APKs build and report the new ids/labels; 5 splash goldens regenerated (wordmark text); all tests green, analyzer clean. Repo and folder keep the old name.
 - Decisions recorded: roles/permissions, commission, WhatsApp OTP, timers, capacity and ready dates, reply rate, catalogue holds/tokens, app name DwaarTak.
 
 ### Next

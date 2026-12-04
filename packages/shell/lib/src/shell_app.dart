@@ -14,7 +14,7 @@ import 'package:material_ui/material_ui.dart';
 class GysShellApp extends ConsumerWidget {
   const new({required this.title, required this.packageName, required this.tabs, super.key});
 
-  /// Task-switcher title, e.g. "GetYourServices".
+  /// Task-switcher title, e.g. "DwaarTak".
   final String title;
 
   /// Play Store id for the update screen.

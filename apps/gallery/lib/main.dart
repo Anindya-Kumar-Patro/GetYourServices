@@ -57,7 +57,7 @@ class _GalleryAppState extends State<GalleryApp> {
       builder: (context, s, _) {
         final locale = Locale(s.lang);
         return MaterialApp(
-          title: 'GetYourServices gallery',
+          title: 'DwaarTak gallery',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light(locale),
           darkTheme: AppTheme.dark(locale),

@@ -112,7 +112,7 @@ class MaintenanceScreen extends ConsumerWidget {
 class UpdateRequiredScreen extends StatelessWidget {
   const new({required this.packageName, super.key});
 
-  /// Play Store id, e.g. "in.getyourservices.customer".
+  /// Play Store id, e.g. "in.dwaartak.app".
   final String packageName;
 
   @override

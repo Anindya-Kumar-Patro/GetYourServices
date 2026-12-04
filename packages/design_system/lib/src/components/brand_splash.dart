@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 /// exactly the same place and size, so nothing jumps; then the wordmark and
 /// a band of the ikat motif fade in beneath it.
 class BrandSplash extends StatefulWidget {
-  const new({this.semanticLabel = 'GetYourServices', super.key});
+  const new({this.semanticLabel = 'DwaarTak', super.key});
 
   final String semanticLabel;
 

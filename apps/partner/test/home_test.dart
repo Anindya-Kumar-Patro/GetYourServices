@@ -49,7 +49,7 @@ void main() {
               languagePreferenceProvider.overrideWithValue(_Saved(lang)),
               isOnlineProvider.overrideWith((ref) => Stream.value(lang != 'hi')),
             ],
-            child: GysShellApp(title: 'Test', packageName: 'in.getyourservices.partner', tabs: tabs),
+            child: GysShellApp(title: 'Test', packageName: 'in.dwaartak.pro', tabs: tabs),
           ),
         );
         await tester.pumpAndSettle();

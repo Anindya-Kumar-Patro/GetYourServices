@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "in.getyourservices.gys_partner"
+    namespace = "in.dwaartak.pro"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "in.getyourservices.partner"
+        applicationId = "in.dwaartak.pro"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -41,17 +41,17 @@ android {
             dimension = "env"
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
-            resValue("string", "app_name", "GYS Partner Dev")
+            resValue("string", "app_name", "DwaarTak Pro Dev")
         }
         create("staging") {
             dimension = "env"
             applicationIdSuffix = ".staging"
             versionNameSuffix = "-staging"
-            resValue("string", "app_name", "GYS Partner Staging")
+            resValue("string", "app_name", "DwaarTak Pro Staging")
         }
         create("prod") {
             dimension = "env"
-            resValue("string", "app_name", "GYS Partner")
+            resValue("string", "app_name", "DwaarTak Pro")
         }
     }
 

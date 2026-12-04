@@ -1,4 +1,4 @@
-package `in`.getyourservices.gys_partner
+package `in`.dwaartak.app
 
 import io.flutter.embedding.android.FlutterActivity
 

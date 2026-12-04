@@ -1,4 +1,4 @@
-/// GetYourServices app plumbing: config, logging without personal data,
+/// DwaarTak app plumbing: config, logging without personal data,
 /// failures and results, and the Supabase and connectivity providers.
 library;
 

@@ -1,5 +1,5 @@
 ---
-name: GetYourServices
+name: DwaarTak
 description: Book trusted local tailors, laundries and fabric shops in Bhubaneswar. A handloom boutique that happens to be an app.
 colors:
   sambalpuri-maroon: "#7B1E2E"
@@ -141,7 +141,7 @@ components:
     textColor: "{colors.sambalpuri-maroon}"
 ---
 
-# Design System: GetYourServices
+# Design System: DwaarTak
 
 The Flutter source of truth is `packages/design_system` (`AppColors`, `AppTypography`, `AppSpacing`, `AppRadius`, `AppMotion` ThemeExtensions). This file describes those tokens and how to use them; when the two disagree, the code wins and this file gets fixed. Binding values come from `docs/sections/SECTION_1.md` §1.2–1.5 (variation **A · Maroon-forward**).
 
