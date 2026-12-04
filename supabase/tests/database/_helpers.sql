@@ -129,4 +129,16 @@ as $$
   select val from tests.vals where name = p_name;
 $$;
 
+-- Shortcut for tests that need a live shop (skips submit + review).
+-- Call it as the test owner (after tests.logout()).
+create function tests.make_live(p_partner uuid)
+returns text
+language plpgsql
+as $$
+begin
+  update public.partners set status = 'live', verified_at = now() where id = p_partner;
+  return '# ctx: shop live';
+end;
+$$;
+
 grant execute on all functions in schema tests to public;
