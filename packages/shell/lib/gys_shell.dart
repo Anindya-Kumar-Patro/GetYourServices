@@ -3,5 +3,6 @@ library;
 
 export 'src/locale_controller.dart';
 export 'src/screens.dart';
+export 'src/session.dart';
 export 'src/shell_app.dart';
 export 'src/startup.dart';

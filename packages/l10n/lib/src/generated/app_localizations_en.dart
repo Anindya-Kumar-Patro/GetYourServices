@@ -103,10 +103,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldPhone => 'Mobile number';
 
   @override
-  String get fieldPhoneError => 'Enter a 10-digit mobile number.';
+  String get fieldPhoneError => 'Enter a 10-digit mobile number starting with 6, 7, 8 or 9.';
 
   @override
-  String get otpError => 'That code is wrong. Check the SMS and try again.';
+  String get otpError => 'That code is wrong or has expired. Check WhatsApp and try again.';
 
   @override
   String get emptyOrdersTitle => 'No orders yet';
@@ -192,7 +192,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String otpSentTo(String phone) {
-    return 'Enter the 6-digit code sent to $phone';
+    return 'Enter the 6-digit code we sent on WhatsApp to $phone';
   }
 
   @override
@@ -248,4 +248,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateAction => 'Update';
+
+  @override
+  String get signInTitle => 'Sign in with your mobile';
+
+  @override
+  String get signInBody => 'We’ll send a 6-digit code on WhatsApp.';
+
+  @override
+  String get phoneHint => '10-digit number';
+
+  @override
+  String get sendCodeWhatsApp => 'Send code on WhatsApp';
+
+  @override
+  String get termsNotice => 'By continuing, you agree to DwaarTak’s Terms and Privacy Policy.';
+
+  @override
+  String get otpTitle => 'Enter the code';
+
+  @override
+  String get otpSemantic => '6-digit code';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Resend code in $seconds s';
+  }
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String get codeResent => 'New code sent on WhatsApp.';
+
+  @override
+  String get changeNumber => 'Change number';
+
+  @override
+  String get verifyCode => 'Verify';
+
+  @override
+  String get tooManyTries => 'Too many tries. Wait a minute and try again.';
+
+  @override
+  String get whatsappUnavailable => 'WhatsApp codes aren’t available right now. Please try again later.';
+
+  @override
+  String get somethingWrong => 'Something went wrong. Please try again.';
+
+  @override
+  String get setupTitle => 'Tell us about you';
+
+  @override
+  String get setupBody => 'Shops see your name on your orders.';
+
+  @override
+  String get nameError => 'Enter your name.';
+
+  @override
+  String get areaError => 'Choose your area.';
+
+  @override
+  String get whatsappConsent => 'Send me order updates on WhatsApp';
+
+  @override
+  String get whatsappConsentHelper => 'You can turn this off any time in Profile.';
+
+  @override
+  String get joinShopTitle => 'Join your shop';
+
+  @override
+  String get joinShopBody =>
+      'Ask the shop owner for your 8-character invite code. It works only with this mobile number.';
+
+  @override
+  String get inviteCodeLabel => 'Invite code';
+
+  @override
+  String get inviteCodeError => 'That code isn’t valid for this number. Ask the owner for a new one.';
+
+  @override
+  String get joinShop => 'Join shop';
+
+  @override
+  String get registerShopSoon => 'Own a shop? Registering a new shop opens in the next update.';
+
+  @override
+  String get signOutConfirmTitle => 'Log out?';
+
+  @override
+  String get signOutConfirmBody => 'You’ll need a WhatsApp code to sign in again.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteConfirmTitle => 'Delete your account?';
+
+  @override
+  String get deleteConfirmBody =>
+      'Your profile, family and measurements are deleted after 24 hours. You can cancel until then.';
+
+  @override
+  String get deleteScheduled => 'Your account will be deleted in 24 hours.';
+
+  @override
+  String get deleteBlockedOrders => 'You have orders in progress. Finish or cancel them first.';
+
+  @override
+  String get deleteBlockedShop => 'You own a shop. Close it or transfer it first (contact support).';
+
+  @override
+  String get keepAccount => 'Keep my account';
+
+  @override
+  String get deletionCancelled => 'Your account will not be deleted.';
+
+  @override
+  String get profileLoadError => 'Couldn’t load your profile. Check your connection and try again.';
 }

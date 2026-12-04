@@ -103,10 +103,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get fieldPhone => 'मोबाइल नंबर';
 
   @override
-  String get fieldPhoneError => '10 अंकों का मोबाइल नंबर डालें।';
+  String get fieldPhoneError => '6, 7, 8 या 9 से शुरू होने वाला 10 अंकों का मोबाइल नंबर डालें।';
 
   @override
-  String get otpError => 'कोड गलत है। SMS देखकर फिर कोशिश करें।';
+  String get otpError => 'कोड गलत है या उसका समय खत्म हो गया। WhatsApp देखकर फिर कोशिश करें।';
 
   @override
   String get emptyOrdersTitle => 'अभी कोई ऑर्डर नहीं';
@@ -192,7 +192,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String otpSentTo(String phone) {
-    return '$phone पर भेजा गया 6 अंकों का कोड डालें';
+    return 'WhatsApp पर $phone को भेजा गया 6 अंकों का कोड डालें';
   }
 
   @override
@@ -248,4 +248,124 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get updateAction => 'अपडेट करें';
+
+  @override
+  String get signInTitle => 'अपने मोबाइल नंबर से साइन इन करें';
+
+  @override
+  String get signInBody => 'हम WhatsApp पर 6 अंकों का कोड भेजेंगे।';
+
+  @override
+  String get phoneHint => '10 अंकों का नंबर';
+
+  @override
+  String get sendCodeWhatsApp => 'WhatsApp पर कोड भेजें';
+
+  @override
+  String get termsNotice => 'आगे बढ़कर आप DwaarTak की शर्तों और गोपनीयता नीति से सहमत होते हैं।';
+
+  @override
+  String get otpTitle => 'कोड डालें';
+
+  @override
+  String get otpSemantic => '6 अंकों का कोड';
+
+  @override
+  String resendIn(int seconds) {
+    return '$seconds सेकंड बाद कोड दोबारा भेजें';
+  }
+
+  @override
+  String get resendCode => 'कोड दोबारा भेजें';
+
+  @override
+  String get codeResent => 'WhatsApp पर नया कोड भेजा गया।';
+
+  @override
+  String get changeNumber => 'नंबर बदलें';
+
+  @override
+  String get verifyCode => 'पुष्टि करें';
+
+  @override
+  String get tooManyTries => 'बहुत बार कोशिश हुई। एक मिनट रुककर फिर कोशिश करें।';
+
+  @override
+  String get whatsappUnavailable => 'अभी WhatsApp कोड नहीं भेजे जा सकते। बाद में फिर कोशिश करें।';
+
+  @override
+  String get somethingWrong => 'कुछ गड़बड़ हुई। फिर कोशिश करें।';
+
+  @override
+  String get setupTitle => 'अपने बारे में बताएं';
+
+  @override
+  String get setupBody => 'दुकानें आपके ऑर्डर पर आपका नाम देखेंगी।';
+
+  @override
+  String get nameError => 'अपना नाम लिखें।';
+
+  @override
+  String get areaError => 'अपना इलाका चुनें।';
+
+  @override
+  String get whatsappConsent => 'मुझे WhatsApp पर ऑर्डर अपडेट भेजें';
+
+  @override
+  String get whatsappConsentHelper => 'आप इसे कभी भी प्रोफ़ाइल में बंद कर सकते हैं।';
+
+  @override
+  String get joinShopTitle => 'अपनी दुकान से जुड़ें';
+
+  @override
+  String get joinShopBody => 'दुकान के मालिक से 8 अक्षरों का आमंत्रण कोड लें। यह सिर्फ़ इसी मोबाइल नंबर पर चलता है।';
+
+  @override
+  String get inviteCodeLabel => 'आमंत्रण कोड';
+
+  @override
+  String get inviteCodeError => 'यह कोड इस नंबर के लिए सही नहीं है। मालिक से नया कोड लें।';
+
+  @override
+  String get joinShop => 'दुकान से जुड़ें';
+
+  @override
+  String get registerShopSoon => 'आपकी दुकान है? नई दुकान का पंजीकरण अगले अपडेट में शुरू होगा।';
+
+  @override
+  String get signOutConfirmTitle => 'लॉग आउट करें?';
+
+  @override
+  String get signOutConfirmBody => 'दोबारा साइन इन के लिए WhatsApp कोड चाहिए होगा।';
+
+  @override
+  String get cancel => 'रद्द करें';
+
+  @override
+  String get deleteAccount => 'अकाउंट डिलीट करें';
+
+  @override
+  String get deleteConfirmTitle => 'अपना अकाउंट डिलीट करें?';
+
+  @override
+  String get deleteConfirmBody =>
+      '24 घंटे बाद आपकी प्रोफ़ाइल, परिवार और नाप डिलीट हो जाएंगे। तब तक आप रद्द कर सकते हैं।';
+
+  @override
+  String get deleteScheduled => '24 घंटे में आपका अकाउंट डिलीट हो जाएगा।';
+
+  @override
+  String get deleteBlockedOrders => 'आपके ऑर्डर चल रहे हैं। पहले उन्हें पूरा या रद्द करें।';
+
+  @override
+  String get deleteBlockedShop => 'आप एक दुकान के मालिक हैं। पहले दुकान बंद या ट्रांसफ़र करें (सहायता से संपर्क करें)।';
+
+  @override
+  String get keepAccount => 'मेरा अकाउंट रखें';
+
+  @override
+  String get deletionCancelled => 'आपका अकाउंट डिलीट नहीं होगा।';
+
+  @override
+  String get profileLoadError => 'आपकी प्रोफ़ाइल लोड नहीं हुई। कनेक्शन जांचकर फिर कोशिश करें।';
 }

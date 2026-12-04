@@ -22,6 +22,25 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S1-14 | Locale switch updates text without restart | handled — `GysLocales.delegates` on MaterialApp; switching `locale` rebuilds our strings and Material's | `packages/l10n/test/format_test.dart` `locale_switch_updates_text_without_restart` |
 | S1-15 | No layout assumes LTR | handled — every gallery page lays out under `TextDirection.rtl` at 200 % text without overflow | `apps/gallery/test/gallery_matrix_test.dart` `rtl_directionality_lays_out *` (7 tests) |
 
+## Section 2 (spec §15, database and sign-in)
+
+| # | Edge case | Status | Test |
+|---|---|---|---|
+| S2-1 | Code delayed / not received → resend after 60 s, clear message when WhatsApp is down or rate-limited | handled | `packages/shell/test/session_test.dart` `resend_waits_60_seconds`, `whatsapp_sender_down_is_explained`, `too_many_tries_is_explained` |
+| S2-7 | Staff removed while logged in → access revoked on the next request | handled (database) | `supabase/tests/database/shops.test.sql` "a paused member loses access at once"; app sign-out on revocation: later section |
+| S2-12 | Partner at full capacity → bookable with a later earliest date | handled | `orders.test.sql` "two blouses fill day 3…", "a closed day is skipped" |
+| S2-20 | Partner doesn't respond → auto-expire | handled (expiry); alternatives suggestion: later section | `timers_metrics.test.sql` "one of each timer fires" |
+| S2-23 | Quote expires while the customer reads it → cannot accept | handled | `orders.test.sql` "an old quote cannot be accepted"; expiry: `timers_metrics.test.sql` |
+| S2-32 | Weight/count differs from estimate; > 15 % needs customer approval | handled | `orders.test.sql` "up to 15 % over…", "more than 15 % over needs a reason", "the customer approves" |
+| S2-40 | Reservation expires → auto-release | handled | `timers_metrics.test.sql` |
+| S2-43 | Price changed between reserve and collect → reserved price honoured | handled by design — order items freeze unit price and service version | `catalogue.test.sql` "a price change bumps the version"; `order_items.unit_price_paise` |
+| S2-49 | Walk-in source cannot be used to dodge commission on app orders | partial — `orders.source` set at creation and not writable by apps; walk-in creation itself comes with the order book section | `orders.test.sql` "customers cannot change an order directly" |
+| S2-71 | Staff marks the wrong status → owner reverts within 30 min (audited) | handled | `orders.test.sql` "the owner undoes a staff change", "only the latest staff change, once" |
+| S2-76 | Admin mistakenly suspends a partner → unsuspend, audit trail | handled | `shops.test.sql` (status moves suspended ↔ live, audit row) |
+| S2-D1 | Account deletion while orders are open / shop owned | handled — blocked with the reason; 24 h grace, cancellable | `reviews_analytics_deletion.test.sql`, `session_test.dart` `delete_account_*` |
+| S2-D2 | Invite code forwarded to someone else | handled — code works only with the invited, verified mobile | `shops.test.sql` "a code is useless on another person's number" |
+| S2-D3 | Admin session without MFA | handled — admin rights need aal2; `is_super_admin()` is never null | `foundation.test.sql`, `shops.test.sql` "admin actions need MFA" |
+
 ## Discovered while building
 | # | Edge case | Status |
 |---|---|---|

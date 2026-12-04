@@ -2,8 +2,10 @@
 /// failures and results, and the Supabase and connectivity providers.
 library;
 
+export 'src/account.dart';
 export 'src/app_config.dart';
 export 'src/app_failure.dart';
+export 'src/auth.dart';
 export 'src/connectivity.dart';
 export 'src/language_preference.dart';
 export 'src/log.dart';

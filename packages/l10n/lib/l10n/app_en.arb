@@ -124,11 +124,11 @@
   "@fieldPhone": {
     "description": "Phone field label"
   },
-  "fieldPhoneError": "Enter a 10-digit mobile number.",
+  "fieldPhoneError": "Enter a 10-digit mobile number starting with 6, 7, 8 or 9.",
   "@fieldPhoneError": {
     "description": "Phone validation error"
   },
-  "otpError": "That code is wrong. Check the SMS and try again.",
+  "otpError": "That code is wrong or has expired. Check WhatsApp and try again.",
   "@otpError": {
     "description": "Wrong one-time code"
   },
@@ -260,7 +260,7 @@
       }
     }
   },
-  "otpSentTo": "Enter the 6-digit code sent to {phone}",
+  "otpSentTo": "Enter the 6-digit code we sent on WhatsApp to {phone}",
   "@otpSentTo": {
     "description": "OTP field label. {phone} is masked: 98xxxxxx21.",
     "placeholders": {
@@ -342,5 +342,167 @@
   "updateAction": "Update",
   "@updateAction": {
     "description": "Opens the Play Store listing"
+  },
+  "signInTitle": "Sign in with your mobile",
+  "@signInTitle": {
+    "description": "Sign-in screen title"
+  },
+  "signInBody": "We’ll send a 6-digit code on WhatsApp.",
+  "@signInBody": {
+    "description": "Sign-in screen explanation"
+  },
+  "phoneHint": "10-digit number",
+  "@phoneHint": {
+    "description": "Hint inside the mobile number field"
+  },
+  "sendCodeWhatsApp": "Send code on WhatsApp",
+  "@sendCodeWhatsApp": {
+    "description": "Primary button on the sign-in screen"
+  },
+  "termsNotice": "By continuing, you agree to DwaarTak’s Terms and Privacy Policy.",
+  "@termsNotice": {
+    "description": "Small print under the sign-in button"
+  },
+  "otpTitle": "Enter the code",
+  "@otpTitle": {
+    "description": "Code screen title"
+  },
+  "otpSemantic": "6-digit code",
+  "@otpSemantic": {
+    "description": "Screen-reader label of the code boxes"
+  },
+  "resendIn": "Resend code in {seconds} s",
+  "@resendIn": {
+    "description": "Countdown before a new code can be sent",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "resendCode": "Resend code",
+  "@resendCode": {
+    "description": "Button: send a new code"
+  },
+  "codeResent": "New code sent on WhatsApp.",
+  "@codeResent": {
+    "description": "Toast after resending"
+  },
+  "changeNumber": "Change number",
+  "@changeNumber": {
+    "description": "Go back and edit the mobile number"
+  },
+  "verifyCode": "Verify",
+  "@verifyCode": {
+    "description": "Button: check the code"
+  },
+  "tooManyTries": "Too many tries. Wait a minute and try again.",
+  "@tooManyTries": {
+    "description": "Rate limit error"
+  },
+  "whatsappUnavailable": "WhatsApp codes aren’t available right now. Please try again later.",
+  "@whatsappUnavailable": {
+    "description": "The WhatsApp sender is down"
+  },
+  "somethingWrong": "Something went wrong. Please try again.",
+  "@somethingWrong": {
+    "description": "Generic error"
+  },
+  "setupTitle": "Tell us about you",
+  "@setupTitle": {
+    "description": "First-time profile setup title"
+  },
+  "setupBody": "Shops see your name on your orders.",
+  "@setupBody": {
+    "description": "Why we ask for a name"
+  },
+  "nameError": "Enter your name.",
+  "@nameError": {
+    "description": "Name field is empty"
+  },
+  "areaError": "Choose your area.",
+  "@areaError": {
+    "description": "No area chosen"
+  },
+  "whatsappConsent": "Send me order updates on WhatsApp",
+  "@whatsappConsent": {
+    "description": "Consent switch for WhatsApp messages"
+  },
+  "whatsappConsentHelper": "You can turn this off any time in Profile.",
+  "@whatsappConsentHelper": {
+    "description": "Under the WhatsApp consent switch"
+  },
+  "joinShopTitle": "Join your shop",
+  "@joinShopTitle": {
+    "description": "Partner app: no shop yet"
+  },
+  "joinShopBody": "Ask the shop owner for your 8-character invite code. It works only with this mobile number.",
+  "@joinShopBody": {
+    "description": "How to join a shop"
+  },
+  "inviteCodeLabel": "Invite code",
+  "@inviteCodeLabel": {
+    "description": "Field label"
+  },
+  "inviteCodeError": "That code isn’t valid for this number. Ask the owner for a new one.",
+  "@inviteCodeError": {
+    "description": "Invite code rejected"
+  },
+  "joinShop": "Join shop",
+  "@joinShop": {
+    "description": "Button"
+  },
+  "registerShopSoon": "Own a shop? Registering a new shop opens in the next update.",
+  "@registerShopSoon": {
+    "description": "Shop registration is not built yet"
+  },
+  "signOutConfirmTitle": "Log out?",
+  "@signOutConfirmTitle": {
+    "description": "Confirm dialog title"
+  },
+  "signOutConfirmBody": "You’ll need a WhatsApp code to sign in again.",
+  "@signOutConfirmBody": {
+    "description": "Confirm dialog body"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Dismiss a dialog"
+  },
+  "deleteAccount": "Delete account",
+  "@deleteAccount": {
+    "description": "Profile row and dialog button"
+  },
+  "deleteConfirmTitle": "Delete your account?",
+  "@deleteConfirmTitle": {
+    "description": "Confirm dialog title"
+  },
+  "deleteConfirmBody": "Your profile, family and measurements are deleted after 24 hours. You can cancel until then.",
+  "@deleteConfirmBody": {
+    "description": "Confirm dialog body"
+  },
+  "deleteScheduled": "Your account will be deleted in 24 hours.",
+  "@deleteScheduled": {
+    "description": "Toast after asking to delete"
+  },
+  "deleteBlockedOrders": "You have orders in progress. Finish or cancel them first.",
+  "@deleteBlockedOrders": {
+    "description": "Deletion refused"
+  },
+  "deleteBlockedShop": "You own a shop. Close it or transfer it first (contact support).",
+  "@deleteBlockedShop": {
+    "description": "Deletion refused"
+  },
+  "keepAccount": "Keep my account",
+  "@keepAccount": {
+    "description": "Cancel a scheduled deletion"
+  },
+  "deletionCancelled": "Your account will not be deleted.",
+  "@deletionCancelled": {
+    "description": "Toast"
+  },
+  "profileLoadError": "Couldn’t load your profile. Check your connection and try again.",
+  "@profileLoadError": {
+    "description": "Error state after sign-in"
   }
 }

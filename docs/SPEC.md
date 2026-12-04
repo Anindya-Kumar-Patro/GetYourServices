@@ -118,7 +118,7 @@ Copy tone: warm, short, plain; English with Odia/Hindi translations reviewed by 
 ## 6. CUSTOMER APP — SCREENS & FLOWS
 
 - Splash → Language pick (English / ଓଡ଼ିଆ / हिन्दी) → 3-card onboarding (skippable): price before you go · ready-date promise · saved measurements.
-- Login: email → 6-digit OTP. Name + area + mobile number on first login; the mobile number is required and verified by WhatsApp OTP (decided 2026-12-04). WhatsApp updates stay a separate, explicit consent checkbox.
+- Login: mobile number → 6-digit code on WhatsApp (decided 2026-12-04; email is optional and comes later). Name + area on first login. WhatsApp order updates stay a separate, explicit consent switch.
 - Home:
   - Area selector at top (persisted).
   - Search bar ("Blouse stitching", "Pico", "Dry clean saree", "Sambalpuri fabric").
@@ -141,7 +141,7 @@ Copy tone: warm, short, plain; English with Odia/Hindi translations reviewed by 
 
 ## 7. PARTNER APP — SCREENS & FLOWS
 
-- Onboarding (self-serve + admin verification): phone/email OTP → shop name, owner name, groups offered, address + area, landmark, hours, holidays, languages, who they serve, home measurement (y/n + radius + fee), pickup/drop (y/n + radius + fee), express (y/n + surcharge %), shop photos (front, inside), work photos (min 5 before going live), ID proof + shop proof upload (private bucket), optional GST/Udyam number, bank/UPI for refunds-to-customers? (NO — v1 holds no money; skip), commission agreement acceptance (versioned, timestamped, IP/device stored). Status: draft → submitted → under_review → live / rejected (reason) / suspended.
+- Onboarding (self-serve + admin verification): mobile + WhatsApp code → shop name, owner name, groups offered, address + area, landmark, hours, holidays, languages, who they serve, home measurement (y/n + radius + fee), pickup/drop (y/n + radius + fee), express (y/n + surcharge %), shop photos (front, inside), work photos (min 5 before going live), ID proof + shop proof upload (private bucket), optional GST/Udyam number, bank/UPI for refunds-to-customers? (NO — v1 holds no money; skip), commission agreement acceptance (versioned, timestamped, IP/device stored). Status: draft → submitted → under_review → live / rejected (reason) / suspended.
 - Simple mode toggle: large buttons, fewer fields, Odia-first labels, voice-note option for notes — many tailors are not tech-savvy. Must be usable one-handed in a busy shop.
 - Dashboard: today's work — new requests (with SLA timer to respond), due today, overdue, ready for pickup, this month's completed orders & commission due.
 - Requests inbox: accept / decline (reason required) / ask a question. Auto-expire if no response in X hours (configurable by admin, default 1 hour, decided 2026-12-03) → customer notified and offered alternatives.

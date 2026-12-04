@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gys_core/gys_core.dart' show AppRole;
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_shell/gys_shell.dart';
@@ -11,7 +12,7 @@ void main() {
   LucideIcons.forceCompileTimeTreeShaking();
   runApp(
     ProviderScope(
-      child: GysShellApp(title: 'DwaarTak Pro', packageName: 'in.dwaartak.pro', tabs: tabs),
+      child: GysShellApp(title: 'DwaarTak Pro', packageName: 'in.dwaartak.pro', tabs: tabs, role: AppRole.partner),
     ),
   );
 }

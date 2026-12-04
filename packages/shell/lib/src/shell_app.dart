@@ -1,18 +1,31 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gys_core/gys_core.dart' show AppRole;
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_shell/src/locale_controller.dart';
 import 'package:gys_shell/src/screens.dart';
+import 'package:gys_shell/src/session.dart';
 import 'package:gys_shell/src/startup.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The whole app frame for the customer and partner apps.
 ///
 /// splash → (config error | maintenance | update required) → language
-/// picker on first launch → home with bottom nav. Theme follows the system
+/// picker on first launch → sign in (mobile + WhatsApp code) → first-time
+/// setup → (partner app) join a shop → home with bottom nav. Theme follows the system
 /// light/dark setting; language follows the saved choice.
 class GysShellApp extends ConsumerWidget {
-  const new({required this.title, required this.packageName, required this.tabs, super.key});
+  const new({
+    required this.title,
+    required this.packageName,
+    required this.tabs,
+    this.role = AppRole.customer,
+    super.key,
+  });
+
+  /// Customer or partner app: decides consents' source and whether the
+  /// person must belong to a shop.
+  final AppRole role;
 
   /// Task-switcher title, e.g. "DwaarTak".
   final String title;
@@ -25,15 +38,18 @@ class GysShellApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final chosen = ref.watch(localeProvider);
     final locale = chosen ?? deviceLocale(context);
-    return MaterialApp(
-      title: title,
-      debugShowCheckedModeBanner: false,
-      locale: locale,
-      supportedLocales: GysLocales.supported,
-      localizationsDelegates: GysLocales.delegates,
-      theme: AppTheme.light(locale),
-      darkTheme: AppTheme.dark(locale),
-      home: _StartupGate(packageName: packageName, tabs: tabs),
+    return ProviderScope(
+      overrides: [appRoleProvider.overrideWithValue(role)],
+      child: MaterialApp(
+        title: title,
+        debugShowCheckedModeBanner: false,
+        locale: locale,
+        supportedLocales: GysLocales.supported,
+        localizationsDelegates: GysLocales.delegates,
+        theme: AppTheme.light(locale),
+        darkTheme: AppTheme.dark(locale),
+        home: _StartupGate(packageName: packageName, tabs: tabs),
+      ),
     );
   }
 }
@@ -62,7 +78,7 @@ class _StartupGate extends ConsumerWidget {
       AsyncData(value: StartupUpdateRequired()) => UpdateRequiredScreen(packageName: packageName),
       AsyncData(value: StartupReady(:final languageCode)) when chosen == null && languageCode == null =>
         LanguagePickerScreen(initial: deviceLocale(context)),
-      AsyncData(value: StartupReady()) when chosen != null => ShellHome(tabs: tabs),
+      AsyncData(value: StartupReady()) when chosen != null => SessionGate(home: ShellHome(tabs: tabs)),
       // Unexpected start-up error: treat as an outage, offer retry.
       AsyncError() => const MaintenanceScreen(),
       _ => const Scaffold(body: BrandSplash()),

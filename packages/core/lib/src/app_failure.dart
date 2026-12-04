@@ -14,10 +14,17 @@ sealed class AppFailure {
   factory from(Object error) => switch (error) {
     AppFailure() => error,
     SocketException() || TimeoutException() => const NetworkFailure(),
-    AuthException(:final statusCode) =>
-      statusCode == '401' || statusCode == '403'
-          ? const UnauthorizedFailure()
-          : const UnauthorizedFailure(debugMessage: 'auth error'),
+    AuthException(:final statusCode, :final code) => switch ((statusCode, code)) {
+      // Wrong or expired one-time code.
+      (_, 'otp_expired' || 'invalid_credentials') || ('403', _) => const ValidationFailure(field: 'code'),
+      ('429', _) || (_, 'over_sms_send_rate_limit' || 'over_request_rate_limit') => const RateLimitedFailure(),
+      // The WhatsApp sender (Send SMS hook) is down or not set up.
+      (_, 'hook_timeout' || 'hook_payload_invalid_content_type' || 'unexpected_failure') ||
+      ('500', _) ||
+      ('503', _) => const ServerFailure(debugMessage: 'auth hook'),
+      ('401', _) => const UnauthorizedFailure(),
+      _ => const ServerFailure(debugMessage: 'auth error'),
+    },
     PostgrestException(:final code) => switch (code) {
       // Postgres / PostgREST error codes.
       '42501' || 'PGRST301' => const ForbiddenFailure(),
@@ -39,6 +46,8 @@ sealed class AppFailure {
     NotFoundFailure() => 'NotFoundFailure',
     ConflictFailure() => 'ConflictFailure',
     ValidationFailure() => 'ValidationFailure',
+    RateLimitedFailure() => 'RateLimitedFailure',
+    DeletionBlockedFailure() => 'DeletionBlockedFailure',
     ServerFailure() => 'ServerFailure',
     UnknownFailure() => 'UnknownFailure',
   };
@@ -82,6 +91,21 @@ final class ValidationFailure extends AppFailure {
   const new({this.field, super.debugMessage});
 
   final String? field;
+}
+
+/// Why an account cannot be deleted right now.
+enum DeletionBlock { openOrders, ownsShop, other }
+
+/// The server refused to schedule account deletion, and why.
+final class DeletionBlockedFailure extends AppFailure {
+  const new(this.block, {super.debugMessage});
+
+  final DeletionBlock block;
+}
+
+/// Too many attempts (codes sent or tried). Wait, then retry.
+final class RateLimitedFailure extends AppFailure {
+  const new({super.debugMessage});
 }
 
 final class ServerFailure extends AppFailure {

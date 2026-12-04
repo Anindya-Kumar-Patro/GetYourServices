@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gys_core/gys_core.dart';
+import 'package:gys_core/testing.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_design_system/testing.dart';
 import 'package:gys_l10n/gys_l10n.dart';
@@ -55,6 +56,8 @@ void main() {
           minimumSplashProvider.overrideWithValue(Duration.zero),
           languagePreferenceProvider.overrideWithValue(pref),
           isOnlineProvider.overrideWith((ref) => Stream.value(true)),
+          authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),
+          accountRepositoryProvider.overrideWithValue(FakeAccountRepository(profile: onboardedProfile)),
         ],
         child: const GysShellApp(title: 'Test', packageName: 'in.dwaartak.app', tabs: _tabs),
       ),

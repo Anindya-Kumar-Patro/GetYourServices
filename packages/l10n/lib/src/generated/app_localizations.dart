@@ -282,13 +282,13 @@ abstract class AppLocalizations {
   /// Phone validation error
   ///
   /// In en, this message translates to:
-  /// **'Enter a 10-digit mobile number.'**
+  /// **'Enter a 10-digit mobile number starting with 6, 7, 8 or 9.'**
   String get fieldPhoneError;
 
   /// Wrong one-time code
   ///
   /// In en, this message translates to:
-  /// **'That code is wrong. Check the SMS and try again.'**
+  /// **'That code is wrong or has expired. Check WhatsApp and try again.'**
   String get otpError;
 
   /// Orders tab, empty
@@ -438,7 +438,7 @@ abstract class AppLocalizations {
   /// OTP field label. {phone} is masked: 98xxxxxx21.
   ///
   /// In en, this message translates to:
-  /// **'Enter the 6-digit code sent to {phone}'**
+  /// **'Enter the 6-digit code we sent on WhatsApp to {phone}'**
   String otpSentTo(String phone);
 
   /// Last photo tile when more are hidden.
@@ -542,6 +542,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update'**
   String get updateAction;
+
+  /// Sign-in screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your mobile'**
+  String get signInTitle;
+
+  /// Sign-in screen explanation
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll send a 6-digit code on WhatsApp.'**
+  String get signInBody;
+
+  /// Hint inside the mobile number field
+  ///
+  /// In en, this message translates to:
+  /// **'10-digit number'**
+  String get phoneHint;
+
+  /// Primary button on the sign-in screen
+  ///
+  /// In en, this message translates to:
+  /// **'Send code on WhatsApp'**
+  String get sendCodeWhatsApp;
+
+  /// Small print under the sign-in button
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing, you agree to DwaarTak’s Terms and Privacy Policy.'**
+  String get termsNotice;
+
+  /// Code screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get otpTitle;
+
+  /// Screen-reader label of the code boxes
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get otpSemantic;
+
+  /// Countdown before a new code can be sent
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in {seconds} s'**
+  String resendIn(int seconds);
+
+  /// Button: send a new code
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get resendCode;
+
+  /// Toast after resending
+  ///
+  /// In en, this message translates to:
+  /// **'New code sent on WhatsApp.'**
+  String get codeResent;
+
+  /// Go back and edit the mobile number
+  ///
+  /// In en, this message translates to:
+  /// **'Change number'**
+  String get changeNumber;
+
+  /// Button: check the code
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verifyCode;
+
+  /// Rate limit error
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a minute and try again.'**
+  String get tooManyTries;
+
+  /// The WhatsApp sender is down
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp codes aren’t available right now. Please try again later.'**
+  String get whatsappUnavailable;
+
+  /// Generic error
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get somethingWrong;
+
+  /// First-time profile setup title
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about you'**
+  String get setupTitle;
+
+  /// Why we ask for a name
+  ///
+  /// In en, this message translates to:
+  /// **'Shops see your name on your orders.'**
+  String get setupBody;
+
+  /// Name field is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name.'**
+  String get nameError;
+
+  /// No area chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your area.'**
+  String get areaError;
+
+  /// Consent switch for WhatsApp messages
+  ///
+  /// In en, this message translates to:
+  /// **'Send me order updates on WhatsApp'**
+  String get whatsappConsent;
+
+  /// Under the WhatsApp consent switch
+  ///
+  /// In en, this message translates to:
+  /// **'You can turn this off any time in Profile.'**
+  String get whatsappConsentHelper;
+
+  /// Partner app: no shop yet
+  ///
+  /// In en, this message translates to:
+  /// **'Join your shop'**
+  String get joinShopTitle;
+
+  /// How to join a shop
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the shop owner for your 8-character invite code. It works only with this mobile number.'**
+  String get joinShopBody;
+
+  /// Field label
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code'**
+  String get inviteCodeLabel;
+
+  /// Invite code rejected
+  ///
+  /// In en, this message translates to:
+  /// **'That code isn’t valid for this number. Ask the owner for a new one.'**
+  String get inviteCodeError;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Join shop'**
+  String get joinShop;
+
+  /// Shop registration is not built yet
+  ///
+  /// In en, this message translates to:
+  /// **'Own a shop? Registering a new shop opens in the next update.'**
+  String get registerShopSoon;
+
+  /// Confirm dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Log out?'**
+  String get signOutConfirmTitle;
+
+  /// Confirm dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll need a WhatsApp code to sign in again.'**
+  String get signOutConfirmBody;
+
+  /// Dismiss a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// Profile row and dialog button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// Confirm dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteConfirmTitle;
+
+  /// Confirm dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, family and measurements are deleted after 24 hours. You can cancel until then.'**
+  String get deleteConfirmBody;
+
+  /// Toast after asking to delete
+  ///
+  /// In en, this message translates to:
+  /// **'Your account will be deleted in 24 hours.'**
+  String get deleteScheduled;
+
+  /// Deletion refused
+  ///
+  /// In en, this message translates to:
+  /// **'You have orders in progress. Finish or cancel them first.'**
+  String get deleteBlockedOrders;
+
+  /// Deletion refused
+  ///
+  /// In en, this message translates to:
+  /// **'You own a shop. Close it or transfer it first (contact support).'**
+  String get deleteBlockedShop;
+
+  /// Cancel a scheduled deletion
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my account'**
+  String get keepAccount;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Your account will not be deleted.'**
+  String get deletionCancelled;
+
+  /// Error state after sign-in
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your profile. Check your connection and try again.'**
+  String get profileLoadError;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

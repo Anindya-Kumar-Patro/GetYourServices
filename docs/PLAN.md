@@ -80,6 +80,13 @@ ADMIN_EMAIL=... tool/grant_admin.sh  # the only way to make an admin (MFA still 
 supabase db advisors --remote      # security + performance lints
 # Dashboard > Project Settings > API: URL + publishable key -> .env.dev (git-ignored)
 
+# Edge Functions (WhatsApp code sender)
+deno test supabase/functions/whatsapp-otp
+supabase functions deploy whatsapp-otp --use-api --no-verify-jwt --yes
+# Auth settings: edit supabase/config.jsonc, then
+supabase config diff && supabase config push --yes   # secrets come from supabase/.env (git-ignored)
+# Dev sign-in: +91 90000 00001..5 with DEV_TEST_OTP from supabase/.env
+
 # Run an app (customer or partner) on the phone
 cp .env.example .env.dev           # fill SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY, APP_FLAVOR=dev
 cd apps/customer && flutter run --flavor dev --dart-define-from-file=../../.env.dev

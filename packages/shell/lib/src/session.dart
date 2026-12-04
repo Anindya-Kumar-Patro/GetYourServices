@@ -1,0 +1,649 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart'
+    show FilteringTextInputFormatter, LengthLimitingTextInputFormatter, TextEditingValue, TextInputFormatter;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gys_core/gys_core.dart';
+import 'package:gys_design_system/gys_design_system.dart';
+import 'package:gys_l10n/gys_l10n.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Which app this is (set by `GysShellApp`).
+final appRoleProvider = Provider<AppRole>((ref) => AppRole.customer);
+
+/// The signed-in person's profile; refetched when the user changes.
+final profileProvider = FutureProvider<Result<Profile>>((ref) async {
+  final uid = ref.watch(currentUserIdProvider).value;
+  if (uid == null) return const Err(UnauthorizedFailure());
+  return await ref.watch(accountRepositoryProvider).fetchProfile();
+});
+
+/// Shops the person works at (partner app).
+final membershipsProvider = FutureProvider<Result<List<ShopMembership>>>((ref) async {
+  final uid = ref.watch(currentUserIdProvider).value;
+  if (uid == null) return const Ok([]);
+  return await ref.watch(accountRepositoryProvider).memberships();
+});
+
+final areasProvider = FutureProvider<Result<List<AreaItem>>>((ref) => ref.watch(accountRepositoryProvider).areas());
+
+/// After the language is chosen: sign in → first-time setup → (partner)
+/// join a shop → [home].
+class SessionGate extends ConsumerWidget {
+  const new({required this.home, super.key});
+
+  final Widget home;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final uid = ref.watch(currentUserIdProvider);
+    final role = ref.watch(appRoleProvider);
+    final m = AppMotion.of(context);
+
+    Widget page;
+    if (uid case AsyncData(value: null)) {
+      page = const SignInScreen();
+    } else if (uid case AsyncData()) {
+      page = switch (ref.watch(profileProvider)) {
+        AsyncData(value: Ok(value: final p)) when !p.onboarded => const ProfileSetupScreen(),
+        AsyncData(value: Ok()) when role == AppRole.partner => switch (ref.watch(membershipsProvider)) {
+          AsyncData(value: Ok(value: final list)) when list.isEmpty => const JoinShopScreen(),
+          AsyncData(value: Ok()) => home,
+          AsyncData(value: Err()) || AsyncError() => _LoadError(onRetry: () => ref.invalidate(membershipsProvider)),
+          _ => const _Loading(),
+        },
+        AsyncData(value: Ok()) => home,
+        AsyncData(value: Err()) || AsyncError() => _LoadError(onRetry: () => ref.invalidate(profileProvider)),
+        _ => const _Loading(),
+      };
+    } else {
+      page = const _Loading();
+    }
+
+    return AnimatedSwitcher(
+      duration: m.emphasis,
+      reverseDuration: m.exitFor(m.emphasis),
+      switchInCurve: AppMotion.emphasisCurve,
+      child: KeyedSubtree(key: ValueKey(page.runtimeType), child: page),
+    );
+  }
+}
+
+class _Loading extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => const Scaffold(body: BrandSplash());
+}
+
+class _LoadError extends StatelessWidget {
+  const new({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            child: ErrorState(title: l.somethingWrong, body: l.profileLoadError, retryLabel: l.retry, onRetry: onRetry),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A page with the brand mark, a title, a body and one action pinned to the
+/// bottom (above the keyboard).
+class _FormPage extends StatelessWidget {
+  const new({required this.title, required this.children, required this.action, this.body, this.leading});
+
+  final String title;
+  final String? body;
+  final List<Widget> children;
+  final Widget action;
+  final Widget? leading;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    final t = AppTypography.of(context);
+    return Scaffold(
+      appBar: leading == null ? null : AppBar(leading: leading, automaticallyImplyLeading: false),
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final side = ((box.maxWidth - AppSpacing.contentMaxWidth) / 2).clamp(AppSpacing.screen, double.infinity);
+            return ListView(
+              padding: EdgeInsets.fromLTRB(
+                side,
+                leading == null ? AppSpacing.s40 : AppSpacing.s8,
+                side,
+                AppSpacing.s24,
+              ),
+              children: [
+                if (leading == null) ...[
+                  const Align(alignment: AlignmentDirectional.centerStart, child: BrandMark(size: 48)),
+                  const SizedBox(height: AppSpacing.s24),
+                ],
+                Semantics(header: true, child: Text(title, style: t.h2)),
+                if (body case final b?) ...[
+                  const SizedBox(height: AppSpacing.s8),
+                  Text(b, style: t.body.copyWith(color: c.ink2)),
+                ],
+                const SizedBox(height: AppSpacing.s24),
+                ...children,
+              ],
+            );
+          },
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.screen,
+            AppSpacing.s8,
+            AppSpacing.screen,
+            AppSpacing.s16 + MediaQuery.viewInsetsOf(context).bottom,
+          ),
+          child: action,
+        ),
+      ),
+    );
+  }
+}
+
+String _failureText(AppLocalizations l, AppFailure f) => switch (f) {
+  ValidationFailure(field: 'code') => l.otpError,
+  RateLimitedFailure() => l.tooManyTries,
+  NetworkFailure() => l.offline,
+  ServerFailure(debugMessage: 'auth hook') => l.whatsappUnavailable,
+  _ => l.somethingWrong,
+};
+
+/// Mobile number, then the WhatsApp code.
+class SignInScreen extends ConsumerStatefulWidget {
+  const new({super.key});
+
+  @override
+  ConsumerState<SignInScreen> createState() => _SignInScreenState();
+}
+
+class _SignInScreenState extends ConsumerState<SignInScreen> {
+  static const _resendAfter = 60;
+
+  final _phone = TextEditingController();
+  final _code = TextEditingController();
+  String? _sentTo;
+  String? _error;
+  bool _busy = false;
+  int _wait = 0;
+  Timer? _timer;
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _phone.dispose();
+    _code.dispose();
+    super.dispose();
+  }
+
+  void _startCountdown() {
+    _timer?.cancel();
+    setState(() => _wait = _resendAfter);
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) return t.cancel();
+      setState(() => _wait--);
+      if (_wait <= 0) t.cancel();
+    });
+  }
+
+  Future<void> _send({bool resend = false}) async {
+    final l = context.l10n;
+    final phone = resend ? _sentTo : indianMobileToE164(_phone.text);
+    if (phone == null) {
+      setState(() => _error = l.fieldPhoneError);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final result = await ref.read(authRepositoryProvider).sendCode(phone);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    switch (result) {
+      case Ok():
+        setState(() {
+          _sentTo = phone;
+          _code.clear();
+        });
+        _startCountdown();
+        if (resend) AppToast.show(context, message: l.codeResent, tone: AppToastTone.success);
+      case Err(:final failure):
+        setState(() => _error = _failureText(l, failure));
+    }
+  }
+
+  Future<void> _verify(String code) async {
+    final phone = _sentTo;
+    if (phone == null || code.length != 6 || _busy) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final result = await ref.read(authRepositoryProvider).verifyCode(phone, code);
+    if (!mounted) return;
+    if (result case Err(:final failure)) {
+      setState(() {
+        _busy = false;
+        _error = _failureText(context.l10n, failure);
+      });
+    }
+    // On success the session gate moves on by itself.
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final c = AppColors.of(context);
+    final t = AppTypography.of(context);
+    final sentTo = _sentTo;
+
+    if (sentTo == null) {
+      return _FormPage(
+        title: l.signInTitle,
+        body: l.signInBody,
+        action: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppButton(
+              label: l.sendCodeWhatsApp,
+              icon: AppIcons.whatsapp,
+              expand: true,
+              haptic: true,
+              loading: _busy,
+              onPressed: _send,
+            ),
+            const SizedBox(height: AppSpacing.s8),
+            Text(
+              l.termsNotice,
+              style: t.caption.copyWith(color: c.ink3),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+        children: [
+          AppTextField(
+            label: l.fieldPhone,
+            controller: _phone,
+            hint: l.phoneHint,
+            prefixText: '+91 ',
+            error: _error,
+            keyboardType: TextInputType.phone,
+            textInputAction: TextInputAction.done,
+            autofocus: true,
+            inputFormatters: [_IndianMobileFormatter()],
+            onChanged: (_) {
+              if (_error != null) setState(() => _error = null);
+            },
+            onSubmitted: (_) => _send(),
+          ),
+        ],
+      );
+    }
+
+    return _FormPage(
+      title: l.otpTitle,
+      body: l.otpSentTo(maskPhone(sentTo)),
+      leading: AppIconButton(
+        icon: AppIcons.back,
+        tooltip: l.changeNumber,
+        onPressed: () {
+          _timer?.cancel();
+          setState(() {
+            _sentTo = null;
+            _error = null;
+          });
+        },
+      ),
+      action: AppButton(
+        label: l.verifyCode,
+        expand: true,
+        haptic: true,
+        loading: _busy,
+        onPressed: () => _verify(_code.text),
+      ),
+      children: [
+        OtpField(
+          semanticLabel: l.otpSemantic,
+          controller: _code,
+          error: _error,
+          autofocus: true,
+          enabled: !_busy,
+          onChanged: (_) {
+            if (_error != null) setState(() => _error = null);
+          },
+          onCompleted: _verify,
+        ),
+        const SizedBox(height: AppSpacing.s16),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: _wait > 0
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.s12),
+                  child: Text(l.resendIn(_wait), style: t.bodySm.copyWith(color: c.ink3)),
+                )
+              : AppButton(
+                  label: l.resendCode,
+                  variant: AppButtonVariant.ghost,
+                  icon: AppIcons.retry,
+                  onPressed: _busy ? null : () => _send(resend: true),
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Digits only, at most 10 after dropping a pasted "+91" or leading 0.
+class _IndianMobileFormatter extends TextInputFormatter {
+  final TextInputFormatter _digits = FilteringTextInputFormatter.digitsOnly;
+  final LengthLimitingTextInputFormatter _max = LengthLimitingTextInputFormatter(10);
+
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+    var v = _digits.formatEditUpdate(oldValue, newValue);
+    if (v.text.length > 10 && v.text.startsWith('91')) {
+      v = TextEditingValue(text: v.text.substring(2));
+    } else if (v.text.length > 10 && v.text.startsWith('0')) {
+      v = TextEditingValue(text: v.text.substring(1));
+    }
+    v = _max.formatEditUpdate(oldValue, v);
+    return v.copyWith(selection: TextSelection.collapsed(offset: v.text.length));
+  }
+}
+
+/// First sign-in: name, area, WhatsApp updates consent.
+class ProfileSetupScreen extends ConsumerStatefulWidget {
+  const new({super.key});
+
+  @override
+  ConsumerState<ProfileSetupScreen> createState() => _ProfileSetupScreenState();
+}
+
+class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
+  final _name = TextEditingController();
+  int? _areaId;
+  bool _whatsapp = true;
+  bool _busy = false;
+  String? _nameError;
+  String? _areaError;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final l = context.l10n;
+    final name = _name.text.trim();
+    setState(() {
+      _nameError = name.isEmpty ? l.nameError : null;
+      _areaError = _areaId == null ? l.areaError : null;
+    });
+    final areaId = _areaId;
+    if (name.isEmpty || areaId == null) return;
+    setState(() => _busy = true);
+    final result = await ref
+        .read(accountRepositoryProvider)
+        .completeSetup(
+          name: name,
+          areaId: areaId,
+          languageCode: Localizations.localeOf(context).languageCode,
+          whatsappUpdates: _whatsapp,
+          role: ref.read(appRoleProvider),
+        );
+    if (!mounted) return;
+    setState(() => _busy = false);
+    switch (result) {
+      case Ok():
+        ref.invalidate(profileProvider);
+      case Err(:final failure):
+        AppToast.show(context, message: _failureText(l, failure), tone: AppToastTone.error);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final c = AppColors.of(context);
+    final t = AppTypography.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final areas = ref.watch(areasProvider).value?.valueOrNull ?? const <AreaItem>[];
+    return _FormPage(
+      title: l.setupTitle,
+      body: l.setupBody,
+      action: AppButton(label: l.continueLabel, expand: true, haptic: true, loading: _busy, onPressed: _save),
+      children: [
+        AppTextField(
+          label: l.fieldName,
+          controller: _name,
+          error: _nameError,
+          maxLength: 60,
+          textInputAction: TextInputAction.next,
+          onChanged: (_) {
+            if (_nameError != null) setState(() => _nameError = null);
+          },
+        ),
+        const SizedBox(height: AppSpacing.s16),
+        Text(l.areaSheetTitle, style: t.label.copyWith(color: c.ink2)),
+        const SizedBox(height: AppSpacing.s8),
+        AreaPicker(
+          areas: [
+            for (final a in areas) AreaOption(id: '${a.id}', name: a.nameFor(lang), keywords: a.names.values.toList()),
+          ],
+          selectedId: _areaId?.toString(),
+          onSelected: (id) => setState(() {
+            _areaId = int.parse(id);
+            _areaError = null;
+          }),
+          placeholder: l.chooseArea,
+          sheetTitle: l.areaSheetTitle,
+          searchHint: l.areaSearch,
+          noResultsLabel: l.areaNoResults,
+          closeLabel: l.close,
+        ),
+        if (_areaError case final e?) ...[
+          const SizedBox(height: AppSpacing.s4),
+          Row(
+            children: [
+              Icon(AppIcons.error, size: AppSpacing.s16, color: c.error),
+              const SizedBox(width: AppSpacing.s4),
+              Expanded(
+                child: Text(e, style: t.bodySm.copyWith(color: c.error)),
+              ),
+            ],
+          ),
+        ],
+        const SizedBox(height: AppSpacing.s16),
+        SettingsGroup(
+          children: [
+            SettingsTile.toggle(
+              icon: AppIcons.whatsapp,
+              title: l.whatsappConsent,
+              subtitle: l.whatsappConsentHelper,
+              switchValue: _whatsapp,
+              onSwitch: (v) => setState(() => _whatsapp = v),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Partner app, no shop yet: join one with an invite code.
+class JoinShopScreen extends ConsumerStatefulWidget {
+  const new({super.key});
+
+  @override
+  ConsumerState<JoinShopScreen> createState() => _JoinShopScreenState();
+}
+
+class _JoinShopScreenState extends ConsumerState<JoinShopScreen> {
+  final _code = TextEditingController();
+  bool _busy = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
+
+  Future<void> _join() async {
+    final l = context.l10n;
+    final code = _code.text.trim();
+    if (code.length != 8) {
+      setState(() => _error = l.inviteCodeError);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final result = await ref.read(accountRepositoryProvider).acceptInvite(code);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    switch (result) {
+      case Ok():
+        ref.invalidate(membershipsProvider);
+      case Err(failure: ValidationFailure()):
+        setState(() => _error = l.inviteCodeError);
+      case Err(:final failure):
+        setState(() => _error = _failureText(l, failure));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final c = AppColors.of(context);
+    final t = AppTypography.of(context);
+    return _FormPage(
+      title: l.joinShopTitle,
+      body: l.joinShopBody,
+      action: AppButton(label: l.joinShop, expand: true, haptic: true, loading: _busy, onPressed: _join),
+      children: [
+        AppTextField(
+          label: l.inviteCodeLabel,
+          controller: _code,
+          error: _error,
+          autofocus: true,
+          textInputAction: TextInputAction.done,
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp('[A-Za-z0-9]')),
+            LengthLimitingTextInputFormatter(8),
+            _UpperCaseFormatter(),
+          ],
+          onChanged: (_) {
+            if (_error != null) setState(() => _error = null);
+          },
+          onSubmitted: (_) => _join(),
+        ),
+        const SizedBox(height: AppSpacing.s24),
+        Text(l.registerShopSoon, style: t.bodySm.copyWith(color: c.ink2)),
+      ],
+    );
+  }
+}
+
+class _UpperCaseFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) =>
+      newValue.copyWith(text: newValue.text.toUpperCase());
+}
+
+/// Profile rows for every signed-in person: log out, delete account (or
+/// keep it while a deletion is pending).
+class AccountSettingsGroup extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final pending = ref.watch(profileProvider).value?.valueOrNull?.deletionScheduled ?? false;
+    final account = ref.read(accountRepositoryProvider);
+    return SettingsGroup(
+      children: [
+        SettingsTile(
+          icon: AppIcons.logout,
+          title: l.logout,
+          onTap: () async {
+            final ok = await AppDialog.show(
+              context,
+              AppDialog(
+                title: l.signOutConfirmTitle,
+                body: l.signOutConfirmBody,
+                confirmLabel: l.logout,
+                cancelLabel: l.cancel,
+                icon: AppIcons.logout,
+              ),
+            );
+            if (ok) await ref.read(authRepositoryProvider).signOut();
+          },
+        ),
+        if (pending)
+          SettingsTile(
+            icon: AppIcons.retry,
+            title: l.keepAccount,
+            onTap: () async {
+              final result = await account.cancelDeletion();
+              if (!context.mounted) return;
+              ref.invalidate(profileProvider);
+              AppToast.show(
+                context,
+                message: result.isOk ? l.deletionCancelled : l.somethingWrong,
+                tone: result.isOk ? AppToastTone.success : AppToastTone.error,
+              );
+            },
+          )
+        else
+          SettingsTile(
+            icon: AppIcons.delete,
+            title: l.deleteAccount,
+            destructive: true,
+            onTap: () async {
+              final ok = await AppDialog.show(
+                context,
+                AppDialog(
+                  title: l.deleteConfirmTitle,
+                  body: l.deleteConfirmBody,
+                  confirmLabel: l.deleteAccount,
+                  cancelLabel: l.cancel,
+                  destructive: true,
+                  icon: AppIcons.delete,
+                ),
+              );
+              if (!ok) return;
+              final result = await account.requestDeletion();
+              if (!context.mounted) return;
+              ref.invalidate(profileProvider);
+              final message = switch (result) {
+                Ok() => l.deleteScheduled,
+                Err(failure: DeletionBlockedFailure(block: DeletionBlock.openOrders)) => l.deleteBlockedOrders,
+                Err(failure: DeletionBlockedFailure(block: DeletionBlock.ownsShop)) => l.deleteBlockedShop,
+                Err(:final failure) => _failureText(l, failure),
+              };
+              AppToast.show(context, message: message, tone: result.isOk ? AppToastTone.neutral : AppToastTone.error);
+            },
+          ),
+      ],
+    );
+  }
+}

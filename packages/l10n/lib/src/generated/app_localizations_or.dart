@@ -103,10 +103,10 @@ class AppLocalizationsOr extends AppLocalizations {
   String get fieldPhone => 'ମୋବାଇଲ ନମ୍ବର';
 
   @override
-  String get fieldPhoneError => '10 ଅଙ୍କର ମୋବାଇଲ ନମ୍ବର ଦିଅନ୍ତୁ।';
+  String get fieldPhoneError => '6, 7, 8 କିମ୍ବା 9ରୁ ଆରମ୍ଭ ହେଉଥିବା 10-ଅଙ୍କ ମୋବାଇଲ୍ ନମ୍ବର ଲେଖନ୍ତୁ।';
 
   @override
-  String get otpError => 'କୋଡଟି ଭୁଲ। SMS ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+  String get otpError => 'କୋଡ୍ ଭୁଲ୍ କିମ୍ବା ସମୟ ସରିଯାଇଛି। WhatsApp ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
 
   @override
   String get emptyOrdersTitle => 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଅର୍ଡର ନାହିଁ';
@@ -192,7 +192,7 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String otpSentTo(String phone) {
-    return '$phoneକୁ ପଠାଯାଇଥିବା 6 ଅଙ୍କର କୋଡ ଦିଅନ୍ତୁ';
+    return 'WhatsAppରେ $phoneକୁ ପଠାଯାଇଥିବା 6-ଅଙ୍କ କୋଡ୍ ଲେଖନ୍ତୁ';
   }
 
   @override
@@ -248,4 +248,125 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get updateAction => 'ଅପଡେଟ କରନ୍ତୁ';
+
+  @override
+  String get signInTitle => 'ମୋବାଇଲ୍ ନମ୍ବର ସହ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ';
+
+  @override
+  String get signInBody => 'ଆମେ WhatsAppରେ ଏକ 6-ଅଙ୍କ କୋଡ୍ ପଠାଇବୁ।';
+
+  @override
+  String get phoneHint => '10-ଅଙ୍କ ନମ୍ବର';
+
+  @override
+  String get sendCodeWhatsApp => 'WhatsAppରେ କୋଡ୍ ପଠାନ୍ତୁ';
+
+  @override
+  String get termsNotice => 'ଆଗକୁ ବଢ଼ି, ଆପଣ DwaarTakର ସର୍ତ୍ତାବଳୀ ଓ ଗୋପନୀୟତା ନୀତିରେ ସହମତ ହେଉଛନ୍ତି।';
+
+  @override
+  String get otpTitle => 'କୋଡ୍ ଲେଖନ୍ତୁ';
+
+  @override
+  String get otpSemantic => '6-ଅଙ୍କ କୋଡ୍';
+
+  @override
+  String resendIn(int seconds) {
+    return '$seconds ସେକେଣ୍ଡ ପରେ ପୁଣି କୋଡ୍ ପଠାନ୍ତୁ';
+  }
+
+  @override
+  String get resendCode => 'ପୁଣି କୋଡ୍ ପଠାନ୍ତୁ';
+
+  @override
+  String get codeResent => 'WhatsAppରେ ନୂଆ କୋଡ୍ ପଠାଗଲା।';
+
+  @override
+  String get changeNumber => 'ନମ୍ବର ବଦଳାନ୍ତୁ';
+
+  @override
+  String get verifyCode => 'ଯାଞ୍ଚ କରନ୍ତୁ';
+
+  @override
+  String get tooManyTries => 'ବହୁତ ଥର ଚେଷ୍ଟା ହେଲା। ଏକ ମିନିଟ୍ ଅପେକ୍ଷା କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get whatsappUnavailable => 'ବର୍ତ୍ତମାନ WhatsApp କୋଡ୍ ପଠାଯାଇପାରୁନାହିଁ। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get somethingWrong => 'କିଛି ଭୁଲ୍ ହେଲା। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get setupTitle => 'ଆପଣଙ୍କ ବିଷୟରେ କୁହନ୍ତୁ';
+
+  @override
+  String get setupBody => 'ଦୋକାନ ଆପଣଙ୍କ ଅର୍ଡରରେ ଆପଣଙ୍କ ନାମ ଦେଖିବେ।';
+
+  @override
+  String get nameError => 'ଆପଣଙ୍କ ନାମ ଲେଖନ୍ତୁ।';
+
+  @override
+  String get areaError => 'ଆପଣଙ୍କ ଅଞ୍ଚଳ ବାଛନ୍ତୁ।';
+
+  @override
+  String get whatsappConsent => 'WhatsAppରେ ମୋତେ ଅର୍ଡର ଅପଡେଟ୍ ପଠାନ୍ତୁ';
+
+  @override
+  String get whatsappConsentHelper => 'ପ୍ରୋଫାଇଲ୍‌ରେ ଯେକୌଣସି ସମୟରେ ଏହା ବନ୍ଦ କରିପାରିବେ।';
+
+  @override
+  String get joinShopTitle => 'ଆପଣଙ୍କ ଦୋକାନରେ ଯୋଗ ଦିଅନ୍ତୁ';
+
+  @override
+  String get joinShopBody => 'ଦୋକାନ ମାଲିକଙ୍କଠାରୁ 8-ଅକ୍ଷର ନିମନ୍ତ୍ରଣ କୋଡ୍ ମାଗନ୍ତୁ। ଏହା କେବଳ ଏହି ମୋବାଇଲ୍ ନମ୍ବରରେ କାମ କରେ।';
+
+  @override
+  String get inviteCodeLabel => 'ନିମନ୍ତ୍ରଣ କୋଡ୍';
+
+  @override
+  String get inviteCodeError => 'ଏହି କୋଡ୍ ଏହି ନମ୍ବର ପାଇଁ ଠିକ୍ ନୁହେଁ। ମାଲିକଙ୍କଠାରୁ ନୂଆ କୋଡ୍ ମାଗନ୍ତୁ।';
+
+  @override
+  String get joinShop => 'ଦୋକାନରେ ଯୋଗ ଦିଅନ୍ତୁ';
+
+  @override
+  String get registerShopSoon => 'ଆପଣଙ୍କର ଦୋକାନ ଅଛି କି? ନୂଆ ଦୋକାନ ପଞ୍ଜୀକରଣ ପରବର୍ତ୍ତୀ ଅପଡେଟ୍‌ରେ ଆସିବ।';
+
+  @override
+  String get signOutConfirmTitle => 'ଲଗ୍ ଆଉଟ୍ କରିବେ?';
+
+  @override
+  String get signOutConfirmBody => 'ପୁଣି ସାଇନ୍ ଇନ୍ ପାଇଁ WhatsApp କୋଡ୍ ଦରକାର ହେବ।';
+
+  @override
+  String get cancel => 'ବାତିଲ୍';
+
+  @override
+  String get deleteAccount => 'ଆକାଉଣ୍ଟ ଡିଲିଟ୍ କରନ୍ତୁ';
+
+  @override
+  String get deleteConfirmTitle => 'ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଡିଲିଟ୍ କରିବେ?';
+
+  @override
+  String get deleteConfirmBody =>
+      '24 ଘଣ୍ଟା ପରେ ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍, ପରିବାର ଓ ମାପ ଡିଲିଟ୍ ହେବ। ସେ ପର୍ଯ୍ୟନ୍ତ ବାତିଲ୍ କରିପାରିବେ।';
+
+  @override
+  String get deleteScheduled => '24 ଘଣ୍ଟାରେ ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଡିଲିଟ୍ ହେବ।';
+
+  @override
+  String get deleteBlockedOrders => 'ଆପଣଙ୍କର ଚାଲୁଥିବା ଅର୍ଡର ଅଛି। ପ୍ରଥମେ ସେଗୁଡ଼ିକ ଶେଷ କିମ୍ବା ବାତିଲ୍ କରନ୍ତୁ।';
+
+  @override
+  String get deleteBlockedShop =>
+      'ଆପଣ ଏକ ଦୋକାନର ମାଲିକ। ପ୍ରଥମେ ଦୋକାନ ବନ୍ଦ କିମ୍ବା ହସ୍ତାନ୍ତର କରନ୍ତୁ (ସହାୟତା ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ)।';
+
+  @override
+  String get keepAccount => 'ମୋ ଆକାଉଣ୍ଟ ରଖନ୍ତୁ';
+
+  @override
+  String get deletionCancelled => 'ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଡିଲିଟ୍ ହେବ ନାହିଁ।';
+
+  @override
+  String get profileLoadError => 'ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍ ଲୋଡ୍ ହେଲା ନାହିଁ। ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
 }

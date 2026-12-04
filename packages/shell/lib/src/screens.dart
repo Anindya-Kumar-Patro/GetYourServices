@@ -5,6 +5,7 @@ import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_shell/src/locale_controller.dart';
+import 'package:gys_shell/src/session.dart';
 import 'package:gys_shell/src/startup.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -231,8 +232,8 @@ class _ShellHomeState extends ConsumerState<ShellHome> {
   }
 }
 
-/// Profile tab for Section 1: just the language setting. Changing it
-/// rebuilds the whole app in the new language, no restart.
+/// Profile tab: language, then log out and delete account. Changing the
+/// language rebuilds the whole app in the new language, no restart.
 class ProfilePlaceholder extends ConsumerWidget {
   const new({super.key});
 
@@ -273,6 +274,8 @@ class ProfilePlaceholder extends ConsumerWidget {
                 ),
               ],
             ),
+            const SizedBox(height: AppSpacing.s24),
+            const AccountSettingsGroup(),
           ],
         );
       },

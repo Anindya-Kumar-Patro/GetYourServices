@@ -115,7 +115,7 @@ Opening-hours clock `private.add_open_minutes(partner_id, from, minutes)`: walks
 | `review-photos` | after moderation | reviewer writes own |
 
 ## Sign-in
-- Email OTP (6 digits). First login: name, area, mobile → WhatsApp OTP (`updateUser(phone)` + `verifyOtp(phone_change)`); the verified number lands in `auth.users.phone` and a trigger mirrors it into `profiles`.
-- Send SMS hook → Edge Function `whatsapp-otp` (Meta Cloud API authentication template). Dev: Supabase test numbers with fixed codes, nothing sent.
-- App role routing: partner app shows "Join a shop (invite code)" / "Register your shop"; customer app goes straight to home.
+- Mobile number + 6-digit WhatsApp code (`signInWithOtp(phone)` / `verifyOTP(type: sms)`); the verified number is `auth.users.phone` and a trigger mirrors it into `profiles` (E.164). First login: name, area, consents (terms, privacy, WhatsApp updates).
+- Send SMS hook → Edge Function `whatsapp-otp` (signed with the hook secret; Meta Cloud API authentication template; never logs the number or code). Dev: Supabase test numbers with a fixed code kept in `supabase/.env`, nothing sent. Until Meta credentials exist, real numbers get "not available yet".
+- Partner app: no active membership → "Join your shop" (invite code); customer app goes straight to home.
 - Authorization never reads `user_metadata`.

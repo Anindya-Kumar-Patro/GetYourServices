@@ -124,11 +124,11 @@
   "@fieldPhone": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "fieldPhoneError": "10 ଅଙ୍କର ମୋବାଇଲ ନମ୍ବର ଦିଅନ୍ତୁ।",
+  "fieldPhoneError": "6, 7, 8 କିମ୍ବା 9ରୁ ଆରମ୍ଭ ହେଉଥିବା 10-ଅଙ୍କ ମୋବାଇଲ୍ ନମ୍ବର ଲେଖନ୍ତୁ।",
   "@fieldPhoneError": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "otpError": "କୋଡଟି ଭୁଲ। SMS ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "otpError": "କୋଡ୍ ଭୁଲ୍ କିମ୍ବା ସମୟ ସରିଯାଇଛି। WhatsApp ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
   "@otpError": {
     "description": "TODO(l10n-review): machine draft"
   },
@@ -228,7 +228,7 @@
   "@ratedOutOf5": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "otpSentTo": "{phone}କୁ ପଠାଯାଇଥିବା 6 ଅଙ୍କର କୋଡ ଦିଅନ୍ତୁ",
+  "otpSentTo": "WhatsAppରେ {phone}କୁ ପଠାଯାଇଥିବା 6-ଅଙ୍କ କୋଡ୍ ଲେଖନ୍ତୁ",
   "@otpSentTo": {
     "description": "TODO(l10n-review): machine draft"
   },
@@ -298,6 +298,162 @@
   },
   "updateAction": "ଅପଡେଟ କରନ୍ତୁ",
   "@updateAction": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "signInTitle": "ମୋବାଇଲ୍ ନମ୍ବର ସହ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ",
+  "@signInTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "signInBody": "ଆମେ WhatsAppରେ ଏକ 6-ଅଙ୍କ କୋଡ୍ ପଠାଇବୁ।",
+  "@signInBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "phoneHint": "10-ଅଙ୍କ ନମ୍ବର",
+  "@phoneHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sendCodeWhatsApp": "WhatsAppରେ କୋଡ୍ ପଠାନ୍ତୁ",
+  "@sendCodeWhatsApp": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "termsNotice": "ଆଗକୁ ବଢ଼ି, ଆପଣ DwaarTakର ସର୍ତ୍ତାବଳୀ ଓ ଗୋପନୀୟତା ନୀତିରେ ସହମତ ହେଉଛନ୍ତି।",
+  "@termsNotice": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "otpTitle": "କୋଡ୍ ଲେଖନ୍ତୁ",
+  "@otpTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "otpSemantic": "6-ଅଙ୍କ କୋଡ୍",
+  "@otpSemantic": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "resendIn": "{seconds} ସେକେଣ୍ଡ ପରେ ପୁଣି କୋଡ୍ ପଠାନ୍ତୁ",
+  "@resendIn": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "resendCode": "ପୁଣି କୋଡ୍ ପଠାନ୍ତୁ",
+  "@resendCode": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "codeResent": "WhatsAppରେ ନୂଆ କୋଡ୍ ପଠାଗଲା।",
+  "@codeResent": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "changeNumber": "ନମ୍ବର ବଦଳାନ୍ତୁ",
+  "@changeNumber": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "verifyCode": "ଯାଞ୍ଚ କରନ୍ତୁ",
+  "@verifyCode": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "tooManyTries": "ବହୁତ ଥର ଚେଷ୍ଟା ହେଲା। ଏକ ମିନିଟ୍ ଅପେକ୍ଷା କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@tooManyTries": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "whatsappUnavailable": "ବର୍ତ୍ତମାନ WhatsApp କୋଡ୍ ପଠାଯାଇପାରୁନାହିଁ। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@whatsappUnavailable": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "somethingWrong": "କିଛି ଭୁଲ୍ ହେଲା। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@somethingWrong": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupTitle": "ଆପଣଙ୍କ ବିଷୟରେ କୁହନ୍ତୁ",
+  "@setupTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupBody": "ଦୋକାନ ଆପଣଙ୍କ ଅର୍ଡରରେ ଆପଣଙ୍କ ନାମ ଦେଖିବେ।",
+  "@setupBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "nameError": "ଆପଣଙ୍କ ନାମ ଲେଖନ୍ତୁ।",
+  "@nameError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "areaError": "ଆପଣଙ୍କ ଅଞ୍ଚଳ ବାଛନ୍ତୁ।",
+  "@areaError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "whatsappConsent": "WhatsAppରେ ମୋତେ ଅର୍ଡର ଅପଡେଟ୍ ପଠାନ୍ତୁ",
+  "@whatsappConsent": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "whatsappConsentHelper": "ପ୍ରୋଫାଇଲ୍‌ରେ ଯେକୌଣସି ସମୟରେ ଏହା ବନ୍ଦ କରିପାରିବେ।",
+  "@whatsappConsentHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "joinShopTitle": "ଆପଣଙ୍କ ଦୋକାନରେ ଯୋଗ ଦିଅନ୍ତୁ",
+  "@joinShopTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "joinShopBody": "ଦୋକାନ ମାଲିକଙ୍କଠାରୁ 8-ଅକ୍ଷର ନିମନ୍ତ୍ରଣ କୋଡ୍ ମାଗନ୍ତୁ। ଏହା କେବଳ ଏହି ମୋବାଇଲ୍ ନମ୍ବରରେ କାମ କରେ।",
+  "@joinShopBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "inviteCodeLabel": "ନିମନ୍ତ୍ରଣ କୋଡ୍",
+  "@inviteCodeLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "inviteCodeError": "ଏହି କୋଡ୍ ଏହି ନମ୍ବର ପାଇଁ ଠିକ୍ ନୁହେଁ। ମାଲିକଙ୍କଠାରୁ ନୂଆ କୋଡ୍ ମାଗନ୍ତୁ।",
+  "@inviteCodeError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "joinShop": "ଦୋକାନରେ ଯୋଗ ଦିଅନ୍ତୁ",
+  "@joinShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "registerShopSoon": "ଆପଣଙ୍କର ଦୋକାନ ଅଛି କି? ନୂଆ ଦୋକାନ ପଞ୍ଜୀକରଣ ପରବର୍ତ୍ତୀ ଅପଡେଟ୍‌ରେ ଆସିବ।",
+  "@registerShopSoon": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "signOutConfirmTitle": "ଲଗ୍ ଆଉଟ୍ କରିବେ?",
+  "@signOutConfirmTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "signOutConfirmBody": "ପୁଣି ସାଇନ୍ ଇନ୍ ପାଇଁ WhatsApp କୋଡ୍ ଦରକାର ହେବ।",
+  "@signOutConfirmBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancel": "ବାତିଲ୍",
+  "@cancel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "deleteAccount": "ଆକାଉଣ୍ଟ ଡିଲିଟ୍ କରନ୍ତୁ",
+  "@deleteAccount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "deleteConfirmTitle": "ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଡିଲିଟ୍ କରିବେ?",
+  "@deleteConfirmTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "deleteConfirmBody": "24 ଘଣ୍ଟା ପରେ ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍, ପରିବାର ଓ ମାପ ଡିଲିଟ୍ ହେବ। ସେ ପର୍ଯ୍ୟନ୍ତ ବାତିଲ୍ କରିପାରିବେ।",
+  "@deleteConfirmBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "deleteScheduled": "24 ଘଣ୍ଟାରେ ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଡିଲିଟ୍ ହେବ।",
+  "@deleteScheduled": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "deleteBlockedOrders": "ଆପଣଙ୍କର ଚାଲୁଥିବା ଅର୍ଡର ଅଛି। ପ୍ରଥମେ ସେଗୁଡ଼ିକ ଶେଷ କିମ୍ବା ବାତିଲ୍ କରନ୍ତୁ।",
+  "@deleteBlockedOrders": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "deleteBlockedShop": "ଆପଣ ଏକ ଦୋକାନର ମାଲିକ। ପ୍ରଥମେ ଦୋକାନ ବନ୍ଦ କିମ୍ବା ହସ୍ତାନ୍ତର କରନ୍ତୁ (ସହାୟତା ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ)।",
+  "@deleteBlockedShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "keepAccount": "ମୋ ଆକାଉଣ୍ଟ ରଖନ୍ତୁ",
+  "@keepAccount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "deletionCancelled": "ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଡିଲିଟ୍ ହେବ ନାହିଁ।",
+  "@deletionCancelled": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "profileLoadError": "ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍ ଲୋଡ୍ ହେଲା ନାହିଁ। ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@profileLoadError": {
     "description": "TODO(l10n-review): machine draft"
   }
 }
