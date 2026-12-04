@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gys_core/gys_core.dart';
+import 'package:gys_core/testing.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_design_system/testing.dart';
 import 'package:gys_l10n/gys_l10n.dart';
@@ -17,6 +18,9 @@ void main() {
     'language_picker': () => const LanguagePickerScreen(initial: Locale('or')),
     'maintenance': () => const MaintenanceScreen(),
     'update_required': () => const UpdateRequiredScreen(packageName: 'in.dwaartak.app'),
+    'sign_in': () => const SignInScreen(),
+    'profile_setup': () => const ProfileSetupScreen(),
+    'join_shop': () => const JoinShopScreen(),
   };
 
   for (final MapEntry(key: name, value: screen) in screens.entries) {
@@ -35,6 +39,8 @@ void main() {
                 overrides: [
                   startupProvider.overrideWith((ref) async => const StartupMaintenance()),
                   languagePreferenceProvider.overrideWithValue(_NoopPreference()),
+                  authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+                  accountRepositoryProvider.overrideWithValue(FakeAccountRepository()),
                 ],
                 child: MaterialApp(
                   debugShowCheckedModeBanner: false,

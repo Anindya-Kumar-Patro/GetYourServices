@@ -43,6 +43,8 @@ Permanent once uploaded to Play. They can still change before the first upload.
 | 7 | App shells, icons, splash, Supabase `app_config` | done (cloud push + pgTAP run + APKs pending) |
 | 8 | CI, Impeccable audit/polish, taste checklist, review-animations, DESIGN.md, perf run on device | done · CI green |
 
+Section 2 steps: `docs/sections/SECTION_2.md` (all 12 done, pending review).
+
 ## Commands
 
 ```sh

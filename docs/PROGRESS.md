@@ -1,6 +1,6 @@
 # Progress
 
-## Section 2 — Database, security and sign-in (in progress)
+## Section 2 — Database, security and sign-in (done, pending your review)
 
 ### Done
 - Step 0 (2026-12-04): plan `docs/sections/SECTION_2.md`, schema design `docs/SCHEMA.md`. **Waiting for approval.**
@@ -19,54 +19,24 @@
 - Step 11: dev sample data `supabase/seed/dev_seed.sql` loaded by `tool/seed_dev.sh` (refuses any project but dev; re-runnable with fixed ids): 10 live shops in Patia / Saheed Nagar / Nayapalli (hours with lunch breaks, a holiday, 3 commission rates, 3 women-tailors badges, token and no-payment hold rules), 50 services + 4 shop-named ones, 7 handloom items, 24 orders covering 21 statuses (incl. holds and a token), 4 reviews; metrics refreshed. Demo logins: +91 90000 00001 customer "Asha Demo" (9 orders), …02 owner of Maa Tarini Tailors, …03 its staff EMP-02; code = `DEV_TEST_OTP` in `supabase/.env`. Verified through the live API. DB tests made robust to shared dev data (scoped to their own rows; code numbers relative to the month's counter). CI runs the Edge Function's Deno tests.
 - Decisions recorded: roles/permissions, commission, WhatsApp OTP, timers, capacity and ready dates, reply rate, catalogue holds/tokens, app name DwaarTak.
 
-### Next
-- After approval: step 1 (rename to DwaarTak), then migrations step by step.
-- Areas list `docs/seed/areas_draft.md` needs your check before step 2 seeds it.
+- Step 12 (review): new screens added to the shell goldens (sign-in, setup, join shop × light/dark × en/or/hi × 100/200 %); self-review of all SQL against the Supabase skills; advisors 0; known gaps listed below.
 
-
-## Section 1 — Foundation & design system (in progress)
-
-### Done
-- Tooling installed (Flutter 3.50.1, OrbStack, Supabase CLI 3.4.0, gh, Android SDK + `lowend_api35` / `pixel7_api35` emulators).
-- Project at `~/Downloads/Project/GetYourServices`, pushed to github.com/Anindya-Kumar-Patro/GetYourServices (`main`).
-- `CLAUDE.md`, `PRODUCT.md` (via `/impeccable init`), `docs/SPEC.md`, `docs/sections/SECTION_1.md`, living docs.
-- Pub workspace: apps customer / partner / admin / gallery; packages core / design_system / l10n. `very_good_analysis` lints.
-- Design tokens (colours, type, spacing, radius, motion) as ThemeExtensions with lerp; full Material 3 light/dark themes; bundled fonts.
-- Contrast test: 88 checks, both themes, all passing.
-- First components: AppButton, AppChip + FilterChipRow, StatusPill, ReadyDateBadge, PartnerCard, StatusTimeline, PressScale, IkatMotif, AppIcons (Lucide 300).
-- Variation A picked; rendered in real Flutter: `docs/screens/section1/`.
-- Impeccable critique (24/36) → home and order screens reworked: OrderCard, compact PartnerCard (row/portrait), PhotoPlaceholder, CategoryTile, SectionHeader; revised-date wording; dark chip.
-
-- Step 5: full component set with every state — AppTextField, OtpField, MeasurementField, BodyDiagram, QuantityStepper, KgInput, ServicePriceRow/PriceListSection, RatingStars (display + input), ReviewCard, PhotoGrid, PhotoViewer, AreaPicker, LanguageSwitcher, AppBottomSheet, AppDialog, AppToast, EmptyState, ErrorState, OfflineBanner, Skeletons, SettingsTile/Group, AppBottomNav/AppNavScaffold (rail ≥600 dp), AppTopBar, AppIconButton, AppAvatar, FocusRing, InlineIcon.
-- Gallery app (`apps/gallery`): 7 component pages + 2 screens, with theme, language (en/or/hi), text size (100/130/200%) and reduce-motion switches.
-- Golden matrix: 7 pages × light/dark × en/or/hi × 100/200% = 84 goldens; a11y guideline tests (tap targets, labels) on every page; 21 behaviour tests (OTP paste/backspace, ranges, steppers, search, rating, viewer dismiss…). 210 tests green.
-
-- Step 6: `packages/l10n` — 61 strings en/or/hi (ARB, generated code committed), `GysFormat` (₹ lakh grouping from paise, IST days/times, "Ready today/tomorrow/by …"), `Measurements` (mm ↔ in/cm). `packages/core` — `AppConfig` (validated `--dart-define`s), PII-safe `Log`, `AppFailure` + `Result`, Supabase and connectivity Riverpod providers. Gallery wired to both. 26 new tests (236 total).
-
-- Step 7: `packages/shell` (splash → maintenance / force-update gates → language picker → home with bottom nav + offline banner, profile language switch); customer + partner apps on it with dev/staging/prod flavors; placeholder icons (adaptive + monochrome) and native splash (light + dark); admin placeholder; `supabase init`, `app_config` migration + RLS + pgTAP test. Analyzer: zero issues workspace-wide.
-
-- Step 8 (2026-12-03, done):
-  - CI: `.github/workflows/ci.yml`: format/analyze/l10n on Linux, all tests (goldens exact) on macOS, release split-per-ABI dev APKs on Linux as artifacts. Secrets set. First run: goldens failed on Linux (0.6–6.2 %), so tests moved to macOS. **CI green** on run 47150657470 (checks 1.5 min, 332 tests exact on macOS 7 min, dev APKs 6 min).
-  - Pre-commit hook `.githooks/pre-commit` (enabled locally).
-  - `packages/test_support`: tolerance-aware golden comparator (exact locally) + tests.
-  - Impeccable audit 16/20 (Good) → all findings fixed: Back on other tabs returns Home; SettingsTile 200 % layout; `PressScale` crash after fling; landscape width cap (`AppSpacing.contentMaxWidth`); raw durations → `AppMotion`. Report: `.impeccable/audit/`.
-  - New tests: screen sizes ×2 text scales (10), RTL Directionality (7), SettingsTile layout (2), Back (1), PressScale (1), comparator (4). Total 331 tests green; analyzer zero issues; goldens exact locally.
-  - `DESIGN.md` + `.impeccable/design.json` (North Star "The Handloom Boutique").
-  - Taste-skill checklist applied by hand (web scripts don't run on Flutter): passes.
-  - Profile run on the user's phone (OnePlus CPH2649): scroll p99 build 2.2 ms / raster 4.5 ms, 1 of 9,931 frames over budget; theme switch 1/296; language switch 5/296. `docs/perf/`.
-  - OrbStack uninstalled.
-  - `/review-animations`: 8 findings (OTP keyboard motion, weak micro curve, chip timing, dead AnimatedPadding, pure-fade icon swap, dialog curve, non-interruptible viewer drag, flick dismissal) all fixed; table in DECISIONS.md. 332 tests green.
-
-### Step 7b · Supabase cloud and phone run
-- Switched to Supabase cloud (2026-12-01): dev project `gys-dev` (`dkehjmdkydsdjxffzsgs`, Mumbai ap-south-1), no local stack. Linked; `app_config` migration pushed; pgTAP 12/12 via `tool/db_test.sh`; advisors clean; REST check: publishable key reads `app_config`, PATCH → 401. `.env.dev` written (git-ignored).
-- Dev debug APKs build for customer and partner (after the AGP 9 `resValues` fix).
-- Device run on a real phone (OnePlus CPH2649, Android 17, USB; the emulator needs ~12 GB and only ~4 GB is free): customer and partner dev debug APKs rebuilt against Mumbai, install and start; fresh install → splash → language picker (preselects English) → Continue → home with bottom nav, no offline/maintenance screen; partner the same with its own tabs.
-- Debug-build launch times (`am start -W`, warm-ish JIT, not representative): customer 1.1–3.0 s, partner 1.6 s. The real cold-start measurement needs a profile/release build: step 8.
-- Supabase CLI upgraded 3.4.0 → 3.5.0; re-checked link, migration list, push dry-run, `tool/db_test.sh` (pass + deliberate fail), advisors, api-keys: all unchanged.
+### Totals
+- Database: 13 migrations on dev, 356 pgTAP assertions in 9 files, advisors 0, 2 cron jobs running.
+- App: Flutter tests 386 (core 18, design system 110, l10n 14, shell 121, test support 4, gallery 113, customer 6, partner 6), Deno 5; analyzer and format clean.
 
 ### Next
-- **Section 1 is done, pending your review.** Still owed: the low-end emulator perf run (needs ~12 GB free disk) and the native-speaker review of Odia/Hindi.
-- Do not start Section 2 until you say so (answers recorded; two small confirmations and app names open).
+- Your review of Section 2. Try it: build the dev apps, sign in with +91 90000 00001 (customer, 9 sample orders) or …02 (shop owner) / …03 (staff); the code is `DEV_TEST_OTP` in `supabase/.env`.
+- Do not start Section 3 until you say so.
+
+### Known issues / owed
+- Real WhatsApp codes need the Meta WhatsApp Business account (business verification, an "authentication" template named `dwaartak_otp`, a sender number). Until then only test numbers can sign in.
+- Not yet run on a phone (none connected during step 10).
+- Account deletion removes the person's data from the database, but files they uploaded (review photos, order photos) stay in Storage: Storage objects can only be deleted through the Storage API, so a small Edge Function cleanup is needed before launch.
+- No per-user rate limit yet on creating requests, holds or analytics events (Supabase's API rate limits apply). Add before launch.
+- Flow A: a final amount more than 15 % above the accepted quote at delivery is not yet checked (delivery records what was collected).
+- Admins have no read access to measurements (by design); support access is a later decision.
+- All Odia/Hindi text, including the 42 area names, 21 garment types and measurement labels, is a machine draft.
 
 ### Section 2 answers (2026-12-03)
 Recorded in `docs/DECISIONS.md` ("Section 2 decisions", including the roles and permissions model) and `docs/SPEC.md`. Area list draft: `docs/seed/areas_draft.md` (to review).
