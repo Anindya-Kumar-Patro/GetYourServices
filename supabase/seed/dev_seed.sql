@@ -1,0 +1,268 @@
+-- DEV ONLY sample data (never a migration; tool/seed_dev.sh refuses other
+-- projects). Re-runnable: every row has a fixed id derived from a name and is
+-- deleted before it is recreated.
+--
+--   +91 90000 00001  demo customer "Asha Demo"      (sign in with DEV_TEST_OTP)
+--   +91 90000 00002  demo owner of "Maa Tarini Tailors"
+--   +91 90000 00003  demo staff at "Maa Tarini Tailors" (EMP-02)
+-- Other people use +91 90000 001xx numbers that cannot sign in.
+begin;
+
+create temp table seed_ids (kind text, name text, id uuid, primary key (kind, name)) on commit drop;
+create function pg_temp.sid(p_kind text, p_name text) returns uuid language sql immutable as
+  $$ select md5('dwaartak-seed:' || p_kind || ':' || p_name)::uuid $$;
+
+-- ------------------------------------------------------------ clean previous seed
+delete from public.reviews where order_id in (select id from public.orders where code like 'BBS-____-9___');
+delete from public.orders where code like 'BBS-____-9___';
+delete from public.partners where id in (select pg_temp.sid('shop', n::text) from generate_series(1, 10) n);
+delete from auth.users where phone in ('919000000001', '919000000002', '919000000003')
+   or phone like '9190000001__';
+
+-- ------------------------------------------------------------ people
+create function pg_temp.person(p_key text, p_phone text, p_name text, p_area text) returns uuid language plpgsql as $$
+declare v uuid := pg_temp.sid('user', p_key);
+begin
+  -- Auth reads these token columns as strings: they must be '' (not null),
+  -- or sign-in fails with "Database error finding user".
+  insert into auth.users (instance_id, id, aud, role, phone, phone_confirmed_at, raw_app_meta_data, raw_user_meta_data,
+                          created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change,
+                          email_change_token_current, phone_change, phone_change_token, reauthentication_token)
+  values ('00000000-0000-0000-0000-000000000000', v, 'authenticated', 'authenticated', p_phone, now(),
+          '{"provider": "phone", "providers": ["phone"]}', '{}', now(), now(), '', '', '', '', '', '', '', '');
+  update public.profiles set display_name = p_name, language = 'en', onboarded_at = now(),
+    area_id = (select id from public.areas where slug = p_area) where id = v;
+  insert into public.consents (user_id, purpose, granted, policy_version, source) values
+    (v, 'terms', true, '2026-12', 'customer_app'), (v, 'privacy_policy', true, '2026-12', 'customer_app'),
+    (v, 'whatsapp_updates', true, '2026-12', 'customer_app');
+  return v;
+end $$;
+
+select pg_temp.person('asha', '919000000001', 'Asha Demo', 'patia');
+select pg_temp.person('owner1', '919000000002', 'Tarini Mohanty', 'patia');
+select pg_temp.person('staff1', '919000000003', 'Sita Behera', 'patia');
+select pg_temp.person('c' || n, '9190000001' || lpad(n::text, 2, '0'),
+  (array['Rina Das', 'Priya Sahoo', 'Manas Rout', 'Lipsa Nayak', 'Subrat Panda', 'Ankita Mishra', 'Deepak Jena', 'Smita Pradhan'])[n],
+  (array['saheed-nagar', 'nayapalli', 'patia', 'chandrasekharpur', 'jaydev-vihar', 'nayapalli', 'saheed-nagar', 'patia'])[n])
+from generate_series(1, 8) n;
+select pg_temp.person('owner' || n, '9190000001' || (20 + n), 'Shop owner ' || n, 'saheed-nagar') from generate_series(2, 10) n;
+
+-- ------------------------------------------------------------ shops
+create function pg_temp.shop(p_n int, p_name text, p_area text, p_address text, p_cats text[], p_serves text[],
+                             p_women boolean, p_rate int, p_hold public.hold_policy, p_token bigint) returns uuid language plpgsql as $$
+declare
+  v uuid := pg_temp.sid('shop', p_n::text);
+  v_owner uuid := pg_temp.sid('user', 'owner' || p_n);
+  v_area record;
+begin
+  select id, city_id into v_area from public.areas where slug = p_area;
+  insert into public.partners (id, slug, shop_name, description, city_id, area_id, address, languages, serves,
+    status, verified_at, women_tailors_declared, women_tailors_verified_at, hold_policy, token_paise,
+    home_measurement_enabled, home_measurement_radius_km, home_measurement_fee_paise, express_enabled, express_surcharge_pct)
+  values (v, 'seed-' || p_n || '-' || regexp_replace(lower(p_name), '[^a-z0-9]+', '-', 'g'), p_name,
+    'Sample shop for development.', v_area.city_id, v_area.id, p_address, array['or', 'hi', 'en'], p_serves,
+    'live', now() - interval '60 days', p_women, case when p_women then now() - interval '30 days' end,
+    p_hold, p_token, p_n in (1, 4, 8), case when p_n in (1, 4, 8) then 5 end, case when p_n in (1, 4, 8) then 10000 end,
+    p_n in (1, 3), case when p_n in (1, 3) then 30 end);
+  insert into public.partner_private (partner_id, upi_id) values (v, 'seedshop' || p_n || '@okaxis');
+  insert into public.partner_categories (partner_id, category_id) select v, id from public.service_categories where slug = any (p_cats);
+  insert into public.partner_members (partner_id, user_id, role, employee_code) values (v, v_owner, 'owner', 'EMP-01');
+  insert into public.commission_rates (partner_id, rate_bps, effective_from, reason) values (v, p_rate, current_date - 60, 'seed');
+  insert into public.partner_agreements (partner_id, version, rate_bps, accepted_by) values (v, '2026-12', p_rate, v_owner);
+  -- Mon-Sat 10:00-13:30 and 15:00-20:30; shop 3 and 7 open Sunday mornings too.
+  insert into public.partner_hours (partner_id, weekday, opens, closes)
+  select v, d, t.o, t.c from generate_series(1, 6) d, (values ('10:00'::time, '13:30'::time), ('15:00', '20:30')) t(o, c);
+  if p_n in (3, 7) then
+    insert into public.partner_hours (partner_id, weekday, opens, closes) values (v, 7, '09:00', '13:00');
+  end if;
+  return v;
+end $$;
+
+select pg_temp.shop(1, 'Maa Tarini Tailors', 'patia', 'Plot 214, near KIIT Square, Patia', array['tailoring', 'alteration'], array['women', 'kids'], true, 1000, 'no_payment', null);
+select pg_temp.shop(2, 'Sparkle Laundry & Dry Clean', 'patia', 'Shop 6, Damana Road, Patia', array['laundry', 'dry_clean'], array['women', 'men', 'kids'], false, 1000, 'no_payment', null);
+select pg_temp.shop(3, 'Bunakar Handloom Corner', 'patia', 'Lane 3, Patia Market', array['fabric'], array['women', 'men'], false, 800, 'token_required', 20000);
+select pg_temp.shop(4, 'Rupa Boutique', 'saheed-nagar', '1st floor, Unit 2 Market, Saheed Nagar', array['tailoring', 'embroidery'], array['women'], true, 1200, 'no_payment', null);
+select pg_temp.shop(5, 'Quick Fix Alterations', 'saheed-nagar', 'Kiosk 12, Saheed Nagar Haat', array['alteration'], array['women', 'men'], false, 1000, 'no_payment', null);
+select pg_temp.shop(6, 'Kalinga Dry Cleaners', 'saheed-nagar', 'Near Ram Mandir, Saheed Nagar', array['dry_clean', 'laundry'], array['women', 'men'], false, 1000, 'no_payment', null);
+select pg_temp.shop(7, 'Kansa Thread Handlooms', 'saheed-nagar', 'Shop 3, Janpath, Saheed Nagar', array['fabric'], array['women'], false, 1000, 'token_required', 50000);
+select pg_temp.shop(8, 'Laxmi Ladies Tailor', 'nayapalli', 'Plot 77, Nayapalli Main Road', array['tailoring', 'alteration'], array['women', 'kids'], true, 1000, 'no_payment', null);
+select pg_temp.shop(9, 'Fresh Fold Laundry', 'nayapalli', 'Near Nayapalli Post Office', array['laundry'], array['women', 'men', 'kids'], false, 1000, 'no_payment', null);
+select pg_temp.shop(10, 'Aari Art Studio', 'nayapalli', 'Lane 5, Nayapalli', array['embroidery', 'tailoring'], array['women'], true, 1000, 'no_payment', null);
+
+insert into public.partner_members (partner_id, user_id, role, employee_code)
+values (pg_temp.sid('shop', '1'), pg_temp.sid('user', 'staff1'), 'staff', 'EMP-02');
+insert into public.partner_holidays (partner_id, from_date, to_date, note)
+values (pg_temp.sid('shop', '4'), current_date + 10, current_date + 12, 'Family function');
+
+-- ------------------------------------------------------------ services (~60)
+insert into public.services (partner_id, category_id, garment_type_id, flow_type, pricing_mode, price_paise, turnaround_days, daily_capacity, express_allowed)
+select pg_temp.sid('shop', v.shop::text), c.id, g.id, v.flow::public.flow_type, v.mode::public.pricing_mode, v.price, v.days, v.cap, v.express
+from (values
+  (1, 'blouse', 'custom_order', 'from', 45000, 4, 6, true), (1, 'salwar_kameez', 'custom_order', 'from', 80000, 6, 3, false),
+  (1, 'kurta', 'custom_order', 'from', 55000, 5, 4, false), (1, 'petticoat', 'custom_order', 'fixed', 15000, 2, 10, true),
+  (1, 'kids_frock', 'custom_order', 'from', 40000, 4, 3, false), (1, 'hemming', 'quick_job', 'per_piece', 6000, 1, 20, true),
+  (1, 'fitting', 'quick_job', 'from', 12000, 2, 10, false), (1, 'fall_pico', 'quick_job', 'per_piece', 8000, 1, 15, true),
+  (2, 'wash_fold', 'quick_job', 'per_kg', 7000, 2, 60, false), (2, 'wash_iron', 'quick_job', 'per_kg', 9000, 2, 50, false),
+  (2, 'iron_only', 'quick_job', 'per_piece', 1200, 1, 150, false), (2, 'saree_dry_clean', 'quick_job', 'per_piece', 18000, 3, 25, false),
+  (2, 'suit_dry_clean', 'quick_job', 'per_piece', 35000, 3, 15, false), (2, 'lehenga_dry_clean', 'quick_job', 'per_piece', 60000, 4, 6, false),
+  (4, 'blouse', 'custom_order', 'from', 70000, 6, 4, false), (4, 'lehenga', 'custom_order', 'from', 450000, 15, 1, false),
+  (4, 'salwar_kameez', 'custom_order', 'from', 120000, 7, 2, false), (4, 'kurta', 'custom_order', 'from', 90000, 6, 3, false),
+  (4, 'aari_work', 'custom_order', 'from', 150000, 10, 2, false), (4, 'zari_border', 'custom_order', 'from', 60000, 6, 3, false),
+  (4, 'hand_embroidery', 'custom_order', 'from', 90000, 8, 2, false),
+  (5, 'hemming', 'quick_job', 'per_piece', 5000, 0, 30, false), (5, 'fitting', 'quick_job', 'from', 10000, 1, 15, false),
+  (5, 'zip_replacement', 'quick_job', 'per_piece', 8000, 1, 20, false), (5, 'fall_pico', 'quick_job', 'per_piece', 7000, 1, 20, false),
+  (6, 'saree_dry_clean', 'quick_job', 'per_piece', 20000, 3, 30, false), (6, 'suit_dry_clean', 'quick_job', 'per_piece', 38000, 3, 20, false),
+  (6, 'lehenga_dry_clean', 'quick_job', 'per_piece', 65000, 4, 8, false), (6, 'wash_iron', 'quick_job', 'per_kg', 10000, 2, 40, false),
+  (6, 'iron_only', 'quick_job', 'per_piece', 1500, 1, 100, false),
+  (8, 'blouse', 'custom_order', 'from', 40000, 4, 8, false), (8, 'salwar_kameez', 'custom_order', 'from', 70000, 5, 4, false),
+  (8, 'kurta', 'custom_order', 'from', 50000, 5, 4, false), (8, 'petticoat', 'custom_order', 'fixed', 14000, 2, 12, false),
+  (8, 'kids_frock', 'custom_order', 'from', 35000, 4, 4, false), (8, 'hemming', 'quick_job', 'per_piece', 5000, 1, 20, false),
+  (8, 'fitting', 'quick_job', 'from', 10000, 2, 10, false), (8, 'zip_replacement', 'quick_job', 'per_piece', 7000, 1, 15, false),
+  (9, 'wash_fold', 'quick_job', 'per_kg', 6000, 1, 80, false), (9, 'wash_iron', 'quick_job', 'per_kg', 8500, 2, 60, false),
+  (9, 'iron_only', 'quick_job', 'per_piece', 1000, 1, 200, false),
+  (10, 'aari_work', 'custom_order', 'from', 120000, 9, 2, false), (10, 'zari_border', 'custom_order', 'from', 50000, 5, 4, false),
+  (10, 'hand_embroidery', 'custom_order', 'from', 80000, 7, 3, false), (10, 'blouse', 'custom_order', 'from', 60000, 6, 3, false),
+  (10, 'lehenga', 'custom_order', 'from', 380000, 14, 1, false)
+) as v(shop, garment, flow, mode, price, days, cap, express)
+join public.garment_types g on g.slug = v.garment
+join public.service_categories c on c.id = g.category_id;
+
+insert into public.services (partner_id, category_id, custom_name, flow_type, pricing_mode, price_paise, turnaround_days, daily_capacity)
+select pg_temp.sid('shop', v.shop::text), c.id, v.name, 'custom_order', v.mode::public.pricing_mode, v.price, v.days, v.cap
+from (values (1, 'tailoring', 'Bridal blouse with lining', 'quote_only', null::bigint, 8, 1),
+             (4, 'tailoring', 'Designer saree blouse', 'quote_only', null, 8, 2),
+             (8, 'tailoring', 'School uniform set', 'fixed', 45000, 4, 6),
+             (10, 'embroidery', 'Name embroidery on kurta', 'fixed', 25000, 3, 5)) as v(shop, cat, name, mode, price, days, cap)
+join public.service_categories c on c.slug = v.cat;
+
+insert into public.catalogue_items (partner_id, category_id, name, description, price_paise, unit, stock_status, attributes, hold_policy, token_paise)
+select pg_temp.sid('shop', v.shop::text), c.id, v.name, v.descr, v.price, v.unit, v.stock::public.stock_status, v.attrs::jsonb,
+       v.hold::public.hold_policy, v.token
+from (values
+  (3, 'Sambalpuri cotton, maroon and cream', 'Handwoven, soft finish', 65000, 'metre', 'in_stock', '{"fabric": "cotton", "origin": "Bargarh", "width_cm": 112}', null, null::bigint),
+  (3, 'Bomkai silk saree, temple border', 'Six yards with blouse piece', 1450000, 'piece', 'low', '{"fabric": "silk", "origin": "Ganjam"}', null, null),
+  (3, 'Khandua silk dupatta', 'Ikat weave', 320000, 'piece', 'in_stock', '{"fabric": "silk", "origin": "Nuapatna"}', 'no_payment', null),
+  (3, 'Kotpad cotton, natural dye', 'Tribal handloom', 85000, 'metre', 'out', '{"fabric": "cotton", "origin": "Koraput", "width_cm": 100}', null, null),
+  (7, 'Pasapalli ikat silk', 'Chequered motif', 280000, 'metre', 'in_stock', '{"fabric": "silk", "origin": "Sonepur", "width_cm": 112}', null, null),
+  (7, 'Habaspuri cotton saree', 'With blouse piece', 380000, 'piece', 'in_stock', '{"fabric": "cotton", "origin": "Kalahandi"}', null, null),
+  (7, 'Plain cotton lining', 'For blouses and kurtas', 9000, 'metre', 'in_stock', '{"fabric": "cotton", "width_cm": 100}', 'no_payment', null)
+) as v(shop, name, descr, price, unit, stock, attrs, hold, token)
+join public.service_categories c on c.slug = 'fabric';
+
+-- ------------------------------------------------------------ orders in every status
+create function pg_temp.order_(p_no int, p_status public.order_status, p_customer text, p_shop int, p_garment text,
+                               p_qty numeric, p_days int, p_age interval) returns uuid language plpgsql as $$
+declare
+  v uuid := pg_temp.sid('order', p_no::text);
+  s public.services%rowtype;
+  v_cust uuid := pg_temp.sid('user', p_customer);
+  v_created timestamptz := now() - p_age;
+begin
+  select * into s from public.services where partner_id = pg_temp.sid('shop', p_shop::text)
+    and garment_type_id = (select id from public.garment_types where slug = p_garment);
+  insert into public.orders (id, code, city_id, customer_id, customer_name, partner_id, flow_type, category_id, status,
+    mode, respond_by, promised_ready_date, amount_estimated_paise, amount_final_paise, amount_paid_paise, payment_mode,
+    paid_at, commission_rate_bps, delivered_at, completed_at, cancelled_at, status_note, created_at, updated_at)
+  select v, 'BBS-' || to_char(now() at time zone 'Asia/Kolkata', 'YYMM') || '-' || (9000 + p_no), 1, v_cust,
+    (select display_name from public.profiles where id = v_cust), s.partner_id, s.flow_type, s.category_id, p_status,
+    'shop_visit', case when p_status = 'requested' then now() + interval '40 minutes' end,
+    (v_created at time zone 'Asia/Kolkata')::date + p_days,
+    (s.price_paise * p_qty)::bigint,
+    case when p_status in ('received', 'in_progress', 'ready', 'delivered', 'completed', 'disputed') then (s.price_paise * p_qty)::bigint end,
+    case when p_status in ('delivered', 'completed', 'disputed') then (s.price_paise * p_qty)::bigint end,
+    case when p_status in ('delivered', 'completed', 'disputed') then 'upi' end,
+    case when p_status in ('delivered', 'completed', 'disputed') then v_created + make_interval(days => p_days) end,
+    (select rate_bps from public.commission_rates where partner_id = s.partner_id limit 1),
+    case when p_status in ('delivered', 'completed', 'disputed') then v_created + make_interval(days => p_days) end,
+    case when p_status = 'completed' then v_created + make_interval(days => p_days + 1) end,
+    case when p_status in ('cancelled_by_customer', 'cancelled_by_partner') then v_created + interval '2 hours' end,
+    case when p_status in ('declined', 'cancelled_by_customer', 'cancelled_by_partner', 'no_show', 'disputed') then 'Sample reason' end,
+    v_created, v_created;
+  insert into public.order_items (order_id, service_id, service_version, garment_type_id, label, pricing_mode, qty, unit_price_paise)
+  select v, s.id, s.version, s.garment_type_id, g.name ->> 'en', s.pricing_mode, p_qty, s.price_paise
+  from public.garment_types g where g.id = s.garment_type_id;
+  insert into public.order_events (order_id, kind, to_status, actor_id, actor_role, created_at)
+  values (v, 'created', 'requested'::public.order_status, v_cust, 'customer', v_created);
+  if p_status <> 'requested' then
+    insert into public.order_events (order_id, kind, from_status, to_status, actor_role, employee_code, created_at)
+    values (v, 'status', 'requested', p_status, case when p_status in ('cancelled_by_customer', 'disputed') then 'customer'
+            when p_status in ('expired', 'quote_expired', 'no_show') then 'system' else 'shop' end,
+            case when p_status not in ('cancelled_by_customer', 'disputed', 'expired', 'quote_expired', 'no_show') then 'EMP-01' end,
+            v_created + interval '25 minutes');
+  end if;
+  return v;
+end $$;
+
+select pg_temp.order_(n, v.st::public.order_status, v.cust, v.shop, v.garment, v.qty, v.days, v.age::interval)
+from (values
+  (1, 'requested', 'asha', 1, 'blouse', 2, 4, '10 minutes'),
+  (2, 'accepted', 'asha', 1, 'salwar_kameez', 1, 6, '3 hours'),
+  (3, 'quoted', 'c1', 4, 'lehenga', 1, 15, '1 day'),
+  (4, 'confirmed', 'asha', 4, 'blouse', 1, 6, '2 days'),
+  (5, 'measuring', 'c2', 8, 'kurta', 2, 5, '2 days'),
+  (6, 'in_progress', 'asha', 1, 'kurta', 1, 5, '3 days'),
+  (7, 'trial_ready', 'c3', 10, 'blouse', 1, 6, '5 days'),
+  (8, 'ready', 'asha', 8, 'blouse', 3, 4, '4 days'),
+  (9, 'delivered', 'c4', 1, 'petticoat', 2, 2, '3 days'),
+  (10, 'completed', 'asha', 2, 'saree_dry_clean', 2, 3, '12 days'),
+  (11, 'completed', 'c5', 2, 'wash_fold', 1, 2, '20 days'),
+  (12, 'completed', 'c6', 9, 'wash_iron', 1, 2, '9 days'),
+  (13, 'completed', 'c7', 1, 'blouse', 1, 4, '25 days'),
+  (14, 'declined', 'c8', 4, 'lehenga', 1, 15, '6 days'),
+  (15, 'expired', 'c1', 5, 'hemming', 2, 1, '2 days'),
+  (16, 'received', 'asha', 6, 'suit_dry_clean', 1, 3, '1 day'),
+  (17, 'no_show', 'c2', 9, 'wash_fold', 1, 1, '8 days'),
+  (18, 'cancelled_by_customer', 'c3', 8, 'salwar_kameez', 1, 5, '7 days'),
+  (19, 'cancelled_by_partner', 'c4', 10, 'aari_work', 1, 9, '10 days'),
+  (20, 'disputed', 'c5', 6, 'saree_dry_clean', 1, 3, '6 days'),
+  (21, 'quote_expired', 'c6', 4, 'aari_work', 1, 10, '4 days')
+) as v(n, st, cust, shop, garment, qty, days, age);
+
+-- The quoted order needs an open quote (the timer job expires quotes).
+insert into public.quotes (order_id, version, line_items, total_paise, advance_paise, ready_date, valid_until, created_by)
+values (pg_temp.sid('order', '3'), 1, '[{"label": "Bridal lehenga with lining", "paise": 520000}]', 520000, 100000,
+        current_date + 15, now() + interval '20 hours', pg_temp.sid('user', 'owner4'));
+
+-- Catalogue holds
+create function pg_temp.hold(p_no int, p_status public.order_status, p_customer text, p_item text, p_qty numeric) returns void language plpgsql as $$
+declare
+  v uuid := pg_temp.sid('order', p_no::text);
+  ci public.catalogue_items%rowtype;
+  v_cust uuid := pg_temp.sid('user', p_customer);
+begin
+  select * into ci from public.catalogue_items where name = p_item;
+  insert into public.orders (id, code, city_id, customer_id, customer_name, partner_id, flow_type, category_id, status,
+    slot_start, slot_end, respond_by, hold_expires_at, amount_estimated_paise, token_paise, token_received_at, commission_rate_bps)
+  values (v, 'BBS-' || to_char(now() at time zone 'Asia/Kolkata', 'YYMM') || '-' || (9000 + p_no), 1, v_cust,
+    (select display_name from public.profiles where id = v_cust), ci.partner_id, 'catalogue', ci.category_id, p_status,
+    now() + interval '1 day', now() + interval '1 day 1 hour',
+    case when p_status = 'hold_requested' then now() + interval '50 minutes' end,
+    case when p_status = 'awaiting_token' then now() + interval '25 minutes' when p_status = 'reserved' then now() + interval '1 day 1 hour' end,
+    (ci.price_paise * p_qty)::bigint,
+    case when p_status in ('awaiting_token', 'reserved') then coalesce(ci.token_paise, (select token_paise from public.partners where id = ci.partner_id)) end,
+    case when p_status = 'reserved' then now() - interval '1 hour' end,
+    1000);
+  insert into public.order_items (order_id, catalogue_item_id, label, qty, unit_price_paise) values (v, ci.id, ci.name, p_qty, ci.price_paise);
+  insert into public.order_events (order_id, kind, to_status, actor_id, actor_role) values (v, 'created', p_status, v_cust, 'customer');
+end $$;
+select pg_temp.hold(22, 'hold_requested', 'asha', 'Khandua silk dupatta', 1);
+select pg_temp.hold(23, 'awaiting_token', 'asha', 'Pasapalli ikat silk', 2.5);
+select pg_temp.hold(24, 'reserved', 'c7', 'Sambalpuri cotton, maroon and cream', 3);
+
+-- Reviews on completed orders
+insert into public.reviews (order_id, customer_id, partner_id, rating, body, reviewer_name, partner_reply, reply_at)
+select o.id, o.customer_id, o.partner_id, v.rating, v.body, split_part(o.customer_name, ' ', 1), v.reply, case when v.reply is not null then now() end
+from (values (10, 5::smallint, 'Saree came back spotless, on the promised day.', 'Thank you!'),
+             (11, 4::smallint, 'Neatly folded. Slightly late pickup.', null),
+             (12, 5::smallint, 'Fast and cheap.', null),
+             (13, 4::smallint, 'Good fit, needed one small change.', 'Glad we could fix it the same day.')) as v(n, rating, body, reply)
+join public.orders o on o.id = pg_temp.sid('order', v.n::text);
+
+select private.refresh_partner_metrics();
+
+select (select count(*) from public.partners where slug like 'seed-%') as shops,
+       (select count(*) from public.services s join public.partners p on p.id = s.partner_id where p.slug like 'seed-%') as services,
+       (select count(*) from public.catalogue_items c join public.partners p on p.id = c.partner_id where p.slug like 'seed-%') as items,
+       (select count(*) from public.orders where code like 'BBS-____-9___') as orders,
+       (select count(distinct status) from public.orders where code like 'BBS-____-9___') as statuses;
+commit;

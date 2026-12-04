@@ -4,6 +4,10 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(10);
 
+-- Dev also holds sample and real orders; set them aside so the timer counts
+-- below only see this test's orders (everything rolls back at the end).
+DELETE FROM public.orders;
+
 -- ------------------------------------------------------------ fixtures
 select tests.create_user('olga', '+919811111111');
 select tests.create_user('asha', '+919800000001');

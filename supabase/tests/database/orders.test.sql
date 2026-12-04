@@ -20,6 +20,7 @@ select tests.remember('laundry', (SELECT id::text from public.service_categories
 select tests.remember('fabric', (SELECT id::text from public.service_categories where slug = 'fabric'));
 select tests.remember('today', (SELECT (now() at time zone 'Asia/Kolkata')::date::text));
 select tests.remember('yymm', (SELECT to_char(now() at time zone 'Asia/Kolkata', 'YYMM')));
+select tests.remember('next_no', (SELECT (coalesce((select last_no from private.order_code_counters where city_id = (select id from public.cities where code = 'BBS') and yymm = to_char(now() at time zone 'Asia/Kolkata', 'YYMM')), 0) + 1)::text));
 
 select tests.login_as('olga');
 select tests.remember('shop', public.create_shop('Olga Tailors', tests.val('patia')::int, 'Plot 12, Patia', tests.val('cats')::smallint[])::text);
@@ -48,8 +49,8 @@ select tests.logout();
 select tests.make_live(tests.val('shop')::uuid);
 select tests.remember('blouse', (SELECT id::text from public.services where pricing_mode = 'from' and partner_id = tests.val('shop')::uuid));
 select tests.remember('wash', (SELECT id::text from public.services where pricing_mode = 'per_kg' and partner_id = tests.val('shop')::uuid));
-select tests.remember('cotton', (SELECT id::text from public.catalogue_items where unit = 'metre'));
-select tests.remember('silk', (SELECT id::text from public.catalogue_items where unit = 'piece'));
+select tests.remember('cotton', (SELECT id::text from public.catalogue_items where unit = 'metre' and partner_id = tests.val('shop')::uuid));
+select tests.remember('silk', (SELECT id::text from public.catalogue_items where unit = 'piece' and partner_id = tests.val('shop')::uuid));
 
 -- ------------------------------------------------------------ opening-hours clock
 select is(private.add_open_minutes(tests.val('clock')::uuid, '2026-12-07 21:00+05:30', 60), '2026-12-09 11:00+05:30'::timestamptz,
@@ -77,7 +78,7 @@ select tests.login_as('asha');
 select tests.remember('o1', public.create_order_request(tests.val('shop')::uuid,
   jsonb_build_array(jsonb_build_object('service_id', tests.val('blouse'), 'qty', 2)), p_notes => 'Boat neck')::text);
 select results_eq($$select code, status::text, promised_ready_date, amount_estimated_paise, commission_rate_bps from public.orders where id = tests.val('o1')::uuid$$,
-  $$values ('BBS-' || tests.val('yymm') || '-0001', 'requested', tests.val('today')::date + 3, 90000::bigint, 1000)$$,
+  $$values ('BBS-' || tests.val('yymm') || '-' || lpad(tests.val('next_no'), 4, '0'), 'requested', tests.val('today')::date + 3, 90000::bigint, 1000)$$,
   'a request gets a BBS code, the earliest date, the estimate and the frozen 10 % rate');
 select ok((select respond_by between now() + interval '59 minutes' and now() + interval '61 minutes' from public.orders where id = tests.val('o1')::uuid),
   'the shop has 1 hour to answer');
@@ -99,7 +100,7 @@ select throws_like($$select public.create_order_request(tests.val('shop')::uuid,
 select tests.remember('o2', public.create_order_request(tests.val('shop')::uuid,
   jsonb_build_array(jsonb_build_object('service_id', tests.val('blouse'))), p_ready_date => tests.val('today')::date + 6)::text);
 select is((select promised_ready_date from public.orders where id = tests.val('o2')::uuid), tests.val('today')::date + 6, 'a later date is fine');
-select is((select code from public.orders where id = tests.val('o2')::uuid), 'BBS-' || tests.val('yymm') || '-0002', 'codes count up');
+select is((select code from public.orders where id = tests.val('o2')::uuid), 'BBS-' || tests.val('yymm') || '-' || lpad((tests.val('next_no')::int + 1)::text, 4, '0'), 'codes count up');
 select is((select count(*)::int from public.orders), 1, 'a customer sees only their own orders');
 select tests.logout();
 

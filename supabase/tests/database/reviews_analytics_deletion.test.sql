@@ -63,16 +63,16 @@ select lives_ok($$select public.flag_review(tests.val('r1')::uuid, 'Testing the 
 select tests.logout();
 
 select tests.as_anon();
-select is((select count(*)::int from public.reviews), 1, 'a flagged review stays visible until admin decides');
+select is((select count(*)::int from public.reviews where partner_id = tests.val('shop')::uuid), 1, 'a flagged review stays visible until admin decides');
 select tests.logout();
 select tests.login_as('boss', 'aal2');
 select lives_ok($$select public.admin_moderate_review(tests.val('r1')::uuid, 'hidden', 'Testing moderation')$$, 'admin hides it');
 select tests.logout();
 select tests.as_anon();
-select is((select count(*)::int from public.reviews), 0, 'a hidden review disappears from the shop page');
+select is((select count(*)::int from public.reviews where partner_id = tests.val('shop')::uuid), 0, 'a hidden review disappears from the shop page');
 select tests.logout();
 select tests.login_as('asha');
-select is((select count(*)::int from public.reviews), 1, 'the reviewer still sees their own review');
+select is((select count(*)::int from public.reviews where id = tests.val('r1')::uuid), 1, 'the reviewer still sees their own review');
 select tests.logout();
 
 -- ------------------------------------------------------------ analytics

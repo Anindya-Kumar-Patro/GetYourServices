@@ -15,7 +15,7 @@ env:
 
 jobs:
   checks:
-    name: Format, analyze, l10n
+    name: Format, analyze, l10n, Edge Functions
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -40,6 +40,13 @@ jobs:
 
       - name: Analyze
         run: flutter analyze
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Edge Function tests (WhatsApp code sender)
+        run: deno test supabase/functions/whatsapp-otp
 
   # Goldens are rendered on macOS and Linux anti-aliases text 0.6-6 % differently
   # (first CI run), so all tests run on macOS (free for public repos), exact.
