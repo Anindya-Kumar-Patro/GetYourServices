@@ -229,3 +229,7 @@ Model:
 - **Admin = row in `platform_admins` + MFA session (`aal2`).** Granted only by `tool/grant_admin.sh` with the email in an env var (public repo).
 - **One permissive policy per table/role/action** (advisor 0006): "own row or admin" in one policy.
 - **pgTAP runner:** `supabase db query` returns only the last result set, so the runner rewrites each `select` at column 0 into an insert into a temp `_tap` table and returns every TAP line at the end. Fixture calls return `# ctx:` lines.
+- **RPC pattern** (advisor 0029): `public.<rpc>` is a one-line `security invoker` SQL wrapper (what the Data API exposes); the `security definer` implementation with every check lives in `private`. Same behaviour, nothing privileged in the exposed schema.
+- **Booleans in checks:** helper predicates always return true/false (`coalesce`). A null from `is_super_admin()` was harmless in policies (null = deny) but `if not null` in plpgsql does not raise; caught by the shops tests.
+- **Invites:** 8-character code from an alphabet without look-alikes, stored only as sha256, valid 48 h, single use, and only for the mobile number it was issued to (the invitee must have verified that number), so a forwarded code is useless. Re-joining keeps the old EMP code.
+- **Shop secrets split out:** `partner_private` (UPI, GST, Udyam) is owner + admin only, so the public `partners` row can be read by anyone for live shops without column tricks. The UPI id reaches a customer only through the token-payment flow (step 6).

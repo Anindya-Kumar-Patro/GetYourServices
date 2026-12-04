@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(55);
+select plan(56);
 
 -- ------------------------------------------------------------ global rules
 select is(
@@ -88,6 +88,7 @@ select tests.logout();
 -- ------------------------------------------------------------ admins and MFA
 select tests.claims_for('boss');
 select ok(not private.is_admin(), 'an admin without MFA is not treated as admin');
+select is(private.is_super_admin(), false, 'without MFA is_super_admin is false, never null');
 select tests.claims_for('boss', 'aal2');
 select ok(private.is_super_admin(), 'a super admin with MFA is admin');
 select tests.claims_for('helper', 'aal2');

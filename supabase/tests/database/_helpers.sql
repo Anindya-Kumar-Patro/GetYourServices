@@ -10,6 +10,7 @@
 --   select tests.as_anon();
 --   select tests.logout();                            -- back to the test owner
 --   tests.uid('asha')                                 -- the user's id
+--   select tests.remember('shop', public.create_shop(...)::text);  tests.val('shop')
 --
 -- Every helper returns a '# ctx: ...' line so it can sit in the TAP stream.
 
@@ -105,6 +106,27 @@ begin
   perform set_config('request.jwt.claims', '', true);
   return '# ctx: test owner';
 end;
+$$;
+
+-- Values captured during a test (shop ids, invite codes...).
+create table tests.vals (name text primary key, val text not null);
+grant select, insert, update on tests.vals to public;
+
+create function tests.remember(p_name text, p_val text)
+returns text
+language sql
+as $$
+  insert into tests.vals (name, val) values (p_name, p_val)
+  on conflict (name) do update set val = excluded.val;
+  select '# ctx: remembered ' || p_name;
+$$;
+
+create function tests.val(p_name text)
+returns text
+language sql
+stable
+as $$
+  select val from tests.vals where name = p_name;
 $$;
 
 grant execute on all functions in schema tests to public;
