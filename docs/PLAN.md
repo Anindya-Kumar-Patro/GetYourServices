@@ -73,7 +73,10 @@ supabase login                     # once per machine
 supabase link --project-ref dkehjmdkydsdjxffzsgs
 supabase migration new <name>      # write SQL in supabase/migrations/
 supabase db push --remote          # apply new migrations to the linked dev project (CLI 3.x defaults to local)
-tool/db_test.sh                    # pgTAP tests in supabase/tests/database, no Docker (each rolls back)
+tool/db_test.sh [-v] [file]        # pgTAP tests in supabase/tests/database, no Docker (each rolls back); prints failing assertions
+PRELOAD=supabase/migrations/<new>.sql tool/db_test.sh   # test a migration before pushing it
+ADMIN_EMAIL=... tool/grant_admin.sh  # the only way to make an admin (MFA still required)
+# supabase migration new <name> </dev/null   (it reads SQL from stdin when piped)
 supabase db advisors --remote      # security + performance lints
 # Dashboard > Project Settings > API: URL + publishable key -> .env.dev (git-ignored)
 

@@ -16,7 +16,7 @@ select is(
   true,
   'row level security is enabled'
 );
-select policies_are('public', 'app_config', array['Anyone can read app config'], 'only the read policy exists');
+select policies_are('public', 'app_config', array['Anyone can read app config', 'Super admins edit app config'], 'read for all, edit for super admins');
 
 -- anon can read
 set local role anon;

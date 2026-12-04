@@ -221,3 +221,11 @@ Model:
 - Reply rate (30 days) + typical reply time are shown on every shop card and feed "recommended" sorting, so responsive shops win customers.
 - Catalogue token: non-refundable only when the customer doesn't come; refunded whenever the shop cancels or the item is gone, and shown + agreed before paying. This keeps it fair to customers and in line with India's e-commerce consumer rules, which don't allow keeping money when the seller is at fault.
 - Hold without payment (user, 2026-12-04): labelled "Holds without payment · subject to demand"; the shopkeeper must confirm each hold (same 1-opening-hour reply timer); customer sees "Waiting for the shop to confirm" until then.
+
+### Section 2 build notes (2026-12-04)
+- **Languages scale without migrations** (user): translated names are `jsonb` `{"en": ..., "or": ..., ...}` checked by `private.is_i18n` (English required as last fallback, keys are language codes). App fallback chain: chosen language → state language → English. `languages` table lists what the apps offer; a new language = row + ARB + font + WhatsApp templates.
+- **Places:** `states` (default language) > `cities` (order-code prefix, timezone) > `areas`. The state's language is suggested first; the user can pick any.
+- **Private helpers:** `private` schema, never exposed, no `usage` for app roles. Helpers that policies call are granted `execute` and use SQL-standard bodies (`begin atomic`) so they bind at creation and need no schema usage at run time (a plain SQL body failed with "permission denied for schema private").
+- **Admin = row in `platform_admins` + MFA session (`aal2`).** Granted only by `tool/grant_admin.sh` with the email in an env var (public repo).
+- **One permissive policy per table/role/action** (advisor 0006): "own row or admin" in one policy.
+- **pgTAP runner:** `supabase db query` returns only the last result set, so the runner rewrites each `select` at column 0 into an insert into a temp `_tap` table and returns every TAP line at the end. Fixture calls return `# ctx:` lines.
