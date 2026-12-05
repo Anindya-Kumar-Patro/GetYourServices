@@ -26,7 +26,7 @@
 - App: Flutter tests 386 (core 18, design system 110, l10n 14, shell 121, test support 4, gallery 113, customer 6, partner 6), Deno 5; analyzer and format clean.
 
 ### Next
-- Your review of Section 2. Try it: build the dev apps, sign in with +91 90000 00001 (customer, 9 sample orders) or …02 (shop owner) / …03 (staff); the code is `DEV_TEST_OTP` in `supabase/.env`.
+- Your review of Section 2. Try it: build the dev apps and sign in with a test number (code = `DEV_TEST_OTP` in `supabase/.env`): …01 / …07 customers, …02 / …06 shop owners, …05 manager, …03 staff, …08 runner, …09 new joiner (invite code DWRTK234), …04 admin (no admin screens yet; `python3 tool/dev_roles_check.py admin`). `tool/seed_dev.sh` resets the sample data.
 - Do not start Section 3 until you say so.
 
 ### Known issues / owed

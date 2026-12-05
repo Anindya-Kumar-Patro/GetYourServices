@@ -87,8 +87,9 @@ deno test supabase/functions/whatsapp-otp
 supabase functions deploy whatsapp-otp --use-api --no-verify-jwt --yes
 # Auth settings: edit supabase/config.jsonc, then
 supabase config diff && supabase config push --yes   # secrets come from supabase/.env (git-ignored)
-# Dev sign-in: +91 90000 00001..5 with DEV_TEST_OTP from supabase/.env
-tool/seed_dev.sh                   # dev-only sample shops/orders (…01 customer, …02 owner, …03 staff)
+# Dev sign-in: +91 90000 00001..9 with DEV_TEST_OTP from supabase/.env (who is who: top of supabase/seed/dev_seed.sql)
+tool/seed_dev.sh                   # dev-only sample data for every role; re-runnable (resets it)
+python3 tool/dev_roles_check.py    # signs in as each test account via the real API and prints what it can see
 
 # Run an app (customer or partner) on the phone
 cp .env.example .env.dev           # fill SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY, APP_FLAVOR=dev

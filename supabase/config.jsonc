@@ -328,7 +328,11 @@
         "919000000002": "env(DEV_TEST_OTP)",
         "919000000003": "env(DEV_TEST_OTP)",
         "919000000004": "env(DEV_TEST_OTP)",
-        "919000000005": "env(DEV_TEST_OTP)"
+        "919000000005": "env(DEV_TEST_OTP)",
+        "919000000006": "env(DEV_TEST_OTP)",
+        "919000000007": "env(DEV_TEST_OTP)",
+        "919000000008": "env(DEV_TEST_OTP)",
+        "919000000009": "env(DEV_TEST_OTP)"
       },
 
       // Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.

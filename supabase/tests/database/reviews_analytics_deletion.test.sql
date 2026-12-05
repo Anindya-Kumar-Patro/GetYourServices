@@ -110,7 +110,7 @@ SELECT public.request_account_deletion();
 select tests.logout();
 
 select is(private.process_account_deletions(), 0, 'nothing is deleted before the grace period ends');
-UPDATE public.account_deletions set execute_after = now() - interval '1 minute';
+UPDATE public.account_deletions set execute_after = now() - interval '1 minute' where user_id = tests.uid('cara');
 select is(private.process_account_deletions(), 1, 'after it, the account is deleted');
 select is((select count(*)::int from auth.users where id = tests.uid('cara')), 0, 'the auth user is gone');
 select is((select count(*)::int from public.profiles where id = tests.uid('cara')), 0, 'with the profile');

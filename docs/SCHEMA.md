@@ -76,7 +76,7 @@ Helper: `private.has_shop_permission(partner_id, perm)` — perms: `view_orders`
 ### Orders
 | Table | Key columns | RLS |
 |---|---|---|
-| `orders` | code `BBS-YYMM-NNNN`, customer_id, partner_id, family_member_id, flow_type, group, status, mode, slot_start/end, respond_by, promised_ready_at, revised_ready_at, revision_count, accepted_quote_id, amounts (estimated/final/paid paise), payment_mode, token_paise, token_received_at, parent_order_id, source, cancel fields, assigned_member_id | customer: own; shop: `view_orders` (runner: assigned only). **No direct status writes** — trigger rejects them unless inside `transition_order()` |
+| `orders` | code `BBS-YYMM-NNNN`, customer_id, partner_id, family_member_id, flow_type, group, status, mode, slot_start/end, respond_by, promised_ready_at, revised_ready_at, revision_count, accepted_quote_id, amounts (estimated/final/paid paise), payment_mode, token_paise, token_received_at, parent_order_id, source, cancel fields, assigned_member_id | customer: own; shop: `view_orders` (runner: assigned only — **not built yet**: runners currently see no orders until the runner role gets its screens). **No direct status writes** — trigger rejects them unless inside `transition_order()` |
 | `order_items` | order_id, service_id \| catalogue_item_id, garment_type_id, qty, weight_g, unit_price_paise, measurement_set_id, notes, tag_no | follows the order |
 | `quotes` | order_id, version, line_items, total_paise, advance_paise, ready_date, valid_until (24 h), status | customer reads own; shop creates with `send_quotes` via `send_quote()` |
 | `order_events` | order_id, from/to status, actor_id, actor_role, employee_code, note | read like the order; insert only by functions; append-only |

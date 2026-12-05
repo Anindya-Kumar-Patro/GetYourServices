@@ -2,9 +2,16 @@
 -- projects). Re-runnable: every row has a fixed id derived from a name and is
 -- deleted before it is recreated.
 --
---   +91 90000 00001  demo customer "Asha Demo"      (sign in with DEV_TEST_OTP)
---   +91 90000 00002  demo owner of "Maa Tarini Tailors"
---   +91 90000 00003  demo staff at "Maa Tarini Tailors" (EMP-02)
+-- Sign in with these (code: DEV_TEST_OTP in supabase/.env):
+--   +91 90000 00001  customer "Asha Demo" (family, measurements, 9 orders)
+--   +91 90000 00002  owner of "Maa Tarini Tailors" (shop 1)
+--   +91 90000 00003  staff at shop 1 (EMP-02, no extra toggles)
+--   +91 90000 00004  platform admin (super_admin; needs MFA: tool/dev_admin.py)
+--   +91 90000 00005  manager at shop 1 (EMP-03, prices + quotes + customer phone)
+--   +91 90000 00006  owner of "Rupa Boutique" (shop 4, a second shop to compare)
+--   +91 90000 00007  customer "Rina Das" (a second customer to compare)
+--   +91 90000 00008  runner at shop 1 (EMP-04; runner access comes later: today sees the shop, no orders)
+--   +91 90000 00009  "New Joiner": no shop yet; join shop 1 with invite code DWRTK234
 -- Other people use +91 90000 001xx numbers that cannot sign in.
 begin;
 
@@ -16,8 +23,8 @@ create function pg_temp.sid(p_kind text, p_name text) returns uuid language sql 
 delete from public.reviews where order_id in (select id from public.orders where code like 'BBS-____-9___');
 delete from public.orders where code like 'BBS-____-9___';
 delete from public.partners where id in (select pg_temp.sid('shop', n::text) from generate_series(1, 10) n);
-delete from auth.users where phone in ('919000000001', '919000000002', '919000000003')
-   or phone like '9190000001__';
+delete from public.partners where slug like 'seed-q%';
+delete from auth.users where phone like '91900000000_' or phone like '9190000001__';
 
 -- ------------------------------------------------------------ people
 create function pg_temp.person(p_key text, p_phone text, p_name text, p_area text) returns uuid language plpgsql as $$
@@ -46,6 +53,20 @@ select pg_temp.person('c' || n, '9190000001' || lpad(n::text, 2, '0'),
   (array['saheed-nagar', 'nayapalli', 'patia', 'chandrasekharpur', 'jaydev-vihar', 'nayapalli', 'saheed-nagar', 'patia'])[n])
 from generate_series(1, 8) n;
 select pg_temp.person('owner' || n, '9190000001' || (20 + n), 'Shop owner ' || n, 'saheed-nagar') from generate_series(2, 10) n;
+-- Second shop owner and second customer sign in with test numbers.
+update auth.users set phone = '919000000006' where id = pg_temp.sid('user', 'owner4');
+update public.profiles set display_name = 'Rupa Sahoo' where id = pg_temp.sid('user', 'owner4');
+update auth.users set phone = '919000000007' where id = pg_temp.sid('user', 'c1');
+select pg_temp.person('admin', '919000000004', 'Dev Admin', 'patia');
+select pg_temp.person('manager1', '919000000005', 'Bikash Swain', 'patia');
+select pg_temp.person('runner1', '919000000008', 'Raju Nayak', 'patia');
+select pg_temp.person('joiner', '919000000009', 'New Joiner', 'nayapalli');
+-- Applicants whose shops wait in the admin queue (cannot sign in).
+select pg_temp.person('applicant' || n, '9190000001' || (40 + n), 'Applicant ' || n, 'chandrasekharpur') from generate_series(1, 5) n;
+insert into public.platform_admins (user_id, role, note) values (pg_temp.sid('user', 'admin'), 'super_admin', 'dev seed');
+-- Supabase labels the authenticator QR code with the account email; phone-only
+-- accounts cannot enrol TOTP. The dev admin gets a placeholder (reserved .example domain).
+update auth.users set email = 'dev-admin@dwaartak.example', email_confirmed_at = now() where id = pg_temp.sid('user', 'admin');
 
 -- ------------------------------------------------------------ shops
 create function pg_temp.shop(p_n int, p_name text, p_area text, p_address text, p_cats text[], p_serves text[],
@@ -89,8 +110,39 @@ select pg_temp.shop(8, 'Laxmi Ladies Tailor', 'nayapalli', 'Plot 77, Nayapalli M
 select pg_temp.shop(9, 'Fresh Fold Laundry', 'nayapalli', 'Near Nayapalli Post Office', array['laundry'], array['women', 'men', 'kids'], false, 1000, 'no_payment', null);
 select pg_temp.shop(10, 'Aari Art Studio', 'nayapalli', 'Lane 5, Nayapalli', array['embroidery', 'tailoring'], array['women'], true, 1000, 'no_payment', null);
 
+insert into public.partner_members (partner_id, user_id, role, employee_code, can_edit_prices, can_send_quotes, can_see_customer_phone, invited_by)
+values (pg_temp.sid('shop', '1'), pg_temp.sid('user', 'staff1'), 'staff', 'EMP-02', false, false, false, pg_temp.sid('user', 'owner1')),
+       (pg_temp.sid('shop', '1'), pg_temp.sid('user', 'manager1'), 'manager', 'EMP-03', true, true, true, pg_temp.sid('user', 'owner1')),
+       (pg_temp.sid('shop', '1'), pg_temp.sid('user', 'runner1'), 'runner', 'EMP-04', false, false, false, pg_temp.sid('user', 'owner1'));
+-- Pending invite for "New Joiner" (+91 90000 00009), code DWRTK234 (dev only).
+insert into public.partner_invites (partner_id, phone, role, code_hash, created_by, expires_at)
+values (pg_temp.sid('shop', '1'), '+919000000009', 'staff', encode(extensions.digest('DWRTK234', 'sha256'), 'hex'),
+        pg_temp.sid('user', 'owner1'), now() + interval '30 days');
+
+-- Shops waiting for the admin: one per stage, plus a declared (unverified) women-tailors badge,
+-- documents to review and a suspended shop.
+insert into public.partners (id, slug, shop_name, description, city_id, area_id, address, languages, serves, status, women_tailors_declared, hold_policy)
+select pg_temp.sid('shop', 'q' || v.n), 'seed-q' || v.n, v.name, 'Applicant shop for development.',
+       a.city_id, a.id, v.addr, array['or', 'en'], array['women'], v.st::public.partner_status, v.women, 'no_payment'
+from (values (1, 'Swagat Tailors', 'Plot 9, Chandrasekharpur', 'draft', false),
+             (2, 'Mamata Stitching Centre', 'Lane 2, Chandrasekharpur', 'submitted', true),
+             (3, 'Shine Dry Clean', 'Near Infocity, Chandrasekharpur', 'under_review', false),
+             (4, 'Nandini Ladies Corner', 'Market Road, Chandrasekharpur', 'rejected', true),
+             (5, 'City Press & Wash', 'Sector 6, Chandrasekharpur', 'suspended', false)) as v(n, name, addr, st, women)
+join public.areas a on a.slug = 'chandrasekharpur';
 insert into public.partner_members (partner_id, user_id, role, employee_code)
-values (pg_temp.sid('shop', '1'), pg_temp.sid('user', 'staff1'), 'staff', 'EMP-02');
+select pg_temp.sid('shop', 'q' || n), pg_temp.sid('user', 'applicant' || n), 'owner', 'EMP-01' from generate_series(1, 5) n;
+insert into public.partner_categories (partner_id, category_id)
+select pg_temp.sid('shop', 'q' || v.n), c.id from (values (1, 'tailoring'), (2, 'tailoring'), (3, 'dry_clean'), (4, 'tailoring'), (5, 'laundry')) v(n, cat)
+join public.service_categories c on c.slug = v.cat;
+insert into public.partner_documents (partner_id, kind, storage_path, status, review_note, uploaded_by)
+select pg_temp.sid('shop', 'q' || v.n), v.kind::public.doc_kind, pg_temp.sid('shop', 'q' || v.n) || '/' || v.file, v.st::public.doc_status, v.note,
+       pg_temp.sid('user', 'applicant' || v.n)
+from (values (2, 'id_proof', 'aadhaar.jpg', 'pending', null), (2, 'shop_proof', 'shop_front.jpg', 'pending', null),
+             (3, 'id_proof', 'pan.jpg', 'approved', null), (3, 'gst', 'gst_certificate.pdf', 'pending', null),
+             (4, 'shop_proof', 'blurry.jpg', 'rejected', 'Photo unreadable, please upload again')) v(n, kind, file, st, note);
+-- Shop 8 declared women tailors after verification was dropped: shows in the admin queue.
+update public.partners set women_tailors_verified_at = null where id = pg_temp.sid('shop', '8');
 insert into public.partner_holidays (partner_id, from_date, to_date, note)
 values (pg_temp.sid('shop', '4'), current_date + 10, current_date + 12, 'Family function');
 
@@ -258,11 +310,56 @@ from (values (10, 5::smallint, 'Saree came back spotless, on the promised day.',
              (13, 4::smallint, 'Good fit, needed one small change.', 'Glad we could fix it the same day.')) as v(n, rating, body, reply)
 join public.orders o on o.id = pg_temp.sid('order', v.n::text);
 
+-- ------------------------------------------------------------ customer data and admin extras
+-- Asha's family and measurements; shared with shop 1 (so its staff can see them).
+insert into public.family_members (id, customer_id, name, relation, gender, age_band) values
+  (pg_temp.sid('family', 'asha-self'), pg_temp.sid('user', 'asha'), 'Asha', 'self', 'female', 'adult'),
+  (pg_temp.sid('family', 'asha-mother'), pg_temp.sid('user', 'asha'), 'Kamala', 'parent', 'female', 'senior'),
+  (pg_temp.sid('family', 'asha-daughter'), pg_temp.sid('user', 'asha'), 'Mitu', 'child', 'female', 'child'),
+  (pg_temp.sid('family', 'rina-self'), pg_temp.sid('user', 'c1'), 'Rina', 'self', 'female', 'adult');
+insert into public.measurement_sets (family_member_id, template_id, "values", display_unit, notes, created_by)
+select pg_temp.sid('family', v.fm), t.id, v.vals::jsonb, 'in', v.notes, pg_temp.sid('user', v.who)
+from (values
+  ('asha-self', 'blouse', '{"bust": 864, "waist": 737, "shoulder": 356, "blouse_length": 381, "sleeve_length": 254, "armhole": 406}', 'Prefers deep back neck', 'asha'),
+  ('asha-self', 'kurta_salwar', '{"bust": 864, "waist": 737, "hip": 965, "shoulder": 356, "kurta_length": 1067, "sleeve_length": 457}', null, 'asha'),
+  ('asha-mother', 'blouse', '{"bust": 965, "waist": 864, "shoulder": 381, "blouse_length": 406, "sleeve_length": 305}', 'Elbow sleeves', 'asha'),
+  ('rina-self', 'blouse', '{"bust": 838, "waist": 711, "shoulder": 343, "blouse_length": 368, "sleeve_length": 229}', null, 'c1')
+) as v(fm, tpl, vals, notes, who)
+join public.measurement_templates t on t.slug = v.tpl;
+insert into public.measurement_shares (family_member_id, partner_id) values
+  (pg_temp.sid('family', 'asha-self'), pg_temp.sid('shop', '1'));
+update public.orders set family_member_id = pg_temp.sid('family', 'asha-self')
+where id in (pg_temp.sid('order', '1'), pg_temp.sid('order', '2'), pg_temp.sid('order', '6'));
+
+-- Runner EMP-04 is assigned two shop-1 orders (ready for when runners get access to assigned orders).
+update public.orders set assigned_member_id = (select id from public.partner_members
+  where partner_id = pg_temp.sid('shop', '1') and employee_code = 'EMP-04')
+where id in (pg_temp.sid('order', '6'), pg_temp.sid('order', '9'));
+
+-- Shop 1 is full on the day after tomorrow (ready-date preview skips it).
+insert into public.capacity_overrides (partner_id, day, capacity) values (pg_temp.sid('shop', '1'), current_date + 2, 0);
+
+-- Admin queue: a pending account deletion (cannot sign in) and an audit trail.
+insert into public.account_deletions (user_id, requested_at, execute_after)
+values (pg_temp.sid('user', 'c8'), now() - interval '2 hours', now() + interval '22 hours');
+insert into public.audit_log (actor_id, action, entity, entity_id, reason, after)
+values (pg_temp.sid('user', 'admin'), 'set_shop_status', 'partners', pg_temp.sid('shop', 'q5')::text, 'Repeated no-shows reported by customers', '{"status": "suspended"}'),
+       (pg_temp.sid('user', 'admin'), 'review_document', 'partner_documents', pg_temp.sid('shop', 'q4')::text, 'Photo unreadable', '{"status": "rejected"}');
+
+-- A few analytics events for the admin to read.
+insert into public.analytics_events (user_id, app, name, props, created_at)
+select pg_temp.sid('user', v.who), v.app, v.name, v.props::jsonb, now() - (v.mins || ' minutes')::interval
+from (values ('asha', 'customer', 'app_open', '{}', 90), ('asha', 'customer', 'search', '{"group": "tailoring", "query_length": 6}', 88),
+             ('asha', 'customer', 'partner_view', '{}', 85), ('c1', 'customer', 'app_open', '{}', 60),
+             ('owner1', 'partner', 'app_open', '{}', 30)) v(who, app, name, props, mins);
+
 select private.refresh_partner_metrics();
 
 select (select count(*) from public.partners where slug like 'seed-%') as shops,
        (select count(*) from public.services s join public.partners p on p.id = s.partner_id where p.slug like 'seed-%') as services,
        (select count(*) from public.catalogue_items c join public.partners p on p.id = c.partner_id where p.slug like 'seed-%') as items,
        (select count(*) from public.orders where code like 'BBS-____-9___') as orders,
-       (select count(distinct status) from public.orders where code like 'BBS-____-9___') as statuses;
+       (select count(distinct status) from public.orders where code like 'BBS-____-9___') as statuses,
+       (select count(*) from public.partners where slug like 'seed-q%') as queue_shops,
+       (select count(*) from auth.users where phone like '91900000000_') as test_logins;
 commit;
