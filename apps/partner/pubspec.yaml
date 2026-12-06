@@ -31,8 +31,8 @@ flutter:
   # tree-shake it to the few glyphs used.
   uses-material-design: true
 
-# PLACEHOLDER brand assets, rendered from the code mark until the designer's
-# logo arrives (packages/design_system/test/tool/brand_assets_test.dart).
+# Brand assets rendered from the "Open Threshold" mark in code
+# (packages/design_system/test/tool/brand_assets_test.dart; source: docs/brand/logo).
 # Regenerate:  dart run flutter_launcher_icons && dart run flutter_native_splash:create
 flutter_launcher_icons:
   android: true

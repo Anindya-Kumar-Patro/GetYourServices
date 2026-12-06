@@ -4,7 +4,7 @@
 
 ### Brand package applied (2026-12-06)
 - Your brand package (`docs/brand/`) applied: spelling **Dwaartak** everywhere, name in the app language (ଦ୍ୱାରତକ / द्वारतक), tagline on the splash, the **Dwaartak Weave** pattern replaces the old motif, brand type weights and tracking. Colours and fonts already matched. Goldens regenerated; all tests green; analyzer clean. Details: DECISIONS.md 2026-12-06.
-- **Waiting on you:** the master logo file (SVG preferred, or a large transparent PNG; ideally symbol-only too, plus the dark-mode colours). Then I regenerate the mark, launcher icons and native splash from it.
+- Logo applied from your second package (`docs/brand/logo/`): in-app mark, launcher icons (customer full colour on ivory, partner white on maroon, monochrome themed icon), native splash light/dark, and the splash restyled to the mockup (maroon wordmark, spaced-capital tagline). Store/print/social mockups kept in `docs/brand/mockups/` for later sections.
 
 ### Done
 - Step 0 (2026-12-04): plan `docs/sections/SECTION_2.md`, schema design `docs/SCHEMA.md`. **Waiting for approval.**

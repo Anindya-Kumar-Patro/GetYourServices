@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="#151210"/>
+  <g transform="translate(390 610) scale(1.5)">
+    <g fill="none" stroke="#E59AA3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M45 151 V76 C45 48 68 29 100 12 C132 29 155 48 155 76 V119" stroke-width="7"/>
+      <path d="M65 147 V83 C65 62 80 48 100 36 C120 48 135 62 135 83 V126" stroke-width="5.5"/>
+      <path d="M24 151 C44 168 66 159 87 145 C108 131 126 117 145 119 C165 121 174 136 165 151 C157 165 138 164 132 151 C127 140 135 130 146 131 C154 132 158 139 155 146" stroke-width="6"/>
+    </g>
+    <path d="M100 62 L113 75 L100 88 L87 75 Z" fill="#D9B26A"/>
+  </g>
+  <text x="540" y="1050" text-anchor="middle" fill="#F3EDE4"
+        font-family="Fraunces, Georgia, serif" font-size="92" font-weight="600">Dwaartak</text>
+  <text x="540" y="1120" text-anchor="middle" fill="#B8AEA3"
+        font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" letter-spacing="2">CRAFT, CLOSER TO YOU.</text>
+  <path d="M420 1210 H660" stroke="#3A322C" stroke-width="2"/>
+</svg>

@@ -71,14 +71,24 @@ class _BrandSplashState extends State<BrandSplash> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Wordmark(size: 28, text: widget.name),
+                            // Brand package splash: maroon wordmark on ivory,
+                            // light wordmark on dark.
+                            Wordmark(
+                              size: 32,
+                              text: widget.name,
+                              color: Theme.of(context).brightness == Brightness.light ? c.primary : c.ink,
+                            ),
                             if (widget.tagline case final tagline?) ...[
-                              const SizedBox(height: AppSpacing.s8),
+                              const SizedBox(height: AppSpacing.s12),
+                              // Spaced capitals for Latin only; Odia and
+                              // Hindi are never uppercased or tracked.
                               Text(
-                                tagline,
+                                t.overlineText(tagline),
                                 textAlign: TextAlign.center,
-                                style: t.body.copyWith(color: c.ink2),
+                                style: (t.script.isIndic ? t.bodySm : t.overline).copyWith(color: c.ink2),
                               ),
+                              const SizedBox(height: AppSpacing.s24),
+                              SizedBox(width: 88, height: 1, child: ColoredBox(color: c.border)),
                             ],
                           ],
                         ),

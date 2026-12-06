@@ -2,21 +2,27 @@ import 'package:gys_design_system/src/tokens/app_colors.dart';
 import 'package:gys_design_system/src/tokens/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// PLACEHOLDER brand mark until the designer's logo arrives: one stepped
-/// ikat lozenge (the motif's own shape) with an ivory eye. App icons and
+/// The Dwaartak symbol, "B5 · The Open Threshold" (brand guide §4): a double
+/// doorway arch, a thread that runs under it and ends in a curl, and a small
+/// Kansa-gold diamond. Paths are the brand package's vector
+/// (`app_icon_splash_layers/dwaartak_adaptive_foreground.svg`, viewBox
+/// 200 × 190), drawn in code so they stay sharp at every size. App icons and
 /// splash images are rendered from this painter
-/// (`packages/design_system/test/tool/brand_assets_test.dart`), so swapping
-/// the logo means replacing those PNGs, not code.
+/// (`packages/design_system/test/tool/brand_assets_test.dart`).
+///
+/// Colours: maroon + gold on light, rose + light gold on dark (the package's
+/// dark splash). Never recolour beyond the guide's approved variants.
+/// Minimum size 24 dp.
 class BrandMark extends StatelessWidget {
-  const new({this.size = 96, this.color, this.eyeColor, super.key});
+  const new({this.size = 96, this.color, this.accentColor, super.key});
 
   final double size;
 
-  /// Defaults to maroon.
+  /// The arches and thread. Defaults to the theme's primary.
   final Color? color;
 
-  /// The inner diamond. Defaults to the background ivory.
-  final Color? eyeColor;
+  /// The diamond. Defaults to the theme's gold accent.
+  final Color? accentColor;
 
   @override
   Widget build(BuildContext context) {
@@ -24,74 +30,75 @@ class BrandMark extends StatelessWidget {
     return ExcludeSemantics(
       child: CustomPaint(
         size: Size.square(size),
-        painter: BrandMarkPainter(color: color ?? c.primary, eye: eyeColor ?? c.bg),
+        painter: BrandMarkPainter(color: color ?? c.primary, accent: accentColor ?? c.accent),
       ),
     );
   }
 }
 
 class BrandMarkPainter extends CustomPainter {
-  const new({required this.color, required this.eye});
+  const new({required this.color, required this.accent});
 
   final Color color;
-  final Color eye;
+  final Color accent;
 
-  /// A diamond whose four edges are staircases of [steps] steps, centred
-  /// in [rect] — the blur of resist-dyed ikat threads.
-  static Path stepped(Rect rect, int steps) {
-    final cx = rect.center.dx;
-    final cy = rect.center.dy;
-    final hw = rect.width / 2;
-    final hh = rect.height / 2;
-    final sx = hw / steps;
-    final sy = hh / steps;
-    // Each edge is a staircase whose corners point outward, so the shape
-    // is symmetric on both axes.
-    final p = Path()..moveTo(cx, cy - hh);
-    // Top → right: across, then down.
-    for (var i = 1; i <= steps; i++) {
-      p
-        ..lineTo(cx + sx * i, cy - hh + sy * (i - 1))
-        ..lineTo(cx + sx * i, cy - hh + sy * i);
-    }
-    // Right → bottom: down, then back.
-    for (var i = 1; i <= steps; i++) {
-      p
-        ..lineTo(cx + hw - sx * (i - 1), cy + sy * i)
-        ..lineTo(cx + hw - sx * i, cy + sy * i);
-    }
-    // Bottom → left: back, then up.
-    for (var i = 1; i <= steps; i++) {
-      p
-        ..lineTo(cx - sx * i, cy + hh - sy * (i - 1))
-        ..lineTo(cx - sx * i, cy + hh - sy * i);
-    }
-    // Left → top: up, then across.
-    for (var i = 1; i <= steps; i++) {
-      p
-        ..lineTo(cx - hw + sx * (i - 1), cy - sy * i)
-        ..lineTo(cx - hw + sx * i, cy - sy * i);
-    }
-    return p..close();
-  }
+  /// The artwork's coordinate box.
+  static const Size viewBox = Size(200, 190);
+
+  static final Path outerArch = Path()
+    ..moveTo(45, 151)
+    ..lineTo(45, 76)
+    ..cubicTo(45, 48, 68, 29, 100, 12)
+    ..cubicTo(132, 29, 155, 48, 155, 76)
+    ..lineTo(155, 119);
+
+  static final Path innerArch = Path()
+    ..moveTo(65, 147)
+    ..lineTo(65, 83)
+    ..cubicTo(65, 62, 80, 48, 100, 36)
+    ..cubicTo(120, 48, 135, 62, 135, 83)
+    ..lineTo(135, 126);
+
+  static final Path thread = Path()
+    ..moveTo(24, 151)
+    ..cubicTo(44, 168, 66, 159, 87, 145)
+    ..cubicTo(108, 131, 126, 117, 145, 119)
+    ..cubicTo(165, 121, 174, 136, 165, 151)
+    ..cubicTo(157, 165, 138, 164, 132, 151)
+    ..cubicTo(127, 140, 135, 130, 146, 131)
+    ..cubicTo(154, 132, 158, 139, 155, 146);
+
+  static final Path diamond = Path()
+    ..moveTo(100, 62)
+    ..lineTo(113, 75)
+    ..lineTo(100, 88)
+    ..lineTo(87, 75)
+    ..close();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final r = Offset.zero & size;
+    // Fit the 200 × 190 artwork, centred, inside the square.
+    final scale = (size.width / viewBox.width).clamp(0.0, size.height / viewBox.height);
     canvas
-      ..drawPath(stepped(r, 4), Paint()..color = color)
-      ..drawPath(
-        stepped(Rect.fromCenter(center: r.center, width: r.width * 0.46, height: r.height * 0.46), 2),
-        Paint()..color = eye,
-      )
-      ..drawPath(
-        stepped(Rect.fromCenter(center: r.center, width: r.width * 0.16, height: r.height * 0.16), 1),
-        Paint()..color = color,
-      );
+      ..save()
+      ..translate((size.width - viewBox.width * scale) / 2, (size.height - viewBox.height * scale) / 2)
+      ..scale(scale);
+    Paint stroke(double w) => Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas
+      ..drawPath(outerArch, stroke(7))
+      ..drawPath(innerArch, stroke(5.5))
+      ..drawPath(thread, stroke(6))
+      ..drawPath(diamond, Paint()..color = accent)
+      ..restore();
   }
 
   @override
-  bool shouldRepaint(BrandMarkPainter old) => old.color != color || old.eye != eye;
+  bool shouldRepaint(BrandMarkPainter old) => old.color != color || old.accent != accent;
 }
 
 /// The name lockup. Latin "Dwaartak" is set in Fraunces; the Odia (ଦ୍ୱାରତକ)
