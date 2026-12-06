@@ -6,6 +6,7 @@ export 'src/components/app_chip.dart';
 export 'src/components/app_text_field.dart';
 export 'src/components/avatar.dart';
 export 'src/components/brand_splash.dart';
+export 'src/components/category_shortcut.dart';
 export 'src/components/category_tile.dart';
 export 'src/components/feedback_states.dart';
 export 'src/components/measurement.dart';

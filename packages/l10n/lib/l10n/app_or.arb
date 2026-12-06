@@ -511,5 +511,133 @@
   "googleLinkFailed": "ସାଇନ୍ ଇନ୍ ହେଲା। Google ଯୋଡ଼ାଗଲା ନାହିଁ, ପରଥର ମୋବାଇଲ୍ ବ୍ୟବହାର କରନ୍ତୁ।",
   "@googleLinkFailed": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "homeSearchHint": "ଦରଜି, ଲଣ୍ଡ୍ରି, ଜୋତା ଧୁଆ ଖୋଜନ୍ତୁ…",
+  "@homeSearchHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "moreCategories": "ଅଧିକ",
+  "@moreCategories": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "allServicesTitle": "ସମସ୍ତ ସେବା",
+  "@allServicesTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopsNearYou": "ଆପଣଙ୍କ ପାଖରେ ଦୋକାନ",
+  "@shopsNearYou": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "useMyLocation": "ମୋର ବର୍ତ୍ତମାନ ସ୍ଥାନ ବ୍ୟବହାର କରନ୍ତୁ",
+  "@useMyLocation": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "findingArea": "ଆପଣଙ୍କ ଅଞ୍ଚଳ ଖୋଜୁଛି…",
+  "@findingArea": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationDenied": "ଦ୍ୱାରତକ ପାଇଁ ଲୋକେସନ୍ ବନ୍ଦ ଅଛି। ଅଞ୍ଚଳ ବାଛନ୍ତୁ, କିମ୍ବା ସେଟିଂସରେ ଅନୁମତି ଦିଅନ୍ତୁ।",
+  "@locationDenied": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationServiceOff": "ଆପଣଙ୍କ ଫୋନରେ ଲୋକେସନ୍ ବନ୍ଦ ଅଛି।",
+  "@locationServiceOff": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "openSettings": "ସେଟିଂସ ଖୋଲନ୍ତୁ",
+  "@openSettings": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "outsideCity": "ଆପଣ ଭୁବନେଶ୍ୱର ବାହାରେ ଥିବା ପରି ଲାଗୁଛି। ଦୋକାନ ଦେଖିବାକୁ ଏକ ଅଞ୍ଚଳ ବାଛନ୍ତୁ।",
+  "@outsideCity": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationUnavailable": "ଆପଣଙ୍କ ସ୍ଥାନ ମିଳିଲା ନାହିଁ। ବଦଳରେ ଅଞ୍ଚଳ ବାଛନ୍ତୁ।",
+  "@locationUnavailable": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "areaDetected": "{area} ପାଖ ଦୋକାନ ଦେଖାଉଛି",
+  "@areaDetected": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "distanceKm": "{km} କି.ମି.",
+  "@distanceKm": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "distanceM": "{m} ମି.",
+  "@distanceM": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "areaAndDistance": "{area} · {distance}",
+  "@areaAndDistance": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ratingWithCount": "{rating} ({count})",
+  "@ratingWithCount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "newOnDwaartak": "ଦ୍ୱାରତକରେ ନୂଆ",
+  "@newOnDwaartak": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "onTimePct": "{pct}% ସମୟରେ",
+  "@onTimePct": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "replyStats": "{pct}% କୁ ଉତ୍ତର · ସାଧାରଣତଃ {minutes} ମିନିଟରେ",
+  "@replyStats": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "replyRateOnly": "{pct}% କୁ ଉତ୍ତର",
+  "@replyRateOnly": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "closedNow": "ବର୍ତ୍ତମାନ ବନ୍ଦ",
+  "@closedNow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notTakingRequests": "ଅନୁରୋଧ ନେଉନାହିଁ",
+  "@notTakingRequests": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "womenTailorsVerified": "ମହିଳା ଦରଜି · ଯାଞ୍ଚିତ",
+  "@womenTailorsVerified": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noShopsTitle": "ଏଠାରେ ଏପର୍ଯ୍ୟନ୍ତ ଦୋକାନ ନାହିଁ",
+  "@noShopsTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noShopsBody": "ଅନ୍ୟ ଅଞ୍ଚଳ କିମ୍ବା ସେବା ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@noShopsBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noSearchResults": "“{query}” ସହ କୌଣସି ଦୋକାନ ମେଳ ଖାଉନାହିଁ",
+  "@noSearchResults": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noSearchResultsBody": "ଛୋଟ ଶବ୍ଦ ଚେଷ୍ଟା କରନ୍ତୁ, ଯେପରି “ବ୍ଲାଉଜ୍” ବା “ଡ୍ରାଇ କ୍ଲିନ୍”।",
+  "@noSearchResultsBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopsLoadError": "ଦୋକାନ ଲୋଡ୍ ହେଲା ନାହିଁ",
+  "@shopsLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopsLoadErrorBody": "ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@shopsLoadErrorBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "clearSearch": "ଖୋଜା ସଫା କରନ୍ତୁ",
+  "@clearSearch": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopPageNext": "ଦୋକାନ ପୃଷ୍ଠା ପରବର୍ତ୍ତୀ ଅପଡେଟରେ ଆସୁଛି।",
+  "@shopPageNext": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseAreaToBrowse": "ପାଖ ଦୋକାନ ଦେଖିବାକୁ ଆପଣଙ୍କ ଅଞ୍ଚଳ ବାଛନ୍ତୁ।",
+  "@chooseAreaToBrowse": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

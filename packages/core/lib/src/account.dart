@@ -42,10 +42,19 @@ class Profile {
 /// A locality, with its name in every language we have.
 @immutable
 class AreaItem {
-  const new({required this.id, required this.slug, required this.names});
+  const new({required this.id, required this.slug, required this.names, this.lat, this.lng, this.cityNames = const {}});
 
   final int id;
   final String slug;
+
+  /// Approximate centre point (for "use my location" and distances).
+  final double? lat;
+  final double? lng;
+
+  /// The city's name in every language, e.g. {"en": "Bhubaneswar", ...}.
+  final Map<String, String> cityNames;
+
+  String? cityFor(String languageCode) => cityNames[languageCode] ?? cityNames['en'];
 
   /// {"en": "Patia", "or": "ପଟିଆ", ...}. English is always present.
   final Map<String, String> names;
@@ -83,6 +92,8 @@ abstract interface class AccountRepository {
     required AppRole role,
   });
 
+  /// The customer's chosen area (home location line).
+  Future<Result<void>> saveArea(int areaId);
   Future<Result<void>> saveLanguage(String languageCode);
 
   /// Returns when deletion will happen, or a [DeletionBlockedFailure].
@@ -135,13 +146,22 @@ class SupabaseAccountRepository implements AccountRepository {
 
   @override
   Future<Result<List<AreaItem>>> areas() => _guard(() async {
-    final rows = await _client.from('areas').select('id, slug, name, sort').eq('active', true).order('sort');
+    final rows = await _client
+        .from('areas')
+        .select('id, slug, name, sort, lat, lng, cities(name)')
+        .eq('active', true)
+        .order('sort');
     return [
       for (final r in rows)
         AreaItem(
           id: r['id'] as int,
           slug: r['slug'] as String,
           names: (r['name'] as Map).map((k, v) => MapEntry(k as String, v as String)),
+          lat: (r['lat'] as num?)?.toDouble(),
+          lng: (r['lng'] as num?)?.toDouble(),
+          cityNames: ((r['cities'] as Map?)?['name'] as Map? ?? const {}).map(
+            (k, v) => MapEntry(k as String, v as String),
+          ),
         ),
     ];
   });
@@ -177,6 +197,10 @@ class SupabaseAccountRepository implements AccountRepository {
         })
         .eq('id', _uid);
   });
+
+  @override
+  Future<Result<void>> saveArea(int areaId) =>
+      _guard(() => _client.from('profiles').update({'area_id': areaId}).eq('id', _uid));
 
   @override
   Future<Result<void>> saveLanguage(String languageCode) =>

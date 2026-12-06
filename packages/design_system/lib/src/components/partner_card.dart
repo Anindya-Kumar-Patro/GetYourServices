@@ -34,6 +34,8 @@ class PartnerCard extends StatelessWidget {
     this.onTimeLabel,
     this.priceLabel,
     this.readyDateLabel,
+    this.replyLabel,
+    this.availabilityLabel,
     this.onTap,
     super.key,
   });
@@ -67,6 +69,13 @@ class PartnerCard extends StatelessWidget {
 
   /// e.g. "Ready by Fri, 12 Dec".
   final String? readyDateLabel;
+
+  /// e.g. "Replies to 92% · usually within 20 min". Only once a shop has
+  /// 5+ requests in 30 days.
+  final String? replyLabel;
+
+  /// e.g. "Closed now" or "Not taking requests". Null when open.
+  final String? availabilityLabel;
 
   final VoidCallback? onTap;
 
@@ -139,6 +148,23 @@ class PartnerCard extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
+        if (availabilityLabel != null) ...[
+          const SizedBox(height: AppSpacing.s2),
+          Row(
+            children: [
+              InlineIcon(AppIcons.clock, size: 14, color: c.ink3),
+              const SizedBox(width: AppSpacing.s4),
+              Flexible(
+                child: Text(
+                  availabilityLabel!,
+                  style: t.bodySm.copyWith(color: c.ink3),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+        ],
         if (rating != null || onTimeLabel != null) ...[
           const SizedBox(height: AppSpacing.s4 + 2),
           Wrap(
@@ -164,6 +190,22 @@ class PartnerCard extends StatelessWidget {
                     Text(onTimeLabel!, style: AppTypography.tabular(t.bodySm).copyWith(color: c.success)),
                   ],
                 ),
+            ],
+          ),
+        ],
+        if (replyLabel != null) ...[
+          const SizedBox(height: AppSpacing.s4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: InlineIcon(AppIcons.reply, size: 14, color: c.ink2),
+              ),
+              const SizedBox(width: AppSpacing.s4),
+              Flexible(
+                child: Text(replyLabel!, style: AppTypography.tabular(t.bodySm).copyWith(color: c.ink2), maxLines: 2),
+              ),
             ],
           ),
         ],

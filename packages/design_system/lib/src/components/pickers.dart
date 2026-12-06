@@ -128,11 +128,15 @@ class AreaPickerSheet extends StatefulWidget {
     required this.onSelected,
     this.selectedId,
     this.initialQuery = '',
+    this.header,
     super.key,
   });
 
   final List<AreaOption> areas;
   final String? selectedId;
+
+  /// Shown above the search field, e.g. "Use my current location".
+  final Widget? header;
   final String title;
   final String searchHint;
   final String noResultsLabel;
@@ -165,6 +169,7 @@ class _AreaPickerSheetState extends State<AreaPickerSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (widget.header case final h?) ...[h, const SizedBox(height: AppSpacing.s8)],
           TextField(
             controller: _query,
             onChanged: (_) => setState(() {}),

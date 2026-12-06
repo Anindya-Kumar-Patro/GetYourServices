@@ -45,6 +45,11 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S2-G3 | Someone tries to remove an account that is in use | handled — refused if it has a verified mobile, orders, shop, family or consents | `google_link.test.sql` |
 | S2-G4 | Person closes the Google sheet | handled — stays on sign-in, no error | `google_closed_sheet_stays_on_sign_in` |
 | S2-G5 | Google links fails after the code (e.g. token expired) | handled — still signed in; toast says use the mobile next time | `FakeAuthRepository.linkFails` path; live check pending Google keys |
+| S3-1 | Customer refuses location / "don't ask again" / location off | handled — never re-prompts; note with Open settings / Choose area | `home_test.dart` "never prompt…", "\"don't ask again\"…" |
+| S3-2 | Customer outside Bhubaneswar | handled — "You seem to be outside Bhubaneswar", area unchanged | `outside the city…`, `discovery_test.dart` |
+| S3-3 | Search with `%` or `_` | handled — escaped, literal | `discovery.test.sql` "a % in the query is literal" |
+| S3-4 | Draft/suspended shop in customer lists (incl. for its own owner) | handled — live only | `discovery.test.sql` |
+| S3-5 | Shops load fails / offline | handled — error with retry; offline banner | `a failed load offers retry` |
 | S2-G6 | Shop staff try Google | handled — button only in the customer app | `google_button_customer_app_only_and_only_when_configured` |
 
 ## Discovered while building

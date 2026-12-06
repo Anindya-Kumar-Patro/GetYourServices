@@ -49,6 +49,13 @@ class GysFormat {
   /// "₹80/kg".
   String perKg(int paise) => l10n.perKg(rupees(paise));
 
+  /// "350 m", "2.4 km", "12 km" (one decimal under 10 km).
+  String distance(int metres) {
+    if (metres < 1000) return l10n.distanceM(((metres / 50).round() * 50).clamp(50, 950).toString());
+    final km = metres / 1000;
+    return l10n.distanceKm(km < 10 ? km.toStringAsFixed(1) : km.round().toString());
+  }
+
   // ---- Dates and times (IST) -----------------------------------------------
 
   /// India has one zone and no daylight saving: IST is always UTC+05:30.

@@ -413,4 +413,118 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get googleLinkFailed => 'ସାଇନ୍ ଇନ୍ ହେଲା। Google ଯୋଡ଼ାଗଲା ନାହିଁ, ପରଥର ମୋବାଇଲ୍ ବ୍ୟବହାର କରନ୍ତୁ।';
+
+  @override
+  String get homeSearchHint => 'ଦରଜି, ଲଣ୍ଡ୍ରି, ଜୋତା ଧୁଆ ଖୋଜନ୍ତୁ…';
+
+  @override
+  String get moreCategories => 'ଅଧିକ';
+
+  @override
+  String get allServicesTitle => 'ସମସ୍ତ ସେବା';
+
+  @override
+  String get shopsNearYou => 'ଆପଣଙ୍କ ପାଖରେ ଦୋକାନ';
+
+  @override
+  String get useMyLocation => 'ମୋର ବର୍ତ୍ତମାନ ସ୍ଥାନ ବ୍ୟବହାର କରନ୍ତୁ';
+
+  @override
+  String get findingArea => 'ଆପଣଙ୍କ ଅଞ୍ଚଳ ଖୋଜୁଛି…';
+
+  @override
+  String get locationDenied => 'ଦ୍ୱାରତକ ପାଇଁ ଲୋକେସନ୍ ବନ୍ଦ ଅଛି। ଅଞ୍ଚଳ ବାଛନ୍ତୁ, କିମ୍ବା ସେଟିଂସରେ ଅନୁମତି ଦିଅନ୍ତୁ।';
+
+  @override
+  String get locationServiceOff => 'ଆପଣଙ୍କ ଫୋନରେ ଲୋକେସନ୍ ବନ୍ଦ ଅଛି।';
+
+  @override
+  String get openSettings => 'ସେଟିଂସ ଖୋଲନ୍ତୁ';
+
+  @override
+  String get outsideCity => 'ଆପଣ ଭୁବନେଶ୍ୱର ବାହାରେ ଥିବା ପରି ଲାଗୁଛି। ଦୋକାନ ଦେଖିବାକୁ ଏକ ଅଞ୍ଚଳ ବାଛନ୍ତୁ।';
+
+  @override
+  String get locationUnavailable => 'ଆପଣଙ୍କ ସ୍ଥାନ ମିଳିଲା ନାହିଁ। ବଦଳରେ ଅଞ୍ଚଳ ବାଛନ୍ତୁ।';
+
+  @override
+  String areaDetected(String area) {
+    return '$area ପାଖ ଦୋକାନ ଦେଖାଉଛି';
+  }
+
+  @override
+  String distanceKm(String km) {
+    return '$km କି.ମି.';
+  }
+
+  @override
+  String distanceM(String m) {
+    return '$m ମି.';
+  }
+
+  @override
+  String areaAndDistance(String area, String distance) {
+    return '$area · $distance';
+  }
+
+  @override
+  String ratingWithCount(String rating, int count) {
+    return '$rating ($count)';
+  }
+
+  @override
+  String get newOnDwaartak => 'ଦ୍ୱାରତକରେ ନୂଆ';
+
+  @override
+  String onTimePct(int pct) {
+    return '$pct% ସମୟରେ';
+  }
+
+  @override
+  String replyStats(int pct, int minutes) {
+    return '$pct% କୁ ଉତ୍ତର · ସାଧାରଣତଃ $minutes ମିନିଟରେ';
+  }
+
+  @override
+  String replyRateOnly(int pct) {
+    return '$pct% କୁ ଉତ୍ତର';
+  }
+
+  @override
+  String get closedNow => 'ବର୍ତ୍ତମାନ ବନ୍ଦ';
+
+  @override
+  String get notTakingRequests => 'ଅନୁରୋଧ ନେଉନାହିଁ';
+
+  @override
+  String get womenTailorsVerified => 'ମହିଳା ଦରଜି · ଯାଞ୍ଚିତ';
+
+  @override
+  String get noShopsTitle => 'ଏଠାରେ ଏପର୍ଯ୍ୟନ୍ତ ଦୋକାନ ନାହିଁ';
+
+  @override
+  String get noShopsBody => 'ଅନ୍ୟ ଅଞ୍ଚଳ କିମ୍ବା ସେବା ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String noSearchResults(String query) {
+    return '“$query” ସହ କୌଣସି ଦୋକାନ ମେଳ ଖାଉନାହିଁ';
+  }
+
+  @override
+  String get noSearchResultsBody => 'ଛୋଟ ଶବ୍ଦ ଚେଷ୍ଟା କରନ୍ତୁ, ଯେପରି “ବ୍ଲାଉଜ୍” ବା “ଡ୍ରାଇ କ୍ଲିନ୍”।';
+
+  @override
+  String get shopsLoadError => 'ଦୋକାନ ଲୋଡ୍ ହେଲା ନାହିଁ';
+
+  @override
+  String get shopsLoadErrorBody => 'ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get clearSearch => 'ଖୋଜା ସଫା କରନ୍ତୁ';
+
+  @override
+  String get shopPageNext => 'ଦୋକାନ ପୃଷ୍ଠା ପରବର୍ତ୍ତୀ ଅପଡେଟରେ ଆସୁଛି।';
+
+  @override
+  String get chooseAreaToBrowse => 'ପାଖ ଦୋକାନ ଦେଖିବାକୁ ଆପଣଙ୍କ ଅଞ୍ଚଳ ବାଛନ୍ତୁ।';
 }

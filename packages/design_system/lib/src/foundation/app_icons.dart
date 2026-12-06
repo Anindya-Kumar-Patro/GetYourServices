@@ -18,6 +18,8 @@ abstract final class AppIcons {
 
   // Places & contact
   static const IconData pin = LucideIcons300.mapPin;
+  static const IconData locate = LucideIcons300.locateFixed;
+  static const IconData reply = LucideIcons300.messageSquareText;
   static const IconData phone = LucideIcons300.phone;
   static const IconData whatsapp = LucideIcons300.messageCircle;
 
@@ -27,6 +29,21 @@ abstract final class AppIcons {
   static const IconData laundry = LucideIcons300.washingMachine;
   static const IconData embroidery = LucideIcons300.sparkles;
   static const IconData fabric = LucideIcons300.layers;
+  static const IconData dryClean = LucideIcons300.wind;
+  static const IconData shoeCare = LucideIcons300.footprints;
+  static const IconData more = LucideIcons300.layoutGrid;
+
+  /// The icon for a service category's `icon` key (database), e.g. "laundry".
+  static IconData forCategory(String key) => switch (key) {
+    'tailoring' => stitching,
+    'alteration' => alteration,
+    'laundry' => laundry,
+    'dry_clean' => dryClean,
+    'shoe_care' => shoeCare,
+    'embroidery' => embroidery,
+    'fabric' => fabric,
+    _ => garment,
+  };
 
   // Status & trust
   static const IconData verified = LucideIcons300.badgeCheck;

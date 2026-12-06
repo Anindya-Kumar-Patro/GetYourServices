@@ -22,9 +22,9 @@ create function pg_temp.sid(p_kind text, p_name text) returns uuid language sql 
 -- ------------------------------------------------------------ clean previous seed
 delete from public.reviews where order_id in (select id from public.orders where code like 'BBS-____-9___');
 delete from public.orders where code like 'BBS-____-9___';
-delete from public.partners where id in (select pg_temp.sid('shop', n::text) from generate_series(1, 10) n);
+delete from public.partners where id in (select pg_temp.sid('shop', n::text) from generate_series(1, 44) n);
 delete from public.partners where slug like 'seed-q%';
-delete from auth.users where phone like '91900000000_' or phone like '9190000001__';
+delete from auth.users where phone like '91900000000_' or phone like '9190000001__' or phone like '9190000002__';
 
 -- ------------------------------------------------------------ people
 create function pg_temp.person(p_key text, p_phone text, p_name text, p_area text) returns uuid language plpgsql as $$
@@ -201,6 +201,122 @@ from (values
 ) as v(shop, name, descr, price, unit, stock, attrs, hold, token)
 join public.service_categories c on c.slug = 'fabric';
 
+-- ------------------------------------------------------------ 30 more shops across the city (Section 3 discovery)
+-- Shops 11-44: 23 areas, every category, varied hours (today may be a Sunday:
+-- a third open on Sundays), metrics, badges, pickup and home measurement.
+create temp table more_shops (n int primary key, name text, area text, kind text, serves text[], women boolean,
+                              mult numeric, sunday boolean) on commit drop;
+insert into more_shops values
+  (11, 'Jai Jagannath Tailors', 'chandrasekharpur', 'tailor', '{women,men}', false, 1.0, true),
+  (12, 'Silk Route Dry Cleaners', 'jaydev-vihar', 'dryclean', '{women,men}', false, 1.15, false),
+  (13, 'Mahalaxmi Ladies Tailor', 'khandagiri', 'tailor', '{women,kids}', true, 0.85, false),
+  (14, 'Old Town Darzi', 'old-town', 'tailor_men', '{men}', false, 0.8, true),
+  (15, 'Clean & Crisp Laundry', 'rasulgarh', 'laundry', '{women,men,kids}', false, 1.0, true),
+  (16, 'Kalinga Embroidery House', 'bapuji-nagar', 'embroidery', '{women}', true, 1.1, false),
+  (17, 'Shree Ram Alterations', 'ashok-nagar', 'alter', '{women,men}', false, 0.9, false),
+  (18, 'Utkal Handloom House', 'kharavela-nagar', 'fabric', '{women,men}', false, 1.0, true),
+  (19, 'Campus Laundromat', 'vani-vihar', 'laundry', '{women,men}', false, 0.8, true),
+  (20, 'Swastik Tailoring', 'acharya-vihar', 'tailor', '{women,men,kids}', false, 1.0, false),
+  (21, 'Fresh Press Ironing', 'irc-village', 'laundry', '{women,men,kids}', false, 0.9, false),
+  (22, 'Sakhi Boutique', 'sailashree-vihar', 'embroidery', '{women}', true, 1.3, false),
+  (23, 'Niladri Dry Clean', 'niladri-vihar', 'dryclean', '{women,men}', false, 1.0, true),
+  (24, 'Damana Fit & Fix', 'damana', 'alter', '{women,men,kids}', false, 0.85, true),
+  (25, 'Baramunda Stitch Point', 'baramunda', 'tailor', '{women}', false, 0.9, false),
+  (26, 'Jagamara Wash House', 'jagamara', 'laundry', '{women,men,kids}', false, 0.85, false),
+  (27, 'Laxmisagar Silks', 'laxmisagar', 'fabric', '{women}', false, 1.2, false),
+  (28, 'Mancheswar Garment Care', 'mancheswar', 'dryclean', '{women,men}', false, 0.9, true),
+  (29, 'Patrapada Tailors', 'patrapada', 'tailor', '{women,men}', false, 0.8, false),
+  (30, 'Bomikhal Zari Works', 'bomikhal', 'embroidery', '{women}', false, 1.0, false),
+  (31, 'Patia Quick Stitch', 'patia', 'alter', '{women,men}', false, 1.0, true),
+  (32, 'KIIT Road Laundry', 'patia', 'laundry', '{women,men}', false, 0.9, true),
+  (33, 'Sundari Ladies Tailors', 'saheed-nagar', 'tailor', '{women,kids}', true, 1.15, false),
+  (34, 'Nayapalli Dhobi Ghar', 'nayapalli', 'dryclean', '{women,men,kids}', false, 0.85, true),
+  (35, 'Sambalpuri Saree Ghar', 'chandrasekharpur', 'fabric', '{women}', false, 1.1, true),
+  (36, 'Infocity Express Tailors', 'chandrasekharpur', 'tailor_men', '{men,women}', false, 1.25, false),
+  (37, 'Rasulgarh Rafoo Centre', 'rasulgarh', 'alter', '{women,men}', false, 0.75, false),
+  (38, 'Odisha Aari Studio', 'jaydev-vihar', 'embroidery', '{women}', true, 1.2, true),
+  (39, 'Khandagiri Dry Cleaners', 'khandagiri', 'dryclean', '{women,men}', false, 0.95, false),
+  (40, 'Vani Vihar Boutique', 'vani-vihar', 'tailor', '{women}', false, 1.05, false),
+  -- Shoe laundry (added 2026-12-06)
+  (41, 'Sole Revive Shoe Laundry', 'patia', 'shoe', '{women,men,kids}', false, 1.0, true),
+  (42, 'Kicks Care Studio', 'saheed-nagar', 'shoe', '{women,men}', false, 1.2, false),
+  (43, 'Shoe Spa Bhubaneswar', 'jaydev-vihar', 'shoe', '{women,men,kids}', false, 1.1, true),
+  (44, 'Clean Steps', 'nayapalli', 'shoe', '{women,men,kids}', false, 0.85, false);
+
+create temp table kind_cats (kind text, cats text[]) on commit drop;
+insert into kind_cats values ('tailor', '{tailoring,alteration}'), ('tailor_men', '{tailoring,alteration}'),
+  ('alter', '{alteration}'), ('laundry', '{laundry}'), ('dryclean', '{dry_clean,laundry}'),
+  ('embroidery', '{embroidery,tailoring}'), ('fabric', '{fabric}'), ('shoe', '{shoe_care}');
+
+select pg_temp.person('owner' || m.n, '919000000' || (200 + m.n), 'Shop owner ' || m.n, m.area) from more_shops m;
+select pg_temp.shop(m.n, m.name, m.area, 'Shop ' || (m.n - 10) || ', ' || initcap(replace(m.area, '-', ' ')) || ', Bhubaneswar',
+                    k.cats, m.serves, m.women, (array[800, 1000, 1000, 1200])[1 + m.n % 4],
+                    (case when m.kind = 'fabric' and m.n % 2 = 1 then 'token_required' else 'no_payment' end)::public.hold_policy,
+                    case when m.kind = 'fabric' and m.n % 2 = 1 then 30000 end)
+from more_shops m join kind_cats k using (kind);
+
+-- Sunday hours for a third of them; pickup for laundry/dry clean; home measurement for some tailors.
+insert into public.partner_hours (partner_id, weekday, opens, closes)
+select pg_temp.sid('shop', m.n::text), 7, '10:00', '19:00' from more_shops m where m.sunday;
+update public.partners p set
+  pickup_enabled = m.kind in ('laundry', 'dryclean', 'shoe') and m.n % 2 = 0,
+  pickup_radius_km = case when m.kind in ('laundry', 'dryclean', 'shoe') and m.n % 2 = 0 then 4 end,
+  pickup_fee_paise = case when m.kind in ('laundry', 'dryclean', 'shoe') and m.n % 2 = 0 then 3000 end,
+  home_measurement_enabled = m.kind like 'tailor%' and m.n % 3 = 0,
+  home_measurement_radius_km = case when m.kind like 'tailor%' and m.n % 3 = 0 then 5 end,
+  home_measurement_fee_paise = case when m.kind like 'tailor%' and m.n % 3 = 0 then 10000 end,
+  express_enabled = m.n in (11, 36),
+  express_surcharge_pct = case when m.n in (11, 36) then 30 end,
+  accepting_requests = m.n <> 29   -- one shop has paused requests
+from more_shops m where p.id = pg_temp.sid('shop', m.n::text);
+
+insert into public.services (partner_id, category_id, garment_type_id, flow_type, pricing_mode, price_paise, turnaround_days, daily_capacity, express_allowed)
+select pg_temp.sid('shop', m.n::text), c.id, g.id, t.flow::public.flow_type, t.mode::public.pricing_mode,
+       (round(t.price * m.mult / 500) * 500)::bigint, t.days, t.cap, m.n in (11, 36) and t.flow = 'custom_order'
+from more_shops m
+join (values
+  ('tailor', 'blouse', 'custom_order', 'from', 45000, 4, 6), ('tailor', 'salwar_kameez', 'custom_order', 'from', 80000, 6, 3),
+  ('tailor', 'kurta', 'custom_order', 'from', 55000, 5, 4), ('tailor', 'petticoat', 'custom_order', 'fixed', 15000, 2, 10),
+  ('tailor', 'kids_frock', 'custom_order', 'from', 40000, 4, 3), ('tailor', 'hemming', 'quick_job', 'per_piece', 6000, 1, 20),
+  ('tailor', 'fall_pico', 'quick_job', 'per_piece', 8000, 1, 15),
+  ('tailor_men', 'shirt', 'custom_order', 'from', 60000, 5, 5), ('tailor_men', 'trousers', 'custom_order', 'from', 65000, 5, 5),
+  ('tailor_men', 'kurta', 'custom_order', 'from', 60000, 5, 4), ('tailor_men', 'fitting', 'quick_job', 'from', 12000, 2, 10),
+  ('tailor_men', 'hemming', 'quick_job', 'per_piece', 6000, 1, 20),
+  ('alter', 'hemming', 'quick_job', 'per_piece', 5000, 0, 30), ('alter', 'fitting', 'quick_job', 'from', 10000, 1, 15),
+  ('alter', 'zip_replacement', 'quick_job', 'per_piece', 8000, 1, 20), ('alter', 'fall_pico', 'quick_job', 'per_piece', 7000, 1, 20),
+  ('laundry', 'wash_fold', 'quick_job', 'per_kg', 7000, 2, 60), ('laundry', 'wash_iron', 'quick_job', 'per_kg', 9000, 2, 50),
+  ('laundry', 'iron_only', 'quick_job', 'per_piece', 1200, 1, 150),
+  ('dryclean', 'saree_dry_clean', 'quick_job', 'per_piece', 18000, 3, 25), ('dryclean', 'suit_dry_clean', 'quick_job', 'per_piece', 35000, 3, 15),
+  ('dryclean', 'lehenga_dry_clean', 'quick_job', 'per_piece', 60000, 4, 6), ('dryclean', 'wash_iron', 'quick_job', 'per_kg', 9500, 2, 40),
+  ('dryclean', 'iron_only', 'quick_job', 'per_piece', 1400, 1, 100),
+  ('embroidery', 'aari_work', 'custom_order', 'from', 140000, 10, 2), ('embroidery', 'zari_border', 'custom_order', 'from', 55000, 6, 3),
+  ('embroidery', 'hand_embroidery', 'custom_order', 'from', 85000, 8, 2), ('embroidery', 'blouse', 'custom_order', 'from', 65000, 6, 3),
+  ('shoe', 'sneaker_clean', 'quick_job', 'per_piece', 25000, 2, 20), ('shoe', 'leather_shoe_care', 'quick_job', 'per_piece', 20000, 2, 15),
+  ('shoe', 'sandal_clean', 'quick_job', 'per_piece', 12000, 1, 25), ('shoe', 'sole_whitening', 'quick_job', 'per_piece', 15000, 2, 20)
+) as t(kind, garment, flow, mode, price, days, cap) on t.kind = m.kind
+join public.garment_types g on g.slug = t.garment
+join public.service_categories c on c.id = g.category_id;
+
+insert into public.catalogue_items (partner_id, category_id, name, description, price_paise, unit, stock_status, attributes)
+select pg_temp.sid('shop', m.n::text), c.id, v.name, v.descr, (round(v.price * m.mult / 500) * 500)::bigint, v.unit,
+       v.stock::public.stock_status, v.attrs::jsonb
+from more_shops m
+cross join (values
+  ('Sambalpuri cotton saree', 'Bandha weave with blouse piece', 260000, 'piece', 'in_stock', '{"fabric": "cotton", "origin": "Bargarh"}'),
+  ('Khandua silk, temple border', 'Nuapatna ikat', 950000, 'piece', 'low', '{"fabric": "silk", "origin": "Nuapatna"}'),
+  ('Cotton kurta fabric', 'Soft handloom, plain dyed', 32000, 'metre', 'in_stock', '{"fabric": "cotton", "width_cm": 110}'),
+  ('Tussar silk dupatta', 'Natural tussar', 180000, 'piece', 'in_stock', '{"fabric": "tussar silk"}')
+) as v(name, descr, price, unit, stock, attrs)
+join public.service_categories c on c.slug = 'fabric'
+where m.kind = 'fabric';
+
+-- Map positions near each area's centre (spread a few hundred metres), all 40 shops.
+update public.partners p set
+  lat = a.lat + (((g.n * 37) % 17) - 8) * 0.0006,
+  lng = a.lng + (((g.n * 53) % 19) - 9) * 0.0006
+from generate_series(1, 44) g(n), public.areas a
+where p.id = pg_temp.sid('shop', g.n::text) and a.id = p.area_id;
+
 -- ------------------------------------------------------------ orders in every status
 create function pg_temp.order_(p_no int, p_status public.order_status, p_customer text, p_shop int, p_garment text,
                                p_qty numeric, p_days int, p_age interval) returns uuid language plpgsql as $$
@@ -235,12 +351,23 @@ begin
   from public.garment_types g where g.id = s.garment_type_id;
   insert into public.order_events (order_id, kind, to_status, actor_id, actor_role, created_at)
   values (v, 'created', 'requested'::public.order_status, v_cust, 'customer', v_created);
-  if p_status <> 'requested' then
+  -- History like a real order: the shop accepts first (that is what the
+  -- reply-rate metric counts), then the order moves to its current status.
+  if p_status in ('declined', 'expired', 'cancelled_by_customer') then
     insert into public.order_events (order_id, kind, from_status, to_status, actor_role, employee_code, created_at)
-    values (v, 'status', 'requested', p_status, case when p_status in ('cancelled_by_customer', 'disputed') then 'customer'
-            when p_status in ('expired', 'quote_expired', 'no_show') then 'system' else 'shop' end,
-            case when p_status not in ('cancelled_by_customer', 'disputed', 'expired', 'quote_expired', 'no_show') then 'EMP-01' end,
-            v_created + interval '25 minutes');
+    values (v, 'status', 'requested', p_status,
+            case p_status when 'declined' then 'shop' when 'expired' then 'system' else 'customer' end,
+            case when p_status = 'declined' then 'EMP-01' end, v_created + interval '25 minutes');
+  elsif p_status <> 'requested' then
+    insert into public.order_events (order_id, kind, from_status, to_status, actor_role, employee_code, created_at)
+    values (v, 'status', 'requested', 'accepted', 'shop', 'EMP-01', v_created + interval '25 minutes');
+    if p_status <> 'accepted' then
+      insert into public.order_events (order_id, kind, from_status, to_status, actor_role, employee_code, created_at)
+      values (v, 'status', 'accepted', p_status,
+              case when p_status = 'disputed' then 'customer' when p_status in ('quote_expired', 'no_show') then 'system' else 'shop' end,
+              case when p_status not in ('disputed', 'quote_expired', 'no_show') then 'EMP-01' end,
+              least(v_created + interval '1 day', now()));
+    end if;
   end if;
   return v;
 end $$;
@@ -353,6 +480,34 @@ from (values ('asha', 'customer', 'app_open', '{}', 90), ('asha', 'customer', 's
              ('asha', 'customer', 'partner_view', '{}', 85), ('c1', 'customer', 'app_open', '{}', 60),
              ('owner1', 'partner', 'app_open', '{}', 30)) v(who, app, name, props, mins);
 
+-- Order history for shops 11-40, so the nightly metrics job computes real,
+-- varied numbers (it needs >= 5 data points; typed-in metrics would be wiped
+-- overnight). Shops 14, 21, 28, 35 stay "new" (no history); fabric shops sell
+-- stock, not services, so they have none either.
+create temp table hist (no int, n int, k int) on commit drop;
+insert into hist select 100 + (m.n - 11) * 8 + k, m.n, k
+from more_shops m, generate_series(1, 8) k
+where m.n % 7 <> 0 and m.kind <> 'fabric' and (k <= 6 or m.n % 3 = 0);
+select pg_temp.order_(h.no, (case when h.k <= 6 then 'completed' else 'expired' end)::public.order_status,
+  'c' || (1 + (h.n + h.k) % 8), h.n,
+  (select g.slug from public.services s join public.garment_types g on g.id = s.garment_type_id
+   where s.partner_id = pg_temp.sid('shop', h.n::text) order by s.price_paise, g.slug limit 1),
+  1, 2, ((3 + h.k * 3) || ' days')::interval)
+from hist h;
+-- Reply times vary by shop; every 4th shop delivered two orders late.
+update public.order_events e set created_at = o.created_at + ((5 + (h.n * 7) % 45) || ' minutes')::interval
+from hist h join public.orders o on o.id = pg_temp.sid('order', h.no::text)
+where e.order_id = o.id and e.kind = 'status' and e.to_status = 'accepted' and h.k <= 6;
+update public.orders o set delivered_at = o.delivered_at + interval '2 days'
+from hist h where o.id = pg_temp.sid('order', h.no::text) and h.n % 4 = 0 and h.k in (2, 5);
+insert into public.reviews (order_id, customer_id, partner_id, rating, body, reviewer_name)
+select o.id, o.customer_id, o.partner_id, (5 - (h.n * h.k) % (1 + h.n % 3))::smallint,  -- some shops all 5s, some mixed
+       (array['Neat work and on time.', 'Good, a little slow on the phone.', 'Very happy, will come again.',
+              'Fair price.', 'Finishing could be better.'])[1 + (h.n * h.k) % 5],
+       split_part(o.customer_name, ' ', 1)
+from hist h join public.orders o on o.id = pg_temp.sid('order', h.no::text)
+where h.k <= 6 and (h.n + h.k) % 4 <> 0;   -- not every order gets a review
+
 select private.refresh_partner_metrics();
 
 select (select count(*) from public.partners where slug like 'seed-%') as shops,
@@ -361,5 +516,7 @@ select (select count(*) from public.partners where slug like 'seed-%') as shops,
        (select count(*) from public.orders where code like 'BBS-____-9___') as orders,
        (select count(distinct status) from public.orders where code like 'BBS-____-9___') as statuses,
        (select count(*) from public.partners where slug like 'seed-q%') as queue_shops,
+       (select count(distinct area_id) from public.partners where slug ~ '^seed-[0-9]') as shop_areas,
+       (select count(*) from public.partners where slug ~ '^seed-[0-9]' and rating_avg is not null) as rated_shops,
        (select count(*) from auth.users where phone like '91900000000_') as test_logins;
 commit;

@@ -560,5 +560,187 @@
   "googleLinkFailed": "Signed in. Google couldn’t be added, so use your mobile next time.",
   "@googleLinkFailed": {
     "description": "Toast when linking failed"
+  },
+  "homeSearchHint": "Search tailors, laundry, shoe care…",
+  "@homeSearchHint": {
+    "description": "Search bar on home"
+  },
+  "moreCategories": "More",
+  "@moreCategories": {
+    "description": "4th home tile: opens all categories"
+  },
+  "allServicesTitle": "All services",
+  "@allServicesTitle": {
+    "description": "Sheet listing every category"
+  },
+  "shopsNearYou": "Shops near you",
+  "@shopsNearYou": {
+    "description": "Home section title"
+  },
+  "useMyLocation": "Use my current location",
+  "@useMyLocation": {
+    "description": "Top row of the area sheet"
+  },
+  "findingArea": "Finding your area…",
+  "@findingArea": {
+    "description": "While detecting location"
+  },
+  "locationDenied": "Location is off for Dwaartak. Pick your area, or allow it in Settings.",
+  "@locationDenied": {
+    "description": "Permission permanently denied"
+  },
+  "locationServiceOff": "Location is switched off on your phone.",
+  "@locationServiceOff": {
+    "description": "Device location off"
+  },
+  "openSettings": "Open settings",
+  "@openSettings": {
+    "description": "Button"
+  },
+  "outsideCity": "You seem to be outside Bhubaneswar. Pick an area to browse shops.",
+  "@outsideCity": {
+    "description": "GPS fix not near any area"
+  },
+  "locationUnavailable": "Couldn’t find your location. Pick your area instead.",
+  "@locationUnavailable": {
+    "description": "No GPS fix"
+  },
+  "areaDetected": "Showing shops near {area}",
+  "@areaDetected": {
+    "description": "Toast after detection",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceKm": "{km} km",
+  "@distanceKm": {
+    "description": "Distance; km is already formatted",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceM": "{m} m",
+  "@distanceM": {
+    "description": "Distance under 1 km",
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "areaAndDistance": "{area} · {distance}",
+  "@areaAndDistance": {
+    "description": "Shop card second line",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "ratingWithCount": "{rating} ({count})",
+  "@ratingWithCount": {
+    "description": "Shop card rating",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newOnDwaartak": "New on Dwaartak",
+  "@newOnDwaartak": {
+    "description": "Shop without ratings yet"
+  },
+  "onTimePct": "{pct}% on time",
+  "@onTimePct": {
+    "description": "Shop card",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "replyStats": "Replies to {pct}% · usually within {minutes} min",
+  "@replyStats": {
+    "description": "Shop card reply rate",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "replyRateOnly": "Replies to {pct}%",
+  "@replyRateOnly": {
+    "description": "Reply rate without a typical time",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "closedNow": "Closed now",
+  "@closedNow": {
+    "description": "Shop card"
+  },
+  "notTakingRequests": "Not taking requests",
+  "@notTakingRequests": {
+    "description": "Shop paused requests"
+  },
+  "womenTailorsVerified": "Women tailors · verified",
+  "@womenTailorsVerified": {
+    "description": "Badge label"
+  },
+  "noShopsTitle": "No shops here yet",
+  "@noShopsTitle": {
+    "description": "Empty list"
+  },
+  "noShopsBody": "Try another area or service.",
+  "@noShopsBody": {
+    "description": "Empty list"
+  },
+  "noSearchResults": "No shops match “{query}”",
+  "@noSearchResults": {
+    "description": "Search empty",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noSearchResultsBody": "Try a shorter word, like “blouse” or “dry clean”.",
+  "@noSearchResultsBody": {
+    "description": "Search empty hint"
+  },
+  "shopsLoadError": "Couldn’t load shops",
+  "@shopsLoadError": {
+    "description": "Error title"
+  },
+  "shopsLoadErrorBody": "Check your connection and try again.",
+  "@shopsLoadErrorBody": {
+    "description": "Error body"
+  },
+  "clearSearch": "Clear search",
+  "@clearSearch": {
+    "description": "Icon button tooltip"
+  },
+  "shopPageNext": "Shop pages are coming in the next update.",
+  "@shopPageNext": {
+    "description": "Toast when tapping a shop (Section 3 step 4 adds shop pages)"
+  },
+  "chooseAreaToBrowse": "Choose your area to see shops near you.",
+  "@chooseAreaToBrowse": {
+    "description": "No area yet"
   }
 }

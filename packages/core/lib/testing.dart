@@ -147,8 +147,22 @@ class FakeAccountRepository implements AccountRepository {
   );
 
   static const areaList = [
-    AreaItem(id: 1, slug: 'patia', names: {'en': 'Patia', 'or': 'ପଟିଆ', 'hi': 'पटिया'}),
-    AreaItem(id: 2, slug: 'saheed-nagar', names: {'en': 'Saheed Nagar', 'or': 'ସହିଦ ନଗର', 'hi': 'शहीद नगर'}),
+    AreaItem(
+      id: 1,
+      slug: 'patia',
+      names: {'en': 'Patia', 'or': 'ପଟିଆ', 'hi': 'पटिया'},
+      lat: 20.3545,
+      lng: 85.8195,
+      cityNames: {'en': 'Bhubaneswar', 'or': 'ଭୁବନେଶ୍ୱର', 'hi': 'भुवनेश्वर'},
+    ),
+    AreaItem(
+      id: 2,
+      slug: 'saheed-nagar',
+      names: {'en': 'Saheed Nagar', 'or': 'ସହିଦ ନଗର', 'hi': 'शहीद नगर'},
+      lat: 20.2896,
+      lng: 85.8447,
+      cityNames: {'en': 'Bhubaneswar', 'or': 'ଭୁବନେଶ୍ୱର', 'hi': 'भुवनेश्वर'},
+    ),
   ];
 
   @override
@@ -186,6 +200,23 @@ class FakeAccountRepository implements AccountRepository {
 
   @override
   Future<Result<void>> saveLanguage(String languageCode) async => const Ok(null);
+
+  final savedAreas = <int>[];
+
+  @override
+  Future<Result<void>> saveArea(int areaId) async {
+    savedAreas.add(areaId);
+    _profile = Profile(
+      id: _profile.id,
+      displayName: _profile.displayName,
+      phone: _profile.phone,
+      languageCode: _profile.languageCode,
+      areaId: areaId,
+      onboarded: _profile.onboarded,
+      deletionScheduled: _profile.deletionScheduled,
+    );
+    return const Ok(null);
+  }
 
   @override
   Future<Result<DateTime>> requestDeletion() async {
@@ -238,3 +269,158 @@ const onboardedProfile = Profile(
   areaId: 1,
   onboarded: true,
 );
+
+class FakeDiscoveryRepository implements DiscoveryRepository {
+  new({List<ShopSummary>? shops}) : allShops = shops ?? sampleShops;
+
+  final List<ShopSummary> allShops;
+
+  /// Make the next [shops] call fail with this.
+  AppFailure? failure;
+  final queries = <({int areaId, int? categoryId, String? query})>[];
+
+  /// Admin sort order, as in the database: the first three are home shortcuts.
+  static const categoryList = [
+    CategoryItem(
+      id: 1,
+      slug: 'tailoring',
+      names: {'en': 'Tailoring', 'or': 'ସିଲେଇ', 'hi': 'सिलाई'},
+      iconKey: 'tailoring',
+    ),
+    CategoryItem(
+      id: 3,
+      slug: 'laundry',
+      names: {'en': 'Laundry', 'or': 'ଲଣ୍ଡ୍ରି', 'hi': 'लॉन्ड्री'},
+      iconKey: 'laundry',
+    ),
+    CategoryItem(
+      id: 7,
+      slug: 'shoe_care',
+      names: {'en': 'Shoe laundry', 'or': 'ଜୋତା ଧୁଆ', 'hi': 'जूता धुलाई'},
+      iconKey: 'shoe_care',
+    ),
+    CategoryItem(
+      id: 2,
+      slug: 'alteration',
+      names: {'en': 'Alterations', 'or': 'ମରାମତି', 'hi': 'ऑल्टरेशन'},
+      iconKey: 'alteration',
+    ),
+    CategoryItem(
+      id: 4,
+      slug: 'dry_clean',
+      names: {'en': 'Dry cleaning', 'or': 'ଡ୍ରାଇ କ୍ଲିନିଂ', 'hi': 'ड्राई क्लीनिंग'},
+      iconKey: 'dry_clean',
+    ),
+    CategoryItem(
+      id: 5,
+      slug: 'embroidery',
+      names: {'en': 'Embroidery', 'or': 'ଏମ୍ବ୍ରଏଡେରୀ', 'hi': 'कढ़ाई'},
+      iconKey: 'embroidery',
+    ),
+    CategoryItem(
+      id: 6,
+      slug: 'fabric',
+      names: {'en': 'Fabric & handloom', 'or': 'କପଡ଼ା ଓ ହସ୍ତତନ୍ତ', 'hi': 'कपड़ा और हथकरघा'},
+      iconKey: 'fabric',
+    ),
+  ];
+
+  static const sampleShops = [
+    ShopSummary(
+      id: 's1',
+      slug: 'maa-tarini',
+      name: 'Maa Tarini Tailors',
+      areaNames: {'en': 'Patia', 'or': 'ପଟିଆ', 'hi': 'पटिया'},
+      distanceMetres: 300,
+      categoryIds: [1, 2],
+      fromPricePaise: 6000,
+      ratingAvg: 4.8,
+      ratingCount: 126,
+      replyRatePct: 92,
+      replyMedianMinutes: 20,
+      onTimePct: 96,
+      womenTailorsVerified: true,
+      openNow: true,
+      acceptingRequests: true,
+    ),
+    ShopSummary(
+      id: 's2',
+      slug: 'sparkle',
+      name: 'Sparkle Laundry & Dry Clean',
+      areaNames: {'en': 'Patia', 'or': 'ପଟିଆ', 'hi': 'पटिया'},
+      distanceMetres: 1200,
+      categoryIds: [3, 4],
+      fromPricePaise: 1200,
+      ratingAvg: 4.3,
+      ratingCount: 41,
+      replyRatePct: 75,
+      replyMedianMinutes: 48,
+      openNow: true,
+      acceptingRequests: true,
+    ),
+    ShopSummary(
+      id: 's3',
+      slug: 'new-shop',
+      name: 'Sambalpuri Saree Ghar',
+      areaNames: {'en': 'Chandrasekharpur', 'or': 'ଚନ୍ଦ୍ରଶେଖରପୁର', 'hi': 'चंद्रशेखरपुर'},
+      distanceMetres: 3800,
+      categoryIds: [6],
+      fromPricePaise: 350000,
+      openNow: false,
+      acceptingRequests: true,
+    ),
+  ];
+
+  @override
+  Future<Result<List<CategoryItem>>> categories() async => const Ok(categoryList);
+
+  @override
+  Future<Result<List<ShopSummary>>> shops({required int areaId, int? categoryId, String? query, int limit = 40}) async {
+    queries.add((areaId: areaId, categoryId: categoryId, query: query));
+    final f = failure;
+    if (f != null) {
+      failure = null;
+      return Err(f);
+    }
+    final q = query?.trim().toLowerCase() ?? '';
+    return Ok([
+      for (final s in allShops)
+        if ((categoryId == null || s.categoryIds.contains(categoryId)) &&
+            (q.isEmpty || s.name.toLowerCase().contains(q)))
+          s,
+    ]);
+  }
+}
+
+class FakeLocationService implements LocationService {
+  new([this.result = const LocationMissing(LocationProblem.denied)]);
+
+  LocationResult result;
+  int asked = 0;
+  LocationProblem? openedSettingsFor;
+
+  @override
+  Future<LocationResult> approximatePosition() async {
+    asked++;
+    return result;
+  }
+
+  @override
+  Future<bool> isGranted() async => result is LocationFound;
+
+  @override
+  Future<void> openSettings(LocationProblem problem) async => openedSettingsFor = problem;
+}
+
+/// In-memory [LocationPromptStore].
+class FakeLocationPromptStore implements LocationPromptStore {
+  new({this.wasAsked = false});
+
+  bool wasAsked;
+
+  @override
+  Future<bool> asked() async => wasAsked;
+
+  @override
+  Future<void> markAsked() async => wasAsked = true;
+}

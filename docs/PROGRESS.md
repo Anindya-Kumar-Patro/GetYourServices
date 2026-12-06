@@ -1,5 +1,11 @@
 # Progress
 
+## Section 3 — Discovery (in progress, started 2026-12-06)
+- Plan: `docs/sections/SECTION_3.md`.
+- Step 1 ✅ discovery data: area centres, `distance_m`, `discover_shops` (pgTAP 16), shoe laundry category (+4 services), 44 sample shops with real order history (metrics computed by the nightly job). pgTAP 381 total, advisors clean (one Auth password note, not applicable).
+- Step 2 ✅ customer home: Home · Orders · Profile; location line (area + city, tap for area sheet with "Use my current location"); first-launch location ask, quiet re-detect when granted; search bar → results (search + category chips); four shortcuts (Tailoring, Laundry, Shoe laundry, More → all services); shops near you with distance, rating, on-time, reply rate, from-price, closed/paused; pull to refresh; empty/error/offline states. Customer tests 17 (goldens en/or/hi, 200 %).
+- Next: your phone check, then step 3 (filters & sorts), step 4 (shop page), step 5 (favourites).
+
 ## Section 2 — Database, security and sign-in (done, pending your review)
 
 ### Google sign-in, customer app (2026-12-06)

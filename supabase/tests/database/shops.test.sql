@@ -17,7 +17,7 @@ select tests.remember('patia', (SELECT id::text from public.areas where slug = '
 select tests.remember('tailoring', (SELECT id::text from public.service_categories where slug = 'tailoring'));
 
 -- ------------------------------------------------------------ categories
-select is((select count(*)::int from public.service_categories), 6, 'six service categories are seeded');
+select is((select count(*)::int from public.service_categories), 7, 'seven service categories are seeded (shoe laundry added 2026-12-06)');
 select ok((select flow_types = '{catalogue}' from public.service_categories where slug = 'fabric'), 'fabric uses the catalogue flow');
 
 -- ------------------------------------------------------------ registering

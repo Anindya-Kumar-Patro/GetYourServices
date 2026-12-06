@@ -412,4 +412,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get googleLinkFailed => 'Signed in. Google couldn’t be added, so use your mobile next time.';
+
+  @override
+  String get homeSearchHint => 'Search tailors, laundry, shoe care…';
+
+  @override
+  String get moreCategories => 'More';
+
+  @override
+  String get allServicesTitle => 'All services';
+
+  @override
+  String get shopsNearYou => 'Shops near you';
+
+  @override
+  String get useMyLocation => 'Use my current location';
+
+  @override
+  String get findingArea => 'Finding your area…';
+
+  @override
+  String get locationDenied => 'Location is off for Dwaartak. Pick your area, or allow it in Settings.';
+
+  @override
+  String get locationServiceOff => 'Location is switched off on your phone.';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get outsideCity => 'You seem to be outside Bhubaneswar. Pick an area to browse shops.';
+
+  @override
+  String get locationUnavailable => 'Couldn’t find your location. Pick your area instead.';
+
+  @override
+  String areaDetected(String area) {
+    return 'Showing shops near $area';
+  }
+
+  @override
+  String distanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String distanceM(String m) {
+    return '$m m';
+  }
+
+  @override
+  String areaAndDistance(String area, String distance) {
+    return '$area · $distance';
+  }
+
+  @override
+  String ratingWithCount(String rating, int count) {
+    return '$rating ($count)';
+  }
+
+  @override
+  String get newOnDwaartak => 'New on Dwaartak';
+
+  @override
+  String onTimePct(int pct) {
+    return '$pct% on time';
+  }
+
+  @override
+  String replyStats(int pct, int minutes) {
+    return 'Replies to $pct% · usually within $minutes min';
+  }
+
+  @override
+  String replyRateOnly(int pct) {
+    return 'Replies to $pct%';
+  }
+
+  @override
+  String get closedNow => 'Closed now';
+
+  @override
+  String get notTakingRequests => 'Not taking requests';
+
+  @override
+  String get womenTailorsVerified => 'Women tailors · verified';
+
+  @override
+  String get noShopsTitle => 'No shops here yet';
+
+  @override
+  String get noShopsBody => 'Try another area or service.';
+
+  @override
+  String noSearchResults(String query) {
+    return 'No shops match “$query”';
+  }
+
+  @override
+  String get noSearchResultsBody => 'Try a shorter word, like “blouse” or “dry clean”.';
+
+  @override
+  String get shopsLoadError => 'Couldn’t load shops';
+
+  @override
+  String get shopsLoadErrorBody => 'Check your connection and try again.';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get shopPageNext => 'Shop pages are coming in the next update.';
+
+  @override
+  String get chooseAreaToBrowse => 'Choose your area to see shops near you.';
 }

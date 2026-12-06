@@ -860,6 +860,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Signed in. Google couldn’t be added, so use your mobile next time.'**
   String get googleLinkFailed;
+
+  /// Search bar on home
+  ///
+  /// In en, this message translates to:
+  /// **'Search tailors, laundry, shoe care…'**
+  String get homeSearchHint;
+
+  /// 4th home tile: opens all categories
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreCategories;
+
+  /// Sheet listing every category
+  ///
+  /// In en, this message translates to:
+  /// **'All services'**
+  String get allServicesTitle;
+
+  /// Home section title
+  ///
+  /// In en, this message translates to:
+  /// **'Shops near you'**
+  String get shopsNearYou;
+
+  /// Top row of the area sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get useMyLocation;
+
+  /// While detecting location
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your area…'**
+  String get findingArea;
+
+  /// Permission permanently denied
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off for Dwaartak. Pick your area, or allow it in Settings.'**
+  String get locationDenied;
+
+  /// Device location off
+  ///
+  /// In en, this message translates to:
+  /// **'Location is switched off on your phone.'**
+  String get locationServiceOff;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// GPS fix not near any area
+  ///
+  /// In en, this message translates to:
+  /// **'You seem to be outside Bhubaneswar. Pick an area to browse shops.'**
+  String get outsideCity;
+
+  /// No GPS fix
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t find your location. Pick your area instead.'**
+  String get locationUnavailable;
+
+  /// Toast after detection
+  ///
+  /// In en, this message translates to:
+  /// **'Showing shops near {area}'**
+  String areaDetected(String area);
+
+  /// Distance; km is already formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String distanceKm(String km);
+
+  /// Distance under 1 km
+  ///
+  /// In en, this message translates to:
+  /// **'{m} m'**
+  String distanceM(String m);
+
+  /// Shop card second line
+  ///
+  /// In en, this message translates to:
+  /// **'{area} · {distance}'**
+  String areaAndDistance(String area, String distance);
+
+  /// Shop card rating
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} ({count})'**
+  String ratingWithCount(String rating, int count);
+
+  /// Shop without ratings yet
+  ///
+  /// In en, this message translates to:
+  /// **'New on Dwaartak'**
+  String get newOnDwaartak;
+
+  /// Shop card
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% on time'**
+  String onTimePct(int pct);
+
+  /// Shop card reply rate
+  ///
+  /// In en, this message translates to:
+  /// **'Replies to {pct}% · usually within {minutes} min'**
+  String replyStats(int pct, int minutes);
+
+  /// Reply rate without a typical time
+  ///
+  /// In en, this message translates to:
+  /// **'Replies to {pct}%'**
+  String replyRateOnly(int pct);
+
+  /// Shop card
+  ///
+  /// In en, this message translates to:
+  /// **'Closed now'**
+  String get closedNow;
+
+  /// Shop paused requests
+  ///
+  /// In en, this message translates to:
+  /// **'Not taking requests'**
+  String get notTakingRequests;
+
+  /// Badge label
+  ///
+  /// In en, this message translates to:
+  /// **'Women tailors · verified'**
+  String get womenTailorsVerified;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No shops here yet'**
+  String get noShopsTitle;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'Try another area or service.'**
+  String get noShopsBody;
+
+  /// Search empty
+  ///
+  /// In en, this message translates to:
+  /// **'No shops match “{query}”'**
+  String noSearchResults(String query);
+
+  /// Search empty hint
+  ///
+  /// In en, this message translates to:
+  /// **'Try a shorter word, like “blouse” or “dry clean”.'**
+  String get noSearchResultsBody;
+
+  /// Error title
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load shops'**
+  String get shopsLoadError;
+
+  /// Error body
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get shopsLoadErrorBody;
+
+  /// Icon button tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// Toast when tapping a shop (Section 3 step 4 adds shop pages)
+  ///
+  /// In en, this message translates to:
+  /// **'Shop pages are coming in the next update.'**
+  String get shopPageNext;
+
+  /// No area yet
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your area to see shops near you.'**
+  String get chooseAreaToBrowse;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

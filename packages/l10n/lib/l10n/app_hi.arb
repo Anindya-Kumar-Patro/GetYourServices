@@ -511,5 +511,133 @@
   "googleLinkFailed": "साइन इन हो गया। Google नहीं जुड़ सका, अगली बार मोबाइल से साइन इन करें।",
   "@googleLinkFailed": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "homeSearchHint": "दर्ज़ी, लॉन्ड्री, जूता धुलाई खोजें…",
+  "@homeSearchHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "moreCategories": "और",
+  "@moreCategories": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "allServicesTitle": "सभी सेवाएँ",
+  "@allServicesTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopsNearYou": "आपके पास की दुकानें",
+  "@shopsNearYou": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "useMyLocation": "मेरी मौजूदा लोकेशन इस्तेमाल करें",
+  "@useMyLocation": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "findingArea": "आपका इलाका ढूँढ रहे हैं…",
+  "@findingArea": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationDenied": "द्वारतक के लिए लोकेशन बंद है। इलाका चुनें, या सेटिंग्स में अनुमति दें।",
+  "@locationDenied": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationServiceOff": "आपके फ़ोन में लोकेशन बंद है।",
+  "@locationServiceOff": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "openSettings": "सेटिंग्स खोलें",
+  "@openSettings": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "outsideCity": "आप भुवनेश्वर से बाहर लगते हैं। दुकानें देखने के लिए इलाका चुनें।",
+  "@outsideCity": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationUnavailable": "आपकी लोकेशन नहीं मिली। इसके बजाय इलाका चुनें।",
+  "@locationUnavailable": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "areaDetected": "{area} के पास की दुकानें दिखा रहे हैं",
+  "@areaDetected": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "distanceKm": "{km} कि.मी.",
+  "@distanceKm": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "distanceM": "{m} मी.",
+  "@distanceM": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "areaAndDistance": "{area} · {distance}",
+  "@areaAndDistance": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ratingWithCount": "{rating} ({count})",
+  "@ratingWithCount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "newOnDwaartak": "द्वारतक पर नया",
+  "@newOnDwaartak": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "onTimePct": "{pct}% समय पर",
+  "@onTimePct": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "replyStats": "{pct}% को जवाब · आमतौर पर {minutes} मिनट में",
+  "@replyStats": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "replyRateOnly": "{pct}% को जवाब",
+  "@replyRateOnly": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "closedNow": "अभी बंद",
+  "@closedNow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notTakingRequests": "अनुरोध नहीं ले रहे",
+  "@notTakingRequests": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "womenTailorsVerified": "महिला दर्ज़ी · सत्यापित",
+  "@womenTailorsVerified": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noShopsTitle": "यहाँ अभी कोई दुकान नहीं",
+  "@noShopsTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noShopsBody": "दूसरा इलाका या सेवा आज़माएँ।",
+  "@noShopsBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noSearchResults": "“{query}” से कोई दुकान मेल नहीं खाती",
+  "@noSearchResults": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noSearchResultsBody": "छोटा शब्द आज़माएँ, जैसे “ब्लाउज़” या “ड्राई क्लीन”।",
+  "@noSearchResultsBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopsLoadError": "दुकानें लोड नहीं हुईं",
+  "@shopsLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopsLoadErrorBody": "कनेक्शन जाँचें और फिर से कोशिश करें।",
+  "@shopsLoadErrorBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "clearSearch": "खोज साफ़ करें",
+  "@clearSearch": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopPageNext": "दुकान के पेज अगले अपडेट में आ रहे हैं।",
+  "@shopPageNext": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseAreaToBrowse": "पास की दुकानें देखने के लिए अपना इलाका चुनें।",
+  "@chooseAreaToBrowse": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }
