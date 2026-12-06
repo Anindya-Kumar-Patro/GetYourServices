@@ -145,7 +145,7 @@ class SettingsGroup extends StatelessWidget {
             padding: const EdgeInsets.only(left: AppSpacing.s4, bottom: AppSpacing.s8),
             child: Semantics(
               header: true,
-              child: Text(title!, style: t.label.copyWith(color: c.ink2)),
+              child: Text(title!, style: t.title.copyWith(color: c.ink2)),
             ),
           ),
         Container(

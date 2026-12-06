@@ -1,5 +1,5 @@
 name: gys_core
-description: DwaarTak app plumbing — config, logging, errors, results, Supabase and connectivity providers.
+description: Dwaartak app plumbing — config, logging, errors, results, Supabase and connectivity providers.
 version: 0.1.0
 publish_to: none
 

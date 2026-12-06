@@ -24,8 +24,8 @@ supabase/                migrations, seed, RLS tests, Edge Functions (Deno/TS)
 
 | App | Android applicationId |
 |---|---|
-| Customer (DwaarTak) | `in.dwaartak.app` (+ `.dev`, `.staging`) |
-| Partner (DwaarTak Pro) | `in.dwaartak.pro` (+ `.dev`, `.staging`) |
+| Customer (Dwaartak) | `in.dwaartak.app` (+ `.dev`, `.staging`) |
+| Partner (Dwaartak Pro) | `in.dwaartak.pro` (+ `.dev`, `.staging`) |
 
 Permanent once uploaded to Play. They can still change before the first upload.
 

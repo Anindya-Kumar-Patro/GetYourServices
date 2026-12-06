@@ -11,7 +11,7 @@ Full schema design: `docs/SCHEMA.md`. Every step ends with: migrations pushed to
 | # | Step | Output |
 |---|---|---|
 | 0 | Plan + schema design | this file, `docs/SCHEMA.md` → **stop for approval** |
-| 1 | Rename to DwaarTak | app labels, `applicationId` `in.dwaartak.app` / `in.dwaartak.pro` (+ `.dev`, `.staging`), ARB titles, docs. Repo/folder name unchanged unless you ask |
+| 1 | Rename to Dwaartak | app labels, `applicationId` `in.dwaartak.app` / `in.dwaartak.pro` (+ `.dev`, `.staging`), ARB titles, docs. Repo/folder name unchanged unless you ask |
 | 2 | Foundation migration | extensions (`pg_trgm`, `pg_cron`), `private` schema, enums, `touch_updated_at`, `audit_log`, `areas` (seeded from the reviewed list), `profiles` + new-user trigger, `platform_admins` + `is_admin()` (needs MFA), extended `app_config` (timers, thresholds) |
 | 3 | Shops and people | `partners`, `partner_hours`, `partner_holidays`, `partner_members` (owner/manager/staff/runner + 3 toggles + `EMP-nn`), `partner_invites`, `partner_documents`, `commission_rates`, `partner_agreements`, `has_shop_permission()`, staff/ownership RPCs |
 | 4 | What shops sell | `service_groups`, `garment_types`, `measurement_templates`, `services` (price, turnaround, daily capacity), `capacity_overrides`, `catalogue_items`, `earliest_ready_date()` |

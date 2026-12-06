@@ -76,11 +76,11 @@ abstract final class AppTheme {
       headlineSmall: t.h2,
       titleLarge: t.h2,
       titleMedium: t.h3,
-      titleSmall: t.label,
+      titleSmall: t.title,
       bodyLarge: t.bodyLg,
       bodyMedium: t.body,
       bodySmall: t.bodySm,
-      labelLarge: t.label,
+      labelLarge: t.button,
       labelMedium: t.caption,
       labelSmall: t.overline,
     );
@@ -88,7 +88,7 @@ abstract final class AppTheme {
     const shape8 = RoundedRectangleBorder(borderRadius: AppRadius.smAll);
     const stadium = StadiumBorder();
     const minButton = WidgetStatePropertyAll(Size(64, AppSpacing.minTouch));
-    final buttonText = WidgetStatePropertyAll(t.label);
+    final buttonText = WidgetStatePropertyAll(t.button);
     final hairline = BorderSide(color: c.border);
 
     return ThemeData(
@@ -325,8 +325,8 @@ abstract final class AppTheme {
       tabBarTheme: TabBarThemeData(
         labelColor: c.primary,
         unselectedLabelColor: c.ink2,
-        labelStyle: t.label,
-        unselectedLabelStyle: t.label.copyWith(fontWeight: FontWeight.w500),
+        labelStyle: t.title,
+        unselectedLabelStyle: t.label,
         indicatorColor: c.primary,
         dividerColor: c.border,
       ),

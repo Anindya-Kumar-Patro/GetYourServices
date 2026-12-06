@@ -196,7 +196,7 @@ class ReviewCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(author, style: t.label, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    Text(author, style: t.title, maxLines: 1, overflow: TextOverflow.ellipsis),
                     Text(
                       serviceLabel == null ? dateLabel : '$serviceLabel · $dateLabel',
                       style: t.bodySm.copyWith(color: c.ink2),
@@ -219,7 +219,7 @@ class ReviewCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (replyTitle != null) Text(replyTitle!, style: t.label.copyWith(fontSize: 14)),
+                  if (replyTitle != null) Text(replyTitle!, style: t.title),
                   Text(reply!, style: t.bodySm.copyWith(color: c.ink2)),
                 ],
               ),

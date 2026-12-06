@@ -41,17 +41,17 @@ android {
             dimension = "env"
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
-            resValue("string", "app_name", "DwaarTak Pro Dev")
+            resValue("string", "app_name", "Dwaartak Pro Dev")
         }
         create("staging") {
             dimension = "env"
             applicationIdSuffix = ".staging"
             versionNameSuffix = "-staging"
-            resValue("string", "app_name", "DwaarTak Pro Staging")
+            resValue("string", "app_name", "Dwaartak Pro Staging")
         }
         create("prod") {
             dimension = "env"
-            resValue("string", "app_name", "DwaarTak Pro")
+            resValue("string", "app_name", "Dwaartak Pro")
         }
     }
 

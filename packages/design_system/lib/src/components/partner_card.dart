@@ -120,7 +120,7 @@ class PartnerCard extends StatelessWidget {
             Flexible(
               child: Text(
                 name,
-                style: t.label.copyWith(fontSize: portrait ? 15 : 16),
+                style: t.title.copyWith(fontSize: portrait ? 15 : 16),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -169,7 +169,7 @@ class PartnerCard extends StatelessWidget {
         ],
         if (priceLabel != null || readyDateLabel != null) ...[
           SizedBox(height: portrait ? AppSpacing.s8 : AppSpacing.s12),
-          if (priceLabel != null) Text(priceLabel!, style: AppTypography.tabular(t.label).copyWith(color: c.ink)),
+          if (priceLabel != null) Text(priceLabel!, style: AppTypography.tabular(t.title).copyWith(color: c.ink)),
           if (readyDateLabel != null) ReadyDateBadge(label: readyDateLabel!, compact: true),
         ],
       ],

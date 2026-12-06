@@ -1,4 +1,4 @@
-/// DwaarTak design system: tokens, theme and components.
+/// Dwaartak design system: tokens, theme and components.
 library;
 
 export 'src/components/app_button.dart';
@@ -26,8 +26,8 @@ export 'src/components/status_timeline.dart';
 export 'src/components/steppers.dart';
 export 'src/foundation/app_icons.dart';
 export 'src/foundation/brand_mark.dart';
+export 'src/foundation/dwaartak_weave.dart';
 export 'src/foundation/focus_ring.dart';
-export 'src/foundation/ikat_motif.dart';
 export 'src/foundation/press_scale.dart';
 export 'src/theme/app_theme.dart';
 export 'src/tokens/app_colors.dart';

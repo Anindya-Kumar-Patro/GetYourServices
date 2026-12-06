@@ -316,7 +316,7 @@
   "@sendCodeWhatsApp": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "termsNotice": "आगे बढ़कर आप DwaarTak की शर्तों और गोपनीयता नीति से सहमत होते हैं।",
+  "termsNotice": "आगे बढ़कर आप द्वारतक की शर्तों और गोपनीयता नीति से सहमत होते हैं।",
   "@termsNotice": {
     "description": "TODO(l10n-review): machine draft"
   },
@@ -455,5 +455,13 @@
   "profileLoadError": "आपकी प्रोफ़ाइल लोड नहीं हुई। कनेक्शन जांचकर फिर कोशिश करें।",
   "@profileLoadError": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "brandName": "द्वारतक",
+  "@brandName": {
+    "description": "TODO(l10n-review): Hindi lockup from the brand guide"
+  },
+  "brandTagline": "कारीगरी, आपके क़रीब।",
+  "@brandTagline": {
+    "description": "TODO(l10n-review): machine draft of the tagline"
   }
 }

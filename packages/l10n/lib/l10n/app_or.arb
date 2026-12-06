@@ -316,7 +316,7 @@
   "@sendCodeWhatsApp": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "termsNotice": "ଆଗକୁ ବଢ଼ି, ଆପଣ DwaarTakର ସର୍ତ୍ତାବଳୀ ଓ ଗୋପନୀୟତା ନୀତିରେ ସହମତ ହେଉଛନ୍ତି।",
+  "termsNotice": "ଆଗକୁ ବଢ଼ି, ଆପଣ ଦ୍ୱାରତକର ସର୍ତ୍ତାବଳୀ ଓ ଗୋପନୀୟତା ନୀତିରେ ସହମତ ହେଉଛନ୍ତି।",
   "@termsNotice": {
     "description": "TODO(l10n-review): machine draft"
   },
@@ -455,5 +455,13 @@
   "profileLoadError": "ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍ ଲୋଡ୍ ହେଲା ନାହିଁ। ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
   "@profileLoadError": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "brandName": "ଦ୍ୱାରତକ",
+  "@brandName": {
+    "description": "TODO(l10n-review): Odia lockup from the brand guide"
+  },
+  "brandTagline": "କାରିଗରୀ, ଆପଣଙ୍କ ପାଖରେ।",
+  "@brandTagline": {
+    "description": "TODO(l10n-review): machine draft of the tagline"
   }
 }

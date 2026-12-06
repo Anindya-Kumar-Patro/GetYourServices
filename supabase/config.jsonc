@@ -284,15 +284,15 @@
 
       // Code-only templates need custom SMTP or a paid plan (free tier refuses
       // template edits with the default sender). Re-enable with SMTP:
-      // // DwaarTak signs in with a 6-digit code, so both templates send the code
+      // // Dwaartak signs in with a 6-digit code, so both templates send the code
       // // (no magic link). See docs/DECISIONS.md.
       // "template": {
       //   "magic_link": {
-      //     "subject": "Your DwaarTak sign-in code",
+      //     "subject": "Your Dwaartak sign-in code",
       //     "content_path": "./supabase/templates/otp_code.html"
       //   },
       //   "confirmation": {
-      //     "subject": "Your DwaarTak sign-in code",
+      //     "subject": "Your Dwaartak sign-in code",
       //     "content_path": "./supabase/templates/otp_code.html"
       //   }
       // },

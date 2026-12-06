@@ -27,7 +27,7 @@ class GysShellApp extends ConsumerWidget {
   /// person must belong to a shop.
   final AppRole role;
 
-  /// Task-switcher title, e.g. "DwaarTak".
+  /// Task-switcher title, e.g. "Dwaartak".
   final String title;
 
   /// Play Store id for the update screen.
@@ -81,7 +81,9 @@ class _StartupGate extends ConsumerWidget {
       AsyncData(value: StartupReady()) when chosen != null => SessionGate(home: ShellHome(tabs: tabs)),
       // Unexpected start-up error: treat as an outage, offer retry.
       AsyncError() => const MaintenanceScreen(),
-      _ => const Scaffold(body: BrandSplash()),
+      _ => Scaffold(
+        body: BrandSplash(name: context.l10n.brandName, tagline: context.l10n.brandTagline),
+      ),
     };
 
     // A quick cross-fade between start-up states; none with reduced motion.

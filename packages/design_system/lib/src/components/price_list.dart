@@ -45,7 +45,7 @@ class ServicePriceRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.s16),
-            Text(priceLabel, style: AppTypography.tabular(t.label).copyWith(color: c.ink), softWrap: false),
+            Text(priceLabel, style: AppTypography.tabular(t.title).copyWith(color: c.ink), softWrap: false),
           ],
         ),
       ),

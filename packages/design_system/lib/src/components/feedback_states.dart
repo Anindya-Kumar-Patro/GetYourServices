@@ -1,6 +1,6 @@
 import 'package:gys_design_system/src/components/app_button.dart';
 import 'package:gys_design_system/src/foundation/app_icons.dart';
-import 'package:gys_design_system/src/foundation/ikat_motif.dart';
+import 'package:gys_design_system/src/foundation/dwaartak_weave.dart';
 import 'package:gys_design_system/src/tokens/app_colors.dart';
 import 'package:gys_design_system/src/tokens/app_metrics.dart';
 import 'package:gys_design_system/src/tokens/app_typography.dart';
@@ -28,14 +28,10 @@ class EmptyState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          ExcludeSemantics(
+          const ExcludeSemantics(
             child: ClipRRect(
               borderRadius: AppRadius.lgAll,
-              child: SizedBox(
-                width: 176,
-                height: 72,
-                child: ColoredBox(color: c.surfaceSunken, child: const IkatMotif(opacity: 0.12)),
-              ),
+              child: SizedBox(width: 144, height: 72, child: DwaartakWeave(tile: 72)),
             ),
           ),
           const SizedBox(height: AppSpacing.s24),

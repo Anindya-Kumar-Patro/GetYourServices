@@ -262,7 +262,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sendCodeWhatsApp => 'WhatsApp पर कोड भेजें';
 
   @override
-  String get termsNotice => 'आगे बढ़कर आप DwaarTak की शर्तों और गोपनीयता नीति से सहमत होते हैं।';
+  String get termsNotice => 'आगे बढ़कर आप द्वारतक की शर्तों और गोपनीयता नीति से सहमत होते हैं।';
 
   @override
   String get otpTitle => 'कोड डालें';
@@ -368,4 +368,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get profileLoadError => 'आपकी प्रोफ़ाइल लोड नहीं हुई। कनेक्शन जांचकर फिर कोशिश करें।';
+
+  @override
+  String get brandName => 'द्वारतक';
+
+  @override
+  String get brandTagline => 'कारीगरी, आपके क़रीब।';
 }

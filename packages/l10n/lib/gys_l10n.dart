@@ -1,4 +1,4 @@
-/// DwaarTak strings (English, Odia, Hindi) and Indian formatting:
+/// Dwaartak strings (English, Odia, Hindi) and Indian formatting:
 /// rupees in lakh grouping, IST dates, and mm ↔ in/cm measurements.
 library;
 

@@ -570,7 +570,7 @@ abstract class AppLocalizations {
   /// Small print under the sign-in button
   ///
   /// In en, this message translates to:
-  /// **'By continuing, you agree to DwaarTak’s Terms and Privacy Policy.'**
+  /// **'By continuing, you agree to Dwaartak’s Terms and Privacy Policy.'**
   String get termsNotice;
 
   /// Code screen title
@@ -776,6 +776,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t load your profile. Check your connection and try again.'**
   String get profileLoadError;
+
+  /// The brand name. Lockup per language from the brand guide; do not translate freely.
+  ///
+  /// In en, this message translates to:
+  /// **'Dwaartak'**
+  String get brandName;
+
+  /// Approved English tagline (brand guide). Shown on the splash.
+  ///
+  /// In en, this message translates to:
+  /// **'Craft, Closer to You.'**
+  String get brandTagline;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

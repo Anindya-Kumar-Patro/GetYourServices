@@ -42,14 +42,14 @@ class OrderPreview extends StatelessWidget {
                 height: 44,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(color: c.primarySoft, shape: BoxShape.circle),
-                child: Text('SL', style: t.label.copyWith(color: c.primary)),
+                child: Text('SL', style: t.title.copyWith(color: c.primary)),
               ),
               const SizedBox(width: AppSpacing.s12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(copy['shop1'], style: t.label, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    Text(copy['shop1'], style: t.title, maxLines: 2, overflow: TextOverflow.ellipsis),
                     Text(copy['shop1Area'], style: t.bodySm.copyWith(color: c.ink2)),
                   ],
                 ),

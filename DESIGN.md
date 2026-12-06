@@ -1,5 +1,5 @@
 ---
-name: DwaarTak
+name: Dwaartak
 description: Book trusted local tailors, laundries and fabric shops in Bhubaneswar. A handloom boutique that happens to be an app.
 colors:
   sambalpuri-maroon: "#7B1E2E"
@@ -141,7 +141,7 @@ components:
     textColor: "{colors.sambalpuri-maroon}"
 ---
 
-# Design System: DwaarTak
+# Design System: Dwaartak
 
 The Flutter source of truth is `packages/design_system` (`AppColors`, `AppTypography`, `AppSpacing`, `AppRadius`, `AppMotion` ThemeExtensions). This file describes those tokens and how to use them; when the two disagree, the code wins and this file gets fixed. Binding values come from `docs/sections/SECTION_1.md` §1.2–1.5 (variation **A · Maroon-forward**).
 
@@ -151,7 +151,7 @@ The Flutter source of truth is `packages/design_system` (`AppColors`, `AppTypogr
 
 The app should feel like stepping into a calm, well-kept handloom shop in Bhubaneswar: linen-paper light, warm wood-and-stone neutrals, one confident maroon thread running through it, and kansa (bell-metal) gold used only as trim. Nothing shouts. Prices, ready dates and measurements are set out plainly, like a good shopkeeper writing in an order book: quietly premium because it is careful, not because it is decorated.
 
-Density is relaxed but not sparse. Screens are built from hairline-bordered surfaces on an ivory ground, with generous 20 dp side margins and 32 dp between sections. Structure and behaviour are Material 3 (navigation bar, bottom sheets, snackbars, predictive Back, edge-to-edge); the brand comes through colour, type, shape and one textile motif. Odia and Hindi are first-class: their scripts get their own Noto faces, taller lines and no uppercase.
+Density is relaxed but not sparse. Screens are built from hairline-bordered surfaces on an ivory ground, with generous 20 dp side margins and 32 dp between sections. Structure and behaviour are Material 3 (navigation bar, bottom sheets, snackbars, predictive Back, edge-to-edge); the brand comes through colour, type, shape and one textile pattern, the Dwaartak Weave. Odia and Hindi are first-class: their scripts get their own Noto faces, taller lines and no uppercase.
 
 What it is not: a discount app, a flashy fintech, a generic SaaS template, a purple-gradient AI app, an Urban Company clone, a neon delivery app, glassmorphism, emoji-heavy UI or stock-photo heroes.
 
@@ -160,7 +160,7 @@ What it is not: a discount app, a flashy fintech, a generic SaaS template, a pur
 - Maroon is rare and meaningful: one primary action per screen, selection, the active tab.
 - Gold is trim, never a button; when it must be text it uses the darker `kansa-gold-text`.
 - Fraunces (a warm serif) for headings only; Plus Jakarta Sans for everything people read and tap.
-- One ikat motif, at 4–6 % strength, on splash, onboarding and empty states, never behind text.
+- One textile pattern, the **Dwaartak Weave** (brand guide §7): a stepped diamond tiled seamlessly, `primarySoft` on the page background, 5–12 % visual prominence, on empty states and other quiet surfaces, never behind text. The splash shows symbol, wordmark and tagline only.
 - Motion is short, eased-out and skippable; Remove animations turns it off.
 
 ## Colors
@@ -172,7 +172,7 @@ A warm, low-saturation palette of linen, stone and lamp-black ink, carried by on
 - **Maroon Wash** (#F4E4E2; dark #3F2E2D): the active-tab pill, selected-row tint and soft highlights behind maroon content.
 
 ### Secondary
-- **Kansa Gold** (#A67C2E; dark #D9B26A): decorative only: motif lines, small ornaments, the verified tick's ring. Never a fill for a control.
+- **Kansa Gold** (#A67C2E; dark #D9B26A): decorative only: small ornaments, the verified tick's ring. Never a fill for a control.
 - **Kansa Gold Text** (#8A6420; dark #D9B26A): the only gold allowed as text (it passes 4.5:1 on ivory).
 - **Gold Wash** (#F3E7CF; dark #392F23): background for "ready" style highlights and badges that pair with gold.
 
@@ -208,7 +208,10 @@ A warm, low-saturation palette of linen, stone and lamp-black ink, carried by on
 - **Subtitle** (Jakarta 600, 18/26 sp): card titles, shop names.
 - **Body** (Jakarta 400, 15/22 sp; large 17/26): all reading text.
 - **Body small** (Jakarta 400, 13/20 sp): supporting lines, hints, values in settings rows.
-- **Label** (Jakarta 600, 14/20 sp): buttons, chips, field labels.
+- **Label** (Jakarta 500, 14/20 sp): field labels, chips, tabs.
+- **Title** (Jakarta 600, 14/20 sp): short emphasised titles in cards and lists (shop name, order title, list prices).
+- **Button** (Jakarta 600, 14/20 sp): button text.
+- **Tracking** (Latin only; Odia and Hindi always 0): display −0.5, h1 −0.35, h2 −0.2, small +0.1, caption +0.3, uppercase overline +1.0.
 - **Caption** (Jakarta 500, 12/16 sp): navigation labels, timestamps.
 - **Price** (Jakarta 700, 18/24 sp, tabular figures): every rupee amount, date and OTP digit that must line up.
 - **Overline** (Jakarta 600, 11/16 sp, +0.6 tracking, uppercase in English only).
@@ -231,7 +234,7 @@ Flat and tonal. Material elevation and surface tint are switched off everywhere 
 
 ## Shapes
 
-Softly rounded, never pill-everything. Fields, chips and small controls use 8 dp corners; cards and photos 14 dp; bottom sheets and large containers 20 dp. Buttons and the active-tab indicator are full stadiums, the one place the shape is completely round. Borders are always 1 dp thread colour; a focused field thickens to 1.5 dp maroon. The ikat motif (stepped lozenges between zig-zag borders, drawn in code) is the only ornament and appears as a band, never as a frame or a background behind text.
+Softly rounded, never pill-everything. Fields, chips and small controls use 8 dp corners; cards and photos 14 dp; bottom sheets and large containers 20 dp. Buttons and the active-tab indicator are full stadiums, the one place the shape is completely round. Borders are always 1 dp thread colour; a focused field thickens to 1.5 dp maroon. The Dwaartak Weave (one stepped diamond per 160 dp tile, drawn in code) is the only ornament; never a frame or a background behind text.
 
 ## Components
 
@@ -268,7 +271,7 @@ Calm and sure-handed: soft corners, hairline borders, no loud shadows, and a sma
 Order status reads as a pill with an icon and words on the status wash colour. The timeline is a vertical stepper: done steps solid, the current step emphasised in maroon, a revised ready date carries a turmeric date-revised icon and the word "revised" after the date ("Ready by Tue, 9 Dec · revised").
 
 ### Feedback
-Snackbars (bottom, floating, 4 s; 7 s with an action) for transient messages; empty states pair the ikat motif with a title, one line and one action; skeletons shimmer gently on sunken linen and stop when Remove animations is on.
+Snackbars (bottom, floating, 4 s; 7 s with an action) for transient messages; empty states pair a small patch of the Weave with a title, one line and one action; skeletons shimmer gently on sunken linen and stop when Remove animations is on.
 
 ## Do's and Don'ts
 
@@ -284,7 +287,7 @@ Snackbars (bottom, floating, 4 s; 7 s with an action) for transient messages; em
 - **Don't** use gold as a button fill or as body text (use `kansa-gold-text` when gold must be read).
 - **Don't** add drop shadows to cards, or blur/glass effects anywhere.
 - **Don't** uppercase or letter-space Odia or Hindi text.
-- **Don't** put the ikat motif behind text, or use more than one motif.
+- **Don't** put the Weave behind text, add gradients or extra colours to it, or use another pattern.
 - **Don't** use emoji in the UI, stock-photo heroes or purple gradients.
 - **Don't** use `Curves.easeIn` for anything entering the screen.
 - **Don't** invent shop names, ratings, reviews or statistics presented as real; placeholders are labelled as placeholders.

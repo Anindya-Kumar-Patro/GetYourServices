@@ -295,7 +295,7 @@ class ToastSpecimen extends StatelessWidget {
               if (actionLabel != null)
                 TextButton(
                   onPressed: () {},
-                  style: TextButton.styleFrom(foregroundColor: theme.actionTextColor, textStyle: t.label),
+                  style: TextButton.styleFrom(foregroundColor: theme.actionTextColor, textStyle: t.button),
                   child: Text(actionLabel!),
                 ),
             ],

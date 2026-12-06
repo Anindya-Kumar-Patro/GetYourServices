@@ -40,7 +40,7 @@ class AppAvatar extends StatelessWidget {
                 maxScaleFactor: 1.3,
                 child: Text(
                   initialsOf(name).toUpperCase(),
-                  style: t.label.copyWith(color: c.primary, fontSize: size * 0.34),
+                  style: t.title.copyWith(color: c.primary, fontSize: size * 0.34),
                 ),
               ),
       ),

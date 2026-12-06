@@ -1,4 +1,4 @@
-/// DwaarTak app plumbing: config, logging without personal data,
+/// Dwaartak app plumbing: config, logging without personal data,
 /// failures and results, and the Supabase and connectivity providers.
 library;
 

@@ -41,6 +41,8 @@ class AppTypography extends ThemeExtension<AppTypography> {
     required this.body,
     required this.bodySm,
     required this.label,
+    required this.title,
+    required this.button,
     required this.caption,
     required this.price,
     required this.overline,
@@ -61,6 +63,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
     };
     final lineFactor = script.isIndic ? 1.2 : 1.0;
     final smallBump = script.isIndic ? 1.0 : 0.0;
+    double latin(double px) => script.isIndic ? 0 : px;
 
     TextStyle style({
       required double size,
@@ -96,18 +99,23 @@ class AppTypography extends ThemeExtension<AppTypography> {
 
     return AppTypography(
       script: script,
-      display: style(size: 32, line: 40, weight: 600, display: true),
-      h1: style(size: 26, line: 34, weight: 600, display: true),
-      h2: style(size: 22, line: 30, weight: 600, display: true),
+      // Tracking from the brand tokens (letter_spacing_px); Odia and Hindi
+      // never get artificial tracking.
+      display: style(size: 32, line: 40, weight: 600, display: true, letterSpacing: latin(-0.5)),
+      h1: style(size: 26, line: 34, weight: 600, display: true, letterSpacing: latin(-0.35)),
+      h2: style(size: 22, line: 30, weight: 600, display: true, letterSpacing: latin(-0.2)),
       h3: style(size: 18, line: 26, weight: 600),
       bodyLg: style(size: 17, line: 26, weight: 400),
       body: style(size: 15, line: 22, weight: 400),
-      bodySm: style(size: 13 + smallBump, line: 20, weight: 400),
-      label: style(size: 14, line: 20, weight: 600),
-      caption: style(size: 12 + smallBump, line: 16, weight: 500),
+      bodySm: style(size: 13 + smallBump, line: 20, weight: 400, letterSpacing: latin(0.1)),
+      // Brand weights: labels 500, buttons 600, prices 700.
+      label: style(size: 14, line: 20, weight: 500),
+      title: style(size: 14, line: 20, weight: 600),
+      button: style(size: 14, line: 20, weight: 600),
+      caption: style(size: 12 + smallBump, line: 16, weight: 500, letterSpacing: latin(0.3)),
       price: style(size: 18, line: 24, weight: 700, tabular: true),
       // Uppercase + tracking is Latin only; see [overlineText].
-      overline: style(size: 11, line: 16, weight: 600, letterSpacing: script.isIndic ? 0 : 0.6),
+      overline: style(size: 11, line: 16, weight: 600, letterSpacing: latin(1)),
     );
   }
 
@@ -118,7 +126,16 @@ class AppTypography extends ThemeExtension<AppTypography> {
   final TextStyle bodyLg;
   final TextStyle body;
   final TextStyle bodySm;
+
+  /// Field labels, chips, tabs: medium (500).
   final TextStyle label;
+
+  /// Short emphasised titles in cards and lists (shop name, order title,
+  /// list prices): label size, semibold.
+  final TextStyle title;
+
+  /// Button text: semibold (600).
+  final TextStyle button;
   final TextStyle caption;
   final TextStyle price;
   final TextStyle overline;
@@ -144,6 +161,8 @@ class AppTypography extends ThemeExtension<AppTypography> {
     TextStyle? body,
     TextStyle? bodySm,
     TextStyle? label,
+    TextStyle? title,
+    TextStyle? button,
     TextStyle? caption,
     TextStyle? price,
     TextStyle? overline,
@@ -158,6 +177,8 @@ class AppTypography extends ThemeExtension<AppTypography> {
       body: body ?? this.body,
       bodySm: bodySm ?? this.bodySm,
       label: label ?? this.label,
+      title: title ?? this.title,
+      button: button ?? this.button,
       caption: caption ?? this.caption,
       price: price ?? this.price,
       overline: overline ?? this.overline,
@@ -178,6 +199,8 @@ class AppTypography extends ThemeExtension<AppTypography> {
       body: l(body, other.body),
       bodySm: l(bodySm, other.bodySm),
       label: l(label, other.label),
+      title: l(title, other.title),
+      button: l(button, other.button),
       caption: l(caption, other.caption),
       price: l(price, other.price),
       overline: l(overline, other.overline),

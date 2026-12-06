@@ -1,0 +1,468 @@
+{
+  "brand": {
+    "name": "Dwaartak",
+    "odia": "ଦ୍ୱାରତକ",
+    "hindi": "द्वारतक",
+    "tagline": "Craft, Closer to You.",
+    "promise": "Know the price. Know the date. Never re-explain your measurements.",
+    "logo_direction": "B5 — The Open Threshold",
+    "symbol_description": "Threaded doorway with a Kansa-gold diamond"
+  },
+  "color": {
+    "bg": {
+      "hex": "#FAF6EF",
+      "rgb": [
+        250,
+        246,
+        239
+      ],
+      "cmyk_approx": [
+        0,
+        2,
+        4,
+        2
+      ]
+    },
+    "surface": {
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "cmyk_approx": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "sunken": {
+      "hex": "#F3EDE4",
+      "rgb": [
+        243,
+        237,
+        228
+      ],
+      "cmyk_approx": [
+        0,
+        2,
+        6,
+        5
+      ]
+    },
+    "border": {
+      "hex": "#E5DDD2",
+      "rgb": [
+        229,
+        221,
+        210
+      ],
+      "cmyk_approx": [
+        0,
+        3,
+        8,
+        10
+      ]
+    },
+    "ink": {
+      "hex": "#1F1A17",
+      "rgb": [
+        31,
+        26,
+        23
+      ],
+      "cmyk_approx": [
+        0,
+        16,
+        26,
+        88
+      ]
+    },
+    "ink2": {
+      "hex": "#5A524B",
+      "rgb": [
+        90,
+        82,
+        75
+      ],
+      "cmyk_approx": [
+        0,
+        9,
+        17,
+        65
+      ]
+    },
+    "ink3": {
+      "hex": "#6F655C",
+      "rgb": [
+        111,
+        101,
+        92
+      ],
+      "cmyk_approx": [
+        0,
+        9,
+        17,
+        56
+      ]
+    },
+    "primary": {
+      "hex": "#7B1E2E",
+      "rgb": [
+        123,
+        30,
+        46
+      ],
+      "cmyk_approx": [
+        0,
+        76,
+        63,
+        52
+      ]
+    },
+    "primaryOn": {
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "cmyk_approx": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "primarySoft": {
+      "hex": "#F4E4E2",
+      "rgb": [
+        244,
+        228,
+        226
+      ],
+      "cmyk_approx": [
+        0,
+        7,
+        7,
+        4
+      ]
+    },
+    "accentGold": {
+      "hex": "#A67C2E",
+      "rgb": [
+        166,
+        124,
+        46
+      ],
+      "cmyk_approx": [
+        0,
+        25,
+        72,
+        35
+      ]
+    },
+    "goldText": {
+      "hex": "#8A6420",
+      "rgb": [
+        138,
+        100,
+        32
+      ],
+      "cmyk_approx": [
+        0,
+        28,
+        77,
+        46
+      ]
+    },
+    "goldSoft": {
+      "hex": "#F3E7CF",
+      "rgb": [
+        243,
+        231,
+        207
+      ],
+      "cmyk_approx": [
+        0,
+        5,
+        15,
+        5
+      ]
+    },
+    "ikatIndigo": {
+      "hex": "#24365A",
+      "rgb": [
+        36,
+        54,
+        90
+      ],
+      "cmyk_approx": [
+        60,
+        40,
+        0,
+        65
+      ]
+    },
+    "success": {
+      "hex": "#2E6A4C",
+      "rgb": [
+        46,
+        106,
+        76
+      ],
+      "cmyk_approx": [
+        57,
+        0,
+        28,
+        58
+      ]
+    },
+    "warning": {
+      "hex": "#8F5A00",
+      "rgb": [
+        143,
+        90,
+        0
+      ],
+      "cmyk_approx": [
+        0,
+        37,
+        100,
+        44
+      ]
+    },
+    "error": {
+      "hex": "#B42318",
+      "rgb": [
+        180,
+        35,
+        24
+      ],
+      "cmyk_approx": [
+        0,
+        81,
+        87,
+        29
+      ]
+    },
+    "darkBg": {
+      "hex": "#151210",
+      "rgb": [
+        21,
+        18,
+        16
+      ],
+      "cmyk_approx": [
+        0,
+        14,
+        24,
+        92
+      ]
+    },
+    "darkSurface": {
+      "hex": "#1F1A17",
+      "rgb": [
+        31,
+        26,
+        23
+      ],
+      "cmyk_approx": [
+        0,
+        16,
+        26,
+        88
+      ]
+    },
+    "darkBorder": {
+      "hex": "#3A322C",
+      "rgb": [
+        58,
+        50,
+        44
+      ],
+      "cmyk_approx": [
+        0,
+        14,
+        24,
+        77
+      ]
+    },
+    "darkText": {
+      "hex": "#F3EDE4",
+      "rgb": [
+        243,
+        237,
+        228
+      ],
+      "cmyk_approx": [
+        0,
+        2,
+        6,
+        5
+      ]
+    },
+    "darkText2": {
+      "hex": "#B8AEA3",
+      "rgb": [
+        184,
+        174,
+        163
+      ],
+      "cmyk_approx": [
+        0,
+        5,
+        11,
+        28
+      ]
+    },
+    "darkPrimary": {
+      "hex": "#E59AA3",
+      "rgb": [
+        229,
+        154,
+        163
+      ],
+      "cmyk_approx": [
+        0,
+        33,
+        29,
+        10
+      ]
+    },
+    "darkGold": {
+      "hex": "#D9B26A",
+      "rgb": [
+        217,
+        178,
+        106
+      ],
+      "cmyk_approx": [
+        0,
+        18,
+        51,
+        15
+      ]
+    }
+  },
+  "type": {
+    "families": {
+      "display": "Fraunces",
+      "ui": "Plus Jakarta Sans",
+      "odia": "Noto Sans Oriya",
+      "hindi": "Noto Sans Devanagari"
+    },
+    "weights": {
+      "display_regular": 500,
+      "display_emphasis": 600,
+      "body": 400,
+      "label": 500,
+      "button": 600,
+      "price": 700
+    },
+    "scale": {
+      "display": {
+        "app_sp": 32,
+        "web_px": 32,
+        "print_pt": 32,
+        "line_height": 40
+      },
+      "h1": {
+        "app_sp": 26,
+        "web_px": 26,
+        "print_pt": 26,
+        "line_height": 34
+      },
+      "h2": {
+        "app_sp": 22,
+        "web_px": 22,
+        "print_pt": 22,
+        "line_height": 30
+      },
+      "h3": {
+        "app_sp": 18,
+        "web_px": 18,
+        "print_pt": 18,
+        "line_height": 26
+      },
+      "body": {
+        "app_sp": 15,
+        "web_px": 15,
+        "print_pt": 15,
+        "line_height": 22
+      },
+      "small": {
+        "app_sp": 13,
+        "web_px": 13,
+        "print_pt": 13,
+        "line_height": 20
+      },
+      "caption": {
+        "app_sp": 12,
+        "web_px": 12,
+        "print_pt": 12,
+        "line_height": 16
+      }
+    },
+    "letter_spacing_px": {
+      "display": -0.5,
+      "h1": -0.35,
+      "h2": -0.2,
+      "h3": 0,
+      "body": 0,
+      "small": 0.1,
+      "caption": 0.3,
+      "latin_uppercase_labels": 1.0,
+      "odia": 0,
+      "hindi": 0
+    }
+  },
+  "pattern": {
+    "name": "Dwaartak Weave",
+    "motif": "Stepped geometric diamond inspired by Sambalpuri Ikat and Bomkai",
+    "tile_px": [
+      160,
+      160
+    ],
+    "background": "#FAF6EF",
+    "motif_color": "#F4E4E2",
+    "repeat": "seamless horizontal and vertical",
+    "visual_prominence_target_percent": [
+      5,
+      12
+    ]
+  },
+  "icons": {
+    "style": "outline",
+    "stroke_px": 1.75,
+    "line_cap": "round",
+    "line_join": "round",
+    "sizes_px": [
+      20,
+      24,
+      32
+    ],
+    "primary": "#7B1E2E",
+    "neutral": "#5A524B"
+  },
+  "imagery": {
+    "photography": "Real hands, fabric textures, neighbourhood shops, natural warm-neutral light; no stock models",
+    "illustration": "Minimal editorial, human-centred, flat, low complexity",
+    "avoid": [
+      "purple/blue tech gradients",
+      "glassmorphism",
+      "neon delivery-app aesthetics",
+      "clip-art sewing motifs",
+      "stock-photo clichés",
+      "decorative emoji"
+    ]
+  },
+  "usage": {
+    "light_neutral_target_percent": 60,
+    "ink_target_percent": 30,
+    "maroon_max_percent": 10,
+    "gold": "decorative only in small touches",
+    "festive_variant": "Kansa gold + Ikat indigo accents; maroon remains the identity anchor"
+  }
+}

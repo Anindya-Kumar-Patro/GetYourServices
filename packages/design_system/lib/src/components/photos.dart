@@ -404,7 +404,7 @@ class _PhotoViewerState extends State<PhotoViewer> with SingleTickerProviderStat
                         padding: const EdgeInsets.only(right: AppSpacing.s16),
                         child: Semantics(
                           liveRegion: true,
-                          child: Text(counter, style: AppTypography.tabular(t.label).copyWith(color: _onBackdrop)),
+                          child: Text(counter, style: AppTypography.tabular(t.title).copyWith(color: _onBackdrop)),
                         ),
                       ),
                     ],

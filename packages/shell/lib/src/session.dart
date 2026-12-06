@@ -73,7 +73,9 @@ class _Loading extends StatelessWidget {
   const new();
 
   @override
-  Widget build(BuildContext context) => const Scaffold(body: BrandSplash());
+  Widget build(BuildContext context) => Scaffold(
+    body: BrandSplash(name: context.l10n.brandName, tagline: context.l10n.brandTagline),
+  );
 }
 
 class _LoadError extends StatelessWidget {

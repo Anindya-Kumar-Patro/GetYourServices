@@ -14,7 +14,11 @@ void main() {
   setUpAll(loadAppFonts);
 
   final screens = <String, Widget Function()>{
-    'splash': () => const Scaffold(body: BrandSplash()),
+    'splash': () => Builder(
+      builder: (context) => Scaffold(
+        body: BrandSplash(name: context.l10n.brandName, tagline: context.l10n.brandTagline),
+      ),
+    ),
     'language_picker': () => const LanguagePickerScreen(initial: Locale('or')),
     'maintenance': () => const MaintenanceScreen(),
     'update_required': () => const UpdateRequiredScreen(packageName: 'in.dwaartak.app'),

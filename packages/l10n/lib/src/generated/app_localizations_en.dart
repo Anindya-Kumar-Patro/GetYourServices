@@ -262,7 +262,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sendCodeWhatsApp => 'Send code on WhatsApp';
 
   @override
-  String get termsNotice => 'By continuing, you agree to DwaarTak’s Terms and Privacy Policy.';
+  String get termsNotice => 'By continuing, you agree to Dwaartak’s Terms and Privacy Policy.';
 
   @override
   String get otpTitle => 'Enter the code';
@@ -369,4 +369,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileLoadError => 'Couldn’t load your profile. Check your connection and try again.';
+
+  @override
+  String get brandName => 'Dwaartak';
+
+  @override
+  String get brandTagline => 'Craft, Closer to You.';
 }

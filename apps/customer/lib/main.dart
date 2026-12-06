@@ -11,7 +11,7 @@ void main() {
   LucideIcons.forceCompileTimeTreeShaking();
   runApp(
     ProviderScope(
-      child: GysShellApp(title: 'DwaarTak', packageName: 'in.dwaartak.app', tabs: tabs),
+      child: GysShellApp(title: 'Dwaartak', packageName: 'in.dwaartak.app', tabs: tabs),
     ),
   );
 }

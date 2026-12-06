@@ -12,7 +12,7 @@ void main() {
   LucideIcons.forceCompileTimeTreeShaking();
   runApp(
     ProviderScope(
-      child: GysShellApp(title: 'DwaarTak Pro', packageName: 'in.dwaartak.pro', tabs: tabs, role: AppRole.partner),
+      child: GysShellApp(title: 'Dwaartak Pro', packageName: 'in.dwaartak.pro', tabs: tabs, role: AppRole.partner),
     ),
   );
 }

@@ -84,7 +84,7 @@ class OrderCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Expanded(
-                              child: Text(title, style: t.label, maxLines: 2, overflow: TextOverflow.ellipsis),
+                              child: Text(title, style: t.title, maxLines: 2, overflow: TextOverflow.ellipsis),
                             ),
                             const SizedBox(width: AppSpacing.s8),
                             StatusPill(label: statusLabel, tone: statusTone),

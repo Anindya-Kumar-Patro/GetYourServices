@@ -262,7 +262,7 @@ class AppLocalizationsOr extends AppLocalizations {
   String get sendCodeWhatsApp => 'WhatsAppରେ କୋଡ୍ ପଠାନ୍ତୁ';
 
   @override
-  String get termsNotice => 'ଆଗକୁ ବଢ଼ି, ଆପଣ DwaarTakର ସର୍ତ୍ତାବଳୀ ଓ ଗୋପନୀୟତା ନୀତିରେ ସହମତ ହେଉଛନ୍ତି।';
+  String get termsNotice => 'ଆଗକୁ ବଢ଼ି, ଆପଣ ଦ୍ୱାରତକର ସର୍ତ୍ତାବଳୀ ଓ ଗୋପନୀୟତା ନୀତିରେ ସହମତ ହେଉଛନ୍ତି।';
 
   @override
   String get otpTitle => 'କୋଡ୍ ଲେଖନ୍ତୁ';
@@ -369,4 +369,10 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get profileLoadError => 'ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍ ଲୋଡ୍ ହେଲା ନାହିଁ। ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get brandName => 'ଦ୍ୱାରତକ';
+
+  @override
+  String get brandTagline => 'କାରିଗରୀ, ଆପଣଙ୍କ ପାଖରେ।';
 }

@@ -359,7 +359,7 @@
   "@sendCodeWhatsApp": {
     "description": "Primary button on the sign-in screen"
   },
-  "termsNotice": "By continuing, you agree to DwaarTak’s Terms and Privacy Policy.",
+  "termsNotice": "By continuing, you agree to Dwaartak’s Terms and Privacy Policy.",
   "@termsNotice": {
     "description": "Small print under the sign-in button"
   },
@@ -504,5 +504,13 @@
   "profileLoadError": "Couldn’t load your profile. Check your connection and try again.",
   "@profileLoadError": {
     "description": "Error state after sign-in"
+  },
+  "brandName": "Dwaartak",
+  "@brandName": {
+    "description": "The brand name. Lockup per language from the brand guide; do not translate freely."
+  },
+  "brandTagline": "Craft, Closer to You.",
+  "@brandTagline": {
+    "description": "Approved English tagline (brand guide). Shown on the splash."
   }
 }

@@ -94,26 +94,34 @@ class BrandMarkPainter extends CustomPainter {
   bool shouldRepaint(BrandMarkPainter old) => old.color != color || old.eye != eye;
 }
 
-/// "DwaarTak" set in Fraunces. The name is Latin in every language.
+/// The name lockup. Latin "Dwaartak" is set in Fraunces; the Odia (ଦ୍ୱାରତକ)
+/// and Hindi (द्वारतक) lockups use Noto Sans Oriya / Devanagari with no
+/// tracking (brand guide §4, §6). Pass the name for the app language
+/// (`l10n.brandName`); the font follows the ambient locale.
 class Wordmark extends StatelessWidget {
-  const new({this.size = 32, this.color, super.key});
+  const new({this.size = 32, this.color, this.text = 'Dwaartak', super.key});
 
   final double size;
   final Color? color;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
-    final style = AppTypography.forLocale(const Locale('en'), ink: color ?? c.ink).display;
+    final locale = Localizations.maybeLocaleOf(context) ?? const Locale('en');
+    final type = AppTypography.forLocale(locale, ink: color ?? c.ink);
+    final indic = type.script.isIndic;
+    // Display tracking is -0.5 px at 32 sp in the guide: scale it with size.
+    final style = type.display.copyWith(
+      fontSize: size,
+      height: indic ? 1.4 : 1.1,
+      letterSpacing: indic ? 0 : -0.5 * size / 32,
+    );
     return Semantics(
-      label: 'DwaarTak',
+      label: text,
       header: true,
       excludeSemantics: true,
-      child: Text(
-        'DwaarTak',
-        textScaler: TextScaler.noScaling,
-        style: style.copyWith(fontSize: size, height: 1.1, letterSpacing: -0.01 * size),
-      ),
+      child: Text(text, textScaler: TextScaler.noScaling, style: style),
     );
   }
 }
