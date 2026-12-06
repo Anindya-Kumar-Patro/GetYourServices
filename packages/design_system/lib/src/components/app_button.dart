@@ -28,6 +28,7 @@ class AppButton extends StatelessWidget {
     required this.onPressed,
     this.variant = AppButtonVariant.primary,
     this.icon,
+    this.leading,
     this.loading = false,
     this.expand = false,
     this.haptic = false,
@@ -36,6 +37,10 @@ class AppButton extends StatelessWidget {
   });
 
   final bool autofocus;
+
+  /// A custom 20 dp mark in place of [icon], e.g. a provider logo that must
+  /// keep its own colours.
+  final Widget? leading;
 
   final String label;
   final VoidCallback? onPressed;
@@ -63,15 +68,17 @@ class AppButton extends StatelessWidget {
       AppButtonVariant.destructive => const Color(0xFFFFFFFF),
     };
 
-    final leading = loading
+    final lead = loading
         ? SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2, color: enabled ? fg : c.ink3))
-        : (icon == null ? null : Icon(icon, size: 20));
+        : (leading != null
+              ? SizedBox.square(dimension: 20, child: leading)
+              : (icon == null ? null : Icon(icon, size: 20)));
 
     final child = Row(
       mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        if (leading != null) ...[leading, const SizedBox(width: AppSpacing.s8)],
+        if (lead != null) ...[lead, const SizedBox(width: AppSpacing.s8)],
         Flexible(
           child: Text(label, overflow: TextOverflow.ellipsis, maxLines: 2, textAlign: TextAlign.center),
         ),

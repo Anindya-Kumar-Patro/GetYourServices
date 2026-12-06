@@ -27,8 +27,20 @@ final membershipsProvider = FutureProvider<Result<List<ShopMembership>>>((ref) a
 
 final areasProvider = FutureProvider<Result<List<AreaItem>>>((ref) => ref.watch(accountRepositoryProvider).areas());
 
-/// After the language is chosen: sign in → first-time setup → (partner)
-/// join a shop → [home].
+/// A Google sign-in whose mobile belongs to an older account: the number
+/// that [SignInScreen] should verify and then link Google to. Null normally.
+final pendingGoogleLinkProvider = NotifierProvider<PendingGoogleLink, String?>(PendingGoogleLink.new);
+
+class PendingGoogleLink extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  String? get phone => state;
+  set phone(String? value) => state = value;
+}
+
+/// After the language is chosen: sign in → (Google) confirm mobile →
+/// first-time setup → (partner) join a shop → [home].
 class SessionGate extends ConsumerWidget {
   const new({required this.home, super.key});
 
@@ -45,6 +57,8 @@ class SessionGate extends ConsumerWidget {
       page = const SignInScreen();
     } else if (uid case AsyncData()) {
       page = switch (ref.watch(profileProvider)) {
+        // Every account needs a verified mobile (Google sign-ins confirm one).
+        AsyncData(value: Ok(value: final p)) when p.phone == null => const ConfirmPhoneScreen(),
         AsyncData(value: Ok(value: final p)) when !p.onboarded => const ProfileSetupScreen(),
         AsyncData(value: Ok()) when role == AppRole.partner => switch (ref.watch(membershipsProvider)) {
           AsyncData(value: Ok(value: final list)) when list.isEmpty => const JoinShopScreen(),
@@ -182,8 +196,26 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   String? _sentTo;
   String? _error;
   bool _busy = false;
+  bool _googleBusy = false;
   int _wait = 0;
   Timer? _timer;
+
+  /// Verifying an older account so Google can be linked to it.
+  bool _linking = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final pending = ref.read(pendingGoogleLinkProvider);
+    if (pending != null) {
+      // The code was already sent by switchToExistingAccount.
+      _sentTo = pending;
+      _linking = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _startCountdown();
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -191,6 +223,25 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     _phone.dispose();
     _code.dispose();
     super.dispose();
+  }
+
+  Future<void> _google() async {
+    if (_busy || _googleBusy) return;
+    setState(() {
+      _googleBusy = true;
+      _error = null;
+    });
+    final result = await ref.read(authRepositoryProvider).signInWithGoogle();
+    if (!mounted) return;
+    setState(() => _googleBusy = false);
+    if (result case Err(:final failure)) {
+      AppToast.show(
+        context,
+        message: failure is NetworkFailure ? context.l10n.offline : context.l10n.googleSignInError,
+        tone: AppToastTone.error,
+      );
+    }
+    // Signed in: the session gate moves on. Closed the sheet: nothing to do.
   }
 
   void _startCountdown() {
@@ -237,12 +288,33 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       _busy = true;
       _error = null;
     });
-    final result = await ref.read(authRepositoryProvider).verifyCode(phone, code);
+    final l = context.l10n;
+    final auth = ref.read(authRepositoryProvider);
+    if (_linking) {
+      final result = await auth.verifyCodeAndLinkGoogle(phone, code);
+      if (!mounted) return;
+      switch (result) {
+        case Ok(:final value):
+          ref.read(pendingGoogleLinkProvider.notifier).phone = null;
+          AppToast.show(
+            context,
+            message: value ? l.googleLinked : l.googleLinkFailed,
+            tone: value ? AppToastTone.success : AppToastTone.neutral,
+          );
+        case Err(:final failure):
+          setState(() {
+            _busy = false;
+            _error = _failureText(l, failure);
+          });
+      }
+      return;
+    }
+    final result = await auth.verifyCode(phone, code);
     if (!mounted) return;
     if (result case Err(:final failure)) {
       setState(() {
         _busy = false;
-        _error = _failureText(context.l10n, failure);
+        _error = _failureText(l, failure);
       });
     }
     // On success the session gate moves on by itself.
@@ -254,6 +326,10 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     final c = AppColors.of(context);
     final t = AppTypography.of(context);
     final sentTo = _sentTo;
+    // Customers only (decided 2026-12-06): shop staff sign in by mobile, since
+    // invites and employee IDs are tied to the verified number.
+    final showGoogle =
+        ref.watch(appRoleProvider) == AppRole.customer && ref.watch(authRepositoryProvider).googleAvailable;
 
     if (sentTo == null) {
       return _FormPage(
@@ -268,13 +344,306 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               expand: true,
               haptic: true,
               loading: _busy,
-              onPressed: _send,
+              onPressed: _googleBusy ? null : _send,
             ),
+            if (showGoogle) ...[
+              const SizedBox(height: AppSpacing.s12),
+              _OrDivider(label: l.signInOr),
+              const SizedBox(height: AppSpacing.s12),
+              AppButton(
+                label: l.continueWithGoogle,
+                variant: AppButtonVariant.secondary,
+                leading: const GoogleLogo(),
+                expand: true,
+                loading: _googleBusy,
+                onPressed: _busy ? null : _google,
+              ),
+            ],
             const SizedBox(height: AppSpacing.s8),
             Text(
               l.termsNotice,
               style: t.caption.copyWith(color: c.ink3),
               textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+        children: [
+          AppTextField(
+            label: l.fieldPhone,
+            controller: _phone,
+            hint: l.phoneHint,
+            prefixText: '+91 ',
+            error: _error,
+            keyboardType: TextInputType.phone,
+            textInputAction: TextInputAction.done,
+            autofocus: true,
+            inputFormatters: [_IndianMobileFormatter()],
+            onChanged: (_) {
+              if (_error != null) setState(() => _error = null);
+            },
+            onSubmitted: (_) => _send(),
+          ),
+        ],
+      );
+    }
+
+    return _FormPage(
+      title: l.otpTitle,
+      body: l.otpSentTo(maskPhone(sentTo)),
+      leading: AppIconButton(
+        icon: AppIcons.back,
+        tooltip: l.changeNumber,
+        onPressed: () {
+          _timer?.cancel();
+          if (_linking) ref.read(pendingGoogleLinkProvider.notifier).phone = null;
+          setState(() {
+            _sentTo = null;
+            _error = null;
+            _linking = false;
+          });
+        },
+      ),
+      action: AppButton(
+        label: l.verifyCode,
+        expand: true,
+        haptic: true,
+        loading: _busy,
+        onPressed: () => _verify(_code.text),
+      ),
+      children: [
+        if (_linking) ...[
+          Text(l.linkGoogleNote, style: t.body.copyWith(color: c.ink2)),
+          const SizedBox(height: AppSpacing.s16),
+        ],
+        OtpField(
+          semanticLabel: l.otpSemantic,
+          controller: _code,
+          error: _error,
+          autofocus: true,
+          enabled: !_busy,
+          onChanged: (_) {
+            if (_error != null) setState(() => _error = null);
+          },
+          onCompleted: _verify,
+        ),
+        const SizedBox(height: AppSpacing.s16),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: _wait > 0
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.s12),
+                  child: Text(l.resendIn(_wait), style: t.bodySm.copyWith(color: c.ink3)),
+                )
+              : AppButton(
+                  label: l.resendCode,
+                  variant: AppButtonVariant.ghost,
+                  icon: AppIcons.retry,
+                  onPressed: _busy ? null : () => _send(resend: true),
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Digits only, at most 10 after dropping a pasted "+91" or leading 0.
+class _IndianMobileFormatter extends TextInputFormatter {
+  final TextInputFormatter _digits = FilteringTextInputFormatter.digitsOnly;
+  final LengthLimitingTextInputFormatter _max = LengthLimitingTextInputFormatter(10);
+
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+    var v = _digits.formatEditUpdate(oldValue, newValue);
+    if (v.text.length > 10 && v.text.startsWith('91')) {
+      v = TextEditingValue(text: v.text.substring(2));
+    } else if (v.text.length > 10 && v.text.startsWith('0')) {
+      v = TextEditingValue(text: v.text.substring(1));
+    }
+    v = _max.formatEditUpdate(oldValue, v);
+    return v.copyWith(selection: TextSelection.collapsed(offset: v.text.length));
+  }
+}
+
+/// First sign-in: name, area, WhatsApp updates consent.
+/// A thin rule with "or" in the middle, between two ways to sign in.
+class _OrDivider extends StatelessWidget {
+  const new({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    final t = AppTypography.of(context);
+    return Row(
+      children: [
+        Expanded(child: Divider(color: c.border, height: 1)),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
+          child: Text(label, style: t.bodySm.copyWith(color: c.ink3)),
+        ),
+        Expanded(child: Divider(color: c.border, height: 1)),
+      ],
+    );
+  }
+}
+
+/// After a Google sign-in: confirm a mobile number once with a WhatsApp
+/// code. If the number already has an account, offer to verify it and add
+/// Google to that account instead.
+class ConfirmPhoneScreen extends ConsumerStatefulWidget {
+  const new({super.key});
+
+  @override
+  ConsumerState<ConfirmPhoneScreen> createState() => _ConfirmPhoneScreenState();
+}
+
+class _ConfirmPhoneScreenState extends ConsumerState<ConfirmPhoneScreen> {
+  static const _resendAfter = 60;
+
+  final _phone = TextEditingController();
+  final _code = TextEditingController();
+  String? _sentTo;
+  String? _inUse;
+  String? _error;
+  bool _busy = false;
+  int _wait = 0;
+  Timer? _timer;
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _phone.dispose();
+    _code.dispose();
+    super.dispose();
+  }
+
+  void _startCountdown() {
+    _timer?.cancel();
+    setState(() => _wait = _resendAfter);
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) return t.cancel();
+      setState(() => _wait--);
+      if (_wait <= 0) t.cancel();
+    });
+  }
+
+  Future<void> _send({bool resend = false}) async {
+    final l = context.l10n;
+    final phone = resend ? _sentTo : indianMobileToE164(_phone.text);
+    if (phone == null) {
+      setState(() => _error = l.fieldPhoneError);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final result = await ref.read(authRepositoryProvider).sendPhoneConfirmCode(phone);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    switch (result) {
+      case Ok():
+        setState(() {
+          _sentTo = phone;
+          _code.clear();
+        });
+        _startCountdown();
+        if (resend) AppToast.show(context, message: l.codeResent, tone: AppToastTone.success);
+      case Err(failure: PhoneInUseFailure()):
+        setState(() => _inUse = phone);
+      case Err(:final failure):
+        setState(() => _error = _failureText(l, failure));
+    }
+  }
+
+  Future<void> _verify(String code) async {
+    final phone = _sentTo;
+    if (phone == null || code.length != 6 || _busy) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final result = await ref.read(authRepositoryProvider).confirmPhone(phone, code);
+    if (!mounted) return;
+    switch (result) {
+      case Ok():
+        // The database mirrors the verified number into the profile.
+        ref.invalidate(profileProvider);
+      case Err(:final failure):
+        setState(() {
+          _busy = false;
+          _error = _failureText(context.l10n, failure);
+        });
+    }
+  }
+
+  Future<void> _useExisting() async {
+    final phone = _inUse;
+    if (phone == null || _busy) return;
+    setState(() => _busy = true);
+    // Set first: signing out swaps this screen for SignInScreen, which picks
+    // the number up and goes straight to the code.
+    ref.read(pendingGoogleLinkProvider.notifier).phone = phone;
+    final result = await ref.read(authRepositoryProvider).switchToExistingAccount(phone);
+    if (result case Err(:final failure)) {
+      ref.read(pendingGoogleLinkProvider.notifier).phone = null;
+      if (!mounted) return;
+      setState(() => _busy = false);
+      AppToast.show(context, message: _failureText(context.l10n, failure), tone: AppToastTone.error);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final c = AppColors.of(context);
+    final t = AppTypography.of(context);
+    final sentTo = _sentTo;
+    final inUse = _inUse;
+
+    if (inUse != null) {
+      return _FormPage(
+        title: l.phoneInUseTitle,
+        body: l.phoneInUseBody,
+        action: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppButton(label: l.useExistingAccount, expand: true, loading: _busy, onPressed: _useExisting),
+            const SizedBox(height: AppSpacing.s8),
+            AppButton(
+              label: l.useDifferentNumber,
+              variant: AppButtonVariant.ghost,
+              expand: true,
+              onPressed: _busy ? null : () => setState(() => _inUse = null),
+            ),
+          ],
+        ),
+        children: [Text(maskPhone(inUse), style: AppTypography.tabular(t.h3))],
+      );
+    }
+
+    if (sentTo == null) {
+      return _FormPage(
+        title: l.confirmPhoneTitle,
+        body: l.confirmPhoneBody,
+        action: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppButton(
+              label: l.sendCodeWhatsApp,
+              icon: AppIcons.whatsapp,
+              expand: true,
+              haptic: true,
+              loading: _busy,
+              onPressed: _send,
+            ),
+            const SizedBox(height: AppSpacing.s8),
+            AppButton(
+              label: l.logout,
+              variant: AppButtonVariant.ghost,
+              expand: true,
+              onPressed: _busy ? null : () => ref.read(authRepositoryProvider).signOut(),
             ),
           ],
         ),
@@ -351,25 +720,6 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   }
 }
 
-/// Digits only, at most 10 after dropping a pasted "+91" or leading 0.
-class _IndianMobileFormatter extends TextInputFormatter {
-  final TextInputFormatter _digits = FilteringTextInputFormatter.digitsOnly;
-  final LengthLimitingTextInputFormatter _max = LengthLimitingTextInputFormatter(10);
-
-  @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
-    var v = _digits.formatEditUpdate(oldValue, newValue);
-    if (v.text.length > 10 && v.text.startsWith('91')) {
-      v = TextEditingValue(text: v.text.substring(2));
-    } else if (v.text.length > 10 && v.text.startsWith('0')) {
-      v = TextEditingValue(text: v.text.substring(1));
-    }
-    v = _max.formatEditUpdate(oldValue, v);
-    return v.copyWith(selection: TextSelection.collapsed(offset: v.text.length));
-  }
-}
-
-/// First sign-in: name, area, WhatsApp updates consent.
 class ProfileSetupScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -378,7 +728,8 @@ class ProfileSetupScreen extends ConsumerStatefulWidget {
 }
 
 class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
-  final _name = TextEditingController();
+  // Prefilled from Google when the person signed in that way; editable.
+  late final _name = TextEditingController(text: ref.read(authRepositoryProvider).googleName ?? '');
   int? _areaId;
   bool _whatsapp = true;
   bool _busy = false;

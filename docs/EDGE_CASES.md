@@ -40,6 +40,12 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S2-D1 | Account deletion while orders are open / shop owned | handled — blocked with the reason; 24 h grace, cancellable | `reviews_analytics_deletion.test.sql`, `session_test.dart` `delete_account_*` |
 | S2-D2 | Invite code forwarded to someone else | handled — code works only with the invited, verified mobile | `shops.test.sql` "a code is useless on another person's number" |
 | S2-D3 | Admin session without MFA | handled — admin rights need aal2; `is_super_admin()` is never null | `foundation.test.sql`, `shops.test.sql` "admin actions need MFA" |
+| S2-G1 | Google sign-in without a mobile | handled — gate shows "Confirm your mobile" before setup; orders already refuse accounts without a verified mobile | `session_test.dart` `google_then_confirm_mobile_then_setup_with_name_prefilled` |
+| S2-G2 | Google account's mobile already has an account | handled — verify that number, Google is linked to the older account; the empty new one is removed | `session_test.dart` `google_mobile_in_use_links_google_to_that_account`, `google_link.test.sql` |
+| S2-G3 | Someone tries to remove an account that is in use | handled — refused if it has a verified mobile, orders, shop, family or consents | `google_link.test.sql` |
+| S2-G4 | Person closes the Google sheet | handled — stays on sign-in, no error | `google_closed_sheet_stays_on_sign_in` |
+| S2-G5 | Google links fails after the code (e.g. token expired) | handled — still signed in; toast says use the mobile next time | `FakeAuthRepository.linkFails` path; live check pending Google keys |
+| S2-G6 | Shop staff try Google | handled — button only in the customer app | `google_button_customer_app_only_and_only_when_configured` |
 
 ## Discovered while building
 | # | Edge case | Status |

@@ -273,11 +273,16 @@ void main() {
       addTearDown(tester.view.reset);
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      for (final screen in [const SignInScreen(), const ProfileSetupScreen(), const JoinShopScreen()]) {
+      for (final screen in [
+        const SignInScreen(),
+        const ConfirmPhoneScreen(),
+        const ProfileSetupScreen(),
+        const JoinShopScreen(),
+      ]) {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
-              authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+              authRepositoryProvider.overrideWithValue(FakeAuthRepository(googleAvailable: true)),
               accountRepositoryProvider.overrideWithValue(FakeAccountRepository()),
             ],
             child: MaterialApp(
@@ -294,4 +299,92 @@ void main() {
       }
     });
   }
+
+  // ------------------------------------------------------------ Google (customer app, 2026-12-06)
+
+  FakeAccountRepository googleNewcomer() => FakeAccountRepository(profile: const Profile(id: 'g1'));
+
+  testWidgets('google_button_customer_app_only_and_only_when_configured', (tester) async {
+    await pumpApp(tester, auth: FakeAuthRepository(googleAvailable: true), account: FakeAccountRepository());
+    expect(find.text('Continue with Google'), findsOneWidget);
+    expect(find.byType(GoogleLogo), findsOneWidget);
+
+    await pumpApp(
+      tester,
+      auth: FakeAuthRepository(googleAvailable: true),
+      account: FakeAccountRepository(),
+      role: AppRole.partner,
+    );
+    expect(find.text('Continue with Google'), findsNothing);
+
+    await pumpApp(tester, auth: FakeAuthRepository(), account: FakeAccountRepository());
+    expect(find.text('Continue with Google'), findsNothing);
+  });
+
+  testWidgets('google_closed_sheet_stays_on_sign_in', (tester) async {
+    final auth = FakeAuthRepository(googleAvailable: true)..googleAccount = null;
+    await pumpApp(tester, auth: auth, account: FakeAccountRepository());
+    await tester.tap(find.text('Continue with Google'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SignInScreen), findsOneWidget);
+    expect(find.byType(SnackBar), findsNothing);
+  });
+
+  testWidgets('google_then_confirm_mobile_then_setup_with_name_prefilled', (tester) async {
+    final account = googleNewcomer();
+    final auth = FakeAuthRepository(googleAvailable: true, googleName: 'Asha Google')
+      ..onPhoneVerified = account.setPhone;
+    await pumpApp(tester, auth: auth, account: account);
+    await tester.tap(find.text('Continue with Google'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ConfirmPhoneScreen), findsOneWidget);
+    expect(find.text('Confirm your mobile'), findsOneWidget);
+    await enterPhone(tester, '9876543210');
+    expect(auth.calls, contains('sendConfirm +919876543210'));
+    await tester.enterText(find.byType(EditableText).first, '123456');
+    await tester.pumpAndSettle();
+
+    expect(auth.confirmedPhone, '+919876543210');
+    expect(find.byType(ProfileSetupScreen), findsOneWidget);
+    expect(find.text('Asha Google'), findsOneWidget);
+  });
+
+  testWidgets('google_mobile_in_use_links_google_to_that_account', (tester) async {
+    final account = googleNewcomer();
+    final auth = FakeAuthRepository(googleAvailable: true)
+      ..takenPhones.add('+919876543210')
+      ..onPhoneVerified = account.setPhone;
+    await pumpApp(tester, auth: auth, account: account);
+    await tester.tap(find.text('Continue with Google'));
+    await tester.pumpAndSettle();
+    await enterPhone(tester, '9876543210');
+
+    expect(find.text('This number already has a Dwaartak account'), findsOneWidget);
+    await tester.tap(find.text('Verify and add Google'));
+    await tester.pumpAndSettle();
+
+    // Signed out of the empty Google account; straight to the code for the older one.
+    expect(auth.calls, contains('switch +919876543210'));
+    expect(find.byType(SignInScreen), findsOneWidget);
+    expect(find.text('After this code, Google is added to your account.'), findsOneWidget);
+    await tester.enterText(find.byType(EditableText).first, '123456');
+    await tester.pumpAndSettle();
+
+    expect(auth.calls.last, 'link');
+    expect(find.text('Google added. Next time, sign in either way.'), findsOneWidget);
+    expect(find.byType(SignInScreen), findsNothing);
+  });
+
+  testWidgets('google_mobile_in_use_can_pick_another_number', (tester) async {
+    final auth = FakeAuthRepository(googleAvailable: true)..takenPhones.add('+919876543210');
+    await pumpApp(tester, auth: auth, account: googleNewcomer());
+    await tester.tap(find.text('Continue with Google'));
+    await tester.pumpAndSettle();
+    await enterPhone(tester, '9876543210');
+    await tester.tap(find.text('Use a different number'));
+    await tester.pumpAndSettle();
+    expect(find.text('Confirm your mobile'), findsOneWidget);
+    expect(auth.calls.where((c) => c.startsWith('switch')), isEmpty);
+  });
 }

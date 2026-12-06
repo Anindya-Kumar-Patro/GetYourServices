@@ -788,6 +788,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Craft, Closer to You.'**
   String get brandTagline;
+
+  /// Sign-in button (Google branding requires this wording)
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// Divider between WhatsApp and Google sign-in
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get signInOr;
+
+  /// Google sign-in failed
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t sign in with Google. Try again, or use your mobile number.'**
+  String get googleSignInError;
+
+  /// After Google sign-in: every account needs a verified mobile
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your mobile'**
+  String get confirmPhoneTitle;
+
+  /// Why the mobile is needed
+  ///
+  /// In en, this message translates to:
+  /// **'Shops send order updates to this number. We’ll send a 6-digit code on WhatsApp.'**
+  String get confirmPhoneBody;
+
+  /// The mobile belongs to an older account
+  ///
+  /// In en, this message translates to:
+  /// **'This number already has a Dwaartak account'**
+  String get phoneInUseTitle;
+
+  /// Offer to link Google to the older account
+  ///
+  /// In en, this message translates to:
+  /// **'Verify it with a WhatsApp code and we’ll add Google to that account. Your orders and measurements stay with it.'**
+  String get phoneInUseBody;
+
+  /// Button: link Google to the older account
+  ///
+  /// In en, this message translates to:
+  /// **'Verify and add Google'**
+  String get useExistingAccount;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different number'**
+  String get useDifferentNumber;
+
+  /// Shown on the code screen while linking
+  ///
+  /// In en, this message translates to:
+  /// **'After this code, Google is added to your account.'**
+  String get linkGoogleNote;
+
+  /// Toast after linking
+  ///
+  /// In en, this message translates to:
+  /// **'Google added. Next time, sign in either way.'**
+  String get googleLinked;
+
+  /// Toast when linking failed
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in. Google couldn’t be added, so use your mobile next time.'**
+  String get googleLinkFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -207,7 +207,8 @@
     // Allow/disallow anonymous sign-ins to your project.
     "enable_anonymous_sign_ins": false,
     // Allow/disallow testing manual linking of accounts
-    "enable_manual_linking": false,
+    // Google sign-in links Google to an existing mobile account (docs/DECISIONS.md 2026-12-06).
+    "enable_manual_linking": true,
     // Passwords shorter than this value will be rejected as weak. Minimum 6, recommended 8 or more.
     "minimum_password_length": 6,
     // Passwords that do not meet the following requirements will be rejected as weak. Supported values
@@ -332,7 +333,11 @@
         "919000000006": "env(DEV_TEST_OTP)",
         "919000000007": "env(DEV_TEST_OTP)",
         "919000000008": "env(DEV_TEST_OTP)",
-        "919000000009": "env(DEV_TEST_OTP)"
+        "919000000009": "env(DEV_TEST_OTP)",
+        // Blank accounts (no seed data): first-time setup and Google linking.
+        "919000000010": "env(DEV_TEST_OTP)",
+        "919000000011": "env(DEV_TEST_OTP)",
+        "919000000012": "env(DEV_TEST_OTP)"
       },
 
       // Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.
@@ -407,6 +412,15 @@
     // `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
+      // Customer app "Continue with Google" (docs/DECISIONS.md 2026-12-06). Turned on once the Google
+      // Cloud OAuth clients exist: client_id = the WEB client id first, then the Android client ids,
+      // comma-separated. The web client's secret lives in supabase/.env (git-ignored).
+      "google": {
+        "enabled": false,
+        "client_id": "",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
+        "skip_nonce_check": false
+      },
       "apple": {
         "enabled": false,
         "client_id": "",

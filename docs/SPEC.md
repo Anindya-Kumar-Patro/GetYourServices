@@ -118,7 +118,7 @@ Copy tone: warm, short, plain; English with Odia/Hindi translations reviewed by 
 ## 6. CUSTOMER APP — SCREENS & FLOWS
 
 - Splash → Language pick (English / ଓଡ଼ିଆ / हिन्दी) → 3-card onboarding (skippable): price before you go · ready-date promise · saved measurements.
-- Login: mobile number → 6-digit code on WhatsApp (decided 2026-12-04; email is optional and comes later). Name + area on first login. WhatsApp order updates stay a separate, explicit consent switch.
+- Login: mobile number → 6-digit code on WhatsApp (decided 2026-12-04; email is optional and comes later). Customer app also offers **Continue with Google** (2026-12-06); a Google sign-in must then confirm a mobile once with a WhatsApp code, and if that mobile already has an account, Google is linked to it (orders and measurements stay). Shop app: mobile only. Name + area on first login. WhatsApp order updates stay a separate, explicit consent switch.
 - Home:
   - Area selector at top (persisted).
   - Search bar ("Blouse stitching", "Pico", "Dry clean saree", "Sambalpuri fabric").

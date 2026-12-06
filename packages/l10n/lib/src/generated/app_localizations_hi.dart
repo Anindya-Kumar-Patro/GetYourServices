@@ -374,4 +374,43 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get brandTagline => 'कारीगरी, आपके क़रीब।';
+
+  @override
+  String get continueWithGoogle => 'Google से जारी रखें';
+
+  @override
+  String get signInOr => 'या';
+
+  @override
+  String get googleSignInError =>
+      'Google से साइन इन नहीं हो सका। फिर से कोशिश करें, या अपना मोबाइल नंबर इस्तेमाल करें।';
+
+  @override
+  String get confirmPhoneTitle => 'अपना मोबाइल पक्का करें';
+
+  @override
+  String get confirmPhoneBody =>
+      'दुकानें ऑर्डर की जानकारी इसी नंबर पर भेजती हैं। हम WhatsApp पर 6 अंकों का कोड भेजेंगे।';
+
+  @override
+  String get phoneInUseTitle => 'इस नंबर पर पहले से एक द्वारतक खाता है';
+
+  @override
+  String get phoneInUseBody =>
+      'WhatsApp कोड से पुष्टि करें, हम उसी खाते में Google जोड़ देंगे। आपके ऑर्डर और नाप उसी में रहेंगे।';
+
+  @override
+  String get useExistingAccount => 'पुष्टि करें और Google जोड़ें';
+
+  @override
+  String get useDifferentNumber => 'दूसरा नंबर इस्तेमाल करें';
+
+  @override
+  String get linkGoogleNote => 'इस कोड के बाद आपके खाते में Google जुड़ जाएगा।';
+
+  @override
+  String get googleLinked => 'Google जुड़ गया। अगली बार किसी भी तरह साइन इन करें।';
+
+  @override
+  String get googleLinkFailed => 'साइन इन हो गया। Google नहीं जुड़ सका, अगली बार मोबाइल से साइन इन करें।';
 }

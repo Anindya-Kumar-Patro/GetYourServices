@@ -2,6 +2,11 @@
 
 ## Section 2 — Database, security and sign-in (done, pending your review)
 
+### Google sign-in, customer app (2026-12-06)
+- Built and tested; hidden until the Google Cloud keys exist. "Continue with Google" → confirm mobile once (WhatsApp code) → setup with the Google name prefilled; mobile already registered → verify it and Google is linked to that account. Migration `google_link_cleanup` (pushed to dev, 9 pgTAP), manual linking on, blank test numbers …10–12. Live-checked on dev: phone confirmation, `phone_exists` refusal, cleanup refusal. pgTAP 365, Flutter tests green, analyzer clean.
+- **Waiting on you:** Google Cloud OAuth clients (steps in the chat / DECISIONS.md), then I switch the provider on and test on the phone.
+- Fixed: release builds lacked the INTERNET permission (sign-in failed on the phone); manifest tests added.
+
 ### Brand package applied (2026-12-06)
 - Your brand package (`docs/brand/`) applied: spelling **Dwaartak** everywhere, name in the app language (ଦ୍ୱାରତକ / द्वारतक), tagline on the splash, the **Dwaartak Weave** pattern replaces the old motif, brand type weights and tracking. Colours and fonts already matched. Goldens regenerated; all tests green; analyzer clean. Details: DECISIONS.md 2026-12-06.
 - Logo applied from your second package (`docs/brand/logo/`): in-app mark, launcher icons (customer full colour on ivory, partner white on maroon, monochrome themed icon), native splash light/dark, and the splash restyled to the mockup (maroon wordmark, spaced-capital tagline). Store/print/social mockups kept in `docs/brand/mockups/` for later sections.

@@ -512,5 +512,53 @@
   "brandTagline": "Craft, Closer to You.",
   "@brandTagline": {
     "description": "Approved English tagline (brand guide). Shown on the splash."
+  },
+  "continueWithGoogle": "Continue with Google",
+  "@continueWithGoogle": {
+    "description": "Sign-in button (Google branding requires this wording)"
+  },
+  "signInOr": "or",
+  "@signInOr": {
+    "description": "Divider between WhatsApp and Google sign-in"
+  },
+  "googleSignInError": "Couldn’t sign in with Google. Try again, or use your mobile number.",
+  "@googleSignInError": {
+    "description": "Google sign-in failed"
+  },
+  "confirmPhoneTitle": "Confirm your mobile",
+  "@confirmPhoneTitle": {
+    "description": "After Google sign-in: every account needs a verified mobile"
+  },
+  "confirmPhoneBody": "Shops send order updates to this number. We’ll send a 6-digit code on WhatsApp.",
+  "@confirmPhoneBody": {
+    "description": "Why the mobile is needed"
+  },
+  "phoneInUseTitle": "This number already has a Dwaartak account",
+  "@phoneInUseTitle": {
+    "description": "The mobile belongs to an older account"
+  },
+  "phoneInUseBody": "Verify it with a WhatsApp code and we’ll add Google to that account. Your orders and measurements stay with it.",
+  "@phoneInUseBody": {
+    "description": "Offer to link Google to the older account"
+  },
+  "useExistingAccount": "Verify and add Google",
+  "@useExistingAccount": {
+    "description": "Button: link Google to the older account"
+  },
+  "useDifferentNumber": "Use a different number",
+  "@useDifferentNumber": {
+    "description": "Button"
+  },
+  "linkGoogleNote": "After this code, Google is added to your account.",
+  "@linkGoogleNote": {
+    "description": "Shown on the code screen while linking"
+  },
+  "googleLinked": "Google added. Next time, sign in either way.",
+  "@googleLinked": {
+    "description": "Toast after linking"
+  },
+  "googleLinkFailed": "Signed in. Google couldn’t be added, so use your mobile next time.",
+  "@googleLinkFailed": {
+    "description": "Toast when linking failed"
   }
 }

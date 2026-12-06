@@ -375,4 +375,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get brandTagline => 'Craft, Closer to You.';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get signInOr => 'or';
+
+  @override
+  String get googleSignInError => 'Couldn’t sign in with Google. Try again, or use your mobile number.';
+
+  @override
+  String get confirmPhoneTitle => 'Confirm your mobile';
+
+  @override
+  String get confirmPhoneBody => 'Shops send order updates to this number. We’ll send a 6-digit code on WhatsApp.';
+
+  @override
+  String get phoneInUseTitle => 'This number already has a Dwaartak account';
+
+  @override
+  String get phoneInUseBody =>
+      'Verify it with a WhatsApp code and we’ll add Google to that account. Your orders and measurements stay with it.';
+
+  @override
+  String get useExistingAccount => 'Verify and add Google';
+
+  @override
+  String get useDifferentNumber => 'Use a different number';
+
+  @override
+  String get linkGoogleNote => 'After this code, Google is added to your account.';
+
+  @override
+  String get googleLinked => 'Google added. Next time, sign in either way.';
+
+  @override
+  String get googleLinkFailed => 'Signed in. Google couldn’t be added, so use your mobile next time.';
 }

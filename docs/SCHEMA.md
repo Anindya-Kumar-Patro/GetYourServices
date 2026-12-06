@@ -115,6 +115,7 @@ Opening-hours clock `private.add_open_minutes(partner_id, from, minutes)`: walks
 | `review-photos` | after moderation | reviewer writes own |
 
 ## Sign-in
+- Customer app also: Google (`signInWithIdToken`), then the mobile is confirmed with `updateUser(phone)` / `verifyOTP(type: phone_change)`. Mobile already taken (`phone_exists`) → `delete_unverified_account()` removes the new empty account (refused if it has a verified mobile or any orders, shop membership, family or consents), the person signs in to the older account by code, and `linkIdentityWithIdToken` adds Google to it (manual linking on).
 - Mobile number + 6-digit WhatsApp code (`signInWithOtp(phone)` / `verifyOTP(type: sms)`); the verified number is `auth.users.phone` and a trigger mirrors it into `profiles` (E.164). First login: name, area, consents (terms, privacy, WhatsApp updates).
 - Send SMS hook → Edge Function `whatsapp-otp` (signed with the hook secret; Meta Cloud API authentication template; never logs the number or code). Dev: Supabase test numbers with a fixed code kept in `supabase/.env`, nothing sent. Until Meta credentials exist, real numbers get "not available yet".
 - Partner app: no active membership → "Join your shop" (invite code); customer app goes straight to home.

@@ -18,6 +18,8 @@ sealed class AppFailure {
       // Wrong or expired one-time code.
       (_, 'otp_expired' || 'invalid_credentials') || ('403', _) => const ValidationFailure(field: 'code'),
       ('429', _) || (_, 'over_sms_send_rate_limit' || 'over_request_rate_limit') => const RateLimitedFailure(),
+      // Confirming a mobile that already belongs to another account.
+      (_, 'phone_exists') => const PhoneInUseFailure(),
       // The WhatsApp sender (Send SMS hook) is down or not set up.
       (_, 'hook_timeout' || 'hook_payload_invalid_content_type' || 'unexpected_failure') ||
       ('500', _) ||
@@ -47,6 +49,7 @@ sealed class AppFailure {
     ConflictFailure() => 'ConflictFailure',
     ValidationFailure() => 'ValidationFailure',
     RateLimitedFailure() => 'RateLimitedFailure',
+    PhoneInUseFailure() => 'PhoneInUseFailure',
     DeletionBlockedFailure() => 'DeletionBlockedFailure',
     ServerFailure() => 'ServerFailure',
     UnknownFailure() => 'UnknownFailure',
@@ -101,6 +104,11 @@ final class DeletionBlockedFailure extends AppFailure {
   const new(this.block, {super.debugMessage});
 
   final DeletionBlock block;
+}
+
+/// The mobile number already belongs to another Dwaartak account.
+final class PhoneInUseFailure extends AppFailure {
+  const new({super.debugMessage});
 }
 
 /// Too many attempts (codes sent or tried). Wait, then retry.

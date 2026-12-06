@@ -33,6 +33,12 @@ void main() {
     });
     test('too many requests', () {
       expect(AppFailure.from(const AuthException('rate limit', statusCode: '429')), isA<RateLimitedFailure>());
+      expect(
+        AppFailure.from(
+          const AuthException('Phone number already registered', statusCode: '422', code: 'phone_exists'),
+        ),
+        isA<PhoneInUseFailure>(),
+      );
     });
     test('the WhatsApp hook is down', () {
       expect(

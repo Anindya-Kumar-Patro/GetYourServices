@@ -375,4 +375,42 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get brandTagline => 'କାରିଗରୀ, ଆପଣଙ୍କ ପାଖରେ।';
+
+  @override
+  String get continueWithGoogle => 'Google ସହ ଆଗକୁ ବଢ଼ନ୍ତୁ';
+
+  @override
+  String get signInOr => 'କିମ୍ବା';
+
+  @override
+  String get googleSignInError =>
+      'Google ସହ ସାଇନ୍ ଇନ୍ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା ମୋବାଇଲ୍ ନମ୍ବର ବ୍ୟବହାର କରନ୍ତୁ।';
+
+  @override
+  String get confirmPhoneTitle => 'ଆପଣଙ୍କ ମୋବାଇଲ୍ ନିଶ୍ଚିତ କରନ୍ତୁ';
+
+  @override
+  String get confirmPhoneBody => 'ଦୋକାନଗୁଡ଼ିକ ଏହି ନମ୍ବରକୁ ଅର୍ଡର ଅପଡେଟ୍ ପଠାନ୍ତି। ଆମେ WhatsAppରେ ଏକ 6-ଅଙ୍କ କୋଡ୍ ପଠାଇବୁ।';
+
+  @override
+  String get phoneInUseTitle => 'ଏହି ନମ୍ବରରେ ପୂର୍ବରୁ ଏକ ଦ୍ୱାରତକ ଆକାଉଣ୍ଟ ଅଛି';
+
+  @override
+  String get phoneInUseBody =>
+      'WhatsApp କୋଡ୍ ଦେଇ ଯାଞ୍ଚ କରନ୍ତୁ, ଆମେ ସେହି ଆକାଉଣ୍ଟରେ Google ଯୋଡ଼ିଦେବୁ। ଆପଣଙ୍କ ଅର୍ଡର ଓ ମାପ ସେଥିରେ ରହିବ।';
+
+  @override
+  String get useExistingAccount => 'ଯାଞ୍ଚ କରି Google ଯୋଡ଼ନ୍ତୁ';
+
+  @override
+  String get useDifferentNumber => 'ଅନ୍ୟ ନମ୍ବର ବ୍ୟବହାର କରନ୍ତୁ';
+
+  @override
+  String get linkGoogleNote => 'ଏହି କୋଡ୍ ପରେ, ଆପଣଙ୍କ ଆକାଉଣ୍ଟରେ Google ଯୋଡ଼ାଯିବ।';
+
+  @override
+  String get googleLinked => 'Google ଯୋଡ଼ାଗଲା। ପରଥର ଯେକୌଣସି ଉପାୟରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।';
+
+  @override
+  String get googleLinkFailed => 'ସାଇନ୍ ଇନ୍ ହେଲା। Google ଯୋଡ଼ାଗଲା ନାହିଁ, ପରଥର ମୋବାଇଲ୍ ବ୍ୟବହାର କରନ୍ତୁ।';
 }

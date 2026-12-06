@@ -23,6 +23,7 @@ void main() {
     'maintenance': () => const MaintenanceScreen(),
     'update_required': () => const UpdateRequiredScreen(packageName: 'in.dwaartak.app'),
     'sign_in': () => const SignInScreen(),
+    'confirm_phone': () => const ConfirmPhoneScreen(),
     'profile_setup': () => const ProfileSetupScreen(),
     'join_shop': () => const JoinShopScreen(),
   };
@@ -43,7 +44,7 @@ void main() {
                 overrides: [
                   startupProvider.overrideWith((ref) async => const StartupMaintenance()),
                   languagePreferenceProvider.overrideWithValue(_NoopPreference()),
-                  authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+                  authRepositoryProvider.overrideWithValue(FakeAuthRepository(googleAvailable: true)),
                   accountRepositoryProvider.overrideWithValue(FakeAccountRepository()),
                 ],
                 child: MaterialApp(

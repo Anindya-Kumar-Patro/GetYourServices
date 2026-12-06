@@ -6,7 +6,30 @@ import 'dart:async';
 import 'package:gys_core/gys_core.dart';
 
 class FakeAuthRepository implements AuthRepository {
-  new({String? signedInAs, this.validCode = '123456'}) : _uid = signedInAs;
+  new({String? signedInAs, this.validCode = '123456', this.googleAvailable = false, this.googleName})
+    : _uid = signedInAs;
+
+  @override
+  final bool googleAvailable;
+  @override
+  String? googleName;
+
+  /// Numbers that already belong to another account.
+  final takenPhones = <String>{};
+
+  /// What the Google sheet does next: null = the person closes it.
+  String? googleAccount = 'google-user';
+
+  /// Make linking Google fail after the code is accepted.
+  bool linkFails = false;
+
+  /// Calls, in order, for assertions.
+  final calls = <String>[];
+  String? confirmedPhone;
+
+  /// Called when a mobile is verified for the signed-in account, so a fake
+  /// account repository can mirror it into the profile (as the DB does).
+  void Function(String phone)? onPhoneVerified;
 
   final String validCode;
   String? _uid;
@@ -43,8 +66,54 @@ class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<void> signOut() async {
+    calls.add('signOut');
     _uid = null;
     _changes.add(null);
+  }
+
+  @override
+  Future<Result<bool>> signInWithGoogle() async {
+    calls.add('google');
+    final account = googleAccount;
+    if (account == null) return const Ok(false);
+    _uid = account;
+    _changes.add(_uid);
+    return const Ok(true);
+  }
+
+  @override
+  Future<Result<void>> sendPhoneConfirmCode(String phone) async {
+    calls.add('sendConfirm $phone');
+    if (takenPhones.contains(phone)) return const Err(PhoneInUseFailure());
+    sent.add(phone);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> confirmPhone(String phone, String code) async {
+    if (code != validCode) return const Err(ValidationFailure(field: 'code'));
+    calls.add('confirm $phone');
+    confirmedPhone = phone;
+    onPhoneVerified?.call(phone);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> switchToExistingAccount(String phone) async {
+    calls.add('switch $phone');
+    sent.add(phone);
+    _uid = null;
+    _changes.add(null);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<bool>> verifyCodeAndLinkGoogle(String phone, String code) async {
+    final r = await verifyCode(phone, code);
+    if (r case Err(:final failure)) return Err(failure);
+    calls.add('link');
+    onPhoneVerified?.call(phone);
+    return Ok(!linkFails);
   }
 }
 
@@ -65,6 +134,17 @@ class FakeAccountRepository implements AccountRepository {
   final consentsRecorded = <String, bool>{};
 
   Profile get profile => _profile;
+
+  /// Mirror a verified mobile into the profile, as the database trigger does.
+  void setPhone(String phone) => _profile = Profile(
+    id: _profile.id,
+    displayName: _profile.displayName,
+    phone: phone,
+    languageCode: _profile.languageCode,
+    areaId: _profile.areaId,
+    onboarded: _profile.onboarded,
+    deletionScheduled: _profile.deletionScheduled,
+  );
 
   static const areaList = [
     AreaItem(id: 1, slug: 'patia', names: {'en': 'Patia', 'or': 'ପଟିଆ', 'hi': 'पटिया'}),

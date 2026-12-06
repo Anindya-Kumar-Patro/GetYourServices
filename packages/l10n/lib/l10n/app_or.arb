@@ -463,5 +463,53 @@
   "brandTagline": "କାରିଗରୀ, ଆପଣଙ୍କ ପାଖରେ।",
   "@brandTagline": {
     "description": "TODO(l10n-review): machine draft of the tagline"
+  },
+  "continueWithGoogle": "Google ସହ ଆଗକୁ ବଢ଼ନ୍ତୁ",
+  "@continueWithGoogle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "signInOr": "କିମ୍ବା",
+  "@signInOr": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "googleSignInError": "Google ସହ ସାଇନ୍ ଇନ୍ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା ମୋବାଇଲ୍ ନମ୍ବର ବ୍ୟବହାର କରନ୍ତୁ।",
+  "@googleSignInError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "confirmPhoneTitle": "ଆପଣଙ୍କ ମୋବାଇଲ୍ ନିଶ୍ଚିତ କରନ୍ତୁ",
+  "@confirmPhoneTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "confirmPhoneBody": "ଦୋକାନଗୁଡ଼ିକ ଏହି ନମ୍ବରକୁ ଅର୍ଡର ଅପଡେଟ୍ ପଠାନ୍ତି। ଆମେ WhatsAppରେ ଏକ 6-ଅଙ୍କ କୋଡ୍ ପଠାଇବୁ।",
+  "@confirmPhoneBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "phoneInUseTitle": "ଏହି ନମ୍ବରରେ ପୂର୍ବରୁ ଏକ ଦ୍ୱାରତକ ଆକାଉଣ୍ଟ ଅଛି",
+  "@phoneInUseTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "phoneInUseBody": "WhatsApp କୋଡ୍ ଦେଇ ଯାଞ୍ଚ କରନ୍ତୁ, ଆମେ ସେହି ଆକାଉଣ୍ଟରେ Google ଯୋଡ଼ିଦେବୁ। ଆପଣଙ୍କ ଅର୍ଡର ଓ ମାପ ସେଥିରେ ରହିବ।",
+  "@phoneInUseBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "useExistingAccount": "ଯାଞ୍ଚ କରି Google ଯୋଡ଼ନ୍ତୁ",
+  "@useExistingAccount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "useDifferentNumber": "ଅନ୍ୟ ନମ୍ବର ବ୍ୟବହାର କରନ୍ତୁ",
+  "@useDifferentNumber": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "linkGoogleNote": "ଏହି କୋଡ୍ ପରେ, ଆପଣଙ୍କ ଆକାଉଣ୍ଟରେ Google ଯୋଡ଼ାଯିବ।",
+  "@linkGoogleNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "googleLinked": "Google ଯୋଡ଼ାଗଲା। ପରଥର ଯେକୌଣସି ଉପାୟରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।",
+  "@googleLinked": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "googleLinkFailed": "ସାଇନ୍ ଇନ୍ ହେଲା। Google ଯୋଡ଼ାଗଲା ନାହିଁ, ପରଥର ମୋବାଇଲ୍ ବ୍ୟବହାର କରନ୍ତୁ।",
+  "@googleLinkFailed": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }
