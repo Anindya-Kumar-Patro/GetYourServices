@@ -639,5 +639,104 @@
   "chooseAreaToBrowse": "ପାଖ ଦୋକାନ ଦେଖିବାକୁ ଆପଣଙ୍କ ଅଞ୍ଚଳ ବାଛନ୍ତୁ।",
   "@chooseAreaToBrowse": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "sortTitle": "ଏହି ଅନୁସାରେ ସଜାନ୍ତୁ",
+  "@sortTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sortChip": "କ୍ରମ: {sort}",
+  "@sortChip": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "sort": {
+        "type": "String"
+      }
+    }
+  },
+  "sortRecommended": "ସୁପାରିଶ",
+  "@sortRecommended": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sortNearest": "ସବୁଠାରୁ ପାଖ",
+  "@sortNearest": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sortRating": "ସର୍ବାଧିକ ରେଟିଂ",
+  "@sortRating": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sortOnTime": "ସବୁଠାରୁ ସମୟାନୁବର୍ତ୍ତୀ",
+  "@sortOnTime": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sortReply": "ସବୁଠାରୁ ଶୀଘ୍ର ଉତ୍ତର",
+  "@sortReply": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filters": "ଫିଲ୍ଟର",
+  "@filters": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filtersCount": "ଫିଲ୍ଟର · {count}",
+  "@filtersCount": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterOpenNow": "ବର୍ତ୍ତମାନ ଖୋଲା",
+  "@filterOpenNow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filterWomenTailors": "ମହିଳା ଦରଜି (ଯାଞ୍ଚିତ)",
+  "@filterWomenTailors": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filterHomeMeasurement": "ଘରେ ମାପ",
+  "@filterHomeMeasurement": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filterPickup": "ପିକଅପ୍ ଓ ଡ୍ରପ୍",
+  "@filterPickup": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filterExpress": "ଏକ୍ସପ୍ରେସ୍",
+  "@filterExpress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filterRating": "ରେଟିଂ",
+  "@filterRating": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ratingAny": "ଯେକୌଣସି",
+  "@ratingAny": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ratingAtLeast": "{rating}+",
+  "@ratingAtLeast": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "showShops": "ଦୋକାନ ଦେଖନ୍ତୁ",
+  "@showShops": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "clearFilters": "ଫିଲ୍ଟର ହଟାନ୍ତୁ",
+  "@clearFilters": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noFilterResults": "ଏହି ଫିଲ୍ଟରରେ କୌଣସି ଦୋକାନ ନାହିଁ",
+  "@noFilterResults": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noFilterResultsBody": "ଗୋଟିଏ ଫିଲ୍ଟର ବନ୍ଦ କରି ଦେଖନ୍ତୁ।",
+  "@noFilterResultsBody": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

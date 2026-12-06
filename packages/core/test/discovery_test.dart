@@ -44,7 +44,6 @@ void main() {
       'area_name': {'en': 'Patia', 'or': 'ପଟିଆ'},
       'distance_m': 300,
       'category_ids': [1, 2],
-      'from_price_paise': 6000,
       'rating_avg': 4.8,
       'rating_count': 126,
       'reply_rate_pct': null,
@@ -53,6 +52,7 @@ void main() {
       'women_tailors_verified': true,
       'open_now': false,
       'accepting_requests': true,
+      'pickup': true,
     });
     expect(s.areaFor('or'), 'ପଟିଆ');
     expect(s.areaFor('hi'), 'Patia');
@@ -60,5 +60,61 @@ void main() {
     expect(s.replyRatePct, isNull);
     expect(s.ratingAvg, 4.8);
     expect(s.openNow, isFalse);
+    expect(s.pickup, isTrue);
+    expect(s.homeMeasurement, isFalse);
+  });
+
+  group('ShopFilters', () {
+    test('only what is on goes to the server; the default sort is left out', () {
+      expect(ShopFilters.none.toParams(), isEmpty);
+      expect(const ShopFilters(sort: ShopSort.onTime, pickup: true, minRating: 4).toParams(), {
+        'p_sort': 'on_time',
+        'p_pickup': true,
+        'p_min_rating': 4.0,
+      });
+    });
+
+    test('count, clear and equality', () {
+      const f = ShopFilters(sort: ShopSort.rating, openNow: true, minRating: 4.5);
+      expect(f.count, 2);
+      expect(f.cleared, const ShopFilters(sort: ShopSort.rating));
+      expect(f.cleared.count, 0);
+      expect(f.copyWith(minRating: () => null).minRating, isNull);
+      expect(f.copyWith(express: true).count, 3);
+    });
+
+    test('matches applies every filter (AND)', () {
+      const open = ShopSummary(
+        id: 'x',
+        slug: 'x',
+        name: 'X',
+        areaNames: {'en': 'Patia'},
+        distanceMetres: 0,
+        categoryIds: [1],
+        openNow: true,
+        acceptingRequests: true,
+        ratingAvg: 4.2,
+        pickup: true,
+      );
+      expect(const ShopFilters(openNow: true, pickup: true).matches(open), isTrue);
+      expect(const ShopFilters(minRating: 4.5).matches(open), isFalse);
+      expect(const ShopFilters(express: true).matches(open), isFalse);
+      expect(
+        const ShopFilters(openNow: true).matches(
+          const ShopSummary(
+            id: 'y',
+            slug: 'y',
+            name: 'Y',
+            areaNames: {'en': 'Patia'},
+            distanceMetres: 0,
+            categoryIds: [1],
+            openNow: true,
+            acceptingRequests: false,
+          ),
+        ),
+        isFalse,
+        reason: 'paused shops are not "open now"',
+      );
+    });
   });
 }

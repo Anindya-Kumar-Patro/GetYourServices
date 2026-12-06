@@ -28,12 +28,13 @@ class SelectedArea extends Notifier<int?> {
 }
 
 /// What a shop list asks the server for.
-typedef ShopQuery = ({int areaId, int? categoryId, String? query});
+typedef ShopQuery = ({int areaId, int? categoryId, String? query, ShopFilters filters});
 
 final FutureProviderFamily<Result<List<ShopSummary>>, ShopQuery> shopsProvider =
     FutureProvider.family<Result<List<ShopSummary>>, ShopQuery>(
-      (ref, q) =>
-          ref.watch(discoveryRepositoryProvider).shops(areaId: q.areaId, categoryId: q.categoryId, query: q.query),
+      (ref, q) => ref
+          .watch(discoveryRepositoryProvider)
+          .shops(areaId: q.areaId, categoryId: q.categoryId, query: q.query, filters: q.filters),
     );
 
 /// Where "use my location" stands.

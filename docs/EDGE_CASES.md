@@ -50,6 +50,10 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S3-3 | Search with `%` or `_` | handled — escaped, literal | `discovery.test.sql` "a % in the query is literal" |
 | S3-4 | Draft/suspended shop in customer lists (incl. for its own owner) | handled — live only | `discovery.test.sql` |
 | S3-5 | Shops load fails / offline | handled — error with retry; offline banner | `a failed load offers retry` |
+| S3-6 | Filters match no shop | handled — "No shops match these filters · Try turning a filter off" | `filters with no match say so` |
+| S3-7 | Filters sheet closed without "Show shops" | handled — nothing changes | `filters: closing the sheet changes nothing` |
+| S3-8 | Paused shop with "Open now" on | handled — excluded | `discovery_test.dart` "paused shops are not open now" |
+| S3-9 | Unknown sort value sent to the server | handled — recommended order | `discovery.test.sql` "an unknown sort falls back" |
 | S2-G6 | Shop staff try Google | handled — button only in the customer app | `google_button_customer_app_only_and_only_when_configured` |
 
 ## Discovered while building

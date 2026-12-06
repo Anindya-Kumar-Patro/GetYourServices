@@ -219,4 +219,112 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Maa Tarini Tailors'), findsOneWidget);
   });
+
+  Future<void> openResults(WidgetTester tester) async {
+    await tester.tap(find.text('Search tailors, laundry, shoe care…'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('shop cards show no "from ₹" price', (tester) async {
+    await pumpHome(tester);
+    expect(find.textContaining('₹'), findsNothing);
+  });
+
+  testWidgets('sort: the sheet changes the order and the chip says so', (tester) async {
+    final discovery = FakeDiscoveryRepository();
+    await pumpHome(tester, discovery: discovery);
+    await openResults(tester);
+    expect(find.text('Sort: Recommended'), findsOneWidget);
+
+    await tester.tap(find.text('Sort: Recommended'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sort by'), findsOneWidget);
+    await tester.tap(find.text('Most on time'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sort: Most on time'), findsOneWidget);
+    expect(discovery.queries.last.filters.sort, ShopSort.onTime);
+    // Sparkle (98%) now comes before Maa Tarini (96%).
+    expect(
+      tester.getTopLeft(find.text('Sparkle Laundry & Dry Clean')).dy,
+      lessThan(tester.getTopLeft(find.text('Maa Tarini Tailors')).dy),
+    );
+  });
+
+  testWidgets('filters: apply, count on the chip, clear', (tester) async {
+    final discovery = FakeDiscoveryRepository();
+    await pumpHome(tester, discovery: discovery);
+    await openResults(tester);
+
+    await tester.tap(find.text('Filters'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pickup & drop'));
+    await tester.tap(find.text('4.0+'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Show shops'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Filters · 2'), findsOneWidget);
+    expect(discovery.queries.last.filters, const ShopFilters(pickup: true, minRating: 4));
+    expect(find.text('Sparkle Laundry & Dry Clean'), findsOneWidget);
+    expect(find.text('Maa Tarini Tailors'), findsNothing);
+
+    await tester.tap(find.text('Filters · 2'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Clear filters'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Show shops'));
+    await tester.pumpAndSettle();
+    expect(find.text('Filters'), findsOneWidget);
+    expect(find.text('Maa Tarini Tailors'), findsOneWidget);
+  });
+
+  testWidgets('filters: closing the sheet changes nothing', (tester) async {
+    final discovery = FakeDiscoveryRepository();
+    await pumpHome(tester, discovery: discovery);
+    await openResults(tester);
+    await tester.tap(find.text('Filters'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Open now'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+    expect(find.text('Filters'), findsOneWidget);
+    expect(discovery.queries.last.filters, ShopFilters.none);
+  });
+
+  testWidgets('filters with no match say so', (tester) async {
+    await pumpHome(tester);
+    await openResults(tester);
+    await tester.tap(find.text('Filters'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Home measurement'));
+    await tester.tap(find.text('Express'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Show shops'));
+    await tester.pumpAndSettle();
+    expect(find.text('No shops match these filters'), findsOneWidget);
+  });
+
+  for (final lang in ['en', 'or', 'hi']) {
+    for (final scale in [1.0, 2.0]) {
+      testWidgets('filters sheet $lang ${scale == 1 ? '100' : '200'}', (tester) async {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await pumpHome(tester, lang: lang);
+        await tester.tap(find.byIcon(AppIcons.search).first);
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.byIcon(AppIcons.tune));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byIcon(AppIcons.tune));
+        await tester.pumpAndSettle();
+        expect(
+          find.text(lang == 'en' ? 'Show shops' : (lang == 'or' ? 'ଦୋକାନ ଦେଖନ୍ତୁ' : 'दुकानें दिखाएँ')),
+          findsOneWidget,
+        );
+        if (scale == 1) {
+          await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/filters_$lang.png'));
+        }
+      });
+    }
+  }
 }

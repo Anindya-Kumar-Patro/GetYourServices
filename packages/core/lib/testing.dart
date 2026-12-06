@@ -277,7 +277,7 @@ class FakeDiscoveryRepository implements DiscoveryRepository {
 
   /// Make the next [shops] call fail with this.
   AppFailure? failure;
-  final queries = <({int areaId, int? categoryId, String? query})>[];
+  final queries = <({int areaId, int? categoryId, String? query, ShopFilters filters})>[];
 
   /// Admin sort order, as in the database: the first three are home shortcuts.
   static const categoryList = [
@@ -333,7 +333,6 @@ class FakeDiscoveryRepository implements DiscoveryRepository {
       areaNames: {'en': 'Patia', 'or': 'ପଟିଆ', 'hi': 'पटिया'},
       distanceMetres: 300,
       categoryIds: [1, 2],
-      fromPricePaise: 6000,
       ratingAvg: 4.8,
       ratingCount: 126,
       replyRatePct: 92,
@@ -342,6 +341,7 @@ class FakeDiscoveryRepository implements DiscoveryRepository {
       womenTailorsVerified: true,
       openNow: true,
       acceptingRequests: true,
+      homeMeasurement: true,
     ),
     ShopSummary(
       id: 's2',
@@ -350,13 +350,15 @@ class FakeDiscoveryRepository implements DiscoveryRepository {
       areaNames: {'en': 'Patia', 'or': 'ପଟିଆ', 'hi': 'पटिया'},
       distanceMetres: 1200,
       categoryIds: [3, 4],
-      fromPricePaise: 1200,
       ratingAvg: 4.3,
       ratingCount: 41,
       replyRatePct: 75,
       replyMedianMinutes: 48,
+      onTimePct: 98,
       openNow: true,
       acceptingRequests: true,
+      pickup: true,
+      express: true,
     ),
     ShopSummary(
       id: 's3',
@@ -365,7 +367,6 @@ class FakeDiscoveryRepository implements DiscoveryRepository {
       areaNames: {'en': 'Chandrasekharpur', 'or': 'ଚନ୍ଦ୍ରଶେଖରପୁର', 'hi': 'चंद्रशेखरपुर'},
       distanceMetres: 3800,
       categoryIds: [6],
-      fromPricePaise: 350000,
       openNow: false,
       acceptingRequests: true,
     ),
@@ -375,20 +376,41 @@ class FakeDiscoveryRepository implements DiscoveryRepository {
   Future<Result<List<CategoryItem>>> categories() async => const Ok(categoryList);
 
   @override
-  Future<Result<List<ShopSummary>>> shops({required int areaId, int? categoryId, String? query, int limit = 40}) async {
-    queries.add((areaId: areaId, categoryId: categoryId, query: query));
+  Future<Result<List<ShopSummary>>> shops({
+    required int areaId,
+    int? categoryId,
+    String? query,
+    ShopFilters filters = ShopFilters.none,
+    int limit = 40,
+  }) async {
+    queries.add((areaId: areaId, categoryId: categoryId, query: query, filters: filters));
     final f = failure;
     if (f != null) {
       failure = null;
       return Err(f);
     }
     final q = query?.trim().toLowerCase() ?? '';
-    return Ok([
+    final list = [
       for (final s in allShops)
         if ((categoryId == null || s.categoryIds.contains(categoryId)) &&
-            (q.isEmpty || s.name.toLowerCase().contains(q)))
+            (q.isEmpty || s.name.toLowerCase().contains(q)) &&
+            filters.matches(s))
           s,
-    ]);
+    ];
+    int desc(num? a, num? b) => (b ?? -1).compareTo(a ?? -1);
+    switch (filters.sort) {
+      case ShopSort.recommended:
+        break; // sample order is already "recommended"
+      case ShopSort.nearest:
+        list.sort((a, b) => a.distanceMetres.compareTo(b.distanceMetres));
+      case ShopSort.rating:
+        list.sort((a, b) => desc(a.ratingAvg, b.ratingAvg));
+      case ShopSort.onTime:
+        list.sort((a, b) => desc(a.onTimePct, b.onTimePct));
+      case ShopSort.reply:
+        list.sort((a, b) => desc(a.replyRatePct, b.replyRatePct));
+    }
+    return Ok(list);
   }
 }
 

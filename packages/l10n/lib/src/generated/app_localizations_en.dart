@@ -526,4 +526,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chooseAreaToBrowse => 'Choose your area to see shops near you.';
+
+  @override
+  String get sortTitle => 'Sort by';
+
+  @override
+  String sortChip(String sort) {
+    return 'Sort: $sort';
+  }
+
+  @override
+  String get sortRecommended => 'Recommended';
+
+  @override
+  String get sortNearest => 'Nearest';
+
+  @override
+  String get sortRating => 'Highest rated';
+
+  @override
+  String get sortOnTime => 'Most on time';
+
+  @override
+  String get sortReply => 'Quickest to reply';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String filtersCount(int count) {
+    return 'Filters · $count';
+  }
+
+  @override
+  String get filterOpenNow => 'Open now';
+
+  @override
+  String get filterWomenTailors => 'Women tailors (verified)';
+
+  @override
+  String get filterHomeMeasurement => 'Home measurement';
+
+  @override
+  String get filterPickup => 'Pickup & drop';
+
+  @override
+  String get filterExpress => 'Express';
+
+  @override
+  String get filterRating => 'Rating';
+
+  @override
+  String get ratingAny => 'Any';
+
+  @override
+  String ratingAtLeast(String rating) {
+    return '$rating+';
+  }
+
+  @override
+  String get showShops => 'Show shops';
+
+  @override
+  String get clearFilters => 'Clear filters';
+
+  @override
+  String get noFilterResults => 'No shops match these filters';
+
+  @override
+  String get noFilterResultsBody => 'Try turning a filter off.';
 }

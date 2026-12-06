@@ -527,4 +527,73 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get chooseAreaToBrowse => 'ପାଖ ଦୋକାନ ଦେଖିବାକୁ ଆପଣଙ୍କ ଅଞ୍ଚଳ ବାଛନ୍ତୁ।';
+
+  @override
+  String get sortTitle => 'ଏହି ଅନୁସାରେ ସଜାନ୍ତୁ';
+
+  @override
+  String sortChip(String sort) {
+    return 'କ୍ରମ: $sort';
+  }
+
+  @override
+  String get sortRecommended => 'ସୁପାରିଶ';
+
+  @override
+  String get sortNearest => 'ସବୁଠାରୁ ପାଖ';
+
+  @override
+  String get sortRating => 'ସର୍ବାଧିକ ରେଟିଂ';
+
+  @override
+  String get sortOnTime => 'ସବୁଠାରୁ ସମୟାନୁବର୍ତ୍ତୀ';
+
+  @override
+  String get sortReply => 'ସବୁଠାରୁ ଶୀଘ୍ର ଉତ୍ତର';
+
+  @override
+  String get filters => 'ଫିଲ୍ଟର';
+
+  @override
+  String filtersCount(int count) {
+    return 'ଫିଲ୍ଟର · $count';
+  }
+
+  @override
+  String get filterOpenNow => 'ବର୍ତ୍ତମାନ ଖୋଲା';
+
+  @override
+  String get filterWomenTailors => 'ମହିଳା ଦରଜି (ଯାଞ୍ଚିତ)';
+
+  @override
+  String get filterHomeMeasurement => 'ଘରେ ମାପ';
+
+  @override
+  String get filterPickup => 'ପିକଅପ୍ ଓ ଡ୍ରପ୍';
+
+  @override
+  String get filterExpress => 'ଏକ୍ସପ୍ରେସ୍';
+
+  @override
+  String get filterRating => 'ରେଟିଂ';
+
+  @override
+  String get ratingAny => 'ଯେକୌଣସି';
+
+  @override
+  String ratingAtLeast(String rating) {
+    return '$rating+';
+  }
+
+  @override
+  String get showShops => 'ଦୋକାନ ଦେଖନ୍ତୁ';
+
+  @override
+  String get clearFilters => 'ଫିଲ୍ଟର ହଟାନ୍ତୁ';
+
+  @override
+  String get noFilterResults => 'ଏହି ଫିଲ୍ଟରରେ କୌଣସି ଦୋକାନ ନାହିଁ';
+
+  @override
+  String get noFilterResultsBody => 'ଗୋଟିଏ ଫିଲ୍ଟର ବନ୍ଦ କରି ଦେଖନ୍ତୁ।';
 }

@@ -83,6 +83,7 @@ abstract final class AppIcons {
   static const IconData darkMode = LucideIcons300.moon;
   static const IconData textSize = LucideIcons300.type;
   static const IconData tune = LucideIcons300.slidersHorizontal;
+  static const IconData sort = LucideIcons300.arrowDownUp;
 }
 
 /// An icon that sits in a line of text and grows with the text scale

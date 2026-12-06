@@ -1052,6 +1052,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose your area to see shops near you.'**
   String get chooseAreaToBrowse;
+
+  /// Sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortTitle;
+
+  /// Results chip showing the current sort
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: {sort}'**
+  String sortChip(String sort);
+
+  /// Sort option: open, nearby, responsive shops first
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get sortRecommended;
+
+  /// Sort option
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest'**
+  String get sortNearest;
+
+  /// Sort option
+  ///
+  /// In en, this message translates to:
+  /// **'Highest rated'**
+  String get sortRating;
+
+  /// Sort option
+  ///
+  /// In en, this message translates to:
+  /// **'Most on time'**
+  String get sortOnTime;
+
+  /// Sort option
+  ///
+  /// In en, this message translates to:
+  /// **'Quickest to reply'**
+  String get sortReply;
+
+  /// Results chip and sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// Results chip when filters are on
+  ///
+  /// In en, this message translates to:
+  /// **'Filters · {count}'**
+  String filtersCount(int count);
+
+  /// Filter
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get filterOpenNow;
+
+  /// Filter
+  ///
+  /// In en, this message translates to:
+  /// **'Women tailors (verified)'**
+  String get filterWomenTailors;
+
+  /// Filter: shop measures at your home
+  ///
+  /// In en, this message translates to:
+  /// **'Home measurement'**
+  String get filterHomeMeasurement;
+
+  /// Filter
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup & drop'**
+  String get filterPickup;
+
+  /// Filter: faster delivery for a surcharge
+  ///
+  /// In en, this message translates to:
+  /// **'Express'**
+  String get filterExpress;
+
+  /// Filter group heading
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get filterRating;
+
+  /// Rating filter: no minimum
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get ratingAny;
+
+  /// Rating filter option, e.g. 4.0+
+  ///
+  /// In en, this message translates to:
+  /// **'{rating}+'**
+  String ratingAtLeast(String rating);
+
+  /// Sheet action: apply filters
+  ///
+  /// In en, this message translates to:
+  /// **'Show shops'**
+  String get showShops;
+
+  /// Clear every filter
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get clearFilters;
+
+  /// Empty state title
+  ///
+  /// In en, this message translates to:
+  /// **'No shops match these filters'**
+  String get noFilterResults;
+
+  /// Empty state body
+  ///
+  /// In en, this message translates to:
+  /// **'Try turning a filter off.'**
+  String get noFilterResultsBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

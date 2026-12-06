@@ -34,7 +34,6 @@ class ShopCard extends StatelessWidget {
           ? l.replyRateOnly(reply)
           : l.replyStats(reply, minutes),
       availabilityLabel: !shop.acceptingRequests ? l.notTakingRequests : (shop.openNow ? null : l.closedNow),
-      priceLabel: shop.fromPricePaise == null ? null : f.fromPrice(shop.fromPricePaise!),
       // Shop pages are Section 3 step 4.
       onTap: () => AppToast.show(context, message: l.shopPageNext),
     );

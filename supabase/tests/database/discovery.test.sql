@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(16);
+select plan(29);
 
 -- ------------------------------------------------------------ fixtures
 select tests.create_user('olga', '+919811111111');
@@ -30,7 +30,11 @@ INSERT into public.services (partner_id, category_id, garment_type_id, flow_type
 -- Shop A is open all day, every day; shop B has no hours (closed).
 INSERT into public.partner_hours (partner_id, weekday, opens, closes)
   select tests.val('a')::uuid, d, '00:00', '23:59:59' from generate_series(1, 7) d;
-UPDATE public.partners set reply_rate_pct = 90, rating_avg = 4.6 where id = tests.val('a')::uuid;
+UPDATE public.partners set reply_rate_pct = 90, rating_avg = 4.6, pickup_enabled = true, pickup_radius_km = 3,
+  express_enabled = true, express_surcharge_pct = 30 where id = tests.val('a')::uuid;
+-- Shop B: better rated and on time, verified women tailors, home measurement.
+UPDATE public.partners set rating_avg = 4.9, on_time_pct = 95, women_tailors_verified_at = now(),
+  home_measurement_enabled = true, home_measurement_radius_km = 5 where id = tests.val('b')::uuid;
 select tests.make_live(tests.val('a')::uuid);
 select tests.make_live(tests.val('b')::uuid);
 -- Shop C stays a draft.
@@ -76,8 +80,8 @@ select ok(
   'the Nayapalli shop is measured from Patia'
 );
 select is(
-  (select d.from_price_paise from public.discover_shops(tests.val('patia')::int) d, mine m where d.id = m.a),
-  8000::bigint, 'from-price is the cheapest active priced service'
+  (select array[d.pickup, d.express, d.home_measurement] from public.discover_shops(tests.val('patia')::int) d, mine m where d.id = m.a),
+  array[true, true, false], 'says what the shop offers'
 );
 select is(
   (select d.open_now from public.discover_shops(tests.val('patia')::int) d, mine m where d.id = m.a),
@@ -110,15 +114,48 @@ select is(
 );
 select ok(
   (select min(d.ord) filter (where d.id = m.a) < min(d.ord) filter (where d.id = m.b)
-   from (select x.id, row_number() over () as ord from public.discover_shops(tests.val('patia')::int, null, null, 100) x) d, mine m),
+   from (select x.id, row_number() over () as ord from public.discover_shops(tests.val('patia')::int, p_limit => 100) x) d, mine m),
   'open, nearby, responsive shop ranks first'
 );
 select is(
-  (select count(*)::int from public.discover_shops(tests.val('patia')::int, null, null, 100000)),
+  (select count(*)::int from public.discover_shops(tests.val('patia')::int, p_limit => 100000)),
   (select least(count(*), 100)::int from public.partners p
    where p.status = 'live' and p.city_id = (select city_id from public.areas where slug = 'patia')),
   'the limit is capped at 100'
 );
+
+-- ------------------------------------------------------------ step 3: filters
+create function pg_temp.ids(p_rows uuid[]) returns uuid[] language sql as $$
+  select coalesce(array_agg(x order by x), '{}') from unnest(p_rows) x, mine m where x in (m.a, m.b)
+$$;
+select is(pg_temp.ids(array(select d.id from public.discover_shops(tests.val('patia')::int, p_women_tailors => true) d)),
+  (select array[m.b] from mine m), 'women tailors filter');
+select is(pg_temp.ids(array(select d.id from public.discover_shops(tests.val('patia')::int, p_home_measurement => true) d)),
+  (select array[m.b] from mine m), 'home measurement filter');
+select is(pg_temp.ids(array(select d.id from public.discover_shops(tests.val('patia')::int, p_pickup => true) d)),
+  (select array[m.a] from mine m), 'pickup filter');
+select is(pg_temp.ids(array(select d.id from public.discover_shops(tests.val('patia')::int, p_express => true) d)),
+  (select array[m.a] from mine m), 'express filter');
+select is(pg_temp.ids(array(select d.id from public.discover_shops(tests.val('patia')::int, p_open_now => true) d)),
+  (select array[m.a] from mine m), 'open now filter drops the closed shop');
+select is(pg_temp.ids(array(select d.id from public.discover_shops(tests.val('patia')::int, p_min_rating => 4.7) d)),
+  (select array[m.b] from mine m), 'minimum rating filter');
+select is(pg_temp.ids(array(select d.id from public.discover_shops(tests.val('patia')::int, p_pickup => true, p_women_tailors => true) d)),
+  '{}'::uuid[], 'filters combine (AND)');
+
+-- ------------------------------------------------------------ step 3: sorts
+create function pg_temp.first_of_mine(p_sort text) returns uuid language sql as $$
+  select x.id from (
+    select d.id, row_number() over () as ord
+    from public.discover_shops((select id from public.areas where slug = 'patia'), p_sort => p_sort, p_limit => 100) d
+  ) x, mine m where x.id in (m.a, m.b) order by x.ord limit 1
+$$;
+select is(pg_temp.first_of_mine('recommended'), (select m.a from mine m), 'recommended: open, near, responsive first');
+select is(pg_temp.first_of_mine('nearest'), (select m.a from mine m), 'nearest: by distance');
+select is(pg_temp.first_of_mine('rating'), (select m.b from mine m), 'rating: highest rated first, even if closed');
+select is(pg_temp.first_of_mine('on_time'), (select m.b from mine m), 'on-time: highest on-time first');
+select is(pg_temp.first_of_mine('reply'), (select m.a from mine m), 'reply: highest reply rate first');
+select is(pg_temp.first_of_mine('bogus'), (select m.a from mine m), 'an unknown sort falls back to recommended');
 select tests.logout();
 
 select * from finish();

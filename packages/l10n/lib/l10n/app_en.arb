@@ -742,5 +742,104 @@
   "chooseAreaToBrowse": "Choose your area to see shops near you.",
   "@chooseAreaToBrowse": {
     "description": "No area yet"
+  },
+  "sortTitle": "Sort by",
+  "@sortTitle": {
+    "description": "Sheet title"
+  },
+  "sortChip": "Sort: {sort}",
+  "@sortChip": {
+    "description": "Results chip showing the current sort",
+    "placeholders": {
+      "sort": {
+        "type": "String"
+      }
+    }
+  },
+  "sortRecommended": "Recommended",
+  "@sortRecommended": {
+    "description": "Sort option: open, nearby, responsive shops first"
+  },
+  "sortNearest": "Nearest",
+  "@sortNearest": {
+    "description": "Sort option"
+  },
+  "sortRating": "Highest rated",
+  "@sortRating": {
+    "description": "Sort option"
+  },
+  "sortOnTime": "Most on time",
+  "@sortOnTime": {
+    "description": "Sort option"
+  },
+  "sortReply": "Quickest to reply",
+  "@sortReply": {
+    "description": "Sort option"
+  },
+  "filters": "Filters",
+  "@filters": {
+    "description": "Results chip and sheet title"
+  },
+  "filtersCount": "Filters · {count}",
+  "@filtersCount": {
+    "description": "Results chip when filters are on",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterOpenNow": "Open now",
+  "@filterOpenNow": {
+    "description": "Filter"
+  },
+  "filterWomenTailors": "Women tailors (verified)",
+  "@filterWomenTailors": {
+    "description": "Filter"
+  },
+  "filterHomeMeasurement": "Home measurement",
+  "@filterHomeMeasurement": {
+    "description": "Filter: shop measures at your home"
+  },
+  "filterPickup": "Pickup & drop",
+  "@filterPickup": {
+    "description": "Filter"
+  },
+  "filterExpress": "Express",
+  "@filterExpress": {
+    "description": "Filter: faster delivery for a surcharge"
+  },
+  "filterRating": "Rating",
+  "@filterRating": {
+    "description": "Filter group heading"
+  },
+  "ratingAny": "Any",
+  "@ratingAny": {
+    "description": "Rating filter: no minimum"
+  },
+  "ratingAtLeast": "{rating}+",
+  "@ratingAtLeast": {
+    "description": "Rating filter option, e.g. 4.0+",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "showShops": "Show shops",
+  "@showShops": {
+    "description": "Sheet action: apply filters"
+  },
+  "clearFilters": "Clear filters",
+  "@clearFilters": {
+    "description": "Clear every filter"
+  },
+  "noFilterResults": "No shops match these filters",
+  "@noFilterResults": {
+    "description": "Empty state title"
+  },
+  "noFilterResultsBody": "Try turning a filter off.",
+  "@noFilterResultsBody": {
+    "description": "Empty state body"
   }
 }

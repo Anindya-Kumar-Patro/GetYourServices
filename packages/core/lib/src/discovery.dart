@@ -32,13 +32,15 @@ class ShopSummary {
     required this.categoryIds,
     required this.openNow,
     required this.acceptingRequests,
-    this.fromPricePaise,
     this.ratingAvg,
     this.ratingCount = 0,
     this.replyRatePct,
     this.replyMedianMinutes,
     this.onTimePct,
     this.womenTailorsVerified = false,
+    this.homeMeasurement = false,
+    this.pickup = false,
+    this.express = false,
   });
 
   factory fromRow(Map<String, dynamic> r) => ShopSummary(
@@ -48,7 +50,6 @@ class ShopSummary {
     areaNames: (r['area_name'] as Map).map((k, v) => MapEntry(k as String, v as String)),
     distanceMetres: (r['distance_m'] as num?)?.toInt() ?? 0,
     categoryIds: [for (final c in (r['category_ids'] as List? ?? const [])) (c as num).toInt()],
-    fromPricePaise: (r['from_price_paise'] as num?)?.toInt(),
     ratingAvg: (r['rating_avg'] as num?)?.toDouble(),
     ratingCount: (r['rating_count'] as num?)?.toInt() ?? 0,
     replyRatePct: (r['reply_rate_pct'] as num?)?.toInt(),
@@ -57,6 +58,9 @@ class ShopSummary {
     womenTailorsVerified: r['women_tailors_verified'] as bool? ?? false,
     openNow: r['open_now'] as bool? ?? false,
     acceptingRequests: r['accepting_requests'] as bool? ?? true,
+    homeMeasurement: r['home_measurement'] as bool? ?? false,
+    pickup: r['pickup'] as bool? ?? false,
+    express: r['express'] as bool? ?? false,
   );
 
   final String id;
@@ -68,8 +72,6 @@ class ShopSummary {
   final int distanceMetres;
   final List<int> categoryIds;
 
-  /// Cheapest active priced service or stock item (paise).
-  final int? fromPricePaise;
   final double? ratingAvg;
   final int ratingCount;
 
@@ -82,15 +84,124 @@ class ShopSummary {
   final bool womenTailorsVerified;
   final bool openNow;
   final bool acceptingRequests;
+  final bool homeMeasurement;
+  final bool pickup;
+  final bool express;
 
   String areaFor(String languageCode) => areaNames[languageCode] ?? areaNames['en']!;
+}
+
+/// How a shop list is ordered. [wire] is the `p_sort` value.
+enum ShopSort {
+  /// Open and accepting first, then distance band, reply rate, rating.
+  recommended('recommended'),
+  nearest('nearest'),
+  rating('rating'),
+  onTime('on_time'),
+  reply('reply');
+
+  new(this.wire);
+
+  final String wire;
+}
+
+/// The filters and sort on the results screen. Category and search text
+/// travel separately (they have their own controls).
+@immutable
+class ShopFilters {
+  const new({
+    this.sort = ShopSort.recommended,
+    this.womenTailors = false,
+    this.openNow = false,
+    this.homeMeasurement = false,
+    this.pickup = false,
+    this.express = false,
+    this.minRating,
+  });
+
+  static const none = ShopFilters();
+
+  final ShopSort sort;
+  final bool womenTailors;
+  final bool openNow;
+  final bool homeMeasurement;
+  final bool pickup;
+  final bool express;
+
+  /// 3.5, 4.0 or 4.5; null = any.
+  final double? minRating;
+
+  /// How many filters are on (the sort does not count).
+  int get count =>
+      [womenTailors, openNow, homeMeasurement, pickup, express, minRating != null].where((on) => on).length;
+
+  ShopFilters copyWith({
+    ShopSort? sort,
+    bool? womenTailors,
+    bool? openNow,
+    bool? homeMeasurement,
+    bool? pickup,
+    bool? express,
+    double? Function()? minRating,
+  }) => ShopFilters(
+    sort: sort ?? this.sort,
+    womenTailors: womenTailors ?? this.womenTailors,
+    openNow: openNow ?? this.openNow,
+    homeMeasurement: homeMeasurement ?? this.homeMeasurement,
+    pickup: pickup ?? this.pickup,
+    express: express ?? this.express,
+    minRating: minRating == null ? this.minRating : minRating(),
+  );
+
+  /// Same filters, default sort.
+  ShopFilters get cleared => ShopFilters(sort: sort);
+
+  /// Does [s] pass these filters? (The server applies the same rules; the
+  /// fake repository uses this.)
+  bool matches(ShopSummary s) =>
+      (!womenTailors || s.womenTailorsVerified) &&
+      (!openNow || (s.openNow && s.acceptingRequests)) &&
+      (!homeMeasurement || s.homeMeasurement) &&
+      (!pickup || s.pickup) &&
+      (!express || s.express) &&
+      (minRating == null || (s.ratingAvg != null && s.ratingAvg! >= minRating!));
+
+  Map<String, Object> toParams() => {
+    if (sort != ShopSort.recommended) 'p_sort': sort.wire,
+    if (womenTailors) 'p_women_tailors': true,
+    if (openNow) 'p_open_now': true,
+    if (homeMeasurement) 'p_home_measurement': true,
+    if (pickup) 'p_pickup': true,
+    if (express) 'p_express': true,
+    'p_min_rating': ?minRating,
+  };
+
+  @override
+  bool operator ==(Object other) =>
+      other is ShopFilters &&
+      other.sort == sort &&
+      other.womenTailors == womenTailors &&
+      other.openNow == openNow &&
+      other.homeMeasurement == homeMeasurement &&
+      other.pickup == pickup &&
+      other.express == express &&
+      other.minRating == minRating;
+
+  @override
+  int get hashCode => Object.hash(sort, womenTailors, openNow, homeMeasurement, pickup, express, minRating);
 }
 
 abstract interface class DiscoveryRepository {
   Future<Result<List<CategoryItem>>> categories();
 
   /// Live shops for [areaId], "recommended" order (see the SQL function).
-  Future<Result<List<ShopSummary>>> shops({required int areaId, int? categoryId, String? query, int limit = 40});
+  Future<Result<List<ShopSummary>>> shops({
+    required int areaId,
+    int? categoryId,
+    String? query,
+    ShopFilters filters = ShopFilters.none,
+    int limit = 40,
+  });
 }
 
 class SupabaseDiscoveryRepository implements DiscoveryRepository {
@@ -126,19 +237,25 @@ class SupabaseDiscoveryRepository implements DiscoveryRepository {
   });
 
   @override
-  Future<Result<List<ShopSummary>>> shops({required int areaId, int? categoryId, String? query, int limit = 40}) =>
-      _guard(() async {
-        final rows = await _client.rpc<List<dynamic>>(
-          'discover_shops',
-          params: {
-            'p_area': areaId,
-            'p_category': ?categoryId,
-            if (query != null && query.trim().isNotEmpty) 'p_query': query.trim(),
-            'p_limit': limit,
-          },
-        );
-        return [for (final r in rows) ShopSummary.fromRow(r as Map<String, dynamic>)];
-      });
+  Future<Result<List<ShopSummary>>> shops({
+    required int areaId,
+    int? categoryId,
+    String? query,
+    ShopFilters filters = ShopFilters.none,
+    int limit = 40,
+  }) => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>(
+      'discover_shops',
+      params: {
+        'p_area': areaId,
+        'p_category': ?categoryId,
+        if (query != null && query.trim().isNotEmpty) 'p_query': query.trim(),
+        ...filters.toParams(),
+        'p_limit': limit,
+      },
+    );
+    return [for (final r in rows) ShopSummary.fromRow(r as Map<String, dynamic>)];
+  });
 }
 
 final discoveryRepositoryProvider = Provider<DiscoveryRepository>(

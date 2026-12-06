@@ -273,6 +273,12 @@ Model:
 - **Blank test numbers** +91 90000 00010–12 (no seed data) to see first-time setup and try linking.
 - **Advisor note:** the one remaining advisor warning is "leaked password protection" (an Auth password setting). Dwaartak has no passwords; left as is.
 
+## 2026-12-07 · Section 3 step 3 (filters and sorts)
+- **No price on shop cards** (user: "remove from 10 rupees part"). `discover_shops` no longer returns a from-price; prices belong on the shop page price list (step 4). With no price on the card, the SPEC's "price low→high" sort and "price range" filter are dropped from the results screen for now; they can return with the shop page if wanted.
+- **"Languages spoken" filter deferred**: every sample shop speaks Odia; it adds a row without narrowing anything yet.
+- Sort is a chip that opens a single-choice sheet; filters are one sheet applied with "Show shops" (closing the sheet changes nothing), so the list does not reload on every toggle. Filters combine with AND. "Open now" also excludes paused shops.
+- An explicit sort leads and "recommended" breaks ties; unknown sort values fall back to recommended (server side, tested).
+
 ## 2026-12-06 · Section 3 steps 1-2 (discovery data, customer home)
 - **One read for lists:** `public.discover_shops(area, category, query, limit)`, security invoker (RLS still applies) plus an explicit `status = 'live'` so shop members never see their unpublished shop in customer lists. Distance is measured from the customer's *area centre* (not their GPS), so no coordinates ever leave the phone. "Recommended" order: open and accepting first, then distance band (≤ 2 km, ≤ 5 km, further), reply rate, rating, distance. Search matches shop name, area, service, garment, category and stock names in every language; `%`/`_` are escaped. Limit capped at 100.
 - **Area centres** (`areas.lat/lng`) are approximate drafts (TODO: check on a map); they only drive nearest-area detection and distances. Nearest area must be within 8 km (Cuttack is ~12 km from Patia, so it is "outside the city").

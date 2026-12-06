@@ -29,7 +29,7 @@ class _CustomerHomeState extends ConsumerState<CustomerHome> {
   }
 
   Future<void> _refresh(int areaId) async {
-    final q = (areaId: areaId, categoryId: null, query: null);
+    final q = (areaId: areaId, categoryId: null, query: null, filters: ShopFilters.none);
     ref.invalidate(shopsProvider(q));
     await ref.read(shopsProvider(q).future);
   }
@@ -88,8 +88,12 @@ class _CustomerHomeState extends ConsumerState<CustomerHome> {
                       ),
                     )
                   : ShopListSliver(
-                      result: ref.watch(shopsProvider((areaId: areaId, categoryId: null, query: null))),
-                      onRetry: () => ref.invalidate(shopsProvider((areaId: areaId, categoryId: null, query: null))),
+                      result: ref.watch(
+                        shopsProvider((areaId: areaId, categoryId: null, query: null, filters: ShopFilters.none)),
+                      ),
+                      onRetry: () => ref.invalidate(
+                        shopsProvider((areaId: areaId, categoryId: null, query: null, filters: ShopFilters.none)),
+                      ),
                       emptyTitle: l.noShopsTitle,
                       emptyBody: l.noShopsBody,
                     ),
