@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/gys_core.dart';
+import 'package:gys_customer/src/shop_screen.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,8 +35,11 @@ class ShopCard extends StatelessWidget {
           ? l.replyRateOnly(reply)
           : l.replyStats(reply, minutes),
       availabilityLabel: !shop.acceptingRequests ? l.notTakingRequests : (shop.openNow ? null : l.closedNow),
-      // Shop pages are Section 3 step 4.
-      onTap: () => AppToast.show(context, message: l.shopPageNext),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ShopScreen(shopId: shop.id, name: shop.name),
+        ),
+      ),
     );
   }
 }

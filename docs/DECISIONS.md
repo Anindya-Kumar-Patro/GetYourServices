@@ -273,6 +273,15 @@ Model:
 - **Blank test numbers** +91 90000 00010–12 (no seed data) to see first-time setup and try linking.
 - **Advisor note:** the one remaining advisor warning is "leaked password protection" (an Auth password setting). Dwaartak has no passwords; left as is.
 
+## 2026-12-07 · Section 3 step 4 (shop page)
+- **User answers:** no booking button until booking exists; report reasons = closed or wrong address · wrong prices or details · rude or unsafe · fake shop or stolen photos · other (note required), admin queue only, one open report per customer per shop; reviews = summary + newest 3 + "See all".
+- **One RPC for the page** (`shop_profile`, security invoker, live shops only) instead of six table reads: one round trip on slow networks, and the earliest ready date per service is computed server-side with the capacity rule (`earliest_ready_date`).
+- **Work gallery deferred**: there is no work-photo upload yet (partner app), so the page shows the quiet photo placeholder. Comes with the partner profile editor.
+- **Call / WhatsApp / Maps** open other apps through `url_launcher` (already a dependency of the shell): `tel:` opens the dialer (never auto-calls), `wa.me/<number>`, Google Maps search URL (no Maps SDK, per SPEC). Only the shop's own public number is used (SPEC §11).
+- **Language names** on the page are endonyms (ଓଡ଼ିଆ, हिन्दी, English…), the same in every app language, like the language switcher.
+- **Status line** order: paused → on leave → open (closes at) → next opening (skipping closed days and leave) → closed.
+- **Dev seed numbers** use +91 1xxxx (not an Indian mobile series) so testers never ring a real person.
+
 ## 2026-12-07 · Section 3 step 3 (filters and sorts)
 - **No price on shop cards** (user: "remove from 10 rupees part"). `discover_shops` no longer returns a from-price; prices belong on the shop page price list (step 4). With no price on the card, the SPEC's "price low→high" sort and "price range" filter are dropped from the results screen for now; they can return with the shop page if wanted.
 - **"Languages spoken" filter deferred**: every sample shop speaks Odia; it adds a row without narrowing anything yet.

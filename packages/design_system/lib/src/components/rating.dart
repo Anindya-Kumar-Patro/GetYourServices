@@ -149,7 +149,7 @@ class ReviewCard extends StatelessWidget {
     required this.dateLabel,
     required this.rating,
     required this.ratingLabel,
-    required this.body,
+    this.body,
     this.serviceLabel,
     this.replyTitle,
     this.reply,
@@ -165,7 +165,9 @@ class ReviewCard extends StatelessWidget {
 
   /// e.g. "Rated 5 out of 5".
   final String ratingLabel;
-  final String body;
+
+  /// Null or empty: a rating without words.
+  final String? body;
 
   /// e.g. "Blouse stitching".
   final String? serviceLabel;
@@ -208,8 +210,7 @@ class ReviewCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.s12),
           RatingStars(value: rating, semanticLabel: ratingLabel, size: 14),
-          const SizedBox(height: AppSpacing.s8),
-          Text(body, style: t.body),
+          if (body case final b? when b.isNotEmpty) ...[const SizedBox(height: AppSpacing.s8), Text(b, style: t.body)],
           if (reply != null) ...[
             const SizedBox(height: AppSpacing.s12),
             Container(

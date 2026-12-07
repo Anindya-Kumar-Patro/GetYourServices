@@ -508,6 +508,17 @@ select o.id, o.customer_id, o.partner_id, (5 - (h.n * h.k) % (1 + h.n % 3))::sma
 from hist h join public.orders o on o.id = pg_temp.sid('order', h.no::text)
 where h.k <= 6 and (h.n + h.k) % 4 <> 0;   -- not every order gets a review
 
+-- Dummy public numbers so Call / WhatsApp show on shop pages. +91 1xxxx is
+-- not a mobile series in India, so nothing real is dialled.
+update public.partners
+set phone_public = '+911234500' || lpad(substring(slug from '^seed-([0-9]+)-'), 3, '0')
+where slug ~ '^seed-[0-9]+-' and status = 'live';
+
+-- An upcoming holiday for the first shop, so the page shows one.
+delete from public.partner_holidays where partner_id = pg_temp.sid('shop', '1');
+insert into public.partner_holidays (partner_id, from_date, to_date, note)
+values (pg_temp.sid('shop', '1'), (now() at time zone 'Asia/Kolkata')::date + 17, (now() at time zone 'Asia/Kolkata')::date + 19, 'Family wedding');
+
 select private.refresh_partner_metrics();
 
 select (select count(*) from public.partners where slug like 'seed-%') as shops,

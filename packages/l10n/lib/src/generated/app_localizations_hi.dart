@@ -523,9 +523,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get clearSearch => 'खोज साफ़ करें';
 
   @override
-  String get shopPageNext => 'दुकान के पेज अगले अपडेट में आ रहे हैं।';
-
-  @override
   String get chooseAreaToBrowse => 'पास की दुकानें देखने के लिए अपना इलाका चुनें।';
 
   @override
@@ -596,4 +593,209 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get noFilterResultsBody => 'कोई फ़िल्टर बंद करके देखें।';
+
+  @override
+  String openUntil(String time) {
+    return 'अभी खुला · $time बजे बंद';
+  }
+
+  @override
+  String closedOpensAt(String day, String time) {
+    return 'बंद · $day, $time बजे खुलेगा';
+  }
+
+  @override
+  String onLeaveUntil(String date) {
+    return '$date तक छुट्टी पर';
+  }
+
+  @override
+  String get directions => 'रास्ता';
+
+  @override
+  String get openInMaps => 'Google Maps में खोलें';
+
+  @override
+  String get couldNotOpen => 'इस फ़ोन पर नहीं खुल सका।';
+
+  @override
+  String get aboutShop => 'बारे में';
+
+  @override
+  String get goodToKnow => 'जानने योग्य';
+
+  @override
+  String get priceList => 'रेट लिस्ट';
+
+  @override
+  String get openingHours => 'खुलने का समय';
+
+  @override
+  String get addressTitle => 'पता';
+
+  @override
+  String get reviewsTitle => 'रिव्यू';
+
+  @override
+  String feeWithinKm(String fee, int km) {
+    return '$fee · $km कि.मी. के अंदर';
+  }
+
+  @override
+  String freeWithinKm(int km) {
+    return 'मुफ़्त · $km कि.मी. के अंदर';
+  }
+
+  @override
+  String expressSurcharge(int pct) {
+    return 'जल्दी तारीख़ के लिए +$pct%';
+  }
+
+  @override
+  String get makesFor => 'किनके लिए';
+
+  @override
+  String get serveWomen => 'महिलाएँ';
+
+  @override
+  String get serveMen => 'पुरुष';
+
+  @override
+  String get serveKids => 'बच्चे';
+
+  @override
+  String get speaks => 'बोलते हैं';
+
+  @override
+  String perMetre(String price) {
+    return '$price/मी.';
+  }
+
+  @override
+  String perPiece(String price) {
+    return '$price प्रति पीस';
+  }
+
+  @override
+  String perSet(String price) {
+    return '$price/सेट';
+  }
+
+  @override
+  String get priceOnQuote => 'कोटेशन पर';
+
+  @override
+  String turnaroundDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days दिन', one: '1 दिन', zero: 'उसी दिन');
+    return '$_temp0';
+  }
+
+  @override
+  String get expressAvailable => 'एक्सप्रेस उपलब्ध';
+
+  @override
+  String get stockLow => 'स्टॉक कम';
+
+  @override
+  String get stockOut => 'स्टॉक ख़त्म';
+
+  @override
+  String get closedAllDay => 'बंद';
+
+  @override
+  String hoursRange(String opens, String closes) {
+    return '$opens – $closes';
+  }
+
+  @override
+  String leaveRange(String from, String to) {
+    return '$from – $to छुट्टी';
+  }
+
+  @override
+  String reviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count रिव्यू', one: '1 रिव्यू');
+    return '$_temp0';
+  }
+
+  @override
+  String seeAllReviews(int count) {
+    return 'सभी $count रिव्यू देखें';
+  }
+
+  @override
+  String get noReviewsYet => 'अभी कोई रिव्यू नहीं';
+
+  @override
+  String get noReviewsBody => 'ऑर्डर पूरा होने के बाद ग्राहक रिव्यू देते हैं।';
+
+  @override
+  String get replyFromShop => 'दुकान का जवाब';
+
+  @override
+  String ratedOutOfFive(String rating) {
+    return '5 में से $rating रेटिंग';
+  }
+
+  @override
+  String starsCount(int stars, int count) {
+    return '$stars स्टार: $count';
+  }
+
+  @override
+  String get reportShop => 'इस दुकान की शिकायत करें';
+
+  @override
+  String get reportTitle => 'क्या गड़बड़ है?';
+
+  @override
+  String get reportClosedOrMoved => 'बंद है या पता गलत';
+
+  @override
+  String get reportWrongDetails => 'गलत रेट या जानकारी';
+
+  @override
+  String get reportRudeOrUnsafe => 'बदतमीज़ी या असुरक्षित व्यवहार';
+
+  @override
+  String get reportFakeOrStolen => 'नकली दुकान या किसी और की फ़ोटो';
+
+  @override
+  String get reportOther => 'कुछ और';
+
+  @override
+  String get reportNoteHint => 'और बताएँ (वैकल्पिक)';
+
+  @override
+  String get reportNoteRequired => 'बताएँ क्या गड़बड़ है';
+
+  @override
+  String get reportPrivacyNote => 'यह सिर्फ़ Dwaartak टीम देखती है। दुकान को नहीं बताया जाता कि शिकायत किसने की।';
+
+  @override
+  String get sendReport => 'शिकायत भेजें';
+
+  @override
+  String get reportSent => 'धन्यवाद। हमारी टीम इसे देखेगी।';
+
+  @override
+  String get reportAlready => 'आप इस दुकान की शिकायत पहले ही कर चुके हैं। हम देख रहे हैं।';
+
+  @override
+  String get reportFailed => 'नहीं भेज सके। कनेक्शन जाँचकर फिर कोशिश करें।';
+
+  @override
+  String get shopUnavailableTitle => 'यह दुकान उपलब्ध नहीं है';
+
+  @override
+  String get shopUnavailableBody => 'यह बंद या रुकी हो सकती है। पास की कोई और दुकान देखें।';
+
+  @override
+  String get shopLoadError => 'यह दुकान लोड नहीं हुई';
+
+  @override
+  String get moreReviewsError => 'और रिव्यू लोड नहीं हुए।';
+
+  @override
+  String get loadMore => 'और देखें';
 }

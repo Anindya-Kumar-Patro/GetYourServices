@@ -5,7 +5,9 @@
 - Step 1 ✅ discovery data: area centres, `distance_m`, `discover_shops` (pgTAP 16), shoe laundry category (+4 services), 44 sample shops with real order history (metrics computed by the nightly job). pgTAP 381 total, advisors clean (one Auth password note, not applicable).
 - Step 2 ✅ customer home: Home · Orders · Profile; location line (area + city, tap for area sheet with "Use my current location"); first-launch location ask, quiet re-detect when granted; search bar → results (search + category chips); four shortcuts (Tailoring, Laundry, Shoe laundry, More → all services); shops near you with distance, rating, on-time, reply rate, from-price, closed/paused; pull to refresh; empty/error/offline states. Customer tests 17 (goldens en/or/hi, 200 %).
 - Step 3 ✅ filters & sorts (2026-12-07): `discover_shops` gains sort + six filters and says what each shop offers (pickup, express, home measurement); "From ₹" removed from cards at your request. pgTAP discovery 29; customer tests 28 (filters sheet goldens en/or/hi, 200 %).
-- Next: your phone check, then step 4 (shop page), step 5 (favourites).
+- Step 4 ✅ shop page (2026-12-07): `shop_profile()` (one call: details, hours, upcoming leave, price list with earliest ready date per service, stock, star bars, newest 3 reviews) and `shop_reports` (pushed to dev; pgTAP 22, 405 total). Customer app: tap a shop → header with open/closed status, verified, rating, on-time, reply rate; Call / WhatsApp / Directions; About; Good to know (home measurement, pickup, express, makes for, speaks); price list by service; opening hours; address + Open in Google Maps; reviews (summary bars, newest 3, See all → paged list); Report this shop. No booking button yet. Customer tests 51.
+- Dev sample shops now have dummy public numbers (+91 12345 00NNN, not a mobile series) and shop 1 has a leave on 24–26 Dec.
+- Next: your phone check, then step 5 (favourites).
 
 ## Section 2 — Database, security and sign-in (done, pending your review)
 

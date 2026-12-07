@@ -54,6 +54,14 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S3-7 | Filters sheet closed without "Show shops" | handled — nothing changes | `filters: closing the sheet changes nothing` |
 | S3-8 | Paused shop with "Open now" on | handled — excluded | `discovery_test.dart` "paused shops are not open now" |
 | S3-9 | Unknown sort value sent to the server | handled — recommended order | `discovery.test.sql` "an unknown sort falls back" |
+| S3-10 | Shop paused, unpublished or suspended after the list loaded | handled — "This shop isn't available" | `a shop that is no longer live`, `shop_page.test.sql` |
+| S3-11 | Shop without a public number | handled — Directions only | `a shop without a phone shows directions only` |
+| S3-12 | No app can open call / WhatsApp / maps link | handled — toast | `a link nothing can open says so` |
+| S3-13 | Shop on leave / closed Sunday / opens later today | handled — status line | `shopStatus` group |
+| S3-14 | Hidden (moderated) reviews | handled — never shown or counted | `shop_page.test.sql` |
+| S3-15 | Same customer reports a shop twice | handled — "already reported" | `report: … sent once`, `shop_page.test.sql` |
+| S3-16 | Report sent offline | handled — sheet stays with the note | `report: offline keeps the sheet and the note` |
+| S3-17 | A shop learns who reported it | prevented — shop cannot read reports | `shop_page.test.sql` |
 | S2-G6 | Shop staff try Google | handled — button only in the customer app | `google_button_customer_app_only_and_only_when_configured` |
 
 ## Discovered while building

@@ -117,4 +117,75 @@ void main() {
       );
     });
   });
+
+  test('shop_profile parses, including dates, hours and quote-only services', () {
+    final p = ShopProfile.fromJson(const {
+      'id': 'a',
+      'shop_name': 'Maa Tarini Tailors',
+      'area_name': {'en': 'Patia', 'or': 'ପଟିଆ'},
+      'city_name': {'en': 'Bhubaneswar'},
+      'address': 'Plot 214, Patia',
+      'lat': 20.3515,
+      'lng': 85.8231,
+      'phone': null,
+      'languages': ['or', 'en'],
+      'serves': ['women'],
+      'home_measurement': true,
+      'home_measurement_fee_paise': 10000,
+      'accepting_requests': true,
+      'rating_avg': 4.0,
+      'rating_count': 1,
+      'category_ids': [1],
+      'hours': [
+        {'weekday': 1, 'opens': '10:00:00', 'closes': '20:30:00'},
+      ],
+      'holidays': [
+        {'from': '2026-12-24', 'to': '2026-12-26', 'note': null},
+      ],
+      'services': [
+        {
+          'id': 's',
+          'category_id': 1,
+          'name': {'en': 'Lehenga'},
+          'pricing_mode': 'quote_only',
+          'price_paise': null,
+          'turnaround_days': 12,
+          'express_allowed': false,
+          'earliest_ready': '2026-12-19',
+        },
+      ],
+      'items': <Object>[],
+      'rating_bars': [0, 1, 0, 0, 0],
+      'reviews': [
+        {
+          'id': 'r',
+          'rating': 4,
+          'body': 'Good fit',
+          'reviewer_name': 'Deepak',
+          'photo_count': 0,
+          'created_at': '2026-12-06T16:58:48.658816+00:00',
+          'partner_reply': 'Thanks',
+        },
+      ],
+    });
+    expect(p.areaFor('or'), 'ପଟିଆ');
+    expect(p.cityFor('hi'), 'Bhubaneswar');
+    expect(p.hours.single.closesMinute, 20 * 60 + 30);
+    expect(p.holidays.single.to, DateTime.utc(2026, 12, 26));
+    expect(p.services.single.mode, PricingMode.quoteOnly);
+    expect(p.services.single.earliestReady, DateTime.utc(2026, 12, 19));
+    expect(p.visibleReviewCount, 1);
+    expect(p.reviews.single.reply, 'Thanks');
+    expect(p.phone, isNull);
+  });
+
+  test('report reasons match the database', () {
+    expect(ShopReportReason.values.map((r) => r.wire), [
+      'closed_or_moved',
+      'wrong_details',
+      'rude_or_unsafe',
+      'fake_or_stolen',
+      'other',
+    ]);
+  });
 }

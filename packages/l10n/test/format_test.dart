@@ -160,4 +160,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('विज़िट बुक करें'), findsOneWidget);
   });
+
+  test('clock_date_and_weekday', () {
+    final en = GysFormat(_l('en'));
+    expect(en.clock(10 * 60), '10:00 AM');
+    expect(en.clock(20 * 60 + 30), '8:30 PM');
+    expect(GysFormat(_l('or')).clock(18 * 60), 'ସନ୍ଧ୍ୟା 6:00');
+    final now = DateTime.utc(2026, 12, 6, 20); // 7 Dec, 01:30 IST
+    expect(en.date(DateTime.utc(2026, 12, 7), now: now), 'Today');
+    expect(en.date(DateTime.utc(2026, 12, 11), now: now), 'Fri, 11 Dec');
+    expect(en.readyByDate(DateTime.utc(2026, 12, 8), now: now), 'Ready tomorrow');
+    expect(en.weekday(1), 'Mon');
+    expect(GysFormat(_l('hi')).weekday(7), 'रवि');
+  });
 }

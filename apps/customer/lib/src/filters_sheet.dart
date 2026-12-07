@@ -25,7 +25,7 @@ Future<ShopSort?> showSortSheet(BuildContext context, ShopSort current) {
           mainAxisSize: MainAxisSize.min,
           children: [
             for (final s in ShopSort.values)
-              _OptionRow(label: sortName(l, s), selected: s == current, onTap: () => Navigator.of(context).pop(s)),
+              ChoiceRow(label: sortName(l, s), selected: s == current, onTap: () => Navigator.of(context).pop(s)),
           ],
         ),
       ),
@@ -139,8 +139,8 @@ class _FiltersSheetState extends State<_FiltersSheet> {
 }
 
 /// One choice in a single-choice list: label, and a check when selected.
-class _OptionRow extends StatelessWidget {
-  const new({required this.label, required this.selected, required this.onTap});
+class ChoiceRow extends StatelessWidget {
+  const new({required this.label, required this.selected, required this.onTap, super.key});
 
   final String label;
   final bool selected;

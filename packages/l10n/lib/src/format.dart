@@ -108,6 +108,21 @@ class GysFormat {
     return '$part $hm';
   }
 
+  /// A wall-clock reading, [minuteOfDay] minutes after midnight IST:
+  /// 630 → "10:30 AM" / "ସକାଳ 10:30".
+  String clock(int minuteOfDay) => time(DateTime.utc(2000).add(Duration(minutes: minuteOfDay)).subtract(istOffset));
+
+  /// A calendar date (no time of day), like [day]: "Today", "Fri, 12 Dec".
+  String date(DateTime date, {DateTime? now}) => day(_noonIst(date), now: now);
+
+  /// A calendar date, like [readyBy]: "Ready by Fri, 12 Dec".
+  String readyByDate(DateTime date, {DateTime? now}) => readyBy(_noonIst(date), now: now);
+
+  /// Short weekday name, ISO numbering (1 = Monday): "Mon", "ସୋମ".
+  String weekday(int isoWeekday) => (_names[_lang] ?? _names['en']!).weekdays[isoWeekday - 1];
+
+  static DateTime _noonIst(DateTime date) => DateTime.utc(date.year, date.month, date.day, 12).subtract(istOffset);
+
   /// "Mon, 1 Dec · 6:05 PM".
   String dayTime(DateTime instant, {DateTime? now}) => '${day(instant, now: now)} · ${time(instant)}';
 }

@@ -522,9 +522,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get shopPageNext => 'Shop pages are coming in the next update.';
-
-  @override
   String get chooseAreaToBrowse => 'Choose your area to see shops near you.';
 
   @override
@@ -595,4 +592,215 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noFilterResultsBody => 'Try turning a filter off.';
+
+  @override
+  String openUntil(String time) {
+    return 'Open now · closes $time';
+  }
+
+  @override
+  String closedOpensAt(String day, String time) {
+    return 'Closed · opens $day, $time';
+  }
+
+  @override
+  String onLeaveUntil(String date) {
+    return 'On leave until $date';
+  }
+
+  @override
+  String get directions => 'Directions';
+
+  @override
+  String get openInMaps => 'Open in Google Maps';
+
+  @override
+  String get couldNotOpen => 'Couldn’t open that on this phone.';
+
+  @override
+  String get aboutShop => 'About';
+
+  @override
+  String get goodToKnow => 'Good to know';
+
+  @override
+  String get priceList => 'Price list';
+
+  @override
+  String get openingHours => 'Opening hours';
+
+  @override
+  String get addressTitle => 'Address';
+
+  @override
+  String get reviewsTitle => 'Reviews';
+
+  @override
+  String feeWithinKm(String fee, int km) {
+    return '$fee · within $km km';
+  }
+
+  @override
+  String freeWithinKm(int km) {
+    return 'Free · within $km km';
+  }
+
+  @override
+  String expressSurcharge(int pct) {
+    return '+$pct% for a faster date';
+  }
+
+  @override
+  String get makesFor => 'Makes for';
+
+  @override
+  String get serveWomen => 'Women';
+
+  @override
+  String get serveMen => 'Men';
+
+  @override
+  String get serveKids => 'Kids';
+
+  @override
+  String get speaks => 'Speaks';
+
+  @override
+  String perMetre(String price) {
+    return '$price/m';
+  }
+
+  @override
+  String perPiece(String price) {
+    return '$price each';
+  }
+
+  @override
+  String perSet(String price) {
+    return '$price/set';
+  }
+
+  @override
+  String get priceOnQuote => 'On quote';
+
+  @override
+  String turnaroundDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+      zero: 'Same day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expressAvailable => 'Express available';
+
+  @override
+  String get stockLow => 'Low stock';
+
+  @override
+  String get stockOut => 'Out of stock';
+
+  @override
+  String get closedAllDay => 'Closed';
+
+  @override
+  String hoursRange(String opens, String closes) {
+    return '$opens – $closes';
+  }
+
+  @override
+  String leaveRange(String from, String to) {
+    return 'On leave $from – $to';
+  }
+
+  @override
+  String reviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count reviews', one: '1 review');
+    return '$_temp0';
+  }
+
+  @override
+  String seeAllReviews(int count) {
+    return 'See all $count reviews';
+  }
+
+  @override
+  String get noReviewsYet => 'No reviews yet';
+
+  @override
+  String get noReviewsBody => 'Reviews come from customers after a finished order.';
+
+  @override
+  String get replyFromShop => 'Reply from the shop';
+
+  @override
+  String ratedOutOfFive(String rating) {
+    return 'Rated $rating out of 5';
+  }
+
+  @override
+  String starsCount(int stars, int count) {
+    return '$stars stars: $count';
+  }
+
+  @override
+  String get reportShop => 'Report this shop';
+
+  @override
+  String get reportTitle => 'What’s wrong?';
+
+  @override
+  String get reportClosedOrMoved => 'Closed or wrong address';
+
+  @override
+  String get reportWrongDetails => 'Wrong prices or details';
+
+  @override
+  String get reportRudeOrUnsafe => 'Rude or unsafe behaviour';
+
+  @override
+  String get reportFakeOrStolen => 'Fake shop or someone else’s photos';
+
+  @override
+  String get reportOther => 'Something else';
+
+  @override
+  String get reportNoteHint => 'Tell us more (optional)';
+
+  @override
+  String get reportNoteRequired => 'Tell us what’s wrong';
+
+  @override
+  String get reportPrivacyNote => 'Only the Dwaartak team sees this. The shop isn’t told who reported it.';
+
+  @override
+  String get sendReport => 'Send report';
+
+  @override
+  String get reportSent => 'Thanks. Our team will look into it.';
+
+  @override
+  String get reportAlready => 'You’ve already reported this shop. We’re looking into it.';
+
+  @override
+  String get reportFailed => 'Couldn’t send. Check your connection and try again.';
+
+  @override
+  String get shopUnavailableTitle => 'This shop isn’t available';
+
+  @override
+  String get shopUnavailableBody => 'It may have closed or paused. Try another shop nearby.';
+
+  @override
+  String get shopLoadError => 'Couldn’t load this shop';
+
+  @override
+  String get moreReviewsError => 'Couldn’t load more reviews.';
+
+  @override
+  String get loadMore => 'Load more';
 }

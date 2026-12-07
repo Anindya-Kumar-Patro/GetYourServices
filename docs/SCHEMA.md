@@ -92,6 +92,7 @@ Opening-hours clock `private.add_open_minutes(partner_id, from, minutes)`: walks
 | Table | Key columns | RLS |
 |---|---|---|
 | `reviews` | order_id unique, customer_id, partner_id, rating, text, photos, partner_reply, status | public read `published`; customer writes own once after completion; owner/manager replies once |
+| `shop_reports` | partner_id, reporter_id, reason (closed_or_moved, wrong_details, rude_or_unsafe, fake_or_stolen, other + note), status open/actioned/dismissed | customer inserts own about a live shop (one open per shop); reporter + admin read; admin resolves; the shop never sees them |
 | `tickets`, `ticket_messages` | order_id?, raised_by, category, status, assigned_to, resolution | raiser + involved shop + admin |
 | `commission_ledger` | order_id unique, partner_id, base_paise, rate_bps, commission_paise, period, status | owner (`view_money`) + admin; written by functions |
 | `partner_invoices` | partner_id, period, totals, pdf_path, status, due_date, paid_at, reference | owner + admin |

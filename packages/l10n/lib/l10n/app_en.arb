@@ -735,10 +735,6 @@
   "@clearSearch": {
     "description": "Icon button tooltip"
   },
-  "shopPageNext": "Shop pages are coming in the next update.",
-  "@shopPageNext": {
-    "description": "Toast when tapping a shop (Section 3 step 4 adds shop pages)"
-  },
   "chooseAreaToBrowse": "Choose your area to see shops near you.",
   "@chooseAreaToBrowse": {
     "description": "No area yet"
@@ -841,5 +837,328 @@
   "noFilterResultsBody": "Try turning a filter off.",
   "@noFilterResultsBody": {
     "description": "Empty state body"
+  },
+  "openUntil": "Open now · closes {time}",
+  "@openUntil": {
+    "description": "Shop status line",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "closedOpensAt": "Closed · opens {day}, {time}",
+  "@closedOpensAt": {
+    "description": "Shop status line",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "onLeaveUntil": "On leave until {date}",
+  "@onLeaveUntil": {
+    "description": "Shop status line",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "directions": "Directions",
+  "@directions": {
+    "description": "Button: open the shop in Google Maps"
+  },
+  "openInMaps": "Open in Google Maps",
+  "@openInMaps": {
+    "description": "Button"
+  },
+  "couldNotOpen": "Couldn’t open that on this phone.",
+  "@couldNotOpen": {
+    "description": "Toast when no app can handle a call/WhatsApp/maps link"
+  },
+  "aboutShop": "About",
+  "@aboutShop": {
+    "description": "Shop page section"
+  },
+  "goodToKnow": "Good to know",
+  "@goodToKnow": {
+    "description": "Shop page section: services at home, languages, who they make for"
+  },
+  "priceList": "Price list",
+  "@priceList": {
+    "description": "Shop page section"
+  },
+  "openingHours": "Opening hours",
+  "@openingHours": {
+    "description": "Shop page section"
+  },
+  "addressTitle": "Address",
+  "@addressTitle": {
+    "description": "Shop page section"
+  },
+  "reviewsTitle": "Reviews",
+  "@reviewsTitle": {
+    "description": "Shop page section and screen title"
+  },
+  "feeWithinKm": "{fee} · within {km} km",
+  "@feeWithinKm": {
+    "description": "Home measurement / pickup detail",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "freeWithinKm": "Free · within {km} km",
+  "@freeWithinKm": {
+    "description": "Home measurement / pickup detail",
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "expressSurcharge": "+{pct}% for a faster date",
+  "@expressSurcharge": {
+    "description": "Express detail",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "makesFor": "Makes for",
+  "@makesFor": {
+    "description": "Who the shop serves, e.g. Women, Kids"
+  },
+  "serveWomen": "Women",
+  "@serveWomen": {
+    "description": "Serves"
+  },
+  "serveMen": "Men",
+  "@serveMen": {
+    "description": "Serves"
+  },
+  "serveKids": "Kids",
+  "@serveKids": {
+    "description": "Serves"
+  },
+  "speaks": "Speaks",
+  "@speaks": {
+    "description": "Languages the shop speaks"
+  },
+  "perMetre": "{price}/m",
+  "@perMetre": {
+    "description": "Price per metre",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "perPiece": "{price} each",
+  "@perPiece": {
+    "description": "Price per piece",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "perSet": "{price}/set",
+  "@perSet": {
+    "description": "Price per set",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "priceOnQuote": "On quote",
+  "@priceOnQuote": {
+    "description": "Price decided by the shop after seeing the work"
+  },
+  "turnaroundDays": "{days, plural, =0{Same day} =1{1 day} other{{days} days}}",
+  "@turnaroundDays": {
+    "description": "Service turnaround",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "expressAvailable": "Express available",
+  "@expressAvailable": {
+    "description": "Service detail"
+  },
+  "stockLow": "Low stock",
+  "@stockLow": {
+    "description": "Catalogue item"
+  },
+  "stockOut": "Out of stock",
+  "@stockOut": {
+    "description": "Catalogue item"
+  },
+  "closedAllDay": "Closed",
+  "@closedAllDay": {
+    "description": "Opening hours: closed that day"
+  },
+  "hoursRange": "{opens} – {closes}",
+  "@hoursRange": {
+    "description": "Opening hours",
+    "placeholders": {
+      "opens": {
+        "type": "String"
+      },
+      "closes": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveRange": "On leave {from} – {to}",
+  "@leaveRange": {
+    "description": "Upcoming holiday",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCount": "{count, plural, =1{1 review} other{{count} reviews}}",
+  "@reviewCount": {
+    "description": "Review count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seeAllReviews": "See all {count} reviews",
+  "@seeAllReviews": {
+    "description": "Button",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noReviewsYet": "No reviews yet",
+  "@noReviewsYet": {
+    "description": "Empty reviews"
+  },
+  "noReviewsBody": "Reviews come from customers after a finished order.",
+  "@noReviewsBody": {
+    "description": "Empty reviews body"
+  },
+  "replyFromShop": "Reply from the shop",
+  "@replyFromShop": {
+    "description": "Review reply heading"
+  },
+  "ratedOutOfFive": "Rated {rating} out of 5",
+  "@ratedOutOfFive": {
+    "description": "Screen reader label for stars",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "starsCount": "{stars} stars: {count}",
+  "@starsCount": {
+    "description": "Screen reader label for a rating bar",
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportShop": "Report this shop",
+  "@reportShop": {
+    "description": "Link at the bottom of the shop page"
+  },
+  "reportTitle": "What’s wrong?",
+  "@reportTitle": {
+    "description": "Report sheet title"
+  },
+  "reportClosedOrMoved": "Closed or wrong address",
+  "@reportClosedOrMoved": {
+    "description": "Report reason"
+  },
+  "reportWrongDetails": "Wrong prices or details",
+  "@reportWrongDetails": {
+    "description": "Report reason"
+  },
+  "reportRudeOrUnsafe": "Rude or unsafe behaviour",
+  "@reportRudeOrUnsafe": {
+    "description": "Report reason"
+  },
+  "reportFakeOrStolen": "Fake shop or someone else’s photos",
+  "@reportFakeOrStolen": {
+    "description": "Report reason"
+  },
+  "reportOther": "Something else",
+  "@reportOther": {
+    "description": "Report reason"
+  },
+  "reportNoteHint": "Tell us more (optional)",
+  "@reportNoteHint": {
+    "description": "Report note field"
+  },
+  "reportNoteRequired": "Tell us what’s wrong",
+  "@reportNoteRequired": {
+    "description": "Report note field when reason is Something else"
+  },
+  "reportPrivacyNote": "Only the Dwaartak team sees this. The shop isn’t told who reported it.",
+  "@reportPrivacyNote": {
+    "description": "Report sheet footnote"
+  },
+  "sendReport": "Send report",
+  "@sendReport": {
+    "description": "Report sheet action"
+  },
+  "reportSent": "Thanks. Our team will look into it.",
+  "@reportSent": {
+    "description": "Toast"
+  },
+  "reportAlready": "You’ve already reported this shop. We’re looking into it.",
+  "@reportAlready": {
+    "description": "Toast"
+  },
+  "reportFailed": "Couldn’t send. Check your connection and try again.",
+  "@reportFailed": {
+    "description": "Toast"
+  },
+  "shopUnavailableTitle": "This shop isn’t available",
+  "@shopUnavailableTitle": {
+    "description": "Shop page: not live"
+  },
+  "shopUnavailableBody": "It may have closed or paused. Try another shop nearby.",
+  "@shopUnavailableBody": {
+    "description": "Shop page: not live"
+  },
+  "shopLoadError": "Couldn’t load this shop",
+  "@shopLoadError": {
+    "description": "Shop page error"
+  },
+  "moreReviewsError": "Couldn’t load more reviews.",
+  "@moreReviewsError": {
+    "description": "Inline error under the reviews list"
+  },
+  "loadMore": "Load more",
+  "@loadMore": {
+    "description": "Button"
   }
 }

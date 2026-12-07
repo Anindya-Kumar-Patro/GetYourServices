@@ -1041,12 +1041,6 @@ abstract class AppLocalizations {
   /// **'Clear search'**
   String get clearSearch;
 
-  /// Toast when tapping a shop (Section 3 step 4 adds shop pages)
-  ///
-  /// In en, this message translates to:
-  /// **'Shop pages are coming in the next update.'**
-  String get shopPageNext;
-
   /// No area yet
   ///
   /// In en, this message translates to:
@@ -1178,6 +1172,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try turning a filter off.'**
   String get noFilterResultsBody;
+
+  /// Shop status line
+  ///
+  /// In en, this message translates to:
+  /// **'Open now · closes {time}'**
+  String openUntil(String time);
+
+  /// Shop status line
+  ///
+  /// In en, this message translates to:
+  /// **'Closed · opens {day}, {time}'**
+  String closedOpensAt(String day, String time);
+
+  /// Shop status line
+  ///
+  /// In en, this message translates to:
+  /// **'On leave until {date}'**
+  String onLeaveUntil(String date);
+
+  /// Button: open the shop in Google Maps
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get directions;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Google Maps'**
+  String get openInMaps;
+
+  /// Toast when no app can handle a call/WhatsApp/maps link
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open that on this phone.'**
+  String get couldNotOpen;
+
+  /// Shop page section
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutShop;
+
+  /// Shop page section: services at home, languages, who they make for
+  ///
+  /// In en, this message translates to:
+  /// **'Good to know'**
+  String get goodToKnow;
+
+  /// Shop page section
+  ///
+  /// In en, this message translates to:
+  /// **'Price list'**
+  String get priceList;
+
+  /// Shop page section
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get openingHours;
+
+  /// Shop page section
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get addressTitle;
+
+  /// Shop page section and screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviewsTitle;
+
+  /// Home measurement / pickup detail
+  ///
+  /// In en, this message translates to:
+  /// **'{fee} · within {km} km'**
+  String feeWithinKm(String fee, int km);
+
+  /// Home measurement / pickup detail
+  ///
+  /// In en, this message translates to:
+  /// **'Free · within {km} km'**
+  String freeWithinKm(int km);
+
+  /// Express detail
+  ///
+  /// In en, this message translates to:
+  /// **'+{pct}% for a faster date'**
+  String expressSurcharge(int pct);
+
+  /// Who the shop serves, e.g. Women, Kids
+  ///
+  /// In en, this message translates to:
+  /// **'Makes for'**
+  String get makesFor;
+
+  /// Serves
+  ///
+  /// In en, this message translates to:
+  /// **'Women'**
+  String get serveWomen;
+
+  /// Serves
+  ///
+  /// In en, this message translates to:
+  /// **'Men'**
+  String get serveMen;
+
+  /// Serves
+  ///
+  /// In en, this message translates to:
+  /// **'Kids'**
+  String get serveKids;
+
+  /// Languages the shop speaks
+  ///
+  /// In en, this message translates to:
+  /// **'Speaks'**
+  String get speaks;
+
+  /// Price per metre
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/m'**
+  String perMetre(String price);
+
+  /// Price per piece
+  ///
+  /// In en, this message translates to:
+  /// **'{price} each'**
+  String perPiece(String price);
+
+  /// Price per set
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/set'**
+  String perSet(String price);
+
+  /// Price decided by the shop after seeing the work
+  ///
+  /// In en, this message translates to:
+  /// **'On quote'**
+  String get priceOnQuote;
+
+  /// Service turnaround
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Same day} =1{1 day} other{{days} days}}'**
+  String turnaroundDays(int days);
+
+  /// Service detail
+  ///
+  /// In en, this message translates to:
+  /// **'Express available'**
+  String get expressAvailable;
+
+  /// Catalogue item
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get stockLow;
+
+  /// Catalogue item
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get stockOut;
+
+  /// Opening hours: closed that day
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get closedAllDay;
+
+  /// Opening hours
+  ///
+  /// In en, this message translates to:
+  /// **'{opens} – {closes}'**
+  String hoursRange(String opens, String closes);
+
+  /// Upcoming holiday
+  ///
+  /// In en, this message translates to:
+  /// **'On leave {from} – {to}'**
+  String leaveRange(String from, String to);
+
+  /// Review count
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 review} other{{count} reviews}}'**
+  String reviewCount(int count);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count} reviews'**
+  String seeAllReviews(int count);
+
+  /// Empty reviews
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get noReviewsYet;
+
+  /// Empty reviews body
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews come from customers after a finished order.'**
+  String get noReviewsBody;
+
+  /// Review reply heading
+  ///
+  /// In en, this message translates to:
+  /// **'Reply from the shop'**
+  String get replyFromShop;
+
+  /// Screen reader label for stars
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {rating} out of 5'**
+  String ratedOutOfFive(String rating);
+
+  /// Screen reader label for a rating bar
+  ///
+  /// In en, this message translates to:
+  /// **'{stars} stars: {count}'**
+  String starsCount(int stars, int count);
+
+  /// Link at the bottom of the shop page
+  ///
+  /// In en, this message translates to:
+  /// **'Report this shop'**
+  String get reportShop;
+
+  /// Report sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'What’s wrong?'**
+  String get reportTitle;
+
+  /// Report reason
+  ///
+  /// In en, this message translates to:
+  /// **'Closed or wrong address'**
+  String get reportClosedOrMoved;
+
+  /// Report reason
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong prices or details'**
+  String get reportWrongDetails;
+
+  /// Report reason
+  ///
+  /// In en, this message translates to:
+  /// **'Rude or unsafe behaviour'**
+  String get reportRudeOrUnsafe;
+
+  /// Report reason
+  ///
+  /// In en, this message translates to:
+  /// **'Fake shop or someone else’s photos'**
+  String get reportFakeOrStolen;
+
+  /// Report reason
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reportOther;
+
+  /// Report note field
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us more (optional)'**
+  String get reportNoteHint;
+
+  /// Report note field when reason is Something else
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what’s wrong'**
+  String get reportNoteRequired;
+
+  /// Report sheet footnote
+  ///
+  /// In en, this message translates to:
+  /// **'Only the Dwaartak team sees this. The shop isn’t told who reported it.'**
+  String get reportPrivacyNote;
+
+  /// Report sheet action
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get sendReport;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. Our team will look into it.'**
+  String get reportSent;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve already reported this shop. We’re looking into it.'**
+  String get reportAlready;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send. Check your connection and try again.'**
+  String get reportFailed;
+
+  /// Shop page: not live
+  ///
+  /// In en, this message translates to:
+  /// **'This shop isn’t available'**
+  String get shopUnavailableTitle;
+
+  /// Shop page: not live
+  ///
+  /// In en, this message translates to:
+  /// **'It may have closed or paused. Try another shop nearby.'**
+  String get shopUnavailableBody;
+
+  /// Shop page error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this shop'**
+  String get shopLoadError;
+
+  /// Inline error under the reviews list
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load more reviews.'**
+  String get moreReviewsError;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get loadMore;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -632,10 +632,6 @@
   "@clearSearch": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "shopPageNext": "दुकान के पेज अगले अपडेट में आ रहे हैं।",
-  "@shopPageNext": {
-    "description": "TODO(l10n-review): machine draft"
-  },
   "chooseAreaToBrowse": "पास की दुकानें देखने के लिए अपना इलाका चुनें।",
   "@chooseAreaToBrowse": {
     "description": "TODO(l10n-review): machine draft"
@@ -737,6 +733,329 @@
   },
   "noFilterResultsBody": "कोई फ़िल्टर बंद करके देखें।",
   "@noFilterResultsBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "openUntil": "अभी खुला · {time} बजे बंद",
+  "@openUntil": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "closedOpensAt": "बंद · {day}, {time} बजे खुलेगा",
+  "@closedOpensAt": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "onLeaveUntil": "{date} तक छुट्टी पर",
+  "@onLeaveUntil": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "directions": "रास्ता",
+  "@directions": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "openInMaps": "Google Maps में खोलें",
+  "@openInMaps": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "couldNotOpen": "इस फ़ोन पर नहीं खुल सका।",
+  "@couldNotOpen": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "aboutShop": "बारे में",
+  "@aboutShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "goodToKnow": "जानने योग्य",
+  "@goodToKnow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceList": "रेट लिस्ट",
+  "@priceList": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "openingHours": "खुलने का समय",
+  "@openingHours": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressTitle": "पता",
+  "@addressTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reviewsTitle": "रिव्यू",
+  "@reviewsTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeWithinKm": "{fee} · {km} कि.मी. के अंदर",
+  "@feeWithinKm": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "freeWithinKm": "मुफ़्त · {km} कि.मी. के अंदर",
+  "@freeWithinKm": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "expressSurcharge": "जल्दी तारीख़ के लिए +{pct}%",
+  "@expressSurcharge": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "makesFor": "किनके लिए",
+  "@makesFor": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serveWomen": "महिलाएँ",
+  "@serveWomen": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serveMen": "पुरुष",
+  "@serveMen": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serveKids": "बच्चे",
+  "@serveKids": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "speaks": "बोलते हैं",
+  "@speaks": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "perMetre": "{price}/मी.",
+  "@perMetre": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "perPiece": "{price} प्रति पीस",
+  "@perPiece": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "perSet": "{price}/सेट",
+  "@perSet": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "priceOnQuote": "कोटेशन पर",
+  "@priceOnQuote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "turnaroundDays": "{days, plural, =0{उसी दिन} =1{1 दिन} other{{days} दिन}}",
+  "@turnaroundDays": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "expressAvailable": "एक्सप्रेस उपलब्ध",
+  "@expressAvailable": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "stockLow": "स्टॉक कम",
+  "@stockLow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "stockOut": "स्टॉक ख़त्म",
+  "@stockOut": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "closedAllDay": "बंद",
+  "@closedAllDay": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "hoursRange": "{opens} – {closes}",
+  "@hoursRange": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "opens": {
+        "type": "String"
+      },
+      "closes": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveRange": "{from} – {to} छुट्टी",
+  "@leaveRange": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCount": "{count, plural, =1{1 रिव्यू} other{{count} रिव्यू}}",
+  "@reviewCount": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seeAllReviews": "सभी {count} रिव्यू देखें",
+  "@seeAllReviews": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noReviewsYet": "अभी कोई रिव्यू नहीं",
+  "@noReviewsYet": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noReviewsBody": "ऑर्डर पूरा होने के बाद ग्राहक रिव्यू देते हैं।",
+  "@noReviewsBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "replyFromShop": "दुकान का जवाब",
+  "@replyFromShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ratedOutOfFive": "5 में से {rating} रेटिंग",
+  "@ratedOutOfFive": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "starsCount": "{stars} स्टार: {count}",
+  "@starsCount": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportShop": "इस दुकान की शिकायत करें",
+  "@reportShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportTitle": "क्या गड़बड़ है?",
+  "@reportTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportClosedOrMoved": "बंद है या पता गलत",
+  "@reportClosedOrMoved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportWrongDetails": "गलत रेट या जानकारी",
+  "@reportWrongDetails": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportRudeOrUnsafe": "बदतमीज़ी या असुरक्षित व्यवहार",
+  "@reportRudeOrUnsafe": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportFakeOrStolen": "नकली दुकान या किसी और की फ़ोटो",
+  "@reportFakeOrStolen": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportOther": "कुछ और",
+  "@reportOther": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportNoteHint": "और बताएँ (वैकल्पिक)",
+  "@reportNoteHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportNoteRequired": "बताएँ क्या गड़बड़ है",
+  "@reportNoteRequired": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportPrivacyNote": "यह सिर्फ़ Dwaartak टीम देखती है। दुकान को नहीं बताया जाता कि शिकायत किसने की।",
+  "@reportPrivacyNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sendReport": "शिकायत भेजें",
+  "@sendReport": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportSent": "धन्यवाद। हमारी टीम इसे देखेगी।",
+  "@reportSent": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportAlready": "आप इस दुकान की शिकायत पहले ही कर चुके हैं। हम देख रहे हैं।",
+  "@reportAlready": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportFailed": "नहीं भेज सके। कनेक्शन जाँचकर फिर कोशिश करें।",
+  "@reportFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopUnavailableTitle": "यह दुकान उपलब्ध नहीं है",
+  "@shopUnavailableTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopUnavailableBody": "यह बंद या रुकी हो सकती है। पास की कोई और दुकान देखें।",
+  "@shopUnavailableBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopLoadError": "यह दुकान लोड नहीं हुई",
+  "@shopLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "moreReviewsError": "और रिव्यू लोड नहीं हुए।",
+  "@moreReviewsError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "loadMore": "और देखें",
+  "@loadMore": {
     "description": "TODO(l10n-review): machine draft"
   }
 }

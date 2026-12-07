@@ -446,3 +446,119 @@ class FakeLocationPromptStore implements LocationPromptStore {
   @override
   Future<void> markAsked() async => wasAsked = true;
 }
+
+/// In-memory [ShopRepository]: s1 has a full page; other ids have none.
+class FakeShopRepository implements ShopRepository {
+  new({Map<String, ShopProfile>? profiles, List<ReviewItem>? allReviews})
+    : profiles = profiles ?? {'s1': sampleProfile},
+      allReviews = allReviews ?? sampleReviews;
+
+  final Map<String, ShopProfile> profiles;
+  final List<ReviewItem> allReviews;
+
+  /// Make the next call fail with this.
+  AppFailure? failure;
+  final reports = <({String shopId, ShopReportReason reason, String? note})>[];
+
+  static final List<ReviewItem> sampleReviews = [
+    for (var i = 0; i < 25; i++)
+      ReviewItem(
+        id: 'r$i',
+        rating: 5 - i % 3,
+        reviewerName: ['Asha', 'Rina', 'Deepak', 'Sunita', 'Pooja'][i % 5],
+        createdAt: DateTime.utc(2026, 12, 5).subtract(Duration(days: i * 3)),
+        body: i.isEven ? 'Neat finishing, fitted well the first time.' : null,
+        reply: i == 0 ? 'Thank you, see you for Raja!' : null,
+      ),
+  ];
+
+  static final sampleProfile = ShopProfile(
+    id: 's1',
+    name: 'Maa Tarini Tailors',
+    description: 'Blouses, salwar suits and lehengas since 1998. Lining and fall-pico included.',
+    areaNames: const {'en': 'Patia', 'or': 'ପଟିଆ', 'hi': 'पटिया'},
+    cityNames: const {'en': 'Bhubaneswar', 'or': 'ଭୁବନେଶ୍ୱର', 'hi': 'भुवनेश्वर'},
+    address: 'Plot 214, near KIIT Square, Patia',
+    landmark: 'Opposite the SBI ATM',
+    lat: 20.3515,
+    lng: 85.8231,
+    phone: '+911234500001',
+    languages: const ['or', 'hi', 'en'],
+    serves: const ['women', 'kids'],
+    homeMeasurement: true,
+    homeMeasurementFeePaise: 10000,
+    homeMeasurementRadiusKm: 5,
+    express: true,
+    expressSurchargePct: 30,
+    acceptingRequests: true,
+    womenTailorsVerified: true,
+    ratingAvg: 4.8,
+    ratingCount: 126,
+    replyRatePct: 92,
+    replyMedianMinutes: 20,
+    onTimePct: 96,
+    categoryIds: const [1, 2],
+    hours: [for (var d = 1; d <= 6; d++) OpeningHours(weekday: d, opensMinute: 10 * 60, closesMinute: 20 * 60 + 30)],
+    holidays: [ShopHoliday(from: DateTime.utc(2026, 12, 24), to: DateTime.utc(2026, 12, 26), note: 'Family wedding')],
+    services: [
+      ServiceLine(
+        id: 'sv1',
+        categoryId: 1,
+        names: const {'en': 'Blouse', 'or': 'ବ୍ଲାଉଜ୍', 'hi': 'ब्लाउज़'},
+        mode: PricingMode.from,
+        pricePaise: 45000,
+        turnaroundDays: 4,
+        expressAllowed: true,
+        earliestReady: DateTime.utc(2026, 12, 11),
+      ),
+      ServiceLine(
+        id: 'sv2',
+        categoryId: 1,
+        names: const {'en': 'Lehenga', 'or': 'ଲେହେଙ୍ଗା', 'hi': 'लहंगा'},
+        mode: PricingMode.quoteOnly,
+        turnaroundDays: 12,
+        earliestReady: DateTime.utc(2026, 12, 19),
+      ),
+      ServiceLine(
+        id: 'sv3',
+        categoryId: 2,
+        names: const {'en': 'Fall & pico', 'or': 'ଫଲ୍ ଓ ପିକୋ', 'hi': 'फॉल और पिको'},
+        mode: PricingMode.perPiece,
+        pricePaise: 6000,
+        turnaroundDays: 1,
+        earliestReady: DateTime.utc(2026, 12, 8),
+      ),
+    ],
+    ratingBars: const [98, 20, 5, 2, 1],
+    reviews: sampleReviews.take(3).toList(),
+  );
+
+  Err<T>? _fail<T>() {
+    final f = failure;
+    if (f == null) return null;
+    failure = null;
+    return Err(f);
+  }
+
+  @override
+  Future<Result<ShopProfile?>> profile(String shopId) async => _fail() ?? Ok(profiles[shopId]);
+
+  @override
+  Future<Result<List<ReviewItem>>> reviews(String shopId, {DateTime? before, int limit = 20}) async =>
+      _fail() ??
+      Ok(
+        [
+          for (final r in allReviews)
+            if (before == null || r.createdAt.isBefore(before)) r,
+        ].take(limit).toList(),
+      );
+
+  @override
+  Future<Result<void>> report(String shopId, ShopReportReason reason, {String? note}) async {
+    final f = _fail<void>();
+    if (f != null) return f;
+    if (reports.any((r) => r.shopId == shopId)) return const Err(ConflictFailure());
+    reports.add((shopId: shopId, reason: reason, note: note));
+    return const Ok(null);
+  }
+}
