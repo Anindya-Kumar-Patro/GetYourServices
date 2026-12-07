@@ -2,6 +2,7 @@ import 'package:gys_design_system/src/components/photo_placeholder.dart';
 import 'package:gys_design_system/src/components/status.dart';
 import 'package:gys_design_system/src/foundation/app_icons.dart';
 import 'package:gys_design_system/src/foundation/press_scale.dart';
+import 'package:gys_design_system/src/foundation/text_scale.dart';
 import 'package:gys_design_system/src/tokens/app_colors.dart';
 import 'package:gys_design_system/src/tokens/app_metrics.dart';
 import 'package:gys_design_system/src/tokens/app_typography.dart';
@@ -234,6 +235,20 @@ class PartnerCard extends StatelessWidget {
               const SizedBox(height: AppSpacing.s8 + 2),
               details,
             ],
+          )
+        : isLargeText(context)
+        // Large text: the photo sits above the details (the heart beside
+        // it), so the details get the card's full width.
+        ? Padding(
+            padding: const EdgeInsets.all(AppSpacing.s12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(width: 72, child: image),
+                const SizedBox(height: AppSpacing.s12),
+                details,
+              ],
+            ),
           )
         : Padding(
             padding: const EdgeInsets.all(AppSpacing.s12),

@@ -66,6 +66,8 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S3-19 | Same shop saved twice (double tap, two devices) | handled — counts as saved | `favourites.test.sql` "a shop is saved once", repository treats 23505 as done |
 | S3-20 | A saved shop is suspended or closed | handled — hidden from the list, save kept | `favourites.test.sql` "a shop that is not live drops out…" |
 | S3-21 | A shop or other customers learn who saved a shop | prevented — own rows only, no admin read | `favourites.test.sql` privacy tests |
+| S3-23 | 200 % text squeezes cards / price rows / shortcuts | handled — stacked layouts | `large_text_test.dart` |
+| S3-24 | Server returns rows in reverse sort order | prevented — every `.order()` states direction | `query_order_test.dart` |
 | S3-22 | Un-saving by mistake in Saved shops | handled — Undo puts it back in place | `removing a shop in the list hides it, and Undo…` |
 | S2-G6 | Shop staff try Google | handled — button only in the customer app | `google_button_customer_app_only_and_only_when_configured` |
 

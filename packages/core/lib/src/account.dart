@@ -150,7 +150,7 @@ class SupabaseAccountRepository implements AccountRepository {
         .from('areas')
         .select('id, slug, name, sort, lat, lng, cities(name)')
         .eq('active', true)
-        .order('sort');
+        .order('sort', ascending: true);
     return [
       for (final r in rows)
         AreaItem(

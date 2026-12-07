@@ -825,4 +825,17 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get findShops => 'ଦୋକାନ ଖୋଜନ୍ତୁ';
+
+  @override
+  String closedOpensToday(String time) {
+    return 'ବନ୍ଦ · ଆଜି $timeରେ ଖୋଲିବ';
+  }
+
+  @override
+  String closedOpensTomorrow(String time) {
+    return 'ବନ୍ଦ · କାଲି $timeରେ ଖୋଲିବ';
+  }
+
+  @override
+  String get loadingReviews => 'ସମୀକ୍ଷା ଲୋଡ୍ ହେଉଛି';
 }

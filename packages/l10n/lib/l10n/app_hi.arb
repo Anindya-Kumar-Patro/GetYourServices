@@ -1093,5 +1093,17 @@
   "findShops": "दुकानें खोजें",
   "@findShops": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "closedOpensToday": "बंद · आज {time} बजे खुलेगा",
+  "@closedOpensToday": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "closedOpensTomorrow": "बंद · कल {time} बजे खुलेगा",
+  "@closedOpensTomorrow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "loadingReviews": "समीक्षाएँ लोड हो रही हैं",
+  "@loadingReviews": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

@@ -8,7 +8,8 @@
 - Step 4 ✅ shop page (2026-12-07): `shop_profile()` (one call: details, hours, upcoming leave, price list with earliest ready date per service, stock, star bars, newest 3 reviews) and `shop_reports` (pushed to dev; pgTAP 22, 405 total). Customer app: tap a shop → header with open/closed status, verified, rating, on-time, reply rate; Call / WhatsApp / Directions; About; Good to know (home measurement, pickup, express, makes for, speaks); price list by service; opening hours; address + Open in Google Maps; reviews (summary bars, newest 3, See all → paged list); Report this shop. No booking button yet. Customer tests 51.
 - Dev sample shops now have dummy public numbers (+91 12345 00NNN, not a mobile series) and shop 1 has a leave on 24–26 Dec.
 - Step 5 ✅ saved shops (2026-12-08): `favourite_shops` + `saved_shops()` (pushed to dev; pgTAP 17, 422 total). Heart on every shop card and on the shop page (fills at once, rolls back with a toast if it fails); Profile → Saved shops, newest first, remove with Undo, empty state. Private to the customer. Customer tests 68, gallery 113.
-- Next: your phone check of steps 4–5; then the Section 3 audit and polish (Impeccable) before Section 4.
+- Section 3 audit ✅ (2026-12-08, on your phone, dark, 200 % text): 15/20. Fixed: home shortcuts and area list were sorted backwards on the real server (bug, guard test added); shop cards, price rows, shortcuts and the status pill now stack or wrap at large text; hours one range per line; lazy reviews list; pull-to-refresh on results; status wording. Left for later: shop name in the shop page's top bar after scrolling (P3).
+- Next: your review of Section 3 on the phone; Section 4 starts when you say so.
 - Deferred within Section 3: work-photo gallery and saving work photos (need partner photo upload), "languages spoken" filter, price sort/filter.
 
 ## Section 2 — Database, security and sign-in (done, pending your review)

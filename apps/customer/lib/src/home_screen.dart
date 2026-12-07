@@ -367,48 +367,51 @@ class _Shortcuts extends ConsumerWidget {
       _ => null,
     };
     if (cats == null) return const SizedBox(height: 104);
-    Widget cell(Widget child) => Expanded(child: child);
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final cat in cats.take(3))
-          cell(
-            CategoryShortcut(
-              icon: AppIcons.forCategory(cat.iconKey),
-              label: cat.nameFor(lang),
-              onTap: () => _open(context, cat),
-            ),
-          ),
+    // Four across, or two by two at large text so labels wrap between words.
+    final large = isLargeText(context);
+    Widget cell(Widget child) =>
+        large ? FractionallySizedBox(widthFactor: 1 / 2, child: child) : Expanded(child: child);
+    final children = <Widget>[
+      for (final cat in cats.take(3))
         cell(
           CategoryShortcut(
-            icon: AppIcons.more,
-            label: l.moreCategories,
-            onTap: () => showAppBottomSheet<void>(
-              context,
-              builder: (sheet) => AppBottomSheet(
-                title: l.allServicesTitle,
-                closeLabel: l.close,
-                child: Wrap(
-                  children: [
-                    for (final cat in cats)
-                      FractionallySizedBox(
-                        widthFactor: 1 / 3,
-                        child: CategoryShortcut(
-                          icon: AppIcons.forCategory(cat.iconKey),
-                          label: cat.nameFor(lang),
-                          onTap: () {
-                            Navigator.of(sheet).pop();
-                            _open(context, cat);
-                          },
-                        ),
+            icon: AppIcons.forCategory(cat.iconKey),
+            label: cat.nameFor(lang),
+            onTap: () => _open(context, cat),
+          ),
+        ),
+      cell(
+        CategoryShortcut(
+          icon: AppIcons.more,
+          label: l.moreCategories,
+          onTap: () => showAppBottomSheet<void>(
+            context,
+            builder: (sheet) => AppBottomSheet(
+              title: l.allServicesTitle,
+              closeLabel: l.close,
+              child: Wrap(
+                children: [
+                  for (final cat in cats)
+                    FractionallySizedBox(
+                      widthFactor: 1 / 3,
+                      child: CategoryShortcut(
+                        icon: AppIcons.forCategory(cat.iconKey),
+                        label: cat.nameFor(lang),
+                        onTap: () {
+                          Navigator.of(sheet).pop();
+                          _open(context, cat);
+                        },
                       ),
-                  ],
-                ),
+                    ),
+                ],
               ),
             ),
           ),
         ),
-      ],
-    );
+      ),
+    ];
+    return large
+        ? Wrap(runSpacing: AppSpacing.s8, children: children)
+        : Row(crossAxisAlignment: CrossAxisAlignment.start, children: children);
   }
 }

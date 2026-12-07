@@ -825,4 +825,17 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get findShops => 'दुकानें खोजें';
+
+  @override
+  String closedOpensToday(String time) {
+    return 'बंद · आज $time बजे खुलेगा';
+  }
+
+  @override
+  String closedOpensTomorrow(String time) {
+    return 'बंद · कल $time बजे खुलेगा';
+  }
+
+  @override
+  String get loadingReviews => 'समीक्षाएँ लोड हो रही हैं';
 }

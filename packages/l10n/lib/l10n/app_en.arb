@@ -1196,5 +1196,27 @@
   "findShops": "Find shops",
   "@findShops": {
     "description": "Empty state button: back to Home"
+  },
+  "closedOpensToday": "Closed · opens at {time}",
+  "@closedOpensToday": {
+    "description": "Shop status line when it opens again later today",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "closedOpensTomorrow": "Closed · opens tomorrow, {time}",
+  "@closedOpensTomorrow": {
+    "description": "Shop status line when it opens tomorrow",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "loadingReviews": "Loading reviews",
+  "@loadingReviews": {
+    "description": "Screen-reader label while more reviews load"
   }
 }

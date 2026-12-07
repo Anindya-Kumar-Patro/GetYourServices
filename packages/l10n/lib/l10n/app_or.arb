@@ -1093,5 +1093,17 @@
   "findShops": "ଦୋକାନ ଖୋଜନ୍ତୁ",
   "@findShops": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "closedOpensToday": "ବନ୍ଦ · ଆଜି {time}ରେ ଖୋଲିବ",
+  "@closedOpensToday": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "closedOpensTomorrow": "ବନ୍ଦ · କାଲି {time}ରେ ଖୋଲିବ",
+  "@closedOpensTomorrow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "loadingReviews": "ସମୀକ୍ଷା ଲୋଡ୍ ହେଉଛି",
+  "@loadingReviews": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

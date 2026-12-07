@@ -32,6 +32,7 @@ export 'src/foundation/dwaartak_weave.dart';
 export 'src/foundation/focus_ring.dart';
 export 'src/foundation/google_logo.dart';
 export 'src/foundation/press_scale.dart';
+export 'src/foundation/text_scale.dart';
 export 'src/theme/app_theme.dart';
 export 'src/tokens/app_colors.dart';
 export 'src/tokens/app_metrics.dart';

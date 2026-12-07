@@ -1568,6 +1568,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Find shops'**
   String get findShops;
+
+  /// Shop status line when it opens again later today
+  ///
+  /// In en, this message translates to:
+  /// **'Closed · opens at {time}'**
+  String closedOpensToday(String time);
+
+  /// Shop status line when it opens tomorrow
+  ///
+  /// In en, this message translates to:
+  /// **'Closed · opens tomorrow, {time}'**
+  String closedOpensTomorrow(String time);
+
+  /// Screen-reader label while more reviews load
+  ///
+  /// In en, this message translates to:
+  /// **'Loading reviews'**
+  String get loadingReviews;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

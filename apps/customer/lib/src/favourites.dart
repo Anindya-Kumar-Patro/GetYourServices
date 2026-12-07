@@ -107,25 +107,34 @@ class SavedShopsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.savedShops)),
       body: RefreshIndicator(
         onRefresh: () => ref.refresh(savedShopsProvider.future),
-        child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.all(AppSpacing.screen),
-              sliver: ShopListSliver(
-                result: result,
-                onRetry: () => ref.invalidate(savedShopsProvider),
-                emptyTitle: l.noSavedShops,
-                emptyBody: l.noSavedShopsBody,
-                onRemoved: (shop) => AppToast.show(
-                  context,
-                  message: l.removedFromSaved,
-                  actionLabel: l.undo,
-                  onAction: () => ref.read(savedShopIdsProvider.notifier).set(shop.id, saved: true),
+        child: LayoutBuilder(
+          builder: (context, box) => CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverPadding(
+                // Same column as the other lists: centred on wide screens.
+                padding: EdgeInsets.symmetric(
+                  horizontal: ((box.maxWidth - AppSpacing.contentMaxWidth) / 2).clamp(
+                    AppSpacing.screen,
+                    double.infinity,
+                  ),
+                  vertical: AppSpacing.screen,
+                ),
+                sliver: ShopListSliver(
+                  result: result,
+                  onRetry: () => ref.invalidate(savedShopsProvider),
+                  emptyTitle: l.noSavedShops,
+                  emptyBody: l.noSavedShopsBody,
+                  onRemoved: (shop) => AppToast.show(
+                    context,
+                    message: l.removedFromSaved,
+                    actionLabel: l.undo,
+                    onAction: () => ref.read(savedShopIdsProvider.notifier).set(shop.id, saved: true),
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

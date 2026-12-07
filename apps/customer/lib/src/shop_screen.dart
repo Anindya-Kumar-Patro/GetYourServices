@@ -63,7 +63,11 @@ const _endonyms = {
             .firstOrNull;
     if (next != null) {
       return (
-        label: l.closedOpensAt(f.date(d, now: now), f.clock(next.opensMinute)),
+        label: switch (i) {
+          0 => l.closedOpensToday(f.clock(next.opensMinute)),
+          1 => l.closedOpensTomorrow(f.clock(next.opensMinute)),
+          _ => l.closedOpensAt(f.date(d, now: now), f.clock(next.opensMinute)),
+        },
         tone: StatusTone.neutral,
         icon: AppIcons.clock,
       );
@@ -521,7 +525,8 @@ class _HoursRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(width: 72, child: Text(day, style: style)),
-          Expanded(child: Text(hours.isEmpty ? closedLabel : hours.join(', '), style: style)),
+          // One range per line, so a range never splits across lines.
+          Expanded(child: Text(hours.isEmpty ? closedLabel : hours.join('\n'), style: style)),
         ],
       ),
     );

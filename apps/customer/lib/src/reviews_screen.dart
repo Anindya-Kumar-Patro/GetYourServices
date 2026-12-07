@@ -66,22 +66,44 @@ class _ReviewsScreenState extends ConsumerState<ReviewsScreen> {
               if (n.metrics.extentAfter < 400 && !_failed) unawaited(_more());
               return false;
             },
-            child: ListView(
-              padding: EdgeInsets.fromLTRB(side, AppSpacing.s8, side, AppSpacing.s40),
-              children: [
-                Text(widget.shop.name, style: t.h3),
-                const SizedBox(height: AppSpacing.s12),
-                RatingSummary(shop: widget.shop),
-                const SizedBox(height: AppSpacing.s20),
-                for (final r in _reviews) ...[ReviewTile(review: r), const SizedBox(height: AppSpacing.s12)],
-                if (_loading) const SkeletonList(semanticLabel: '', count: 2),
-                if (_failed) ...[
-                  Text(l.moreReviewsError, style: t.body.copyWith(color: c.ink2)),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: AppButton(label: l.retry, variant: AppButtonVariant.ghost, onPressed: _more),
+            // Lazy: only the reviews on screen are built, however many pages
+            // have loaded.
+            child: CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(side, AppSpacing.s8, side, 0),
+                  sliver: SliverList.list(
+                    children: [
+                      Text(widget.shop.name, style: t.h3),
+                      const SizedBox(height: AppSpacing.s12),
+                      RatingSummary(shop: widget.shop),
+                      const SizedBox(height: AppSpacing.s20),
+                    ],
                   ),
-                ],
+                ),
+                SliverPadding(
+                  padding: EdgeInsets.symmetric(horizontal: side),
+                  sliver: SliverList.separated(
+                    itemCount: _reviews.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.s12),
+                    itemBuilder: (_, i) => ReviewTile(review: _reviews[i]),
+                  ),
+                ),
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(side, AppSpacing.s12, side, AppSpacing.s40),
+                  sliver: SliverList.list(
+                    children: [
+                      if (_loading) SkeletonList(semanticLabel: l.loadingReviews, count: 2),
+                      if (_failed) ...[
+                        Text(l.moreReviewsError, style: t.body.copyWith(color: c.ink2)),
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: AppButton(label: l.retry, variant: AppButtonVariant.ghost, onPressed: _more),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
               ],
             ),
           );

@@ -830,4 +830,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get findShops => 'Find shops';
+
+  @override
+  String closedOpensToday(String time) {
+    return 'Closed · opens at $time';
+  }
+
+  @override
+  String closedOpensTomorrow(String time) {
+    return 'Closed · opens tomorrow, $time';
+  }
+
+  @override
+  String get loadingReviews => 'Loading reviews';
 }

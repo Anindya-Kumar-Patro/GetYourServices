@@ -117,7 +117,7 @@ void main() {
       expect(shopStatus(l, shop, _monday11).label, 'Open now · closes 8:30 PM');
     });
     test('before opening: opens today', () {
-      expect(shopStatus(l, shop, DateTime.utc(2026, 12, 7, 2)).label, 'Closed · opens Today, 10:00 AM');
+      expect(shopStatus(l, shop, DateTime.utc(2026, 12, 7, 2)).label, 'Closed · opens at 10:00 AM');
     });
     test('Saturday night: skips the closed Sunday', () {
       expect(shopStatus(l, shop, DateTime.utc(2026, 12, 12, 16)).label, 'Closed · opens Mon, 14 Dec, 10:00 AM');

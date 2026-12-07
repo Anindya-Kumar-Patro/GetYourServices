@@ -224,7 +224,7 @@ class SupabaseDiscoveryRepository implements DiscoveryRepository {
         .from('service_categories')
         .select('id, slug, name, icon')
         .eq('active', true)
-        .order('sort');
+        .order('sort', ascending: true);
     return [
       for (final r in rows)
         CategoryItem(

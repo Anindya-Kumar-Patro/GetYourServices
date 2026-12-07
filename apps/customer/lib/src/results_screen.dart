@@ -120,7 +120,8 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
       body: LayoutBuilder(
         builder: (context, box) {
           final side = ((box.maxWidth - AppSpacing.contentMaxWidth) / 2).clamp(AppSpacing.screen, double.infinity);
-          return CustomScrollView(
+          final list = CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             slivers: [
               SliverToBoxAdapter(
@@ -171,6 +172,9 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
               ),
             ],
           );
+          return q == null
+              ? list
+              : RefreshIndicator(onRefresh: () => ref.refresh(shopsProvider(q).future), child: list);
         },
       ),
     );

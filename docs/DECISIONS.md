@@ -273,6 +273,12 @@ Model:
 - **Blank test numbers** +91 90000 00010–12 (no seed data) to see first-time setup and try linking.
 - **Advisor note:** the one remaining advisor warning is "leaked password protection" (an Auth password setting). Dwaartak has no passwords; left as is.
 
+## 2026-12-08 · Section 3 audit (Impeccable, on a phone at 200 % text, dark)
+- **Bug found on the device:** postgrest-dart's `.order(column)` sorts *descending* by default, so the home shortcuts showed the last three categories (Fabric, Embroidery, Dry cleaning) and the area list was reversed. Fakes in tests hid it. Fixed (`ascending: true`), and a core test now fails on any `.order()` that does not say which way.
+- **Large text (≥ 150 %) stacks instead of squeezing** (`isLargeText`): shop cards put the photo above the details; price rows put the price under the name; home shortcuts go 2 × 2; the status pill wraps (up to 3 lines, rounded rectangle instead of a capsule). At 200 % the side-by-side versions broke words mid-word and cut off "Closed · opens …". The 200 % goldens only caught overflow, not ellipsis; `large_text_test.dart` pins the stacked layouts.
+- Opening hours show one time range per line; price-list category headings are a step below the section heading; reviews list is lazy; results screen gained pull-to-refresh; Saved shops uses the centred column on wide screens; status says "opens at 10:00 AM" / "opens tomorrow, …" instead of "opens Today, …".
+- Report: `.impeccable/audit/2026-12-07T20-29-54Z__apps-customer.md` (15/20 before fixes).
+
 ## 2026-12-08 · Section 3 step 5 (saved shops)
 - **User answers:** heart on the shop page and on every shop card; shops now, work photos later (with the photo gallery); private — no counts or names to shops, the public or admins; a shop that stops being live drops out of the list but the save is kept.
 - **`favourite_shops`** (customer, shop, saved at; primary key on the pair). RLS: a customer reads, adds (live shops only) and removes their own rows; no update, no admin policy, nothing for anon. Rows go when the account or the shop is deleted.

@@ -1,4 +1,5 @@
 import 'package:gys_design_system/src/foundation/app_icons.dart';
+import 'package:gys_design_system/src/foundation/text_scale.dart';
 import 'package:gys_design_system/src/tokens/app_colors.dart';
 import 'package:gys_design_system/src/tokens/app_metrics.dart';
 import 'package:gys_design_system/src/tokens/app_typography.dart';
@@ -44,12 +45,15 @@ class StatusPill extends StatelessWidget {
     final c = AppColors.of(context);
     final t = AppTypography.of(context);
     final (fg, bg) = tone.colors(c);
+    // Large text wraps instead of cutting off the part that matters
+    // ("Closed · opens Mon, 10:00 AM").
+    final large = isLargeText(context);
     return Semantics(
       label: '$semanticsPrefix: $label',
       excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8 + 2, vertical: AppSpacing.s4),
-        decoration: BoxDecoration(color: bg, borderRadius: AppRadius.fullAll),
+        decoration: BoxDecoration(color: bg, borderRadius: large ? AppRadius.mdAll : AppRadius.fullAll),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -59,6 +63,7 @@ class StatusPill extends StatelessWidget {
               child: Text(
                 label,
                 style: t.caption.copyWith(color: fg, fontWeight: FontWeight.w600),
+                maxLines: large ? 3 : 1,
                 overflow: TextOverflow.ellipsis,
               ),
             ),

@@ -1,4 +1,5 @@
 import 'package:gys_design_system/src/foundation/press_scale.dart';
+import 'package:gys_design_system/src/foundation/text_scale.dart';
 import 'package:gys_design_system/src/tokens/app_colors.dart';
 import 'package:gys_design_system/src/tokens/app_metrics.dart';
 import 'package:gys_design_system/src/tokens/app_typography.dart';
@@ -25,29 +26,45 @@ class ServicePriceRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
     final t = AppTypography.of(context);
+    final price = AppTypography.tabular(t.title).copyWith(color: c.ink);
     final row = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.card, vertical: AppSpacing.s12),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
+        // Large text: the price moves under the name, so a long name never
+        // breaks mid-word beside it.
+        child: isLargeText(context)
+            ? Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(name, style: t.body.copyWith(color: c.ink)),
+                  const SizedBox(height: AppSpacing.s2),
+                  Text(priceLabel, style: price),
                   if (detail != null) ...[
                     const SizedBox(height: AppSpacing.s2),
                     Text(detail!, style: t.bodySm.copyWith(color: c.ink2)),
                   ],
                 ],
+              )
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(name, style: t.body.copyWith(color: c.ink)),
+                        if (detail != null) ...[
+                          const SizedBox(height: AppSpacing.s2),
+                          Text(detail!, style: t.bodySm.copyWith(color: c.ink2)),
+                        ],
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.s16),
+                  Text(priceLabel, style: price, softWrap: false),
+                ],
               ),
-            ),
-            const SizedBox(width: AppSpacing.s16),
-            Text(priceLabel, style: AppTypography.tabular(t.title).copyWith(color: c.ink), softWrap: false),
-          ],
-        ),
       ),
     );
     return Semantics(
@@ -80,8 +97,8 @@ class PriceListSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Semantics(header: true, child: Text(title, style: t.h3)),
-        const SizedBox(height: AppSpacing.s12),
+        Semantics(header: true, child: Text(title, style: t.title)),
+        const SizedBox(height: AppSpacing.s8),
         DecoratedBox(
           decoration: BoxDecoration(
             color: c.surface,
