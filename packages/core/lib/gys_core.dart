@@ -8,6 +8,7 @@ export 'src/app_failure.dart';
 export 'src/auth.dart';
 export 'src/connectivity.dart';
 export 'src/discovery.dart';
+export 'src/favourites.dart';
 export 'src/google_auth.dart';
 export 'src/language_preference.dart';
 export 'src/location.dart';

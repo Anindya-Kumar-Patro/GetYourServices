@@ -42,6 +42,7 @@ void main() {
     WidgetTester tester, {
     String lang = 'en',
     FakeShopRepository? shops,
+    FakeFavouritesRepository? favourites,
     DateTime? now,
     bool viaHome = true,
   }) async {
@@ -70,6 +71,7 @@ void main() {
           authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),
           accountRepositoryProvider.overrideWithValue(FakeAccountRepository(profile: onboardedProfile)),
           discoveryRepositoryProvider.overrideWithValue(FakeDiscoveryRepository()),
+          favouritesRepositoryProvider.overrideWithValue(favourites ?? FakeFavouritesRepository()),
           locationServiceProvider.overrideWithValue(FakeLocationService()),
           locationPromptStoreProvider.overrideWithValue(FakeLocationPromptStore(wasAsked: true)),
           shopRepositoryProvider.overrideWithValue(shops ?? FakeShopRepository()),

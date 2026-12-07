@@ -273,6 +273,15 @@ Model:
 - **Blank test numbers** +91 90000 00010–12 (no seed data) to see first-time setup and try linking.
 - **Advisor note:** the one remaining advisor warning is "leaked password protection" (an Auth password setting). Dwaartak has no passwords; left as is.
 
+## 2026-12-08 · Section 3 step 5 (saved shops)
+- **User answers:** heart on the shop page and on every shop card; shops now, work photos later (with the photo gallery); private — no counts or names to shops, the public or admins; a shop that stops being live drops out of the list but the save is kept.
+- **`favourite_shops`** (customer, shop, saved at; primary key on the pair). RLS: a customer reads, adds (live shops only) and removes their own rows; no update, no admin policy, nothing for anon. Rows go when the account or the shop is deleted.
+- **`saved_shops(area)`** returns the same columns as `discover_shops` (+ `saved_at`), newest save first, live only, capped at 200, so the list reuses the shop card. The open-now expression is repeated rather than refactoring `discover_shops` mid-section; if it changes, change both (both are tested).
+- **Optimistic hearts** (SPEC §5): one in-memory set of saved ids per signed-in user; the heart flips at once and flips back with a toast if the server refuses. Saving a shop that is already saved counts as done (23505 → ok).
+- **Removing in Saved shops** hides the card at once with "Removed from saved shops · Undo"; Undo saves it again and it returns in its place.
+- **`SaveToggle`** (design system): Lucide heart outline; when saved, maroon fill painted under the outline so the line weight matches the icon set. Saving settles in from 0.8 to 1 (200 ms, strong ease-out, none with animations off); un-saving snaps. 48 dp, announced as a toggle ("Save shop" / "Saved"). `PartnerCard` gained an `action` slot (row layout); its rating and on-time texts now wrap, which the narrower details column needed at 200 % in Odia.
+- **Profile** gets a "Saved shops" group above the settings (shell `ProfilePlaceholder(top: …)`), so the partner app's Profile is unchanged.
+
 ## 2026-12-07 · Section 3 step 4 (shop page)
 - **User answers:** no booking button until booking exists; report reasons = closed or wrong address · wrong prices or details · rude or unsafe · fake shop or stolen photos · other (note required), admin queue only, one open report per customer per shop; reviews = summary + newest 3 + "See all".
 - **One RPC for the page** (`shop_profile`, security invoker, live shops only) instead of six table reads: one round trip on slow networks, and the earliest ready date per service is computed server-side with the capacity rule (`earliest_ready_date`).

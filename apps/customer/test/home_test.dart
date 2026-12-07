@@ -61,6 +61,7 @@ void main() {
           authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),
           accountRepositoryProvider.overrideWithValue(account ?? FakeAccountRepository(profile: onboardedProfile)),
           discoveryRepositoryProvider.overrideWithValue(discovery ?? FakeDiscoveryRepository()),
+          favouritesRepositoryProvider.overrideWithValue(FakeFavouritesRepository()),
           locationServiceProvider.overrideWithValue(location ?? FakeLocationService()),
           // Default: asked before and not granted, so nothing pops up.
           locationPromptStoreProvider.overrideWithValue(prompt ?? FakeLocationPromptStore(wasAsked: true)),

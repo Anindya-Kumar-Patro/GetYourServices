@@ -1514,6 +1514,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Load more'**
   String get loadMore;
+
+  /// Heart button: not saved yet; tapping saves the shop
+  ///
+  /// In en, this message translates to:
+  /// **'Save shop'**
+  String get saveShop;
+
+  /// Heart button state: the shop is saved; tapping removes it
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get shopSaved;
+
+  /// Profile row and screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Saved shops'**
+  String get savedShops;
+
+  /// Toast with Undo after removing a saved shop
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from saved shops'**
+  String get removedFromSaved;
+
+  /// Toast: saving failed and the heart was turned back off
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save the shop. Check your connection and try again.'**
+  String get saveFailed;
+
+  /// Toast: removing failed and the shop stays saved
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t remove the shop. Try again.'**
+  String get unsaveFailed;
+
+  /// Empty state title
+  ///
+  /// In en, this message translates to:
+  /// **'No saved shops yet'**
+  String get noSavedShops;
+
+  /// Empty state body
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart on a shop to keep it here for next time.'**
+  String get noSavedShopsBody;
+
+  /// Empty state button: back to Home
+  ///
+  /// In en, this message translates to:
+  /// **'Find shops'**
+  String get findShops;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -562,3 +562,62 @@ class FakeShopRepository implements ShopRepository {
     return const Ok(null);
   }
 }
+
+/// Saved shops in memory. Saves are kept in order (newest first), and
+/// [shops] is what [savedShops] can show (like the live-only list).
+class FakeFavouritesRepository implements FavouritesRepository {
+  new({Iterable<String> saved = const [], List<ShopSummary>? shops})
+    : saved = [...saved],
+      shops = shops ?? FakeDiscoveryRepository.sampleShops;
+
+  /// Newest first.
+  final List<String> saved;
+  final List<ShopSummary> shops;
+
+  /// Make the next call fail with this.
+  AppFailure? failure;
+
+  /// Completes [save] and [remove] only when set and completed (to see the
+  /// optimistic state in tests).
+  Completer<void>? gate;
+  final calls = <String>[];
+
+  Result<T>? _fail<T>() {
+    final f = failure;
+    if (f == null) return null;
+    failure = null;
+    return Err(f);
+  }
+
+  @override
+  Future<Result<Set<String>>> savedIds() async => _fail() ?? Ok(saved.toSet());
+
+  @override
+  Future<Result<List<ShopSummary>>> savedShops({required int areaId}) async =>
+      _fail() ??
+      Ok([
+        for (final id in saved)
+          for (final s in shops)
+            if (s.id == id) s,
+      ]);
+
+  @override
+  Future<Result<void>> save(String shopId) async {
+    calls.add('save $shopId');
+    await gate?.future;
+    final f = _fail<void>();
+    if (f != null) return f;
+    if (!saved.contains(shopId)) saved.insert(0, shopId);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> remove(String shopId) async {
+    calls.add('remove $shopId');
+    await gate?.future;
+    final f = _fail<void>();
+    if (f != null) return f;
+    saved.remove(shopId);
+    return const Ok(null);
+  }
+}

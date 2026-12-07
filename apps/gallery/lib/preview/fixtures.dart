@@ -37,6 +37,8 @@ class PreviewCopy {
     'seeAll': l.seeAll,
     'notifications': l.notifications,
     'verified': l.verified,
+    'saveShop': l.saveShop,
+    'shopSaved': l.shopSaved,
     'bookVisit': l.bookVisit,
     'sendQuote': l.sendQuote,
     'cancelOrder': l.cancelOrder,

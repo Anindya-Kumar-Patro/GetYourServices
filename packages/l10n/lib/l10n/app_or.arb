@@ -1057,5 +1057,41 @@
   "loadMore": "ଅଧିକ ଦେଖନ୍ତୁ",
   "@loadMore": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "saveShop": "ଦୋକାନ ସେଭ୍ କରନ୍ତୁ",
+  "@saveShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopSaved": "ସେଭ୍ ହୋଇଛି",
+  "@shopSaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "savedShops": "ସେଭ୍ ହୋଇଥିବା ଦୋକାନ",
+  "@savedShops": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removedFromSaved": "ସେଭ୍ ତାଲିକାରୁ ହଟାଗଲା",
+  "@removedFromSaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "saveFailed": "ଦୋକାନ ସେଭ୍ ହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ୍ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@saveFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "unsaveFailed": "ଦୋକାନ ହଟାଯାଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@unsaveFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noSavedShops": "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଦୋକାନ ସେଭ୍ ହୋଇନାହିଁ",
+  "@noSavedShops": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noSavedShopsBody": "ପରେ ସହଜରେ ପାଇବା ପାଇଁ ଦୋକାନର ହାର୍ଟ ଚିହ୍ନରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।",
+  "@noSavedShopsBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "findShops": "ଦୋକାନ ଖୋଜନ୍ତୁ",
+  "@findShops": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

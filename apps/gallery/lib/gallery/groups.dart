@@ -145,10 +145,11 @@ List<Widget> _cards(BuildContext context, PreviewCopy k) => [
         onTimeLabel: k['onTime96'],
         priceLabel: k['shop1Price'],
         readyDateLabel: k['shop1Ready'],
+        action: SaveToggle(saved: false, onChanged: (_) {}, saveLabel: k['saveShop'], savedLabel: k['shopSaved']),
         onTap: _noop,
       ),
       Spec(
-        'long name, long area, ₹1,25,000, new shop (no rating yet)',
+        'long name, long area, ₹1,25,000, new shop (no rating yet), saved',
         PartnerCard(
           name: k['longShop'],
           area: k['longArea'],
@@ -156,6 +157,7 @@ List<Widget> _cards(BuildContext context, PreviewCopy k) => [
           verifiedLabel: k['verified'],
           priceLabel: k['longPrice'],
           readyDateLabel: k['shop2Ready'],
+          action: SaveToggle(saved: true, onChanged: (_) {}, saveLabel: k['saveShop'], savedLabel: k['shopSaved']),
           onTap: _noop,
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gys_customer/src/favourites.dart';
 import 'package:gys_customer/src/home_screen.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
@@ -21,7 +22,11 @@ void main() {
 final tabs = <ShellTab>[
   ShellTab(icon: AppIcons.home, label: (l) => l.home, builder: (_) => const CustomerHome()),
   ShellTab(icon: AppIcons.orders, label: (l) => l.orders, builder: (_) => const OrdersPlaceholder()),
-  ShellTab(icon: AppIcons.profile, label: (l) => l.profile, builder: (_) => const ProfilePlaceholder()),
+  ShellTab(
+    icon: AppIcons.profile,
+    label: (l) => l.profile,
+    builder: (_) => const ProfilePlaceholder(top: [SavedShopsGroup()]),
+  ),
 ];
 
 class OrdersPlaceholder extends StatelessWidget {

@@ -36,6 +36,7 @@ class PartnerCard extends StatelessWidget {
     this.readyDateLabel,
     this.replyLabel,
     this.availabilityLabel,
+    this.action,
     this.onTap,
     super.key,
   });
@@ -76,6 +77,10 @@ class PartnerCard extends StatelessWidget {
 
   /// e.g. "Closed now" or "Not taking requests". Null when open.
   final String? availabilityLabel;
+
+  /// A small action in the top-end corner, such as a `SaveToggle`. The
+  /// name wraps short of it. Row layout only; the portrait card ignores it.
+  final Widget? action;
 
   final VoidCallback? onTap;
 
@@ -178,7 +183,9 @@ class PartnerCard extends StatelessWidget {
                   children: [
                     InlineIcon(AppIcons.star, size: 14, color: c.accent),
                     const SizedBox(width: AppSpacing.s4),
-                    Text(rating!, style: AppTypography.tabular(t.bodySm).copyWith(color: c.ink)),
+                    Flexible(
+                      child: Text(rating!, style: AppTypography.tabular(t.bodySm).copyWith(color: c.ink)),
+                    ),
                   ],
                 ),
               if (onTimeLabel != null)
@@ -187,7 +194,9 @@ class PartnerCard extends StatelessWidget {
                   children: [
                     InlineIcon(AppIcons.checkCircle, size: 14, color: c.success),
                     const SizedBox(width: AppSpacing.s4),
-                    Text(onTimeLabel!, style: AppTypography.tabular(t.bodySm).copyWith(color: c.success)),
+                    Flexible(
+                      child: Text(onTimeLabel!, style: AppTypography.tabular(t.bodySm).copyWith(color: c.success)),
+                    ),
                   ],
                 ),
             ],
@@ -233,7 +242,16 @@ class PartnerCard extends StatelessWidget {
               children: [
                 SizedBox(width: 96, child: image),
                 const SizedBox(width: AppSpacing.s16 - 2),
-                Expanded(child: details),
+                Expanded(
+                  child: action == null
+                      ? details
+                      // Room for the 48 dp action, which overhangs the
+                      // card padding into the corner.
+                      : Padding(
+                          padding: const EdgeInsetsDirectional.only(end: AppSpacing.minTouch - AppSpacing.s12 - 2),
+                          child: details,
+                        ),
+                ),
               ],
             ),
           );
@@ -249,7 +267,14 @@ class PartnerCard extends StatelessWidget {
                 side: BorderSide(color: c.border),
               ),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(onTap: onTap, child: body),
+        child: action == null || portrait
+            ? InkWell(onTap: onTap, child: body)
+            : Stack(
+                children: [
+                  InkWell(onTap: onTap, child: body),
+                  PositionedDirectional(top: 0, end: 0, child: action!),
+                ],
+              ),
       ),
     );
   }

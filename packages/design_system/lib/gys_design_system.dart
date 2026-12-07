@@ -20,6 +20,7 @@ export 'src/components/photos.dart';
 export 'src/components/pickers.dart';
 export 'src/components/price_list.dart';
 export 'src/components/rating.dart';
+export 'src/components/save_toggle.dart';
 export 'src/components/settings_tile.dart';
 export 'src/components/skeleton.dart';
 export 'src/components/status.dart';

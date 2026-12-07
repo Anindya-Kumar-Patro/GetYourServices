@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/gys_core.dart';
+import 'package:gys_customer/src/favourites.dart';
 import 'package:gys_customer/src/shop_screen.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
@@ -7,9 +8,12 @@ import 'package:material_ui/material_ui.dart';
 
 /// A [ShopSummary] as a [PartnerCard], every label localised here.
 class ShopCard extends StatelessWidget {
-  const new({required this.shop, super.key});
+  const new({required this.shop, this.onRemoved, super.key});
 
   final ShopSummary shop;
+
+  /// Called when the customer un-saves this shop with its heart.
+  final VoidCallback? onRemoved;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +39,7 @@ class ShopCard extends StatelessWidget {
           ? l.replyRateOnly(reply)
           : l.replyStats(reply, minutes),
       availabilityLabel: !shop.acceptingRequests ? l.notTakingRequests : (shop.openNow ? null : l.closedNow),
+      action: ShopSaveToggle(shopId: shop.id, onRemoved: onRemoved),
       onTap: () => Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => ShopScreen(shopId: shop.id, name: shop.name),
@@ -52,6 +57,7 @@ class ShopListSliver extends ConsumerWidget {
     required this.onRetry,
     required this.emptyTitle,
     required this.emptyBody,
+    this.onRemoved,
     super.key,
   });
 
@@ -59,6 +65,9 @@ class ShopListSliver extends ConsumerWidget {
   final VoidCallback onRetry;
   final String emptyTitle;
   final String emptyBody;
+
+  /// Called when the customer un-saves a shop in the list.
+  final ValueChanged<ShopSummary>? onRemoved;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -71,7 +80,11 @@ class ShopListSliver extends ConsumerWidget {
       AsyncData(value: Ok(value: final shops)) => SliverList.separated(
         itemCount: shops.length,
         separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.s12),
-        itemBuilder: (context, i) => ShopCard(shop: shops[i]),
+        itemBuilder: (context, i) => ShopCard(
+          key: ValueKey(shops[i].id),
+          shop: shops[i],
+          onRemoved: onRemoved == null ? null : () => onRemoved!(shops[i]),
+        ),
       ),
       AsyncData(value: Err()) || AsyncError() => box(
         ErrorState(title: l.shopsLoadError, body: l.shopsLoadErrorBody, retryLabel: l.retry, onRetry: onRetry),

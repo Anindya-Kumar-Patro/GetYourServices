@@ -803,4 +803,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loadMore => 'Load more';
+
+  @override
+  String get saveShop => 'Save shop';
+
+  @override
+  String get shopSaved => 'Saved';
+
+  @override
+  String get savedShops => 'Saved shops';
+
+  @override
+  String get removedFromSaved => 'Removed from saved shops';
+
+  @override
+  String get saveFailed => 'Couldn’t save the shop. Check your connection and try again.';
+
+  @override
+  String get unsaveFailed => 'Couldn’t remove the shop. Try again.';
+
+  @override
+  String get noSavedShops => 'No saved shops yet';
+
+  @override
+  String get noSavedShopsBody => 'Tap the heart on a shop to keep it here for next time.';
+
+  @override
+  String get findShops => 'Find shops';
 }

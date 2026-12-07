@@ -798,4 +798,31 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get loadMore => 'ଅଧିକ ଦେଖନ୍ତୁ';
+
+  @override
+  String get saveShop => 'ଦୋକାନ ସେଭ୍ କରନ୍ତୁ';
+
+  @override
+  String get shopSaved => 'ସେଭ୍ ହୋଇଛି';
+
+  @override
+  String get savedShops => 'ସେଭ୍ ହୋଇଥିବା ଦୋକାନ';
+
+  @override
+  String get removedFromSaved => 'ସେଭ୍ ତାଲିକାରୁ ହଟାଗଲା';
+
+  @override
+  String get saveFailed => 'ଦୋକାନ ସେଭ୍ ହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ୍ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get unsaveFailed => 'ଦୋକାନ ହଟାଯାଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get noSavedShops => 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଦୋକାନ ସେଭ୍ ହୋଇନାହିଁ';
+
+  @override
+  String get noSavedShopsBody => 'ପରେ ସହଜରେ ପାଇବା ପାଇଁ ଦୋକାନର ହାର୍ଟ ଚିହ୍ନରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।';
+
+  @override
+  String get findShops => 'ଦୋକାନ ଖୋଜନ୍ତୁ';
 }

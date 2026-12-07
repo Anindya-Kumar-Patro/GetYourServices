@@ -232,10 +232,14 @@ class _ShellHomeState extends ConsumerState<ShellHome> {
   }
 }
 
-/// Profile tab: language, then log out and delete account. Changing the
-/// language rebuilds the whole app in the new language, no restart.
+/// Profile tab: the app's own groups ([top], e.g. Saved shops), language,
+/// then log out and delete account. Changing the language rebuilds the whole
+/// app in the new language, no restart.
 class ProfilePlaceholder extends ConsumerWidget {
-  const new({super.key});
+  const new({this.top = const [], super.key});
+
+  /// Groups shown above the settings, in order.
+  final List<Widget> top;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -250,6 +254,7 @@ class ProfilePlaceholder extends ConsumerWidget {
         return ListView(
           padding: EdgeInsets.fromLTRB(side, AppSpacing.screen, side, AppSpacing.screen),
           children: [
+            for (final group in top) ...[group, const SizedBox(height: AppSpacing.s24)],
             SettingsGroup(
               children: [
                 SettingsTile(

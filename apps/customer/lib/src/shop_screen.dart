@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_customer/src/discovery.dart';
+import 'package:gys_customer/src/favourites.dart';
 import 'package:gys_customer/src/report_sheet.dart';
 import 'package:gys_customer/src/reviews_screen.dart';
 import 'package:gys_design_system/gys_design_system.dart';
@@ -111,7 +112,12 @@ class ShopScreen extends ConsumerWidget {
     final result = ref.watch(shopProfileProvider(shopId));
     Widget centered(Widget child) => Center(child: SingleChildScrollView(child: child));
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        actions: [
+          if (result case AsyncData(value: Ok(value: _?))) ShopSaveToggle(shopId: shopId),
+          const SizedBox(width: AppSpacing.s4),
+        ],
+      ),
       body: switch (result) {
         AsyncData(value: Ok(value: final shop?)) => RefreshIndicator(
           onRefresh: () => ref.refresh(shopProfileProvider(shopId).future),

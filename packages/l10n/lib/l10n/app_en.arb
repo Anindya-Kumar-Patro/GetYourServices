@@ -1160,5 +1160,41 @@
   "loadMore": "Load more",
   "@loadMore": {
     "description": "Button"
+  },
+  "saveShop": "Save shop",
+  "@saveShop": {
+    "description": "Heart button: not saved yet; tapping saves the shop"
+  },
+  "shopSaved": "Saved",
+  "@shopSaved": {
+    "description": "Heart button state: the shop is saved; tapping removes it"
+  },
+  "savedShops": "Saved shops",
+  "@savedShops": {
+    "description": "Profile row and screen title"
+  },
+  "removedFromSaved": "Removed from saved shops",
+  "@removedFromSaved": {
+    "description": "Toast with Undo after removing a saved shop"
+  },
+  "saveFailed": "Couldn’t save the shop. Check your connection and try again.",
+  "@saveFailed": {
+    "description": "Toast: saving failed and the heart was turned back off"
+  },
+  "unsaveFailed": "Couldn’t remove the shop. Try again.",
+  "@unsaveFailed": {
+    "description": "Toast: removing failed and the shop stays saved"
+  },
+  "noSavedShops": "No saved shops yet",
+  "@noSavedShops": {
+    "description": "Empty state title"
+  },
+  "noSavedShopsBody": "Tap the heart on a shop to keep it here for next time.",
+  "@noSavedShopsBody": {
+    "description": "Empty state body"
+  },
+  "findShops": "Find shops",
+  "@findShops": {
+    "description": "Empty state button: back to Home"
   }
 }

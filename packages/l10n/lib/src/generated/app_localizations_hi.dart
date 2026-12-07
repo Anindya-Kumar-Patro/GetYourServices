@@ -798,4 +798,31 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get loadMore => 'और देखें';
+
+  @override
+  String get saveShop => 'दुकान सेव करें';
+
+  @override
+  String get shopSaved => 'सेव की गई';
+
+  @override
+  String get savedShops => 'सेव की गई दुकानें';
+
+  @override
+  String get removedFromSaved => 'सेव की गई दुकानों से हटाया गया';
+
+  @override
+  String get saveFailed => 'दुकान सेव नहीं हो पाई। इंटरनेट देखकर फिर कोशिश करें।';
+
+  @override
+  String get unsaveFailed => 'दुकान हटाई नहीं जा सकी। फिर कोशिश करें।';
+
+  @override
+  String get noSavedShops => 'अभी कोई दुकान सेव नहीं की';
+
+  @override
+  String get noSavedShopsBody => 'अगली बार आसानी से ढूँढने के लिए दुकान पर दिल के निशान पर टैप करें।';
+
+  @override
+  String get findShops => 'दुकानें खोजें';
 }

@@ -7,7 +7,9 @@
 - Step 3 ✅ filters & sorts (2026-12-07): `discover_shops` gains sort + six filters and says what each shop offers (pickup, express, home measurement); "From ₹" removed from cards at your request. pgTAP discovery 29; customer tests 28 (filters sheet goldens en/or/hi, 200 %).
 - Step 4 ✅ shop page (2026-12-07): `shop_profile()` (one call: details, hours, upcoming leave, price list with earliest ready date per service, stock, star bars, newest 3 reviews) and `shop_reports` (pushed to dev; pgTAP 22, 405 total). Customer app: tap a shop → header with open/closed status, verified, rating, on-time, reply rate; Call / WhatsApp / Directions; About; Good to know (home measurement, pickup, express, makes for, speaks); price list by service; opening hours; address + Open in Google Maps; reviews (summary bars, newest 3, See all → paged list); Report this shop. No booking button yet. Customer tests 51.
 - Dev sample shops now have dummy public numbers (+91 12345 00NNN, not a mobile series) and shop 1 has a leave on 24–26 Dec.
-- Next: your phone check, then step 5 (favourites).
+- Step 5 ✅ saved shops (2026-12-08): `favourite_shops` + `saved_shops()` (pushed to dev; pgTAP 17, 422 total). Heart on every shop card and on the shop page (fills at once, rolls back with a toast if it fails); Profile → Saved shops, newest first, remove with Undo, empty state. Private to the customer. Customer tests 68, gallery 113.
+- Next: your phone check of steps 4–5; then the Section 3 audit and polish (Impeccable) before Section 4.
+- Deferred within Section 3: work-photo gallery and saving work photos (need partner photo upload), "languages spoken" filter, price sort/filter.
 
 ## Section 2 — Database, security and sign-in (done, pending your review)
 

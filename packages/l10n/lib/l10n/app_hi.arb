@@ -1057,5 +1057,41 @@
   "loadMore": "और देखें",
   "@loadMore": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "saveShop": "दुकान सेव करें",
+  "@saveShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopSaved": "सेव की गई",
+  "@shopSaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "savedShops": "सेव की गई दुकानें",
+  "@savedShops": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removedFromSaved": "सेव की गई दुकानों से हटाया गया",
+  "@removedFromSaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "saveFailed": "दुकान सेव नहीं हो पाई। इंटरनेट देखकर फिर कोशिश करें।",
+  "@saveFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "unsaveFailed": "दुकान हटाई नहीं जा सकी। फिर कोशिश करें।",
+  "@unsaveFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noSavedShops": "अभी कोई दुकान सेव नहीं की",
+  "@noSavedShops": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noSavedShopsBody": "अगली बार आसानी से ढूँढने के लिए दुकान पर दिल के निशान पर टैप करें।",
+  "@noSavedShopsBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "findShops": "दुकानें खोजें",
+  "@findShops": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

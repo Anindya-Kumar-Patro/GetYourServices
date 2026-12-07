@@ -62,6 +62,11 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S3-15 | Same customer reports a shop twice | handled — "already reported" | `report: … sent once`, `shop_page.test.sql` |
 | S3-16 | Report sent offline | handled — sheet stays with the note | `report: offline keeps the sheet and the note` |
 | S3-17 | A shop learns who reported it | prevented — shop cannot read reports | `shop_page.test.sql` |
+| S3-18 | Saving fails (offline, server error) | handled — heart flips back, toast | `a failed save turns the heart back off and says so`, `a failed remove keeps the shop saved and says so` |
+| S3-19 | Same shop saved twice (double tap, two devices) | handled — counts as saved | `favourites.test.sql` "a shop is saved once", repository treats 23505 as done |
+| S3-20 | A saved shop is suspended or closed | handled — hidden from the list, save kept | `favourites.test.sql` "a shop that is not live drops out…" |
+| S3-21 | A shop or other customers learn who saved a shop | prevented — own rows only, no admin read | `favourites.test.sql` privacy tests |
+| S3-22 | Un-saving by mistake in Saved shops | handled — Undo puts it back in place | `removing a shop in the list hides it, and Undo…` |
 | S2-G6 | Shop staff try Google | handled — button only in the customer app | `google_button_customer_app_only_and_only_when_configured` |
 
 ## Discovered while building
