@@ -1,7 +1,7 @@
 # Progress
 
 ## Website + web apps (2026-12-08, your request)
-- Front page (English, Odia, Hindi) in `apps/website` with Sign in as customer / partner at the top; customer and shop apps run in the browser at `/app/` and `/pro/` (Flutter web). `tool/build_site.sh` builds it all into `apps/website/public`. Checked: speed 0 FAIL on all pages, design gate OPEN 1 (an intentional cut in the drawn app window), both apps start in a browser. Not hosted yet (needs a domain; Cloudflare Pages planned). Details and what you need to supply: `docs/WEBSITE.md`.
+- Front page (English, Odia, Hindi) in `apps/website` with Sign in as customer / partner at the top; customer and shop apps run in the browser at `/app/` and `/pro/` (Flutter web). `tool/build_site.sh` builds it all into `apps/website/public`. Checked: speed 0 FAIL on all pages, design gate OPEN 1 (an intentional cut in the drawn app window), both apps start in a browser. Live at https://anindya-kumar-patro.github.io/GetYourServices/ (GitHub Pages, rebuilt on every push to main). Details and what you need to supply: `docs/WEBSITE.md`.
 
 ## Section 4 — Shop onboarding + admin approval (planning, 2026-12-08)
 - Plan: `docs/sections/SECTION_4.md` (9 steps, staff management added). Your answers recorded there. Plan approved 2026-12-08 (staff management added at your request).
