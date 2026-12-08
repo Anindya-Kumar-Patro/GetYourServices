@@ -1281,4 +1281,208 @@ class AppLocalizationsHi extends AppLocalizations {
   String removeLeaveFor(String dates) {
     return '$dates की छुट्टी हटाएँ';
   }
+
+  @override
+  String get priceListBody => 'आप क्या करते हैं और उसका दाम। ग्राहक इसे आपकी दुकान के पेज पर देखते हैं।';
+
+  @override
+  String get priceListEmpty => 'आपकी रेट लिस्ट में अभी कुछ नहीं है';
+
+  @override
+  String get priceListEmptyBody => 'आप क्या करते हैं, दाम और कितने दिन लगते हैं, जोड़ें।';
+
+  @override
+  String priceListSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चीज़ें',
+      one: '1 चीज़',
+      zero: 'अभी कुछ नहीं जोड़ा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addService => 'सेवा जोड़ें';
+
+  @override
+  String get editService => 'सेवा बदलें';
+
+  @override
+  String get addStockItem => 'स्टॉक का सामान जोड़ें';
+
+  @override
+  String get editStockItem => 'स्टॉक का सामान बदलें';
+
+  @override
+  String get hiddenFromCustomers => 'ग्राहकों से छिपा';
+
+  @override
+  String get categoryLabel => 'श्रेणी';
+
+  @override
+  String get whatLabel => 'आप क्या बनाते या करते हैं';
+
+  @override
+  String get somethingElse => 'कुछ और';
+
+  @override
+  String get fieldServiceName => 'ग्राहकों को दिखने वाला नाम';
+
+  @override
+  String get serviceNameHelper => 'वैकल्पिक। उदाहरण: डिज़ाइनर ब्लाउज़';
+
+  @override
+  String get serviceNameError => 'ऊपर से एक चुनें या नाम लिखें।';
+
+  @override
+  String get priceTypeLabel => 'आप कैसे दाम लेते हैं';
+
+  @override
+  String get modeFixed => 'तय दाम';
+
+  @override
+  String get modeFrom => 'शुरुआती दाम';
+
+  @override
+  String get modePerKg => 'प्रति किलो';
+
+  @override
+  String get modePerMetre => 'प्रति मीटर';
+
+  @override
+  String get modePerPiece => 'प्रति पीस';
+
+  @override
+  String get modeQuote => 'काम देखने के बाद';
+
+  @override
+  String get fieldPrice => 'दाम';
+
+  @override
+  String get priceError => 'दाम रुपये में लिखें।';
+
+  @override
+  String get turnaroundLabel => 'पूरा करने में दिन';
+
+  @override
+  String get turnaroundHelper => '0 का मतलब उसी दिन तैयार';
+
+  @override
+  String get dailyCapacityLabel => 'दिन में कितने लेते हैं';
+
+  @override
+  String get dailyCapacityHelper => 'दिन भर जाने पर अगला खाली दिन दिखता है';
+
+  @override
+  String get capacityError => '1 से 1000 लिखें।';
+
+  @override
+  String dailyCount(int count) {
+    return 'दिन में $count';
+  }
+
+  @override
+  String get expressForService => 'इस सेवा के लिए एक्सप्रेस';
+
+  @override
+  String get expressOffHint => 'पहले दुकान की जानकारी में एक्सप्रेस चालू करें।';
+
+  @override
+  String get priceChangeNote => 'नया दाम नए ऑर्डर पर लगेगा। पहले के ऑर्डर का दाम नहीं बदलेगा।';
+
+  @override
+  String get serviceAdded => 'आपकी रेट लिस्ट में जुड़ गया';
+
+  @override
+  String get serviceSaved => 'सेवा सेव हो गई';
+
+  @override
+  String get hideService => 'ग्राहकों से छिपाएँ';
+
+  @override
+  String get showService => 'ग्राहकों को फिर दिखाएँ';
+
+  @override
+  String get serviceHiddenToast => 'ग्राहकों से छिपा दिया';
+
+  @override
+  String get serviceShownToast => 'ग्राहकों को फिर दिख रहा है';
+
+  @override
+  String get hideNote => 'छिपी सेवाएँ पुराने ऑर्डर में रहती हैं। कभी भी फिर दिखा सकते हैं।';
+
+  @override
+  String get noPricePermission => 'मालिक ने आपको दाम बदलने की अनुमति नहीं दी है।';
+
+  @override
+  String get priceListLoadError => 'आपकी रेट लिस्ट लोड नहीं हुई।';
+
+  @override
+  String get capacityDaysTitle => 'एक दिन के बदलाव';
+
+  @override
+  String get capacityDaysBody => 'किसी एक दिन ज़्यादा या कम लें, जैसे त्योहार की भीड़ या जिस दिन यह काम नहीं ले सकते।';
+
+  @override
+  String get addCapacityDay => 'एक दिन बदलें';
+
+  @override
+  String takingOnDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ले रहे हैं',
+      one: '1 ले रहे हैं',
+      zero: 'कोई नहीं ले रहे',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fieldDayCapacity => 'उस दिन कितने';
+
+  @override
+  String get dayCapacityHelper => '0 का मतलब उस दिन यह काम नहीं लेंगे';
+
+  @override
+  String get pickDay => 'दिन चुनें';
+
+  @override
+  String capacityDaySaved(String date) {
+    return '$date के लिए सेव हो गया';
+  }
+
+  @override
+  String removeChangeFor(String date) {
+    return '$date का बदलाव हटाएँ';
+  }
+
+  @override
+  String get fieldItemName => 'सामान का नाम';
+
+  @override
+  String get itemNameError => 'सामान का नाम लिखें।';
+
+  @override
+  String get soldBy => 'कैसे बिकता है';
+
+  @override
+  String get unitMetre => 'मीटर';
+
+  @override
+  String get unitPiece => 'पीस';
+
+  @override
+  String get unitSet => 'सेट';
+
+  @override
+  String get stockLabel => 'स्टॉक';
+
+  @override
+  String get stockIn => 'स्टॉक में है';
+
+  @override
+  String get itemSaved => 'स्टॉक का सामान सेव हो गया';
 }

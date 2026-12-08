@@ -6,6 +6,7 @@ import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_partner/src/home.dart' show setupChecklistProvider;
 import 'package:gys_partner/src/hours.dart';
 import 'package:gys_partner/src/leave.dart';
+import 'package:gys_partner/src/price_list.dart';
 import 'package:gys_partner/src/shop_details.dart';
 import 'package:gys_shell/gys_shell.dart';
 import 'package:material_ui/material_ui.dart';
@@ -57,6 +58,15 @@ class ShopTab extends ConsumerWidget {
           SettingsGroup(
             children: [
               SettingsTile(
+                icon: AppIcons.garment,
+                title: l.priceList,
+                subtitle: switch (ref.watch(priceListProvider(shop.partnerId)).value?.valueOrNull) {
+                  final PriceList p => l.priceListSummary(p.services.length + p.stock.length),
+                  null => null,
+                },
+                onTap: () => _open(context, PriceListScreen(shop: shop)),
+              ),
+              SettingsTile(
                 icon: AppIcons.stitching,
                 title: l.shopDetailsTitle,
                 subtitle: _detailsSummary(l, s.details),
@@ -102,7 +112,9 @@ class ShopTab extends ConsumerWidget {
 
     return RefreshIndicator(
       onRefresh: () async {
-        ref.invalidate(shopSettingsProvider(shop.partnerId));
+        ref
+          ..invalidate(shopSettingsProvider(shop.partnerId))
+          ..invalidate(priceListProvider(shop.partnerId));
         await ref.read(shopSettingsProvider(shop.partnerId).future);
       },
       child: LayoutBuilder(

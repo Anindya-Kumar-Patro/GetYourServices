@@ -1653,5 +1653,245 @@
   "removeLeaveFor": "{dates} ଛୁଟି ହଟାନ୍ତୁ",
   "@removeLeaveFor": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "priceListBody": "ଆପଣ କ’ଣ କରନ୍ତି ଓ ତାହାର ଦାମ। ଗ୍ରାହକମାନେ ଏହା ଆପଣଙ୍କ ଦୋକାନ ପୃଷ୍ଠାରେ ଦେଖନ୍ତି।",
+  "@priceListBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceListEmpty": "ଆପଣଙ୍କ ଦାମ ତାଲିକାରେ ଏପର୍ଯ୍ୟନ୍ତ କିଛି ନାହିଁ",
+  "@priceListEmpty": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceListEmptyBody": "ଆପଣ କ’ଣ କରନ୍ତି, ଦାମ ଓ କେତେ ଦିନ ଲାଗେ ସହ ଯୋଡନ୍ତୁ।",
+  "@priceListEmptyBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceListSummary": "{count, plural, =0{ଏପର୍ଯ୍ୟନ୍ତ କିଛି ଯୋଡାଯାଇନାହିଁ} =1{1ଟି} other{{count}ଟି}}",
+  "@priceListSummary": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addService": "ସେବା ଯୋଡନ୍ତୁ",
+  "@addService": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "editService": "ସେବା ବଦଳାନ୍ତୁ",
+  "@editService": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addStockItem": "ଷ୍ଟକ୍ ଜିନିଷ ଯୋଡନ୍ତୁ",
+  "@addStockItem": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "editStockItem": "ଷ୍ଟକ୍ ଜିନିଷ ବଦଳାନ୍ତୁ",
+  "@editStockItem": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "hiddenFromCustomers": "ଗ୍ରାହକଙ୍କଠାରୁ ଲୁଚା",
+  "@hiddenFromCustomers": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "categoryLabel": "ବର୍ଗ",
+  "@categoryLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "whatLabel": "ଆପଣ କ’ଣ ତିଆରି କରନ୍ତି ବା କରନ୍ତି",
+  "@whatLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "somethingElse": "ଅନ୍ୟ କିଛି",
+  "@somethingElse": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldServiceName": "ଗ୍ରାହକ ଦେଖୁଥିବା ନାମ",
+  "@fieldServiceName": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceNameHelper": "ଇଚ୍ଛାଧୀନ। ଉଦାହରଣ: ଡିଜାଇନର ବ୍ଲାଉଜ୍",
+  "@serviceNameHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceNameError": "ଉପରୁ ଗୋଟିଏ ବାଛନ୍ତୁ ବା ନାମ ଲେଖନ୍ତୁ।",
+  "@serviceNameError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceTypeLabel": "କିପରି ଦାମ ନିଅନ୍ତି",
+  "@priceTypeLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeFixed": "ସ୍ଥିର ଦାମ",
+  "@modeFixed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeFrom": "ଆରମ୍ଭ ଦାମ",
+  "@modeFrom": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modePerKg": "କିଲୋ ପିଛା",
+  "@modePerKg": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modePerMetre": "ମିଟର ପିଛା",
+  "@modePerMetre": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modePerPiece": "ପିସ୍ ପିଛା",
+  "@modePerPiece": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeQuote": "କାମ ଦେଖିବା ପରେ",
+  "@modeQuote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldPrice": "ଦାମ",
+  "@fieldPrice": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceError": "ଦାମ ଟଙ୍କାରେ ଲେଖନ୍ତୁ।",
+  "@priceError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "turnaroundLabel": "ସାରିବାକୁ ଦିନ",
+  "@turnaroundLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "turnaroundHelper": "0 ମାନେ ସେହି ଦିନ ପ୍ରସ୍ତୁତ",
+  "@turnaroundHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dailyCapacityLabel": "ଦିନକୁ କେତୋଟି ନିଅନ୍ତି",
+  "@dailyCapacityLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dailyCapacityHelper": "ଦିନଟି ଭରିଗଲେ ପରବର୍ତ୍ତୀ ଖାଲି ଦିନ ଦିଆଯାଏ",
+  "@dailyCapacityHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "capacityError": "1 ରୁ 1000 ଲେଖନ୍ତୁ।",
+  "@capacityError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dailyCount": "ଦିନକୁ {count}",
+  "@dailyCount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "expressForService": "ଏହି ସେବା ପାଇଁ ଏକ୍ସପ୍ରେସ",
+  "@expressForService": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "expressOffHint": "ପ୍ରଥମେ ଦୋକାନ ବିବରଣୀରେ ଏକ୍ସପ୍ରେସ ଚାଲୁ କରନ୍ତୁ।",
+  "@expressOffHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceChangeNote": "ନୂଆ ଦାମ ନୂଆ ଅର୍ଡରରେ ଲାଗୁ ହେବ। ଆଗରୁ ଦିଆଯାଇଥିବା ଅର୍ଡରର ଦାମ ବଦଳିବ ନାହିଁ।",
+  "@priceChangeNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceAdded": "ଆପଣଙ୍କ ଦାମ ତାଲିକାରେ ଯୋଡାଗଲା",
+  "@serviceAdded": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceSaved": "ସେବା ସେଭ୍ ହେଲା",
+  "@serviceSaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "hideService": "ଗ୍ରାହକଙ୍କଠାରୁ ଲୁଚାନ୍ତୁ",
+  "@hideService": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "showService": "ଗ୍ରାହକଙ୍କୁ ପୁଣି ଦେଖାନ୍ତୁ",
+  "@showService": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceHiddenToast": "ଗ୍ରାହକଙ୍କଠାରୁ ଲୁଚାଗଲା",
+  "@serviceHiddenToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceShownToast": "ଗ୍ରାହକଙ୍କୁ ପୁଣି ଦେଖାଯାଉଛି",
+  "@serviceShownToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "hideNote": "ଲୁଚା ସେବା ପୁରୁଣା ଅର୍ଡରରେ ରହେ। ଯେକୌଣସି ସମୟରେ ପୁଣି ଦେଖାଇପାରିବେ।",
+  "@hideNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noPricePermission": "ମାଲିକ ଆପଣଙ୍କୁ ଦାମ ବଦଳାଇବାକୁ ଅନୁମତି ଦେଇନାହାନ୍ତି।",
+  "@noPricePermission": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceListLoadError": "ଆପଣଙ୍କ ଦାମ ତାଲିକା ଲୋଡ୍ ହେଲା ନାହିଁ।",
+  "@priceListLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "capacityDaysTitle": "ଗୋଟିଏ ଦିନର ପରିବର୍ତ୍ତନ",
+  "@capacityDaysTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "capacityDaysBody": "ଗୋଟିଏ ଦିନ ଅଧିକ ବା କମ୍ ନିଅନ୍ତୁ, ଯେପରି ପର୍ବ ଭିଡ଼ ବା ଯେଉଁ ଦିନ ଏହି କାମ ନେଇପାରିବେ ନାହିଁ।",
+  "@capacityDaysBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addCapacityDay": "ଗୋଟିଏ ଦିନ ବଦଳାନ୍ତୁ",
+  "@addCapacityDay": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "takingOnDay": "{count, plural, =0{କିଛି ନେଉନାହାନ୍ତି} =1{1ଟି ନେଉଛନ୍ତି} other{{count}ଟି ନେଉଛନ୍ତି}}",
+  "@takingOnDay": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldDayCapacity": "ସେହି ଦିନ କେତୋଟି",
+  "@fieldDayCapacity": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dayCapacityHelper": "0 ମାନେ ସେହି ଦିନ ଏହି କାମ ନେବେ ନାହିଁ",
+  "@dayCapacityHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pickDay": "ଦିନ ବାଛନ୍ତୁ",
+  "@pickDay": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "capacityDaySaved": "{date} ପାଇଁ ସେଭ୍ ହେଲା",
+  "@capacityDaySaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeChangeFor": "{date} ର ପରିବର୍ତ୍ତନ ହଟାନ୍ତୁ",
+  "@removeChangeFor": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldItemName": "ଜିନିଷର ନାମ",
+  "@fieldItemName": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "itemNameError": "ଜିନିଷର ନାମ ଲେଖନ୍ତୁ।",
+  "@itemNameError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "soldBy": "କିପରି ବିକ୍ରି",
+  "@soldBy": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "unitMetre": "ମିଟର",
+  "@unitMetre": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "unitPiece": "ପିସ୍",
+  "@unitPiece": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "unitSet": "ସେଟ୍",
+  "@unitSet": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "stockLabel": "ଷ୍ଟକ୍",
+  "@stockLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "stockIn": "ଷ୍ଟକ୍‌ରେ ଅଛି",
+  "@stockIn": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "itemSaved": "ଷ୍ଟକ୍ ଜିନିଷ ସେଭ୍ ହେଲା",
+  "@itemSaved": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

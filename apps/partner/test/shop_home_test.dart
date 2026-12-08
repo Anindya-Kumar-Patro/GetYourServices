@@ -94,6 +94,7 @@ void main() {
             FakeAccountRepository(profile: onboardedProfile, memberships: List.of(shops)),
           ),
           shopSetupRepositoryProvider.overrideWithValue(setup),
+          priceListRepositoryProvider.overrideWithValue(FakePriceListRepository()),
         ],
         child: GysShellApp(title: 'Test', packageName: 'in.dwaartak.pro', tabs: tabs, role: AppRole.partner),
       ),

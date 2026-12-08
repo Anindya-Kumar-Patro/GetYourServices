@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
+import 'package:gys_partner/src/price_list.dart';
 import 'package:gys_partner/src/shop_tab.dart' show HoursLoader;
 import 'package:gys_shell/gys_shell.dart';
 import 'package:material_ui/material_ui.dart';
@@ -127,6 +128,7 @@ class _Checklist extends ConsumerWidget {
     final l = context.l10n;
     final c = AppColors.of(context);
     final t = AppTypography.of(context);
+    final shop = ref.watch(currentShopProvider);
     return switch (ref.watch(setupChecklistProvider(partnerId))) {
       AsyncValue(value: Ok(value: final steps)) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -152,6 +154,9 @@ class _Checklist extends ConsumerWidget {
                     SetupItem.hours => () => Navigator.of(
                       context,
                     ).push(MaterialPageRoute<void>(builder: (_) => HoursLoader(partnerId: partnerId))),
+                    SetupItem.services when shop != null => () => Navigator.of(
+                      context,
+                    ).push(MaterialPageRoute<void>(builder: (_) => PriceListScreen(shop: shop))),
                     _ => null,
                   },
                 ),

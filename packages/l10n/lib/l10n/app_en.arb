@@ -1831,5 +1831,270 @@
         "type": "String"
       }
     }
+  },
+  "priceListBody": "What you do and what it costs. Customers see this on your shop page.",
+  "@priceListBody": {
+    "description": "Price list screen intro"
+  },
+  "priceListEmpty": "Nothing on your price list yet",
+  "@priceListEmpty": {
+    "description": "Price list empty title"
+  },
+  "priceListEmptyBody": "Add what you do, with a price and how many days it takes.",
+  "@priceListEmptyBody": {
+    "description": "Price list empty body"
+  },
+  "priceListSummary": "{count, plural, =0{Nothing added yet} =1{1 item} other{{count} items}}",
+  "@priceListSummary": {
+    "description": "Shop tab: price list row summary",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addService": "Add a service",
+  "@addService": {
+    "description": "Button / form title"
+  },
+  "editService": "Edit service",
+  "@editService": {
+    "description": "Form title"
+  },
+  "addStockItem": "Add stock item",
+  "@addStockItem": {
+    "description": "Button / form title (fabric, sarees)"
+  },
+  "editStockItem": "Edit stock item",
+  "@editStockItem": {
+    "description": "Form title"
+  },
+  "hiddenFromCustomers": "Hidden from customers",
+  "@hiddenFromCustomers": {
+    "description": "Price list row state"
+  },
+  "categoryLabel": "Category",
+  "@categoryLabel": {
+    "description": "Service form: category chips label"
+  },
+  "whatLabel": "What you make or do",
+  "@whatLabel": {
+    "description": "Service form: garment chips label"
+  },
+  "somethingElse": "Something else",
+  "@somethingElse": {
+    "description": "Service form: own name chip"
+  },
+  "fieldServiceName": "Name customers see",
+  "@fieldServiceName": {
+    "description": "Service form: own name field"
+  },
+  "serviceNameHelper": "Optional. For example: Designer blouse",
+  "@serviceNameHelper": {
+    "description": "Service form: name helper when a garment is chosen"
+  },
+  "serviceNameError": "Choose one above or type a name.",
+  "@serviceNameError": {
+    "description": "Service form: no garment and no name"
+  },
+  "priceTypeLabel": "How you charge",
+  "@priceTypeLabel": {
+    "description": "Service form: pricing mode chips"
+  },
+  "modeFixed": "Fixed price",
+  "@modeFixed": {
+    "description": "Pricing mode"
+  },
+  "modeFrom": "Starting price",
+  "@modeFrom": {
+    "description": "Pricing mode: from ₹"
+  },
+  "modePerKg": "Per kg",
+  "@modePerKg": {
+    "description": "Pricing mode"
+  },
+  "modePerMetre": "Per metre",
+  "@modePerMetre": {
+    "description": "Pricing mode"
+  },
+  "modePerPiece": "Per piece",
+  "@modePerPiece": {
+    "description": "Pricing mode"
+  },
+  "modeQuote": "After seeing the work",
+  "@modeQuote": {
+    "description": "Pricing mode: quote only"
+  },
+  "fieldPrice": "Price",
+  "@fieldPrice": {
+    "description": "Service form: price field"
+  },
+  "priceError": "Enter the price in rupees.",
+  "@priceError": {
+    "description": "Service form: price validation"
+  },
+  "turnaroundLabel": "Days to finish",
+  "@turnaroundLabel": {
+    "description": "Service form: turnaround stepper"
+  },
+  "turnaroundHelper": "0 means ready the same day",
+  "@turnaroundHelper": {
+    "description": "Service form: turnaround helper"
+  },
+  "dailyCapacityLabel": "How many you take a day",
+  "@dailyCapacityLabel": {
+    "description": "Service form: daily capacity"
+  },
+  "dailyCapacityHelper": "When a day is full, the next free day is offered",
+  "@dailyCapacityHelper": {
+    "description": "Service form: capacity helper"
+  },
+  "capacityError": "Enter 1 to 1000.",
+  "@capacityError": {
+    "description": "Validation"
+  },
+  "dailyCount": "{count} a day",
+  "@dailyCount": {
+    "description": "Price list row: daily capacity",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expressForService": "Express for this service",
+  "@expressForService": {
+    "description": "Service form: express switch"
+  },
+  "expressOffHint": "Turn on express in Shop details first.",
+  "@expressOffHint": {
+    "description": "Service form: express disabled hint"
+  },
+  "priceChangeNote": "A new price applies to new orders. Orders already placed keep their price.",
+  "@priceChangeNote": {
+    "description": "Service form: edit note"
+  },
+  "serviceAdded": "Added to your price list",
+  "@serviceAdded": {
+    "description": "Toast"
+  },
+  "serviceSaved": "Service saved",
+  "@serviceSaved": {
+    "description": "Toast"
+  },
+  "hideService": "Hide from customers",
+  "@hideService": {
+    "description": "Button"
+  },
+  "showService": "Show to customers again",
+  "@showService": {
+    "description": "Button"
+  },
+  "serviceHiddenToast": "Hidden from customers",
+  "@serviceHiddenToast": {
+    "description": "Toast"
+  },
+  "serviceShownToast": "Shown to customers again",
+  "@serviceShownToast": {
+    "description": "Toast"
+  },
+  "hideNote": "Hidden services stay in past orders. You can show them again any time.",
+  "@hideNote": {
+    "description": "Service form: hide explanation"
+  },
+  "noPricePermission": "The owner hasn’t allowed you to change prices.",
+  "@noPricePermission": {
+    "description": "Price list: manager without the switch"
+  },
+  "priceListLoadError": "Couldn’t load your price list.",
+  "@priceListLoadError": {
+    "description": "Error"
+  },
+  "capacityDaysTitle": "One-day changes",
+  "@capacityDaysTitle": {
+    "description": "Service form: capacity override section"
+  },
+  "capacityDaysBody": "Take more or fewer on one day, like a festival rush or a day you can’t take this work.",
+  "@capacityDaysBody": {
+    "description": "Service form: capacity override explanation"
+  },
+  "addCapacityDay": "Change one day",
+  "@addCapacityDay": {
+    "description": "Button"
+  },
+  "takingOnDay": "{count, plural, =0{Not taking any} =1{Taking 1} other{Taking {count}}}",
+  "@takingOnDay": {
+    "description": "Capacity override row",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldDayCapacity": "How many on that day",
+  "@fieldDayCapacity": {
+    "description": "Capacity override sheet field"
+  },
+  "dayCapacityHelper": "0 means not taking this work that day",
+  "@dayCapacityHelper": {
+    "description": "Capacity override helper"
+  },
+  "pickDay": "Choose the day",
+  "@pickDay": {
+    "description": "Capacity override: date button"
+  },
+  "capacityDaySaved": "Saved for {date}",
+  "@capacityDaySaved": {
+    "description": "Toast",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "removeChangeFor": "Remove the change for {date}",
+  "@removeChangeFor": {
+    "description": "Capacity override remove (screen reader)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldItemName": "Item name",
+  "@fieldItemName": {
+    "description": "Stock form"
+  },
+  "itemNameError": "Enter the item’s name.",
+  "@itemNameError": {
+    "description": "Stock form validation"
+  },
+  "soldBy": "Sold by",
+  "@soldBy": {
+    "description": "Stock form: unit chips"
+  },
+  "unitMetre": "Metre",
+  "@unitMetre": {
+    "description": "Unit"
+  },
+  "unitPiece": "Piece",
+  "@unitPiece": {
+    "description": "Unit"
+  },
+  "unitSet": "Set",
+  "@unitSet": {
+    "description": "Unit"
+  },
+  "stockLabel": "Stock",
+  "@stockLabel": {
+    "description": "Stock form: status chips"
+  },
+  "stockIn": "In stock",
+  "@stockIn": {
+    "description": "Stock status"
+  },
+  "itemSaved": "Stock item saved",
+  "@itemSaved": {
+    "description": "Toast"
   }
 }

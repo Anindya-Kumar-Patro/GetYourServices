@@ -100,6 +100,7 @@ class ShopMembership {
     required this.employeeCode,
     this.status = ShopStatus.live,
     this.statusReason,
+    this.canEditPrices = false,
   });
 
   final String partnerId;
@@ -113,7 +114,16 @@ class ShopMembership {
   /// Admin's reason for the last status change (rejected, suspended).
   final String? statusReason;
 
+  /// The owner's switch for a manager ("may change prices").
+  final bool canEditPrices;
+
   bool get isOwner => role == 'owner';
+
+  /// Same rule as the database (`has_shop_permission`, edit_prices).
+  bool get mayEditPrices => role == 'owner' || (role == 'manager' && canEditPrices);
+
+  /// Hours, leave and one-day capacity (edit_hours).
+  bool get mayEditHours => role == 'owner' || role == 'manager';
 }
 
 /// Account data for the signed-in person. Every method returns a [Result];
@@ -284,6 +294,7 @@ class SupabaseAccountRepository implements AccountRepository {
           employeeCode: r['employee_code'] as String,
           status: ShopStatus.parse(r['status'] as String),
           statusReason: r['status_reason'] as String?,
+          canEditPrices: r['can_edit_prices'] as bool? ?? false,
         ),
     ];
   });

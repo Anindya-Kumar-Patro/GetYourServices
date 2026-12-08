@@ -745,3 +745,188 @@ class FakeShopSetupRepository implements ShopSetupRepository {
     return const Ok(null);
   }
 }
+
+/// Categories a tailoring + fabric shop offers, with a few garments.
+const tailoringCategory = ShopCategory(
+  id: 1,
+  names: {'en': 'Tailoring', 'or': 'ସିଲେଇ', 'hi': 'सिलाई'},
+  iconKey: 'tailoring',
+  flowTypes: ['custom_order'],
+);
+const fabricCategory = ShopCategory(
+  id: 6,
+  names: {'en': 'Fabric & handloom', 'or': 'କପଡ଼ା ଓ ହସ୍ତତନ୍ତ', 'hi': 'कपड़ा और हथकरघा'},
+  iconKey: 'fabric',
+  flowTypes: ['catalogue'],
+);
+const sampleGarments = [
+  GarmentOption(id: 1, categoryId: 1, names: {'en': 'Blouse', 'or': 'ବ୍ଲାଉଜ୍', 'hi': 'ब्लाउज़'}),
+  GarmentOption(id: 2, categoryId: 1, names: {'en': 'Kurti', 'or': 'କୁର୍ତ୍ତି', 'hi': 'कुर्ती'}),
+  GarmentOption(id: 3, categoryId: 1, names: {'en': 'Salwar suit', 'or': 'ସାଲୱାର ସୁଟ୍', 'hi': 'सलवार सूट'}),
+];
+
+class FakePriceListRepository implements PriceListRepository {
+  new({PriceList? list}) : list = list ?? const PriceList(categories: [tailoringCategory], garments: sampleGarments);
+
+  PriceList list;
+  final calls = <String>[];
+  final days = <String, List<CapacityDay>>{};
+  int _next = 1;
+
+  /// Fail the next call with this, once.
+  AppFailure? failure;
+
+  Result<T>? _fail<T>() {
+    final f = failure;
+    if (f == null) return null;
+    failure = null;
+    return Err(f);
+  }
+
+  void _set({List<ShopService>? services, List<StockLine>? stock}) => list = PriceList(
+    categories: list.categories,
+    garments: list.garments,
+    services: services ?? list.services,
+    stock: stock ?? list.stock,
+    expressEnabled: list.expressEnabled,
+  );
+
+  @override
+  Future<Result<PriceList>> load(String partnerId) async {
+    calls.add('load $partnerId');
+    return _fail() ?? Ok(list);
+  }
+
+  @override
+  Future<Result<String>> addService(String partnerId, ServiceDraft draft) async {
+    calls.add('addService');
+    final failed = _fail<String>();
+    if (failed != null) return failed;
+    final id = 's${_next++}';
+    final names = list.garments.where((g) => g.id == draft.garmentTypeId).firstOrNull?.names ?? const {};
+    _set(
+      services: [
+        ...list.services,
+        ShopService(id: id, draft: draft, active: true, version: 1, garmentNames: names),
+      ],
+    );
+    return Ok(id);
+  }
+
+  @override
+  Future<Result<void>> updateService(String serviceId, ServiceDraft draft) async {
+    calls.add('updateService $serviceId');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    _set(
+      services: [
+        for (final s in list.services)
+          if (s.id != serviceId)
+            s
+          else
+            ShopService(
+              id: s.id,
+              draft: draft,
+              active: s.active,
+              version: s.draft.pricePaise != draft.pricePaise || s.draft.mode != draft.mode ? s.version + 1 : s.version,
+              garmentNames: list.garments.where((g) => g.id == draft.garmentTypeId).firstOrNull?.names ?? const {},
+            ),
+      ],
+    );
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> setServiceActive(String serviceId, {required bool active}) async {
+    calls.add('setServiceActive $serviceId $active');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    _set(
+      services: [
+        for (final s in list.services)
+          if (s.id == serviceId)
+            ShopService(id: s.id, draft: s.draft, active: active, version: s.version, garmentNames: s.garmentNames)
+          else
+            s,
+      ],
+    );
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<String>> addStock(String partnerId, StockDraft draft) async {
+    calls.add('addStock');
+    final failed = _fail<String>();
+    if (failed != null) return failed;
+    final id = 'i${_next++}';
+    _set(
+      stock: [
+        ...list.stock,
+        StockLine(id: id, draft: draft, active: true),
+      ],
+    );
+    return Ok(id);
+  }
+
+  @override
+  Future<Result<void>> updateStock(String itemId, StockDraft draft) async {
+    calls.add('updateStock $itemId');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    _set(
+      stock: [
+        for (final i in list.stock)
+          if (i.id == itemId) StockLine(id: i.id, draft: draft, active: i.active) else i,
+      ],
+    );
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> setStockActive(String itemId, {required bool active}) async {
+    calls.add('setStockActive $itemId $active');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    _set(
+      stock: [
+        for (final i in list.stock)
+          if (i.id == itemId) StockLine(id: i.id, draft: i.draft, active: active) else i,
+      ],
+    );
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<List<CapacityDay>>> capacityDays(String serviceId) async {
+    calls.add('capacityDays $serviceId');
+    return _fail() ?? Ok(List.of(days[serviceId] ?? const []));
+  }
+
+  @override
+  Future<Result<void>> setCapacityDay(String partnerId, String serviceId, DateTime day, int capacity) async {
+    calls.add('setCapacityDay $serviceId $capacity');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    final list = [
+      for (final d in days[serviceId] ?? const <CapacityDay>[])
+        if (d.day != day) d,
+      CapacityDay(id: _next++, day: day, capacity: capacity),
+    ]..sort((a, b) => a.day.compareTo(b.day));
+    days[serviceId] = list;
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> removeCapacityDay(int id) async {
+    calls.add('removeCapacityDay $id');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    days.updateAll(
+      (_, v) => [
+        for (final d in v)
+          if (d.id != id) d,
+      ],
+    );
+    return const Ok(null);
+  }
+}

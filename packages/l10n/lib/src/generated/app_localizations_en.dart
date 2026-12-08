@@ -1286,4 +1286,209 @@ class AppLocalizationsEn extends AppLocalizations {
   String removeLeaveFor(String dates) {
     return 'Remove leave $dates';
   }
+
+  @override
+  String get priceListBody => 'What you do and what it costs. Customers see this on your shop page.';
+
+  @override
+  String get priceListEmpty => 'Nothing on your price list yet';
+
+  @override
+  String get priceListEmptyBody => 'Add what you do, with a price and how many days it takes.';
+
+  @override
+  String priceListSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'Nothing added yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addService => 'Add a service';
+
+  @override
+  String get editService => 'Edit service';
+
+  @override
+  String get addStockItem => 'Add stock item';
+
+  @override
+  String get editStockItem => 'Edit stock item';
+
+  @override
+  String get hiddenFromCustomers => 'Hidden from customers';
+
+  @override
+  String get categoryLabel => 'Category';
+
+  @override
+  String get whatLabel => 'What you make or do';
+
+  @override
+  String get somethingElse => 'Something else';
+
+  @override
+  String get fieldServiceName => 'Name customers see';
+
+  @override
+  String get serviceNameHelper => 'Optional. For example: Designer blouse';
+
+  @override
+  String get serviceNameError => 'Choose one above or type a name.';
+
+  @override
+  String get priceTypeLabel => 'How you charge';
+
+  @override
+  String get modeFixed => 'Fixed price';
+
+  @override
+  String get modeFrom => 'Starting price';
+
+  @override
+  String get modePerKg => 'Per kg';
+
+  @override
+  String get modePerMetre => 'Per metre';
+
+  @override
+  String get modePerPiece => 'Per piece';
+
+  @override
+  String get modeQuote => 'After seeing the work';
+
+  @override
+  String get fieldPrice => 'Price';
+
+  @override
+  String get priceError => 'Enter the price in rupees.';
+
+  @override
+  String get turnaroundLabel => 'Days to finish';
+
+  @override
+  String get turnaroundHelper => '0 means ready the same day';
+
+  @override
+  String get dailyCapacityLabel => 'How many you take a day';
+
+  @override
+  String get dailyCapacityHelper => 'When a day is full, the next free day is offered';
+
+  @override
+  String get capacityError => 'Enter 1 to 1000.';
+
+  @override
+  String dailyCount(int count) {
+    return '$count a day';
+  }
+
+  @override
+  String get expressForService => 'Express for this service';
+
+  @override
+  String get expressOffHint => 'Turn on express in Shop details first.';
+
+  @override
+  String get priceChangeNote => 'A new price applies to new orders. Orders already placed keep their price.';
+
+  @override
+  String get serviceAdded => 'Added to your price list';
+
+  @override
+  String get serviceSaved => 'Service saved';
+
+  @override
+  String get hideService => 'Hide from customers';
+
+  @override
+  String get showService => 'Show to customers again';
+
+  @override
+  String get serviceHiddenToast => 'Hidden from customers';
+
+  @override
+  String get serviceShownToast => 'Shown to customers again';
+
+  @override
+  String get hideNote => 'Hidden services stay in past orders. You can show them again any time.';
+
+  @override
+  String get noPricePermission => 'The owner hasn’t allowed you to change prices.';
+
+  @override
+  String get priceListLoadError => 'Couldn’t load your price list.';
+
+  @override
+  String get capacityDaysTitle => 'One-day changes';
+
+  @override
+  String get capacityDaysBody =>
+      'Take more or fewer on one day, like a festival rush or a day you can’t take this work.';
+
+  @override
+  String get addCapacityDay => 'Change one day';
+
+  @override
+  String takingOnDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Taking $count',
+      one: 'Taking 1',
+      zero: 'Not taking any',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fieldDayCapacity => 'How many on that day';
+
+  @override
+  String get dayCapacityHelper => '0 means not taking this work that day';
+
+  @override
+  String get pickDay => 'Choose the day';
+
+  @override
+  String capacityDaySaved(String date) {
+    return 'Saved for $date';
+  }
+
+  @override
+  String removeChangeFor(String date) {
+    return 'Remove the change for $date';
+  }
+
+  @override
+  String get fieldItemName => 'Item name';
+
+  @override
+  String get itemNameError => 'Enter the item’s name.';
+
+  @override
+  String get soldBy => 'Sold by';
+
+  @override
+  String get unitMetre => 'Metre';
+
+  @override
+  String get unitPiece => 'Piece';
+
+  @override
+  String get unitSet => 'Set';
+
+  @override
+  String get stockLabel => 'Stock';
+
+  @override
+  String get stockIn => 'In stock';
+
+  @override
+  String get itemSaved => 'Stock item saved';
 }

@@ -73,6 +73,7 @@ void main() {
           ),
           shopSetupRepositoryProvider.overrideWithValue(setup),
           pickDateRangeProvider.overrideWithValue((context, first, initial) async => nextRange),
+          priceListRepositoryProvider.overrideWithValue(FakePriceListRepository()),
         ],
         child: GysShellApp(title: 'Test', packageName: 'in.dwaartak.pro', tabs: tabs, role: AppRole.partner),
       ),
@@ -361,7 +362,7 @@ void main() {
       );
       await openShopTab(tester);
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/shop_tab_$lang.png'));
-      await tester.tap(find.byType(SettingsTile).first);
+      await tester.tap(find.byType(SettingsTile).at(1));
       await tester.pumpAndSettle();
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/shop_details_$lang.png'));
     });
@@ -385,7 +386,7 @@ void main() {
           ),
         );
         await openShopTab(tester);
-        await tester.tap(find.byType(SettingsTile).at(1));
+        await tester.tap(find.byType(SettingsTile).at(2));
         await tester.pumpAndSettle();
         if (scale == 1) {
           await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/hours_$lang.png'));

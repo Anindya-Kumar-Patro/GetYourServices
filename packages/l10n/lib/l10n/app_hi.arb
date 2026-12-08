@@ -1653,5 +1653,245 @@
   "removeLeaveFor": "{dates} की छुट्टी हटाएँ",
   "@removeLeaveFor": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "priceListBody": "आप क्या करते हैं और उसका दाम। ग्राहक इसे आपकी दुकान के पेज पर देखते हैं।",
+  "@priceListBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceListEmpty": "आपकी रेट लिस्ट में अभी कुछ नहीं है",
+  "@priceListEmpty": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceListEmptyBody": "आप क्या करते हैं, दाम और कितने दिन लगते हैं, जोड़ें।",
+  "@priceListEmptyBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceListSummary": "{count, plural, =0{अभी कुछ नहीं जोड़ा} =1{1 चीज़} other{{count} चीज़ें}}",
+  "@priceListSummary": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addService": "सेवा जोड़ें",
+  "@addService": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "editService": "सेवा बदलें",
+  "@editService": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addStockItem": "स्टॉक का सामान जोड़ें",
+  "@addStockItem": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "editStockItem": "स्टॉक का सामान बदलें",
+  "@editStockItem": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "hiddenFromCustomers": "ग्राहकों से छिपा",
+  "@hiddenFromCustomers": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "categoryLabel": "श्रेणी",
+  "@categoryLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "whatLabel": "आप क्या बनाते या करते हैं",
+  "@whatLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "somethingElse": "कुछ और",
+  "@somethingElse": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldServiceName": "ग्राहकों को दिखने वाला नाम",
+  "@fieldServiceName": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceNameHelper": "वैकल्पिक। उदाहरण: डिज़ाइनर ब्लाउज़",
+  "@serviceNameHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceNameError": "ऊपर से एक चुनें या नाम लिखें।",
+  "@serviceNameError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceTypeLabel": "आप कैसे दाम लेते हैं",
+  "@priceTypeLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeFixed": "तय दाम",
+  "@modeFixed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeFrom": "शुरुआती दाम",
+  "@modeFrom": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modePerKg": "प्रति किलो",
+  "@modePerKg": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modePerMetre": "प्रति मीटर",
+  "@modePerMetre": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modePerPiece": "प्रति पीस",
+  "@modePerPiece": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeQuote": "काम देखने के बाद",
+  "@modeQuote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldPrice": "दाम",
+  "@fieldPrice": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceError": "दाम रुपये में लिखें।",
+  "@priceError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "turnaroundLabel": "पूरा करने में दिन",
+  "@turnaroundLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "turnaroundHelper": "0 का मतलब उसी दिन तैयार",
+  "@turnaroundHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dailyCapacityLabel": "दिन में कितने लेते हैं",
+  "@dailyCapacityLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dailyCapacityHelper": "दिन भर जाने पर अगला खाली दिन दिखता है",
+  "@dailyCapacityHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "capacityError": "1 से 1000 लिखें।",
+  "@capacityError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dailyCount": "दिन में {count}",
+  "@dailyCount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "expressForService": "इस सेवा के लिए एक्सप्रेस",
+  "@expressForService": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "expressOffHint": "पहले दुकान की जानकारी में एक्सप्रेस चालू करें।",
+  "@expressOffHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceChangeNote": "नया दाम नए ऑर्डर पर लगेगा। पहले के ऑर्डर का दाम नहीं बदलेगा।",
+  "@priceChangeNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceAdded": "आपकी रेट लिस्ट में जुड़ गया",
+  "@serviceAdded": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceSaved": "सेवा सेव हो गई",
+  "@serviceSaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "hideService": "ग्राहकों से छिपाएँ",
+  "@hideService": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "showService": "ग्राहकों को फिर दिखाएँ",
+  "@showService": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceHiddenToast": "ग्राहकों से छिपा दिया",
+  "@serviceHiddenToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceShownToast": "ग्राहकों को फिर दिख रहा है",
+  "@serviceShownToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "hideNote": "छिपी सेवाएँ पुराने ऑर्डर में रहती हैं। कभी भी फिर दिखा सकते हैं।",
+  "@hideNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noPricePermission": "मालिक ने आपको दाम बदलने की अनुमति नहीं दी है।",
+  "@noPricePermission": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceListLoadError": "आपकी रेट लिस्ट लोड नहीं हुई।",
+  "@priceListLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "capacityDaysTitle": "एक दिन के बदलाव",
+  "@capacityDaysTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "capacityDaysBody": "किसी एक दिन ज़्यादा या कम लें, जैसे त्योहार की भीड़ या जिस दिन यह काम नहीं ले सकते।",
+  "@capacityDaysBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addCapacityDay": "एक दिन बदलें",
+  "@addCapacityDay": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "takingOnDay": "{count, plural, =0{कोई नहीं ले रहे} =1{1 ले रहे हैं} other{{count} ले रहे हैं}}",
+  "@takingOnDay": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldDayCapacity": "उस दिन कितने",
+  "@fieldDayCapacity": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dayCapacityHelper": "0 का मतलब उस दिन यह काम नहीं लेंगे",
+  "@dayCapacityHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pickDay": "दिन चुनें",
+  "@pickDay": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "capacityDaySaved": "{date} के लिए सेव हो गया",
+  "@capacityDaySaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeChangeFor": "{date} का बदलाव हटाएँ",
+  "@removeChangeFor": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldItemName": "सामान का नाम",
+  "@fieldItemName": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "itemNameError": "सामान का नाम लिखें।",
+  "@itemNameError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "soldBy": "कैसे बिकता है",
+  "@soldBy": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "unitMetre": "मीटर",
+  "@unitMetre": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "unitPiece": "पीस",
+  "@unitPiece": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "unitSet": "सेट",
+  "@unitSet": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "stockLabel": "स्टॉक",
+  "@stockLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "stockIn": "स्टॉक में है",
+  "@stockIn": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "itemSaved": "स्टॉक का सामान सेव हो गया",
+  "@itemSaved": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

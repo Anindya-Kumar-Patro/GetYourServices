@@ -273,6 +273,17 @@ Model:
 - **Blank test numbers** +91 90000 00010–12 (no seed data) to see first-time setup and try linking.
 - **Advisor note:** the one remaining advisor warning is "leaked password protection" (an Auth password setting). Dwaartak has no passwords; left as is.
 
+## 2026-12-09 · Section 4 step 5 (price list)
+- **No new tables:** services, garment types, capacity overrides and stock items (Section 2) already carry the rules (category must be the shop's, quote-only = no price, price change = new version, never deleted, writes need the price permission). The app writes them directly under RLS and treats "no row changed" as not allowed.
+- **`my_shops()` returns the owner's per-person switches** (edit prices, send quotes, see customer phone) so the app can hide what a manager can't do; the database still checks every write.
+- **Which flow a new service uses** comes from its category: the first non-stock flow (tailoring, embroidery → custom order; laundry, dry cleaning, shoe care → quick job; alterations → quick job, drop off and collect). Not shown to the owner; changeable later if alterations need quotes.
+- **Category can't change after a service is created** (orders point at it); hide it and add a new one instead.
+- **Prices in whole rupees** in the form (stored in paise); up to ₹9,99,999.
+- **Form defaults** (not rules): 3 days to finish, 5 a day, fixed price.
+- **One-day capacity** uses the hours permission (owner, any manager), like the database; stock items get photos in step 6.
+- Price labels use the same wording as the customer's shop page (`from ₹450`, `₹60/kg`, `On quote`).
+- **Web check per step** (user, 2026-12-09): the partner app is built for the web each step (step 5: builds). Running the widget tests inside Chrome (`flutter test --platform chrome`) needs the golden config set aside (it uses desktop file APIs); the first attempt ran 15+ minutes without finishing and was stopped. A faster browser check comes with step 6.
+
 ## 2026-12-09 · Admin website scope, web parity, website feedback (user)
 - **Admin:** one admin website (no admin app). Step 8 is its first version: dashboard, shops, owners and workers, customers, complaints, GST/Udyam and documents, audit log. Only the user (super admin) for now; admins may edit everything, each edit with a reason, audited. Earnings, refunds, commission owed, cashback and payouts arrive with Section 5.
 - **Web and app:** every step works in both; each step's report says how it was checked on the web.

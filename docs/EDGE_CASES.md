@@ -98,6 +98,12 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S4-21 | Leaving the details or hours form with unsaved changes | asked — "Discard your changes?" | `shop_tab_test.dart` "leaving with unsaved changes asks first" |
 | S4-22 | Home measurement switched on without a radius | refused — form error; database check | `shop_tab_test.dart`, `shop_details.test.sql` |
 | S4-23 | Day sheet taller than the screen at 200 % text (Odia) | handled — sheet body scrolls | `shop_tab_test.dart` "hours editor or 200" |
+| S4-24 | Manager without the owner's price switch opens the price list | read-only, says why; database refuses writes | `price_list_test.dart` "a manager without the price switch…", `price_list.test.sql` |
+| S4-25 | Price changed while orders are open | new version; open orders keep their price (note on the form) | `price_list.test.sql` "a new price is a new version…" |
+| S4-26 | Owner wants to delete a service that has orders | hide instead (never deleted); can show again | `price_list_test.dart` "edit the price, then hide…", `price_list.test.sql` |
+| S4-27 | Festival rush or a day off for one service | one-day capacity (0 = not that day) | `price_list_test.dart` "one day with no blouses…" |
+| S4-28 | Service not in the admin garment list | "Something else" with the shop's own name | `price_list_test.dart` "own name and quote-only…" |
+| S4-29 | Express allowed on a service while the shop's express is off | switch disabled with "Turn on express in Shop details first" | `price_list_test.dart` "express needs the shop setting first" |
 
 ## Discovered while building
 | # | Edge case | Status |

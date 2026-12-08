@@ -2408,6 +2408,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove leave {dates}'**
   String removeLeaveFor(String dates);
+
+  /// Price list screen intro
+  ///
+  /// In en, this message translates to:
+  /// **'What you do and what it costs. Customers see this on your shop page.'**
+  String get priceListBody;
+
+  /// Price list empty title
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on your price list yet'**
+  String get priceListEmpty;
+
+  /// Price list empty body
+  ///
+  /// In en, this message translates to:
+  /// **'Add what you do, with a price and how many days it takes.'**
+  String get priceListEmptyBody;
+
+  /// Shop tab: price list row summary
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing added yet} =1{1 item} other{{count} items}}'**
+  String priceListSummary(int count);
+
+  /// Button / form title
+  ///
+  /// In en, this message translates to:
+  /// **'Add a service'**
+  String get addService;
+
+  /// Form title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit service'**
+  String get editService;
+
+  /// Button / form title (fabric, sarees)
+  ///
+  /// In en, this message translates to:
+  /// **'Add stock item'**
+  String get addStockItem;
+
+  /// Form title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit stock item'**
+  String get editStockItem;
+
+  /// Price list row state
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden from customers'**
+  String get hiddenFromCustomers;
+
+  /// Service form: category chips label
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get categoryLabel;
+
+  /// Service form: garment chips label
+  ///
+  /// In en, this message translates to:
+  /// **'What you make or do'**
+  String get whatLabel;
+
+  /// Service form: own name chip
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get somethingElse;
+
+  /// Service form: own name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name customers see'**
+  String get fieldServiceName;
+
+  /// Service form: name helper when a garment is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. For example: Designer blouse'**
+  String get serviceNameHelper;
+
+  /// Service form: no garment and no name
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one above or type a name.'**
+  String get serviceNameError;
+
+  /// Service form: pricing mode chips
+  ///
+  /// In en, this message translates to:
+  /// **'How you charge'**
+  String get priceTypeLabel;
+
+  /// Pricing mode
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed price'**
+  String get modeFixed;
+
+  /// Pricing mode: from ₹
+  ///
+  /// In en, this message translates to:
+  /// **'Starting price'**
+  String get modeFrom;
+
+  /// Pricing mode
+  ///
+  /// In en, this message translates to:
+  /// **'Per kg'**
+  String get modePerKg;
+
+  /// Pricing mode
+  ///
+  /// In en, this message translates to:
+  /// **'Per metre'**
+  String get modePerMetre;
+
+  /// Pricing mode
+  ///
+  /// In en, this message translates to:
+  /// **'Per piece'**
+  String get modePerPiece;
+
+  /// Pricing mode: quote only
+  ///
+  /// In en, this message translates to:
+  /// **'After seeing the work'**
+  String get modeQuote;
+
+  /// Service form: price field
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get fieldPrice;
+
+  /// Service form: price validation
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the price in rupees.'**
+  String get priceError;
+
+  /// Service form: turnaround stepper
+  ///
+  /// In en, this message translates to:
+  /// **'Days to finish'**
+  String get turnaroundLabel;
+
+  /// Service form: turnaround helper
+  ///
+  /// In en, this message translates to:
+  /// **'0 means ready the same day'**
+  String get turnaroundHelper;
+
+  /// Service form: daily capacity
+  ///
+  /// In en, this message translates to:
+  /// **'How many you take a day'**
+  String get dailyCapacityLabel;
+
+  /// Service form: capacity helper
+  ///
+  /// In en, this message translates to:
+  /// **'When a day is full, the next free day is offered'**
+  String get dailyCapacityHelper;
+
+  /// Validation
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to 1000.'**
+  String get capacityError;
+
+  /// Price list row: daily capacity
+  ///
+  /// In en, this message translates to:
+  /// **'{count} a day'**
+  String dailyCount(int count);
+
+  /// Service form: express switch
+  ///
+  /// In en, this message translates to:
+  /// **'Express for this service'**
+  String get expressForService;
+
+  /// Service form: express disabled hint
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on express in Shop details first.'**
+  String get expressOffHint;
+
+  /// Service form: edit note
+  ///
+  /// In en, this message translates to:
+  /// **'A new price applies to new orders. Orders already placed keep their price.'**
+  String get priceChangeNote;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your price list'**
+  String get serviceAdded;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Service saved'**
+  String get serviceSaved;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Hide from customers'**
+  String get hideService;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Show to customers again'**
+  String get showService;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden from customers'**
+  String get serviceHiddenToast;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Shown to customers again'**
+  String get serviceShownToast;
+
+  /// Service form: hide explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden services stay in past orders. You can show them again any time.'**
+  String get hideNote;
+
+  /// Price list: manager without the switch
+  ///
+  /// In en, this message translates to:
+  /// **'The owner hasn’t allowed you to change prices.'**
+  String get noPricePermission;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your price list.'**
+  String get priceListLoadError;
+
+  /// Service form: capacity override section
+  ///
+  /// In en, this message translates to:
+  /// **'One-day changes'**
+  String get capacityDaysTitle;
+
+  /// Service form: capacity override explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Take more or fewer on one day, like a festival rush or a day you can’t take this work.'**
+  String get capacityDaysBody;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Change one day'**
+  String get addCapacityDay;
+
+  /// Capacity override row
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Not taking any} =1{Taking 1} other{Taking {count}}}'**
+  String takingOnDay(int count);
+
+  /// Capacity override sheet field
+  ///
+  /// In en, this message translates to:
+  /// **'How many on that day'**
+  String get fieldDayCapacity;
+
+  /// Capacity override helper
+  ///
+  /// In en, this message translates to:
+  /// **'0 means not taking this work that day'**
+  String get dayCapacityHelper;
+
+  /// Capacity override: date button
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the day'**
+  String get pickDay;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Saved for {date}'**
+  String capacityDaySaved(String date);
+
+  /// Capacity override remove (screen reader)
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the change for {date}'**
+  String removeChangeFor(String date);
+
+  /// Stock form
+  ///
+  /// In en, this message translates to:
+  /// **'Item name'**
+  String get fieldItemName;
+
+  /// Stock form validation
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the item’s name.'**
+  String get itemNameError;
+
+  /// Stock form: unit chips
+  ///
+  /// In en, this message translates to:
+  /// **'Sold by'**
+  String get soldBy;
+
+  /// Unit
+  ///
+  /// In en, this message translates to:
+  /// **'Metre'**
+  String get unitMetre;
+
+  /// Unit
+  ///
+  /// In en, this message translates to:
+  /// **'Piece'**
+  String get unitPiece;
+
+  /// Unit
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get unitSet;
+
+  /// Stock form: status chips
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get stockLabel;
+
+  /// Stock status
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get stockIn;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Stock item saved'**
+  String get itemSaved;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
