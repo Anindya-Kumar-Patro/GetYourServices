@@ -970,4 +970,110 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get checklistLoadError => 'ଆପଣଙ୍କ ତାଲିକା ଲୋଡ୍ ହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get startTitle => 'ଆରମ୍ଭ କରନ୍ତୁ';
+
+  @override
+  String get startBody => 'ଆପଣଙ୍କ ଦୋକାନ ପଞ୍ଜିକରଣ କରନ୍ତୁ, କିମ୍ବା ଯେଉଁ ଦୋକାନରେ କାମ କରନ୍ତି ସେଥିରେ ଯୋଗ ଦିଅନ୍ତୁ।';
+
+  @override
+  String get ownShopOption => 'ମୋର ଦୋକାନ ଅଛି';
+
+  @override
+  String get ownShopOptionSub => 'ପଞ୍ଜିକରଣ କରି ଅନୁମୋଦନ ପାଇଁ ପଠାନ୍ତୁ';
+
+  @override
+  String get workAtShopOption => 'ମୁଁ ଏକ ଦୋକାନରେ କାମ କରେ';
+
+  @override
+  String get workAtShopOptionSub => 'ମାଲିକଙ୍କ ଆମନ୍ତ୍ରଣ କୋଡ ଦେଇ ଯୋଗ ଦିଅନ୍ତୁ';
+
+  @override
+  String get registerTitle => 'ଆପଣଙ୍କ ଦୋକାନ ପଞ୍ଜିକରଣ କରନ୍ତୁ';
+
+  @override
+  String get registerBody => 'ଗ୍ରାହକମାନେ ଏହି ବିବରଣୀ ଦେଖିବେ। ପରେ ବଦଳାଇ ପାରିବେ।';
+
+  @override
+  String get fieldShopName => 'ଦୋକାନର ନାମ';
+
+  @override
+  String get shopNameError => 'ଦୋକାନର ନାମ ଲେଖନ୍ତୁ।';
+
+  @override
+  String get whatYouOffer => 'ଆପଣ କ’ଣ କରନ୍ତି';
+
+  @override
+  String get offerError => 'ଅତି କମରେ ଗୋଟିଏ ବାଛନ୍ତୁ।';
+
+  @override
+  String get shopAreaLabel => 'ଦୋକାନର ଅଞ୍ଚଳ';
+
+  @override
+  String get fieldAddress => 'ଦୋକାନର ଠିକଣା';
+
+  @override
+  String get addressHelper => 'ଦୋକାନ ବା ପ୍ଲଟ ନମ୍ବର, ରାସ୍ତା, ଅଞ୍ଚଳ';
+
+  @override
+  String get addressError => 'ଦୋକାନର ଠିକଣା ଲେଖନ୍ତୁ।';
+
+  @override
+  String get fieldLandmark => 'ଚିହ୍ନ (ଇଚ୍ଛାଧୀନ)';
+
+  @override
+  String get landmarkHelper => 'ଉଦାହରଣ: ବସ୍ ଷ୍ଟାଣ୍ଡ ସାମ୍ନାରେ';
+
+  @override
+  String get fieldShopPhone => 'ଦୋକାନ ଫୋନ (ଇଚ୍ଛାଧୀନ)';
+
+  @override
+  String get shopPhoneHelper => 'ଗ୍ରାହକମାନେ ଏହି ନମ୍ବରକୁ କଲ କରିପାରିବେ। ଲୁଚାଇବାକୁ ଖାଲି ଛାଡନ୍ତୁ।';
+
+  @override
+  String get shopPhoneError => '10 ଅଙ୍କର ଫୋନ ନମ୍ବର ଲେଖନ୍ତୁ।';
+
+  @override
+  String get shopSpotTitle => 'ଦୋକାନର ଅବସ୍ଥାନ';
+
+  @override
+  String get shopSpotBody =>
+      'ଆପଣଙ୍କ ଦୋକାନରେ ଠିଆ ହୋଇ ତଳେ ଟ୍ୟାପ କରନ୍ତୁ, ଯେପରି ଗ୍ରାହକମାନେ ଠିକ ଦୂରତା ଦେଖିବେ। ଏବେ ସେଠାରେ ନାହାନ୍ତି? ପରେ ହୋମରୁ ସେଟ କରନ୍ତୁ।';
+
+  @override
+  String get useShopSpot => 'ମୁଁ ଦୋକାନରେ ଅଛି: ଏହି ସ୍ଥାନ ବ୍ୟବହାର କରନ୍ତୁ';
+
+  @override
+  String get shopSpotSaved => 'ଅବସ୍ଥାନ ସେଟ ହେଲା';
+
+  @override
+  String get shopSpotRetake => 'ପୁଣି ନିଅନ୍ତୁ';
+
+  @override
+  String shopSpotFar(String km, String area) {
+    return 'ଏହି ସ୍ଥାନ $areaରୁ $km କି.ମି. ଦୂର। ଆପଣ ଦୋକାନରେ ଅଛନ୍ତି କି?';
+  }
+
+  @override
+  String get shopSpotImprecise =>
+      'ଆପଣଙ୍କ ଫୋନ କେବଳ ଆନୁମାନିକ ଅବସ୍ଥାନ ଦେଲା। ଦ୍ୱାରତକ ପ୍ରୋ ପାଇଁ Precise location ଅନ କରନ୍ତୁ, ଦୋକାନ ଦ୍ୱାର ପାଖକୁ ଯାଇ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get shopSpotDenied => 'ଦ୍ୱାରତକ ପ୍ରୋ ପାଇଁ ଅବସ୍ଥାନ ବନ୍ଦ ଅଛି। ସେଟିଂସରେ ଅନୁମତି ଦିଅନ୍ତୁ, କିମ୍ବା ପରେ ସେଟ କରନ୍ତୁ।';
+
+  @override
+  String get shopSpotUnavailable => 'ଅବସ୍ଥାନ ମିଳିଲା ନାହିଁ। ଖୋଲା ଜାଗାରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା ପରେ ସେଟ କରନ୍ତୁ।';
+
+  @override
+  String get createShop => 'ଦୋକାନ ତିଆରି କରନ୍ତୁ';
+
+  @override
+  String get createShopFailed => 'ଦୋକାନ ତିଆରି ହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get findingSpot => 'ଆପଣଙ୍କ ଅବସ୍ଥାନ ଖୋଜୁଛି';
+
+  @override
+  String get chooseShopArea => 'ଦୋକାନର ଅଞ୍ଚଳ ବାଛନ୍ତୁ';
 }

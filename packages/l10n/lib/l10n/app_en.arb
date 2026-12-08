@@ -1411,5 +1411,149 @@
   "checklistLoadError": "Couldn’t load your checklist. Check your connection and try again.",
   "@checklistLoadError": {
     "description": "Partner home error"
+  },
+  "startTitle": "Get started",
+  "@startTitle": {
+    "description": "Partner app with no shop yet"
+  },
+  "startBody": "Register your shop, or join a shop you work at.",
+  "@startBody": {
+    "description": "Partner app with no shop yet"
+  },
+  "ownShopOption": "I own a shop",
+  "@ownShopOption": {
+    "description": "Start option"
+  },
+  "ownShopOptionSub": "Register it and send it for approval",
+  "@ownShopOptionSub": {
+    "description": "Start option subtitle"
+  },
+  "workAtShopOption": "I work at a shop",
+  "@workAtShopOption": {
+    "description": "Start option"
+  },
+  "workAtShopOptionSub": "Join with the invite code from the owner",
+  "@workAtShopOptionSub": {
+    "description": "Start option subtitle"
+  },
+  "registerTitle": "Register your shop",
+  "@registerTitle": {
+    "description": "Register shop screen title"
+  },
+  "registerBody": "Customers see these details. You can change them later.",
+  "@registerBody": {
+    "description": "Register shop screen"
+  },
+  "fieldShopName": "Shop name",
+  "@fieldShopName": {
+    "description": "Register shop field"
+  },
+  "shopNameError": "Enter your shop’s name.",
+  "@shopNameError": {
+    "description": "Register shop error"
+  },
+  "whatYouOffer": "What you offer",
+  "@whatYouOffer": {
+    "description": "Register shop: categories"
+  },
+  "offerError": "Choose at least one.",
+  "@offerError": {
+    "description": "Register shop: no category chosen"
+  },
+  "shopAreaLabel": "Area of the shop",
+  "@shopAreaLabel": {
+    "description": "Register shop: area picker label"
+  },
+  "fieldAddress": "Shop address",
+  "@fieldAddress": {
+    "description": "Register shop field"
+  },
+  "addressHelper": "Shop or plot number, street, locality",
+  "@addressHelper": {
+    "description": "Register shop: address helper"
+  },
+  "addressError": "Enter the shop’s address.",
+  "@addressError": {
+    "description": "Register shop error"
+  },
+  "fieldLandmark": "Landmark (optional)",
+  "@fieldLandmark": {
+    "description": "Register shop field"
+  },
+  "landmarkHelper": "For example: opposite the bus stand",
+  "@landmarkHelper": {
+    "description": "Register shop: landmark helper"
+  },
+  "fieldShopPhone": "Shop phone (optional)",
+  "@fieldShopPhone": {
+    "description": "Register shop field"
+  },
+  "shopPhoneHelper": "Customers can call this number. Leave it empty to hide it.",
+  "@shopPhoneHelper": {
+    "description": "Register shop: phone helper"
+  },
+  "shopPhoneError": "Enter a 10-digit phone number.",
+  "@shopPhoneError": {
+    "description": "Register shop error"
+  },
+  "shopSpotTitle": "Shop location",
+  "@shopSpotTitle": {
+    "description": "Register shop: location section"
+  },
+  "shopSpotBody": "Stand at your shop and tap below, so customers see the right distance. Not there now? Set it later from Home.",
+  "@shopSpotBody": {
+    "description": "Register shop: location explanation"
+  },
+  "useShopSpot": "I’m at the shop: use this spot",
+  "@useShopSpot": {
+    "description": "Register shop: take precise location"
+  },
+  "shopSpotSaved": "Location set",
+  "@shopSpotSaved": {
+    "description": "Register shop: location taken"
+  },
+  "shopSpotRetake": "Take it again",
+  "@shopSpotRetake": {
+    "description": "Register shop: retake location"
+  },
+  "shopSpotFar": "This spot is {km} km from {area}. Are you at the shop?",
+  "@shopSpotFar": {
+    "description": "Register shop: spot far from the chosen area",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSpotImprecise": "Your phone gave only an approximate location. Turn on Precise location for Dwaartak Pro, step near the shop door and try again.",
+  "@shopSpotImprecise": {
+    "description": "Register shop: approximate location only"
+  },
+  "shopSpotDenied": "Location is off for Dwaartak Pro. Allow it in Settings, or set the location later.",
+  "@shopSpotDenied": {
+    "description": "Register shop: permission denied"
+  },
+  "shopSpotUnavailable": "Couldn’t get the location. Try again in the open, or set it later.",
+  "@shopSpotUnavailable": {
+    "description": "Register shop: no fix"
+  },
+  "createShop": "Create shop",
+  "@createShop": {
+    "description": "Register shop primary button"
+  },
+  "createShopFailed": "Couldn’t create the shop. Check your connection and try again.",
+  "@createShopFailed": {
+    "description": "Register shop error toast"
+  },
+  "findingSpot": "Finding your location",
+  "@findingSpot": {
+    "description": "Semantics while locating"
+  },
+  "chooseShopArea": "Choose the shop’s area",
+  "@chooseShopArea": {
+    "description": "Register shop: area placeholder"
   }
 }

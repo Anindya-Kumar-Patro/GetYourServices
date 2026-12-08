@@ -1832,6 +1832,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t load your checklist. Check your connection and try again.'**
   String get checklistLoadError;
+
+  /// Partner app with no shop yet
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get startTitle;
+
+  /// Partner app with no shop yet
+  ///
+  /// In en, this message translates to:
+  /// **'Register your shop, or join a shop you work at.'**
+  String get startBody;
+
+  /// Start option
+  ///
+  /// In en, this message translates to:
+  /// **'I own a shop'**
+  String get ownShopOption;
+
+  /// Start option subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Register it and send it for approval'**
+  String get ownShopOptionSub;
+
+  /// Start option
+  ///
+  /// In en, this message translates to:
+  /// **'I work at a shop'**
+  String get workAtShopOption;
+
+  /// Start option subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Join with the invite code from the owner'**
+  String get workAtShopOptionSub;
+
+  /// Register shop screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Register your shop'**
+  String get registerTitle;
+
+  /// Register shop screen
+  ///
+  /// In en, this message translates to:
+  /// **'Customers see these details. You can change them later.'**
+  String get registerBody;
+
+  /// Register shop field
+  ///
+  /// In en, this message translates to:
+  /// **'Shop name'**
+  String get fieldShopName;
+
+  /// Register shop error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your shop’s name.'**
+  String get shopNameError;
+
+  /// Register shop: categories
+  ///
+  /// In en, this message translates to:
+  /// **'What you offer'**
+  String get whatYouOffer;
+
+  /// Register shop: no category chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one.'**
+  String get offerError;
+
+  /// Register shop: area picker label
+  ///
+  /// In en, this message translates to:
+  /// **'Area of the shop'**
+  String get shopAreaLabel;
+
+  /// Register shop field
+  ///
+  /// In en, this message translates to:
+  /// **'Shop address'**
+  String get fieldAddress;
+
+  /// Register shop: address helper
+  ///
+  /// In en, this message translates to:
+  /// **'Shop or plot number, street, locality'**
+  String get addressHelper;
+
+  /// Register shop error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the shop’s address.'**
+  String get addressError;
+
+  /// Register shop field
+  ///
+  /// In en, this message translates to:
+  /// **'Landmark (optional)'**
+  String get fieldLandmark;
+
+  /// Register shop: landmark helper
+  ///
+  /// In en, this message translates to:
+  /// **'For example: opposite the bus stand'**
+  String get landmarkHelper;
+
+  /// Register shop field
+  ///
+  /// In en, this message translates to:
+  /// **'Shop phone (optional)'**
+  String get fieldShopPhone;
+
+  /// Register shop: phone helper
+  ///
+  /// In en, this message translates to:
+  /// **'Customers can call this number. Leave it empty to hide it.'**
+  String get shopPhoneHelper;
+
+  /// Register shop error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 10-digit phone number.'**
+  String get shopPhoneError;
+
+  /// Register shop: location section
+  ///
+  /// In en, this message translates to:
+  /// **'Shop location'**
+  String get shopSpotTitle;
+
+  /// Register shop: location explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Stand at your shop and tap below, so customers see the right distance. Not there now? Set it later from Home.'**
+  String get shopSpotBody;
+
+  /// Register shop: take precise location
+  ///
+  /// In en, this message translates to:
+  /// **'I’m at the shop: use this spot'**
+  String get useShopSpot;
+
+  /// Register shop: location taken
+  ///
+  /// In en, this message translates to:
+  /// **'Location set'**
+  String get shopSpotSaved;
+
+  /// Register shop: retake location
+  ///
+  /// In en, this message translates to:
+  /// **'Take it again'**
+  String get shopSpotRetake;
+
+  /// Register shop: spot far from the chosen area
+  ///
+  /// In en, this message translates to:
+  /// **'This spot is {km} km from {area}. Are you at the shop?'**
+  String shopSpotFar(String km, String area);
+
+  /// Register shop: approximate location only
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone gave only an approximate location. Turn on Precise location for Dwaartak Pro, step near the shop door and try again.'**
+  String get shopSpotImprecise;
+
+  /// Register shop: permission denied
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off for Dwaartak Pro. Allow it in Settings, or set the location later.'**
+  String get shopSpotDenied;
+
+  /// Register shop: no fix
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t get the location. Try again in the open, or set it later.'**
+  String get shopSpotUnavailable;
+
+  /// Register shop primary button
+  ///
+  /// In en, this message translates to:
+  /// **'Create shop'**
+  String get createShop;
+
+  /// Register shop error toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t create the shop. Check your connection and try again.'**
+  String get createShopFailed;
+
+  /// Semantics while locating
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location'**
+  String get findingSpot;
+
+  /// Register shop: area placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the shop’s area'**
+  String get chooseShopArea;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

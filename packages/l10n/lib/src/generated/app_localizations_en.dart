@@ -976,4 +976,110 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checklistLoadError => 'Couldn’t load your checklist. Check your connection and try again.';
+
+  @override
+  String get startTitle => 'Get started';
+
+  @override
+  String get startBody => 'Register your shop, or join a shop you work at.';
+
+  @override
+  String get ownShopOption => 'I own a shop';
+
+  @override
+  String get ownShopOptionSub => 'Register it and send it for approval';
+
+  @override
+  String get workAtShopOption => 'I work at a shop';
+
+  @override
+  String get workAtShopOptionSub => 'Join with the invite code from the owner';
+
+  @override
+  String get registerTitle => 'Register your shop';
+
+  @override
+  String get registerBody => 'Customers see these details. You can change them later.';
+
+  @override
+  String get fieldShopName => 'Shop name';
+
+  @override
+  String get shopNameError => 'Enter your shop’s name.';
+
+  @override
+  String get whatYouOffer => 'What you offer';
+
+  @override
+  String get offerError => 'Choose at least one.';
+
+  @override
+  String get shopAreaLabel => 'Area of the shop';
+
+  @override
+  String get fieldAddress => 'Shop address';
+
+  @override
+  String get addressHelper => 'Shop or plot number, street, locality';
+
+  @override
+  String get addressError => 'Enter the shop’s address.';
+
+  @override
+  String get fieldLandmark => 'Landmark (optional)';
+
+  @override
+  String get landmarkHelper => 'For example: opposite the bus stand';
+
+  @override
+  String get fieldShopPhone => 'Shop phone (optional)';
+
+  @override
+  String get shopPhoneHelper => 'Customers can call this number. Leave it empty to hide it.';
+
+  @override
+  String get shopPhoneError => 'Enter a 10-digit phone number.';
+
+  @override
+  String get shopSpotTitle => 'Shop location';
+
+  @override
+  String get shopSpotBody =>
+      'Stand at your shop and tap below, so customers see the right distance. Not there now? Set it later from Home.';
+
+  @override
+  String get useShopSpot => 'I’m at the shop: use this spot';
+
+  @override
+  String get shopSpotSaved => 'Location set';
+
+  @override
+  String get shopSpotRetake => 'Take it again';
+
+  @override
+  String shopSpotFar(String km, String area) {
+    return 'This spot is $km km from $area. Are you at the shop?';
+  }
+
+  @override
+  String get shopSpotImprecise =>
+      'Your phone gave only an approximate location. Turn on Precise location for Dwaartak Pro, step near the shop door and try again.';
+
+  @override
+  String get shopSpotDenied => 'Location is off for Dwaartak Pro. Allow it in Settings, or set the location later.';
+
+  @override
+  String get shopSpotUnavailable => 'Couldn’t get the location. Try again in the open, or set it later.';
+
+  @override
+  String get createShop => 'Create shop';
+
+  @override
+  String get createShopFailed => 'Couldn’t create the shop. Check your connection and try again.';
+
+  @override
+  String get findingSpot => 'Finding your location';
+
+  @override
+  String get chooseShopArea => 'Choose the shop’s area';
 }

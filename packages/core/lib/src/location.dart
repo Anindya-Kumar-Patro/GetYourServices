@@ -19,6 +19,10 @@ enum LocationProblem {
 
   /// No fix in time, or the platform failed.
   unavailable,
+
+  /// Only an approximate position: "Precise location" is off, or the fix is
+  /// too rough to mark a shop (partner app).
+  imprecise,
 }
 
 /// A coarse position, or why there is none. Coordinates stay in memory: the
@@ -48,10 +52,17 @@ abstract interface class LocationService {
   /// Asks for permission when it has not been decided yet.
   Future<LocationResult> approximatePosition();
 
+  /// A fix good enough to mark a shop's door (≤ [precisePositionMaxError]),
+  /// for "I'm at the shop". Partner app only (needs fine location).
+  Future<LocationResult> precisePosition();
+
   /// Whether permission is already granted (never prompts).
   Future<bool> isGranted();
   Future<void> openSettings(LocationProblem problem);
 }
+
+/// Worst accuracy (metres) accepted for a shop's spot.
+const precisePositionMaxError = 100.0;
 
 /// Remembers that the app has asked for location once, so it never nags:
 /// later launches re-detect only when permission is already granted.
@@ -101,6 +112,34 @@ class DeviceLocationService implements LocationService {
       final p = await _geo.getCurrentPosition(
         locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: _timeout),
       );
+      return LocationFound(p.latitude, p.longitude);
+    } on Object {
+      return const LocationMissing(LocationProblem.unavailable);
+    }
+  }
+
+  @override
+  Future<LocationResult> precisePosition() async {
+    try {
+      if (!await _geo.isLocationServiceEnabled()) return const LocationMissing(LocationProblem.serviceOff);
+      var permission = await _geo.checkPermission();
+      if (permission == LocationPermission.denied) permission = await _geo.requestPermission();
+      switch (permission) {
+        case LocationPermission.denied || LocationPermission.unableToDetermine:
+          return const LocationMissing(LocationProblem.denied);
+        case LocationPermission.deniedForever:
+          return const LocationMissing(LocationProblem.deniedForever);
+        case LocationPermission.whileInUse || LocationPermission.always:
+          break;
+      }
+      // Android 12+: the person may have allowed only "approximate".
+      if (await _geo.getLocationAccuracy() == LocationAccuracyStatus.reduced) {
+        return const LocationMissing(LocationProblem.imprecise);
+      }
+      final p = await _geo.getCurrentPosition(
+        locationSettings: const LocationSettings(timeLimit: Duration(seconds: 20)),
+      );
+      if (p.accuracy > precisePositionMaxError) return const LocationMissing(LocationProblem.imprecise);
       return LocationFound(p.latitude, p.longitude);
     } on Object {
       return const LocationMissing(LocationProblem.unavailable);

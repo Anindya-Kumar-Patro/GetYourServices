@@ -1,0 +1,70 @@
+name: Website (GitHub Pages)
+
+# Builds the front page (apps/website) and the customer and shop apps for the web, and publishes
+# them to https://anindya-kumar-patro.github.io/GetYourServices/ (docs/WEBSITE.md).
+# Needs repository variables (public values only, the same ones the Android app carries):
+#   SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, APP_FLAVOR
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Public app config
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          APP_FLAVOR: ${{ vars.APP_FLAVOR }}
+        run: |
+          test -n "$SUPABASE_URL" && test -n "$SUPABASE_PUBLISHABLE_KEY" || { echo "set the repository variables"; exit 1; }
+          printf 'SUPABASE_URL=%s\nSUPABASE_PUBLISHABLE_KEY=%s\nAPP_FLAVOR=%s\n' "$SUPABASE_URL" "$SUPABASE_PUBLISHABLE_KEY" "${APP_FLAVOR:-dev}" > .env.pages
+
+      - name: Build the site
+        run: BASE_PATH="/${{ github.event.repository.name }}/" tool/build_site.sh .env.pages
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/website/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

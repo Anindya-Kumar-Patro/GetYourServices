@@ -9,4 +9,11 @@ void main() {
     final manifest = File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
     expect(manifest, contains('android.permission.INTERNET'));
   });
+
+  test('release manifest asks for precise location (shop spot) and nothing in the background', () {
+    final manifest = File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
+    expect(manifest, contains('android.permission.ACCESS_FINE_LOCATION'));
+    expect(manifest, contains('android.permission.ACCESS_COARSE_LOCATION'));
+    expect(manifest, isNot(contains('ACCESS_BACKGROUND_LOCATION')));
+  });
 }

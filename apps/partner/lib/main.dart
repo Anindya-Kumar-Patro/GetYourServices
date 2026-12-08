@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/gys_core.dart' show AppRole;
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_partner/src/home.dart';
+import 'package:gys_partner/src/register_shop.dart';
 import 'package:gys_shell/gys_shell.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,7 +13,13 @@ void main() {
   LucideIcons.forceCompileTimeTreeShaking();
   runApp(
     ProviderScope(
-      child: GysShellApp(title: 'Dwaartak Pro', packageName: 'in.dwaartak.pro', tabs: tabs, role: AppRole.partner),
+      child: GysShellApp(
+        title: 'Dwaartak Pro',
+        packageName: 'in.dwaartak.pro',
+        tabs: tabs,
+        role: AppRole.partner,
+        registerShop: (_) => const RegisterShopScreen(),
+      ),
     ),
   );
 }

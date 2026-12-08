@@ -250,6 +250,9 @@ class FakeAccountRepository implements AccountRepository {
   @override
   Future<Result<List<ShopMembership>>> memberships() async => Ok(List.of(_memberships));
 
+  /// Adds [m] as if the person had registered or joined a shop.
+  void addMembership(ShopMembership m) => _memberships.add(m);
+
   @override
   Future<Result<String>> acceptInvite(String code) async {
     if (code.trim().toUpperCase() != inviteCode) return const Err(ValidationFailure(field: 'invite_code'));
@@ -425,6 +428,16 @@ class FakeLocationService implements LocationService {
   Future<LocationResult> approximatePosition() async {
     asked++;
     return result;
+  }
+
+  /// What [precisePosition] returns; defaults to [result].
+  LocationResult? precise;
+  int askedPrecise = 0;
+
+  @override
+  Future<LocationResult> precisePosition() async {
+    askedPrecise++;
+    return precise ?? result;
   }
 
   @override
@@ -647,6 +660,23 @@ class FakeShopSetupRepository implements ShopSetupRepository {
     if (f == null) return null;
     failure = null;
     return Err(f);
+  }
+
+  /// Shops registered through [createShop], newest last.
+  final created = <NewShop>[];
+
+  /// Called after a successful [createShop] (e.g. to add the membership).
+  void Function(String id, NewShop shop)? onCreated;
+
+  @override
+  Future<Result<String>> createShop(NewShop shop) async {
+    calls.add('createShop ${shop.name}');
+    final failed = _fail<String>();
+    if (failed != null) return failed;
+    created.add(shop);
+    final id = 'new${created.length}';
+    onCreated?.call(id, shop);
+    return Ok(id);
   }
 
   @override

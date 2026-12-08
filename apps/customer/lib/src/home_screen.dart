@@ -243,7 +243,7 @@ class _DetectNotice extends ConsumerWidget {
       null => l.outsideCity,
       LocationProblem.serviceOff => l.locationServiceOff,
       LocationProblem.deniedForever => l.locationDenied,
-      LocationProblem.denied || LocationProblem.unavailable => l.locationUnavailable,
+      LocationProblem.denied || LocationProblem.unavailable || LocationProblem.imprecise => l.locationUnavailable,
     };
     final canFix = problem == LocationProblem.serviceOff || problem == LocationProblem.deniedForever;
     return Padding(

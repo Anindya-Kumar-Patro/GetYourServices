@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(30);
+select plan(37);
 
 -- ------------------------------------------------------------ fixtures
 select tests.create_user('olga', '+919811111111');   -- owner
@@ -13,6 +13,7 @@ select tests.create_user('xeno', '+919855555555');   -- outsider
 select tests.create_user('boss');
 select tests.make_admin('boss', 'super_admin');
 select tests.remember('patia', (SELECT id::text from public.areas where slug = 'patia'));
+select tests.remember('naya', (SELECT id::text from public.areas where slug = 'nayapalli'));
 select tests.remember('tailoring', (SELECT id::text from public.service_categories where slug = 'tailoring'));
 select tests.remember('blouse', (SELECT min(id)::text from public.garment_types where category_id = tests.val('tailoring')::smallint));
 
@@ -132,6 +133,26 @@ select tests.make_live(tests.val('shop')::uuid);
 select tests.as_anon();
 select is((select count(*)::int from public.partner_photos where partner_id = tests.val('shop')::uuid), 7,
   'a live shop''s photos are public');
+select tests.logout();
+
+-- ------------------------------------------------------------ register with details (step 3)
+select tests.login_as('xeno');
+select tests.remember('full', public.create_shop('Zz Xeno Stitch', tests.val('patia')::int, 'Shop 4, Patia Square',
+  array[tests.val('tailoring')::smallint], 'Opposite KIIT gate', 20.3548761, 85.8193245, '+916742555123')::text);
+select results_eq($$select landmark, lat, lng, phone_public from public.partners where id = tests.val('full')::uuid$$,
+  $$values ('Opposite KIIT gate'::text, 20.354876::numeric, 85.819325::numeric, '+916742555123'::text)$$,
+  'registering saves landmark, the shop''s spot (6 decimals) and the shop phone');
+select results_eq($$select done from public.onboarding_checklist(tests.val('full')::uuid) where item = 'location'$$,
+  $$values (true)$$, 'a shop registered at the shop has its location ticked');
+select is(public.create_shop('zz xeno stitch ', tests.val('patia')::int, 'Shop 4, Patia Square', array[tests.val('tailoring')::smallint])::text,
+  tests.val('full'), 'the same registration sent again returns the first shop, not a duplicate');
+select is((select count(*)::int from public.my_shops()), 1, 'still one shop after the retry');
+select isnt(public.create_shop('Zz Xeno Stitch', tests.val('naya')::int, 'Plot 2, Nayapalli', array[tests.val('tailoring')::smallint])::text,
+  tests.val('full'), 'a same-named shop in another area is a new shop (second branch)');
+select throws_like($$select public.create_shop('Zz Half', tests.val('patia')::int, 'Plot 1, Patia', array[tests.val('tailoring')::smallint], null, 20.35, null)$$,
+  '%both latitude and longitude%', 'half a location is refused');
+select throws_ok($$select public.create_shop('Zz Bad Phone', tests.val('patia')::int, 'Plot 1, Patia', array[tests.val('tailoring')::smallint], null, null, null, '98765')$$,
+  '23514', null, 'a malformed shop phone is refused');
 select tests.logout();
 
 select * from finish();

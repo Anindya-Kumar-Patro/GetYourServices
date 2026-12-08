@@ -1269,5 +1269,141 @@
   "checklistLoadError": "ଆପଣଙ୍କ ତାଲିକା ଲୋଡ୍ ହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
   "@checklistLoadError": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "startTitle": "ଆରମ୍ଭ କରନ୍ତୁ",
+  "@startTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "startBody": "ଆପଣଙ୍କ ଦୋକାନ ପଞ୍ଜିକରଣ କରନ୍ତୁ, କିମ୍ବା ଯେଉଁ ଦୋକାନରେ କାମ କରନ୍ତି ସେଥିରେ ଯୋଗ ଦିଅନ୍ତୁ।",
+  "@startBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ownShopOption": "ମୋର ଦୋକାନ ଅଛି",
+  "@ownShopOption": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ownShopOptionSub": "ପଞ୍ଜିକରଣ କରି ଅନୁମୋଦନ ପାଇଁ ପଠାନ୍ତୁ",
+  "@ownShopOptionSub": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "workAtShopOption": "ମୁଁ ଏକ ଦୋକାନରେ କାମ କରେ",
+  "@workAtShopOption": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "workAtShopOptionSub": "ମାଲିକଙ୍କ ଆମନ୍ତ୍ରଣ କୋଡ ଦେଇ ଯୋଗ ଦିଅନ୍ତୁ",
+  "@workAtShopOptionSub": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "registerTitle": "ଆପଣଙ୍କ ଦୋକାନ ପଞ୍ଜିକରଣ କରନ୍ତୁ",
+  "@registerTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "registerBody": "ଗ୍ରାହକମାନେ ଏହି ବିବରଣୀ ଦେଖିବେ। ପରେ ବଦଳାଇ ପାରିବେ।",
+  "@registerBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldShopName": "ଦୋକାନର ନାମ",
+  "@fieldShopName": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopNameError": "ଦୋକାନର ନାମ ଲେଖନ୍ତୁ।",
+  "@shopNameError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "whatYouOffer": "ଆପଣ କ’ଣ କରନ୍ତି",
+  "@whatYouOffer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "offerError": "ଅତି କମରେ ଗୋଟିଏ ବାଛନ୍ତୁ।",
+  "@offerError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopAreaLabel": "ଦୋକାନର ଅଞ୍ଚଳ",
+  "@shopAreaLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldAddress": "ଦୋକାନର ଠିକଣା",
+  "@fieldAddress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressHelper": "ଦୋକାନ ବା ପ୍ଲଟ ନମ୍ବର, ରାସ୍ତା, ଅଞ୍ଚଳ",
+  "@addressHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressError": "ଦୋକାନର ଠିକଣା ଲେଖନ୍ତୁ।",
+  "@addressError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldLandmark": "ଚିହ୍ନ (ଇଚ୍ଛାଧୀନ)",
+  "@fieldLandmark": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "landmarkHelper": "ଉଦାହରଣ: ବସ୍ ଷ୍ଟାଣ୍ଡ ସାମ୍ନାରେ",
+  "@landmarkHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldShopPhone": "ଦୋକାନ ଫୋନ (ଇଚ୍ଛାଧୀନ)",
+  "@fieldShopPhone": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopPhoneHelper": "ଗ୍ରାହକମାନେ ଏହି ନମ୍ବରକୁ କଲ କରିପାରିବେ। ଲୁଚାଇବାକୁ ଖାଲି ଛାଡନ୍ତୁ।",
+  "@shopPhoneHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopPhoneError": "10 ଅଙ୍କର ଫୋନ ନମ୍ବର ଲେଖନ୍ତୁ।",
+  "@shopPhoneError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopSpotTitle": "ଦୋକାନର ଅବସ୍ଥାନ",
+  "@shopSpotTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopSpotBody": "ଆପଣଙ୍କ ଦୋକାନରେ ଠିଆ ହୋଇ ତଳେ ଟ୍ୟାପ କରନ୍ତୁ, ଯେପରି ଗ୍ରାହକମାନେ ଠିକ ଦୂରତା ଦେଖିବେ। ଏବେ ସେଠାରେ ନାହାନ୍ତି? ପରେ ହୋମରୁ ସେଟ କରନ୍ତୁ।",
+  "@shopSpotBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "useShopSpot": "ମୁଁ ଦୋକାନରେ ଅଛି: ଏହି ସ୍ଥାନ ବ୍ୟବହାର କରନ୍ତୁ",
+  "@useShopSpot": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopSpotSaved": "ଅବସ୍ଥାନ ସେଟ ହେଲା",
+  "@shopSpotSaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopSpotRetake": "ପୁଣି ନିଅନ୍ତୁ",
+  "@shopSpotRetake": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopSpotFar": "ଏହି ସ୍ଥାନ {area}ରୁ {km} କି.ମି. ଦୂର। ଆପଣ ଦୋକାନରେ ଅଛନ୍ତି କି?",
+  "@shopSpotFar": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopSpotImprecise": "ଆପଣଙ୍କ ଫୋନ କେବଳ ଆନୁମାନିକ ଅବସ୍ଥାନ ଦେଲା। ଦ୍ୱାରତକ ପ୍ରୋ ପାଇଁ Precise location ଅନ କରନ୍ତୁ, ଦୋକାନ ଦ୍ୱାର ପାଖକୁ ଯାଇ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@shopSpotImprecise": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopSpotDenied": "ଦ୍ୱାରତକ ପ୍ରୋ ପାଇଁ ଅବସ୍ଥାନ ବନ୍ଦ ଅଛି। ସେଟିଂସରେ ଅନୁମତି ଦିଅନ୍ତୁ, କିମ୍ବା ପରେ ସେଟ କରନ୍ତୁ।",
+  "@shopSpotDenied": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopSpotUnavailable": "ଅବସ୍ଥାନ ମିଳିଲା ନାହିଁ। ଖୋଲା ଜାଗାରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା ପରେ ସେଟ କରନ୍ତୁ।",
+  "@shopSpotUnavailable": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "createShop": "ଦୋକାନ ତିଆରି କରନ୍ତୁ",
+  "@createShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "createShopFailed": "ଦୋକାନ ତିଆରି ହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@createShopFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "findingSpot": "ଆପଣଙ୍କ ଅବସ୍ଥାନ ଖୋଜୁଛି",
+  "@findingSpot": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseShopArea": "ଦୋକାନର ଅଞ୍ଚଳ ବାଛନ୍ତୁ",
+  "@chooseShopArea": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

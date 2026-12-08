@@ -273,6 +273,13 @@ Model:
 - **Blank test numbers** +91 90000 00010–12 (no seed data) to see first-time setup and try linking.
 - **Advisor note:** the one remaining advisor warning is "leaked password protection" (an Auth password setting). Dwaartak has no passwords; left as is.
 
+## 2026-12-08 · Website and the apps on the web (user request)
+- **Front page + the same apps in the browser** (user): a static front page in `apps/website` (English, Odia, Hindi), and the customer and shop apps built with Flutter web at `/app/` and `/pro/`, so shops and customers can use a laptop. One codebase for phone and laptop; the front page stays plain HTML so it loads in about 0.1 s while the app download happens only after "Sign in". Plan and checks: `docs/WEBSITE.md`.
+- **Design by the `design-taste-frontend` skill, brand wins** on logo, colours and fonts (its font list bans Plus Jakarta Sans and does not deal Fraunces to software; both forced, recorded here). Kind software, no shader effects (house rule 8: the trade is not technical). Fonts self-hosted and subset to woff2 (17 to 78 KB each) instead of Google Fonts: fewer connections, no third-party request on the front page.
+- **Dependencies:** `geolocator_web` (Baseflow, the federated web part of the geolocator family we already use for Android) so "use my location" works in a browser; `http` made a direct dependency of core only to map the browser's `ClientException` to a network failure. Both maintained by the same publishers as packages already in use.
+- **Wide screens:** the language picker and every sign-in/setup page keep a centred 600 dp column with their bottom button on it (was full width on a laptop).
+- **Stand-ins:** 4 Wikimedia Commons photographs (credited), example shop names and prices inside the drawn app screens; listed in `docs/WEBSITE.md` to replace.
+
 ## 2026-12-08 · Pay in the app, discount and cashback (user; changes spec §11 and §21)
 - **Pay after the work is done, at the shop, through the app** (user, corrected 2026-12-08): nothing is paid in advance. When the customer collects (the shop has set the final amount), they choose: pay through the app right there (with the offer) or pay the shop directly in cash/UPI (no offer). The shop sees the app payment arrive before handing over.
 - **Offer, split with the shop:** the shop gives a discount (example 10 %) on orders paid in the app, as an opt-in shown as "Pay in app, save 10 %"; Dwaartak gives cashback (example 10 %) out of its commission. Exact percentages are admin settings.
@@ -298,6 +305,7 @@ Model:
 - **Shop choice lives in memory**: several shops → picker after each cold start (spec: "picks the shop after login"); Profile → Switch shop.
 - **The sign-in gate keeps the current page while the shop list reloads** (uses the previous value), so pull to refresh on Home doesn't flash the splash.
 - **Staff see a note, not the checklist,** while the shop is being set up: only owner and manager can act on it.
+- **Step 3:** registration is one form, not a multi-page wizard: six short fields read top to bottom, and a one-page form is easier to fix after an error. `create_shop` takes landmark, spot and phone in the same call (a half-made shop can't happen) and is retry-safe (same owner + name + area within 10 min). Precise location (`ACCESS_FINE_LOCATION`) is asked for in the partner app only, only on "I'm at the shop", and only fixes within 100 m are accepted; the customer app stays approximate. A spot over 5 km from the chosen area's centre gets a warning, not a block (area centres are approximate). `FormPage` (sign-in layout) is now public so the partner app's forms match.
 
 ## 2026-12-08 · Section 3 audit (Impeccable, on a phone at 200 % text, dark)
 - **Bug found on the device:** postgrest-dart's `.order(column)` sorts *descending* by default, so the home shortcuts showed the last three categories (Fabric, Embroidery, Dry cleaning) and the area list was reversed. Fakes in tests hid it. Fixed (`ascending: true`), and a core test now fails on any `.order()` that does not say which way.

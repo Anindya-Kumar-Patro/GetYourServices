@@ -85,6 +85,11 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S4-9 | Staff open the app while the shop is still being set up | handled — a note, no checklist | `shop_home_test.dart` "staff of a shop being set up…" |
 | S4-10 | Person works at two shops | handled — picker after sign-in, Switch shop in Profile | `shop_home_test.dart` "two shops…" |
 | S4-11 | Pull to refresh on Home flashed the splash (shop list reloading) | prevented — the gate keeps the page while it reloads | `shop_home_test.dart` "checklist failing to load offers a retry" |
+| S4-12 | Registration sent twice (retry after a timeout, double tap) | handled — same owner + name + area within 10 min returns the first shop | `onboarding.test.sql` "the same registration sent again…" |
+| S4-13 | Owner registers from home, far from the shop | warned — "This spot is N km from {area}. Are you at the shop?" (not blocked) | `register_shop_test.dart` "a spot far from the chosen area…" |
+| S4-14 | Phone grants only approximate location (Android 12+) | handled — explains Precise location, opens Settings; fixes worse than 100 m refused | `register_shop_test.dart` "approximate location only…" |
+| S4-15 | Shop landline typed with a leading 0 | handled — stored as +91 + 10 digits | `register_shop_test.dart` "registering a shop at the shop…" |
+| S4-16 | Owner has two branches | handled — a same-named shop in another area is a new shop | `onboarding.test.sql` "a same-named shop in another area…" |
 | S4-8 | Owner not at the shop while registering | handled — area centre until they set the spot; doesn't block submit | `onboarding.test.sql` "location still missing" |
 
 ## Discovered while building

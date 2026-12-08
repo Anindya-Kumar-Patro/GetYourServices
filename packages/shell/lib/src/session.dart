@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
+import 'package:gys_shell/src/screens.dart' show BottomActionColumn;
 import 'package:material_ui/material_ui.dart';
 
 /// Which app this is (set by `GysShellApp`).
@@ -24,6 +25,10 @@ final membershipsProvider = FutureProvider<Result<List<ShopMembership>>>((ref) a
   if (uid == null) return const Ok([]);
   return await ref.watch(accountRepositoryProvider).memberships();
 });
+
+/// Partner app: builds the register-a-shop form (set by `GysShellApp`).
+/// Null = joining by invite code is the only way in.
+final registerShopBuilderProvider = Provider<WidgetBuilder?>((ref) => null);
 
 /// The shop picked on the shop picker (partner app, several shops). Cleared
 /// when the person changes; "Switch shop" in Profile clears it too.
@@ -108,7 +113,8 @@ class SessionGate extends ConsumerWidget {
   Widget _partnerPage(WidgetRef ref) {
     final shops = ref.watch(membershipsProvider);
     return switch (shops.value) {
-      Ok(value: final list) when list.isEmpty => const JoinShopScreen(),
+      Ok(value: final list) when list.isEmpty =>
+        ref.watch(registerShopBuilderProvider) == null ? const JoinShopScreen() : const PartnerStartScreen(),
       Ok() when ref.watch(currentShopProvider) == null => const ShopPickerScreen(),
       Ok() => home,
       Err() => _LoadError(onRetry: () => ref.invalidate(membershipsProvider)),
@@ -147,10 +153,11 @@ class _LoadError extends StatelessWidget {
   }
 }
 
-/// A page with the brand mark, a title, a body and one action pinned to the
-/// bottom (above the keyboard).
-class _FormPage extends StatelessWidget {
-  const new({required this.title, required this.children, this.action, this.body, this.leading});
+/// A page with the brand mark (or a back button), a title, a body and one
+/// action pinned to the bottom (above the keyboard). Used by sign-in, setup
+/// and the partner app's register-shop form.
+class FormPage extends StatelessWidget {
+  const new({required this.title, required this.children, this.action, this.body, this.leading, super.key});
 
   final String title;
   final String? body;
@@ -197,14 +204,9 @@ class _FormPage extends StatelessWidget {
       bottomNavigationBar: action == null
           ? null
           : SafeArea(
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(
-                  AppSpacing.screen,
-                  AppSpacing.s8,
-                  AppSpacing.screen,
-                  AppSpacing.s16 + MediaQuery.viewInsetsOf(context).bottom,
-                ),
-                child: action,
+              child: BottomActionColumn(
+                bottom: AppSpacing.s16 + MediaQuery.viewInsetsOf(context).bottom,
+                child: action!,
               ),
             ),
     );
@@ -371,7 +373,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         ref.watch(appRoleProvider) == AppRole.customer && ref.watch(authRepositoryProvider).googleAvailable;
 
     if (sentTo == null) {
-      return _FormPage(
+      return FormPage(
         title: l.signInTitle,
         body: l.signInBody,
         action: Column(
@@ -426,7 +428,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       );
     }
 
-    return _FormPage(
+    return FormPage(
       title: l.otpTitle,
       body: l.otpSentTo(maskPhone(sentTo)),
       leading: AppIconButton(
@@ -642,7 +644,7 @@ class _ConfirmPhoneScreenState extends ConsumerState<ConfirmPhoneScreen> {
     final inUse = _inUse;
 
     if (inUse != null) {
-      return _FormPage(
+      return FormPage(
         title: l.phoneInUseTitle,
         body: l.phoneInUseBody,
         action: Column(
@@ -663,7 +665,7 @@ class _ConfirmPhoneScreenState extends ConsumerState<ConfirmPhoneScreen> {
     }
 
     if (sentTo == null) {
-      return _FormPage(
+      return FormPage(
         title: l.confirmPhoneTitle,
         body: l.confirmPhoneBody,
         action: Column(
@@ -706,7 +708,7 @@ class _ConfirmPhoneScreenState extends ConsumerState<ConfirmPhoneScreen> {
       );
     }
 
-    return _FormPage(
+    return FormPage(
       title: l.otpTitle,
       body: l.otpSentTo(maskPhone(sentTo)),
       leading: AppIconButton(
@@ -817,7 +819,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
     final t = AppTypography.of(context);
     final lang = Localizations.localeOf(context).languageCode;
     final areas = ref.watch(areasProvider).value?.valueOrNull ?? const <AreaItem>[];
-    return _FormPage(
+    return FormPage(
       title: l.setupTitle,
       body: l.setupBody,
       action: AppButton(label: l.continueLabel, expand: true, haptic: true, loading: _busy, onPressed: _save),
@@ -879,6 +881,52 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
   }
 }
 
+/// Back arrow for a pushed [FormPage], in the app's own icon set.
+class FormBackButton extends StatelessWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) => AppIconButton(
+    icon: AppIcons.back,
+    tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+    onPressed: () => Navigator.of(context).maybePop(),
+  );
+}
+
+/// Partner app, no shop yet: register one, or join one with a code.
+class PartnerStartScreen extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final register = ref.watch(registerShopBuilderProvider);
+    return FormPage(
+      title: l.startTitle,
+      body: l.startBody,
+      children: [
+        SettingsGroup(
+          children: [
+            if (register != null)
+              SettingsTile(
+                icon: AppIcons.stitching,
+                title: l.ownShopOption,
+                subtitle: l.ownShopOptionSub,
+                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: register)),
+              ),
+            SettingsTile(
+              icon: AppIcons.user,
+              title: l.workAtShopOption,
+              subtitle: l.workAtShopOptionSub,
+              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const JoinShopScreen())),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
 /// Partner app, no shop yet: join one with an invite code.
 class JoinShopScreen extends ConsumerStatefulWidget {
   const new({super.key});
@@ -915,6 +963,8 @@ class _JoinShopScreenState extends ConsumerState<JoinShopScreen> {
     switch (result) {
       case Ok():
         ref.invalidate(membershipsProvider);
+        // Opened from the start screen: return to the gate, which now shows Home.
+        Navigator.of(context).popUntil((r) => r.isFirst);
       case Err(failure: ValidationFailure()):
         setState(() => _error = l.inviteCodeError);
       case Err(:final failure):
@@ -927,9 +977,10 @@ class _JoinShopScreenState extends ConsumerState<JoinShopScreen> {
     final l = context.l10n;
     final c = AppColors.of(context);
     final t = AppTypography.of(context);
-    return _FormPage(
+    return FormPage(
       title: l.joinShopTitle,
       body: l.joinShopBody,
+      leading: Navigator.of(context).canPop() ? const FormBackButton() : null,
       action: AppButton(label: l.joinShop, expand: true, haptic: true, loading: _busy, onPressed: _join),
       children: [
         AppTextField(
@@ -948,8 +999,10 @@ class _JoinShopScreenState extends ConsumerState<JoinShopScreen> {
           },
           onSubmitted: (_) => _join(),
         ),
-        const SizedBox(height: AppSpacing.s24),
-        Text(l.registerShopSoon, style: t.bodySm.copyWith(color: c.ink2)),
+        if (ref.watch(registerShopBuilderProvider) == null) ...[
+          const SizedBox(height: AppSpacing.s24),
+          Text(l.registerShopSoon, style: t.bodySm.copyWith(color: c.ink2)),
+        ],
       ],
     );
   }
@@ -971,7 +1024,7 @@ class ShopPickerScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final shops = ref.watch(membershipsProvider).value?.valueOrNull ?? const <ShopMembership>[];
-    return _FormPage(
+    return FormPage(
       title: l.chooseShopTitle,
       body: l.chooseShopBody,
       children: [

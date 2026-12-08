@@ -2,6 +2,7 @@ import 'dart:async' show TimeoutException;
 import 'dart:io' show SocketException;
 
 import 'package:flutter/foundation.dart' show immutable;
+import 'package:http/http.dart' show ClientException;
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException, PostgrestException;
 
 /// Every failure the UI can show. The UI maps each kind to a localized
@@ -13,7 +14,9 @@ sealed class AppFailure {
   /// Best-effort mapping of anything thrown by IO, Supabase or our code.
   factory from(Object error) => switch (error) {
     AppFailure() => error,
-    SocketException() || TimeoutException() => const NetworkFailure(),
+    // Mobile throws SocketException; the browser (web app) throws the http
+    // client's ClientException when there is no network.
+    SocketException() || TimeoutException() || ClientException() => const NetworkFailure(),
     AuthException(:final statusCode, :final code) => switch ((statusCode, code)) {
       // Wrong or expired one-time code.
       (_, 'otp_expired' || 'invalid_credentials') || ('403', _) => const ValidationFailure(field: 'code'),

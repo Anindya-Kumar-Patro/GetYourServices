@@ -20,8 +20,13 @@ class GysShellApp extends ConsumerWidget {
     required this.packageName,
     required this.tabs,
     this.role = AppRole.customer,
+    this.registerShop,
     super.key,
   });
+
+  /// Partner app: the register-a-shop form, offered when the person has no
+  /// shop yet.
+  final WidgetBuilder? registerShop;
 
   /// Customer or partner app: decides consents' source and whether the
   /// person must belong to a shop.
@@ -39,7 +44,7 @@ class GysShellApp extends ConsumerWidget {
     final chosen = ref.watch(localeProvider);
     final locale = chosen ?? deviceLocale(context);
     return ProviderScope(
-      overrides: [appRoleProvider.overrideWithValue(role)],
+      overrides: [appRoleProvider.overrideWithValue(role), registerShopBuilderProvider.overrideWithValue(registerShop)],
       child: MaterialApp(
         title: title,
         debugShowCheckedModeBanner: false,

@@ -55,8 +55,39 @@ extension SetupProgress on List<SetupStep> {
   int get requiredCount => where((s) => s.required).length;
 }
 
+/// What the owner types to register a shop. [phone] is E.164 (+91…).
+@immutable
+class NewShop {
+  const new({
+    required this.name,
+    required this.areaId,
+    required this.address,
+    required this.categoryIds,
+    this.landmark,
+    this.lat,
+    this.lng,
+    this.phone,
+  });
+
+  final String name;
+  final int areaId;
+  final String address;
+  final List<int> categoryIds;
+  final String? landmark;
+
+  /// The shop's door, from "I'm at the shop". Public (it's a business
+  /// address); null = the area centre until set.
+  final double? lat;
+  final double? lng;
+  final String? phone;
+}
+
 /// Setting a shop up (partner app). Grows with each onboarding step.
 abstract interface class ShopSetupRepository {
+  /// Creates a draft shop with the caller as owner (EMP-01); returns its id.
+  /// Sending the same registration again soon after returns the same shop.
+  Future<Result<String>> createShop(NewShop shop);
+
   /// What [partnerId] still needs. Readable by anyone in the shop.
   Future<Result<List<SetupStep>>> checklist(String partnerId);
 }
@@ -74,6 +105,23 @@ class SupabaseShopSetupRepository implements ShopSetupRepository {
       return Err(AppFailure.from(e));
     }
   }
+
+  @override
+  Future<Result<String>> createShop(NewShop shop) => _guard(
+    () => _client.rpc<String>(
+      'create_shop',
+      params: {
+        'p_shop_name': shop.name,
+        'p_area_id': shop.areaId,
+        'p_address': shop.address,
+        'p_category_ids': shop.categoryIds,
+        'p_landmark': shop.landmark,
+        'p_lat': shop.lat,
+        'p_lng': shop.lng,
+        'p_phone_public': shop.phone,
+      },
+    ),
+  );
 
   @override
   Future<Result<List<SetupStep>>> checklist(String partnerId) => _guard(() async {

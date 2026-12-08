@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The shop app for tailoring and laundry shops on Dwaartak: requests, prices, staff and orders.">
+  <meta name="theme-color" content="#7B1E2E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dwaartak Pro">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>Dwaartak Pro</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    /* Shown while the app downloads (a few seconds on the first visit): the brand mark on linen,
+       the same as the native splash. Removed on the first frame (the script below). */
+    html, body { margin: 0; height: 100%; background: #FAF6EF; }
+    @media (prefers-color-scheme: dark) { html, body { background: #151210; } }
+    #splash { position: fixed; inset: 0; display: grid; place-items: center; }
+    #splash svg { animation: breathe 1.6s ease-in-out infinite; }
+    @keyframes breathe { 50% { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) { #splash svg { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="splash" aria-label="Dwaartak Pro" role="img"><svg viewBox="0 0 200 190" width="72" height="68" aria-hidden="true" focusable="false"><g fill="none" stroke="#7B1E2E" stroke-linecap="round" stroke-linejoin="round"><path d="M45 151 V76 C45 48 68 29 100 12 C132 29 155 48 155 76 V119" stroke-width="9"/><path d="M65 147 V83 C65 62 80 48 100 36 C120 48 135 62 135 83 V126" stroke-width="7.5"/><path d="M24 151 C44 168 66 159 87 145 C108 131 126 117 145 119 C165 121 174 136 165 151 C157 165 138 164 132 151 C127 140 135 130 146 131 C154 132 158 139 155 146" stroke-width="8"/></g><path d="M100 62 L113 75 L100 88 L87 75 Z" fill="#A67C2E"/></svg></div>
+  <noscript>Dwaartak Pro needs JavaScript switched on.</noscript>
+  <script>window.addEventListener("flutter-first-frame", () => document.getElementById("splash")?.remove());</script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

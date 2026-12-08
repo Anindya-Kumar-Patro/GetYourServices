@@ -1,0 +1,369 @@
+{
+  "lang": "en",
+  "brand": "Dwaartak",
+  "meta": {
+    "title": "Dwaartak: tailors and laundries in Bhubaneswar",
+    "description": "Find tailors, laundries and shoe cleaners near you in Bhubaneswar, see their prices and ready dates, and book a visit.",
+    "ogDescription": "Prices, ready dates and reply times of local tailors and laundries, in 42 areas of Bhubaneswar."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "label": "Main",
+    "menu": "Menu",
+    "language": "Language",
+    "features": "Features",
+    "shops": "Shops",
+    "partners": "Partners",
+    "questions": "Questions",
+    "quick": "Quick actions"
+  },
+  "menu": {
+    "customers": "For customers",
+    "shops": "For shops",
+    "prices": "Price lists",
+    "pricesSub": "Every shop's rates, side by side",
+    "sizes": "Measurements",
+    "sizesSub": "Saved once for the family",
+    "orders": "Order steps",
+    "ordersSub": "From request to collection",
+    "book": "Order book",
+    "bookSub": "Requests with a reply timer",
+    "staff": "Staff IDs",
+    "staffSub": "Each worker signs in as EMP",
+    "join": "Joining",
+    "joinSub": "Photos, prices, then approval",
+    "cardTitle": "How booking works",
+    "cardLine": "Search, book a visit, collect",
+    "mock": "An order's steps: requested, stitching, ready to collect"
+  },
+  "cta": {
+    "customer": "Sign in as customer",
+    "partner": "Sign in as partner"
+  },
+  "hero": {
+    "h1": "Tailors and laundry in Bhubaneswar",
+    "lead": "Compare the prices, ready dates and reply times of tailors, laundries and shoe cleaners in 42 areas of the city, then book a visit.",
+    "collageLabel": "Dwaartak's app showing a tailor's price list with a ready date, an order's steps and a laundry's rates",
+    "partnerLink": "Run a shop? Sign in as partner"
+  },
+  "app": {
+    "h2": "Every shop's prices before you go",
+    "intro": "Pick your area, open a shop and read its price list, its hours and the first day each job can be ready.",
+    "link": "See how booking works",
+    "label": "Dwaartak's shop list for Patia beside one tailor's page with its prices, ready dates and opening hours"
+  },
+  "features": {
+    "h2": "Made for the next order too.",
+    "h2muted": "Your sizes, dates and orders stay in one place.",
+    "f1t": "Keeps your measurements",
+    "f1": "Save blouse and kurta sizes for you and your family, in inches or centimetres, and share them with one shop for one order.",
+    "f2t": "Shows each shop's ready date first",
+    "f2": "The date counts the shop's turnaround, its closed days and how full it is. You can always pick a later day.",
+    "f3t": "Follows each step of an order",
+    "f3": "Requested, accepted, trial, ready. If the shop moves the date, you see the new one and the reason.",
+    "f4t": "Shows every shop in Odia, Hindi and English",
+    "f4": "Switch the language whenever you like. Shop owners can run their side in Odia as well.",
+    "m1": "A saved blouse measurement in inches, stamped with the shop that took it",
+    "m2": "A week of days with full days crossed out and Friday picked as the ready date",
+    "m3": "An order's steps with times, and a ready date moved by a day with the shop's reason",
+    "m4": "One price list row in Odia, Hindi and English"
+  },
+  "promise": {
+    "h2": "Know the price before you go",
+    "line": "Every shop on Dwaartak shows its rates and its next free date, so the first visit is the one where you hand over the cloth.",
+    "weave": "The Dwaartak weave: stepped diamonds from Sambalpuri ikat"
+  },
+  "shops": {
+    "h2": "An order book for tailoring and laundry shops",
+    "lead": "Answer requests from your phone, set prices and how many jobs you take a day, and give each worker an employee ID.",
+    "fact1": "Commission only on orders completed through the app, 8 to 12% set per shop",
+    "fact2": "Walk-in orders recorded for free",
+    "fact3": "Owner, manager and staff roles, each action signed with an EMP ID",
+    "label": "The shop app's today screen: a new request with its reply timer, jobs due today and the staff list"
+  },
+  "how": {
+    "h2": "From search to collection in 3 steps",
+    "s1t": "Find a shop",
+    "s1": "Search a garment or a job and filter by area, open now or women tailors.",
+    "s2t": "Book a visit to the shop",
+    "s2": "Choose the items and a time. The shop confirms the price and the ready date.",
+    "s3t": "Collect the order and pay",
+    "s3": "A WhatsApp message tells you it is ready. Pay the shop when you collect.",
+    "m1": "A search for blouse stitching with filters for open now, women tailors and pickup",
+    "m2": "A booking for two blouses with the visit time and the ready date",
+    "m3": "A WhatsApp message saying the order is ready to collect"
+  },
+  "faq": {
+    "h2": "Questions",
+    "line": "Write to us about anything these answers miss.",
+    "email": "Email us",
+    "items": [
+      [
+        "Does Dwaartak cost anything for customers?",
+        "No. You pay only the shop, for the work. Shops pay Dwaartak a commission on completed app orders."
+      ],
+      [
+        "Which areas of Bhubaneswar does it cover?",
+        "42 areas of Bhubaneswar, from Patia and Chandrasekharpur to Old Town and Khandagiri."
+      ],
+      [
+        "How do I sign in to book a shop?",
+        "With your mobile number and a 6-digit code sent to you on WhatsApp. No password needed."
+      ],
+      [
+        "Who sees my phone number on an order?",
+        "Only the shop you ordered from, while the order is open and for 7 days after it ends."
+      ],
+      [
+        "How does a shop join Dwaartak?",
+        "Sign in as partner, add your prices, hours and 5 photos of your work, then send it. We check every shop before it goes live."
+      ],
+      [
+        "Can I book shops from a laptop?",
+        "Yes. Sign in here in the browser on a laptop or a phone."
+      ]
+    ]
+  },
+  "close": {
+    "h2": "Find a tailor near you",
+    "line": "Free for customers. Sign in with your mobile number and a WhatsApp code."
+  },
+  "footer": {
+    "lede": "Local tailors and laundries, with their prices",
+    "how": "How it works",
+    "promise": "Prices first"
+  },
+  "alt": {
+    "tape": "A tailor's tape, thread and scissors",
+    "tailors": "Two tailors at work at a sewing machine in a shop doorway"
+  },
+  "ui": {
+    "shop1": "Sutra Stitch Studio",
+    "shop1Area": "Patia · 1.2 km",
+    "shop1Address": "Patia Square, Patia",
+    "shop2": "Neel Wash & Iron",
+    "open": "Open",
+    "openUntil": "Open until 8:30 PM",
+    "reply": "Replies in about 20 min",
+    "womenTailors": "Women tailors, verified",
+    "womenTailorsShort": "Women tailors",
+    "homeMeasure": "Home measurement",
+    "priceList": "Price list",
+    "blouse": "Blouse stitching",
+    "blousePrice": "from ₹450",
+    "blouseTotal": "₹900",
+    "fallPico": "Saree fall & pico",
+    "fallPicoPrice": "₹80",
+    "readyFri": "Ready by Fri, 12 Dec",
+    "readyBy": "Ready by",
+    "readyDate": "Fri, 12 Dec",
+    "orderCode": "BBS-2612-0042",
+    "stepRequested": "Requested",
+    "stepAccepted": "Accepted",
+    "stepStitching": "Stitching",
+    "stepReady": "Ready to collect",
+    "stepTrial": "Trial done",
+    "stepRevised": "Ready date moved to Sat, 13 Dec",
+    "revisedWhy": "The lining needed one more day",
+    "t1": "Tue, 9 Dec, 10:05 AM",
+    "t2": "Tue, 9 Dec, 10:21 AM",
+    "t3": "Thu, 11 Dec, 5:40 PM",
+    "washIron": "Wash & iron",
+    "washIronPrice": "₹18 a piece",
+    "dryClean": "Dry clean saree",
+    "dryCleanPrice": "₹220",
+    "sneakers": "Sneaker cleaning",
+    "sneakersPrice": "₹299",
+    "area": "Patia, Bhubaneswar",
+    "searchHint": "Blouse, pico, dry clean…",
+    "call": "Call",
+    "directions": "Directions",
+    "save": "Save",
+    "hours": "Opening hours",
+    "monSat": "Mon to Sat",
+    "monSatHours": "10 AM–1:30 PM, 4–8:30 PM",
+    "sunday": "Sun",
+    "closed": "Closed",
+    "measureWho": "Asha · Blouse",
+    "unitIn": "inches",
+    "measuredBy": "Measured by Sutra Stitch Studio on 2 Dec",
+    "earliest": "Earliest ready date",
+    "today": "Today",
+    "newRequest": "New request",
+    "requestWhat": "Blouse stitching × 2 · visit Wed 4 PM",
+    "timer": "42 min left to reply",
+    "accept": "Accept",
+    "ask": "Ask",
+    "decline": "Decline",
+    "dueToday": "Due today",
+    "readyPickup": "Ready to collect",
+    "overdue": "Overdue",
+    "staff1": "Rekha",
+    "staff2": "Sanjay",
+    "manager": "Manager",
+    "staffRole": "Staff",
+    "searchQuery": "Blouse stitching",
+    "openNow": "Open now",
+    "pickup": "Pickup",
+    "yourBooking": "Your booking",
+    "slot": "Visit",
+    "slotTime": "Wed, 10 Dec, 4 PM",
+    "readyMsg": "Your blouses at Sutra Stitch Studio are ready to collect. Order BBS-2612-0042, ₹900.",
+    "calNote1": "Closed on Sundays and 24–26 Dec",
+    "calNote2": "Takes 4 blouses a day"
+  },
+  "shopList": [
+    [
+      "Sutra Stitch Studio",
+      "Patia · 1.2 km",
+      "Tailoring",
+      "open"
+    ],
+    [
+      "Neel Wash & Iron",
+      "Patia · 0.8 km",
+      "Laundry",
+      "open"
+    ],
+    [
+      "Kanak Blouse Centre",
+      "Patia · 1.9 km",
+      "Tailoring",
+      "open"
+    ],
+    [
+      "Pada Shoe Care",
+      "Chandrasekharpur · 2.4 km",
+      "Shoe laundry",
+      "open"
+    ],
+    [
+      "Ira Ladies Tailoring",
+      "Patia · 2.7 km",
+      "Tailoring",
+      "busy"
+    ],
+    [
+      "Ujjwal Dry Cleaners",
+      "Chandrasekharpur · 3.1 km",
+      "Dry cleaning",
+      "open"
+    ],
+    [
+      "Rangoli Embroidery",
+      "Patia · 3.3 km",
+      "Embroidery",
+      "closed"
+    ],
+    [
+      "Silai Ghar",
+      "Chandrasekharpur · 3.8 km",
+      "Alterations",
+      "open"
+    ],
+    [
+      "Fresh Fold Laundry",
+      "Patia · 4.0 km",
+      "Laundry",
+      "open"
+    ],
+    [
+      "Mitra Tailors",
+      "Chandrasekharpur · 4.6 km",
+      "Tailoring",
+      "closed"
+    ]
+  ],
+  "status": {
+    "open": "Open",
+    "busy": "Busy",
+    "closed": "Closed"
+  },
+  "priceList": [
+    [
+      "Blouse stitching",
+      "from ₹450",
+      "Ready Fri, 12 Dec"
+    ],
+    [
+      "Salwar suit",
+      "from ₹900",
+      "Ready Mon, 15 Dec"
+    ],
+    [
+      "Kurti stitching",
+      "₹550",
+      "Ready Sat, 13 Dec"
+    ],
+    [
+      "Saree fall & pico",
+      "₹80",
+      "Ready Wed, 10 Dec"
+    ],
+    [
+      "Trouser hemming",
+      "₹60",
+      "Ready Wed, 10 Dec"
+    ],
+    [
+      "Lehenga",
+      "Price after measuring",
+      "Ready in about 10 days"
+    ],
+    [
+      "Aari work on a blouse",
+      "from ₹1,200",
+      "Ready Thu, 18 Dec"
+    ]
+  ],
+  "measures": [
+    [
+      "Bust",
+      "34"
+    ],
+    [
+      "Waist",
+      "28"
+    ],
+    [
+      "Shoulder",
+      "14½"
+    ],
+    [
+      "Sleeve length",
+      "9"
+    ]
+  ],
+  "days": [
+    [
+      "Tue",
+      "9",
+      "full"
+    ],
+    [
+      "Wed",
+      "10",
+      "full"
+    ],
+    [
+      "Thu",
+      "11",
+      ""
+    ],
+    [
+      "Fri",
+      "12",
+      "pick"
+    ],
+    [
+      "Sat",
+      "13",
+      ""
+    ],
+    [
+      "Sun",
+      "14",
+      "off"
+    ]
+  ]
+}

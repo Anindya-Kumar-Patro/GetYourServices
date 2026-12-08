@@ -5,6 +5,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gys_core/gys_core.dart';
+import 'package:http/http.dart' show ClientException;
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException, PostgrestException;
 
 class _FakeConnectivity implements Connectivity {
@@ -100,6 +101,8 @@ void main() {
     test('failure_mapping', () {
       expect(AppFailure.from(const SocketException('x')), isA<NetworkFailure>());
       expect(AppFailure.from(TimeoutException('x')), isA<NetworkFailure>());
+      // The web app's network errors.
+      expect(AppFailure.from(ClientException('Failed to fetch')), isA<NetworkFailure>());
       expect(AppFailure.from(const AuthException('x', statusCode: '401')), isA<UnauthorizedFailure>());
       expect(AppFailure.from(const PostgrestException(message: 'x', code: '42501')), isA<ForbiddenFailure>());
       expect(AppFailure.from(const PostgrestException(message: 'x', code: 'PGRST116')), isA<NotFoundFailure>());

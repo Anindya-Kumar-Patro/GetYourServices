@@ -41,31 +41,38 @@ class _LanguagePickerScreenState extends ConsumerState<LanguagePickerScreen> {
 
     return Scaffold(
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.s40, AppSpacing.screen, AppSpacing.s24),
-          children: [
-            const Align(alignment: AlignmentDirectional.centerStart, child: BrandMark(size: 48)),
-            const SizedBox(height: AppSpacing.s24),
-            Semantics(
-              header: true,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (final (i, title) in titles.indexed)
-                    Text(title, style: AppTypography.forLocale(Locale(_languages[i].code), ink: c.ink).h2),
-                ],
-              ),
+        // Laptops and tablets: the same centred column as the sign-in screens.
+        child: LayoutBuilder(
+          builder: (context, box) => ListView(
+            padding: EdgeInsets.fromLTRB(
+              contentSide(box.maxWidth),
+              AppSpacing.s40,
+              contentSide(box.maxWidth),
+              AppSpacing.s24,
             ),
-            const SizedBox(height: AppSpacing.s24),
-            LanguageSwitcher(options: _languages, selected: _code, onChanged: (code) => setState(() => _code = code)),
-            const SizedBox(height: AppSpacing.s16),
-            Text(picked.changeLaterHint, style: pickedType.bodySm.copyWith(color: c.ink2)),
-          ],
+            children: [
+              const Align(alignment: AlignmentDirectional.centerStart, child: BrandMark(size: 48)),
+              const SizedBox(height: AppSpacing.s24),
+              Semantics(
+                header: true,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final (i, title) in titles.indexed)
+                      Text(title, style: AppTypography.forLocale(Locale(_languages[i].code), ink: c.ink).h2),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.s24),
+              LanguageSwitcher(options: _languages, selected: _code, onChanged: (code) => setState(() => _code = code)),
+              const SizedBox(height: AppSpacing.s16),
+              Text(picked.changeLaterHint, style: pickedType.bodySm.copyWith(color: c.ink2)),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.s8, AppSpacing.screen, AppSpacing.s16),
+        child: BottomActionColumn(
           child: AppButton(
             label: picked.continueLabel,
             expand: true,
@@ -286,4 +293,26 @@ class ProfilePlaceholder extends ConsumerWidget {
       },
     );
   }
+}
+
+/// Side padding that keeps a page's column at most [AppSpacing.contentMaxWidth]
+/// wide and centred (laptops, tablets, landscape), never less than the
+/// screen margin.
+double contentSide(double width) =>
+    ((width - AppSpacing.contentMaxWidth) / 2).clamp(AppSpacing.screen, double.infinity);
+
+/// A page's pinned bottom action, on the same centred column as its content.
+class BottomActionColumn extends StatelessWidget {
+  const new({required this.child, this.bottom = AppSpacing.s16, super.key});
+
+  final Widget child;
+  final double bottom;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => Padding(
+      padding: EdgeInsets.fromLTRB(contentSide(box.maxWidth), AppSpacing.s8, contentSide(box.maxWidth), bottom),
+      child: child,
+    ),
+  );
 }

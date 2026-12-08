@@ -971,4 +971,110 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get checklistLoadError => 'आपकी सूची लोड नहीं हुई। इंटरनेट जाँचकर फिर कोशिश करें।';
+
+  @override
+  String get startTitle => 'शुरू करें';
+
+  @override
+  String get startBody => 'अपनी दुकान रजिस्टर करें, या जिस दुकान में काम करते हैं उससे जुड़ें।';
+
+  @override
+  String get ownShopOption => 'मेरी दुकान है';
+
+  @override
+  String get ownShopOptionSub => 'रजिस्टर करें और मंज़ूरी के लिए भेजें';
+
+  @override
+  String get workAtShopOption => 'मैं एक दुकान में काम करता/करती हूँ';
+
+  @override
+  String get workAtShopOptionSub => 'मालिक के इनवाइट कोड से जुड़ें';
+
+  @override
+  String get registerTitle => 'अपनी दुकान रजिस्टर करें';
+
+  @override
+  String get registerBody => 'ग्राहक ये जानकारी देखेंगे। बाद में बदल सकते हैं।';
+
+  @override
+  String get fieldShopName => 'दुकान का नाम';
+
+  @override
+  String get shopNameError => 'दुकान का नाम लिखें।';
+
+  @override
+  String get whatYouOffer => 'आप क्या करते हैं';
+
+  @override
+  String get offerError => 'कम से कम एक चुनें।';
+
+  @override
+  String get shopAreaLabel => 'दुकान का इलाका';
+
+  @override
+  String get fieldAddress => 'दुकान का पता';
+
+  @override
+  String get addressHelper => 'दुकान या प्लॉट नंबर, सड़क, मोहल्ला';
+
+  @override
+  String get addressError => 'दुकान का पता लिखें।';
+
+  @override
+  String get fieldLandmark => 'लैंडमार्क (वैकल्पिक)';
+
+  @override
+  String get landmarkHelper => 'जैसे: बस स्टैंड के सामने';
+
+  @override
+  String get fieldShopPhone => 'दुकान का फ़ोन (वैकल्पिक)';
+
+  @override
+  String get shopPhoneHelper => 'ग्राहक इस नंबर पर कॉल कर सकते हैं। छिपाने के लिए खाली छोड़ें।';
+
+  @override
+  String get shopPhoneError => '10 अंकों का फ़ोन नंबर लिखें।';
+
+  @override
+  String get shopSpotTitle => 'दुकान की लोकेशन';
+
+  @override
+  String get shopSpotBody =>
+      'अपनी दुकान पर खड़े होकर नीचे टैप करें, ताकि ग्राहक सही दूरी देखें। अभी वहाँ नहीं हैं? बाद में होम से सेट करें।';
+
+  @override
+  String get useShopSpot => 'मैं दुकान पर हूँ: यही जगह लें';
+
+  @override
+  String get shopSpotSaved => 'लोकेशन सेट हो गई';
+
+  @override
+  String get shopSpotRetake => 'फिर से लें';
+
+  @override
+  String shopSpotFar(String km, String area) {
+    return 'यह जगह $area से $km किमी दूर है। क्या आप दुकान पर हैं?';
+  }
+
+  @override
+  String get shopSpotImprecise =>
+      'आपके फ़ोन ने सिर्फ़ अनुमानित लोकेशन दी। द्वारतक प्रो के लिए Precise location चालू करें, दुकान के दरवाज़े के पास जाकर फिर कोशिश करें।';
+
+  @override
+  String get shopSpotDenied => 'द्वारतक प्रो के लिए लोकेशन बंद है। सेटिंग्स में अनुमति दें, या बाद में सेट करें।';
+
+  @override
+  String get shopSpotUnavailable => 'लोकेशन नहीं मिली। खुली जगह में फिर कोशिश करें, या बाद में सेट करें।';
+
+  @override
+  String get createShop => 'दुकान बनाएँ';
+
+  @override
+  String get createShopFailed => 'दुकान नहीं बनी। इंटरनेट जाँचकर फिर कोशिश करें।';
+
+  @override
+  String get findingSpot => 'आपकी लोकेशन ढूँढ रहे हैं';
+
+  @override
+  String get chooseShopArea => 'दुकान का इलाका चुनें';
 }
