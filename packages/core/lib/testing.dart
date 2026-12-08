@@ -621,3 +621,37 @@ class FakeFavouritesRepository implements FavouritesRepository {
     return const Ok(null);
   }
 }
+
+/// A new shop: nothing done yet.
+List<SetupStep> emptyChecklist() => [
+  for (final item in SetupItem.values)
+    SetupStep(
+      item: item,
+      done: false,
+      required: item != SetupItem.location,
+      need: item == SetupItem.workPhotos ? 5 : 1,
+    ),
+];
+
+class FakeShopSetupRepository implements ShopSetupRepository {
+  new({List<SetupStep>? steps}) : steps = steps ?? emptyChecklist();
+
+  List<SetupStep> steps;
+
+  /// Fail the next call with this, once.
+  AppFailure? failure;
+  final calls = <String>[];
+
+  Result<T>? _fail<T>() {
+    final f = failure;
+    if (f == null) return null;
+    failure = null;
+    return Err(f);
+  }
+
+  @override
+  Future<Result<List<SetupStep>>> checklist(String partnerId) async {
+    calls.add('checklist $partnerId');
+    return _fail() ?? Ok(List.of(steps));
+  }
+}

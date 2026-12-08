@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(83);
+select plan(84);
 
 -- ------------------------------------------------------------ fixtures
 select tests.create_user('olga', '+919811111111');   -- owner
@@ -146,6 +146,19 @@ select throws_ok($$update public.partner_private set upi_id = 'not a upi' where 
   'UPI ids are format-checked');
 select lives_ok($$insert into public.partner_documents (partner_id, kind, storage_path) values
   (tests.val('shop')::uuid, 'id_proof', tests.val('shop') || '/id.jpg')$$, 'the owner uploads an ID document');
+select throws_like($$select public.submit_shop(tests.val('shop')::uuid)$$, '%not ready to submit: services%',
+  'submitting names the first thing missing');
+select tests.logout();
+-- The rest of the checklist (tested in onboarding.test.sql).
+insert into public.services (partner_id, category_id, garment_type_id, flow_type, pricing_mode, price_paise, turnaround_days, daily_capacity)
+SELECT tests.val('shop')::uuid, g.category_id, g.id, 'custom_order', 'fixed', 45000, 5, 4
+from public.garment_types g where g.category_id = tests.val('tailoring')::smallint limit 1;
+insert into public.partner_photos (partner_id, kind, storage_path)
+SELECT tests.val('shop')::uuid, k::public.photo_kind, tests.val('shop') || '/' || k || n || '.jpg'
+from unnest(array['front', 'inside', 'work', 'work', 'work', 'work', 'work']) with ordinality as t(k, n);
+insert into public.partner_documents (partner_id, kind, storage_path) values
+  (tests.val('shop')::uuid, 'shop_proof', tests.val('shop') || '/shop.jpg');
+select tests.login_as('olga');
 select throws_like($$select public.submit_shop(tests.val('shop')::uuid)$$, '%agreement%', 'submitting needs the agreement');
 select ok(public.agreement_needed(tests.val('shop')::uuid), 'the agreement is needed before the first acceptance');
 select lives_ok($$select public.accept_agreement(tests.val('shop')::uuid, '2026-12', '{"app": "pro 0.1.0"}')$$, 'the owner accepts the agreement');

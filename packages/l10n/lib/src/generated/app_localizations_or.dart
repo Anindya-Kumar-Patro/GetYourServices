@@ -838,4 +838,136 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get loadingReviews => 'ସମୀକ୍ଷା ଲୋଡ୍ ହେଉଛି';
+
+  @override
+  String get chooseShopTitle => 'ଦୋକାନ ବାଛନ୍ତୁ';
+
+  @override
+  String get chooseShopBody => 'ଆପଣ ଏକାଧିକ ଦୋକାନରେ କାମ କରନ୍ତି। ପ୍ରୋଫାଇଲରୁ ଯେକୌଣସି ସମୟରେ ବଦଳାଇ ପାରିବେ।';
+
+  @override
+  String get switchShop => 'ଦୋକାନ ବଦଳାନ୍ତୁ';
+
+  @override
+  String get roleOwner => 'ମାଲିକ';
+
+  @override
+  String get roleManager => 'ମ୍ୟାନେଜର';
+
+  @override
+  String get roleStaff => 'କର୍ମଚାରୀ';
+
+  @override
+  String get roleRunner => 'ରନର';
+
+  @override
+  String membershipLine(String role, String code) {
+    return '$role · $code';
+  }
+
+  @override
+  String get shopStatusDraft => 'ସେଟଅପ ଚାଲିଛି';
+
+  @override
+  String get shopStatusSubmitted => 'ଅନୁମୋଦନ ପାଇଁ ପଠାଯାଇଛି';
+
+  @override
+  String get shopStatusUnderReview => 'ଯାଞ୍ଚ ଚାଲିଛି';
+
+  @override
+  String get shopStatusLive => 'ଲାଇଭ';
+
+  @override
+  String get shopStatusRejected => 'ପରିବର୍ତ୍ତନ ଦରକାର';
+
+  @override
+  String get shopStatusSuspended => 'ଦ୍ୱାରତକ ଦ୍ୱାରା ବନ୍ଦ';
+
+  @override
+  String get shopSetupTitle => 'ଆପଣଙ୍କ ଦୋକାନର ସେଟଅପ ଶେଷ କରନ୍ତୁ';
+
+  @override
+  String get shopSetupBody => 'ଦ୍ୱାରତକ ଅନୁମୋଦନ କଲା ପରେ ଗ୍ରାହକମାନେ ଆପଣଙ୍କୁ ଖୋଜି ପାଇବେ।';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '$totalରୁ $done ହୋଇଗଲା';
+  }
+
+  @override
+  String get setupStaffBody => 'ମାଲିକ ଦୋକାନ ସେଟଅପ କରୁଛନ୍ତି। ଦୋକାନ ଲାଇଭ ହେଲେ ଅନୁରୋଧ ଏଠାରେ ଦେଖାଯିବ।';
+
+  @override
+  String get reviewTitle => 'ଆମେ ଆପଣଙ୍କ ଦୋକାନ ଯାଞ୍ଚ କରୁଛୁ';
+
+  @override
+  String get reviewBody => 'ଆମେ ଆପଣଙ୍କ ବିବରଣୀ, ଫଟୋ ଓ କାଗଜପତ୍ର ଦେଖି ଅନୁମୋଦନ ହେଲେ ଏଠାରେ ଜଣାଇବୁ। ଏବେ କିଛି କରିବାକୁ ନାହିଁ।';
+
+  @override
+  String get rejectedTitle => 'କିଛି ପରିବର୍ତ୍ତନ ଦରକାର';
+
+  @override
+  String get rejectedBody => 'ଏଗୁଡ଼ିକ ଠିକ କରି ଦୋକାନଟି ପୁଣି ପଠାନ୍ତୁ।';
+
+  @override
+  String statusReason(String reason) {
+    return 'ଦ୍ୱାରତକର କାରଣ: $reason';
+  }
+
+  @override
+  String get suspendedTitle => 'ଆପଣଙ୍କ ଦୋକାନ ବନ୍ଦ ରଖାଯାଇଛି';
+
+  @override
+  String get suspendedBody =>
+      'ଗ୍ରାହକମାନେ ଆପଣଙ୍କ ଦୋକାନ ଦେଖିପାରିବେ ନାହିଁ କି ଅନୁରୋଧ ପଠାଇପାରିବେ ନାହିଁ। ସମାଧାନ ପାଇଁ ଦ୍ୱାରତକ ସହାୟତା ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ।';
+
+  @override
+  String get checklistTitle => 'ଅନୁମୋଦନ ପୂର୍ବରୁ';
+
+  @override
+  String get setupLocation => 'ଦୋକାନର ଅବସ୍ଥାନ';
+
+  @override
+  String get setupHours => 'ଖୋଲା ରହିବା ସମୟ';
+
+  @override
+  String get setupServices => 'ଦର ତାଲିକା';
+
+  @override
+  String get setupFrontPhoto => 'ଦୋକାନ ସାମ୍ନାର ଫଟୋ';
+
+  @override
+  String get setupInsidePhoto => 'ଦୋକାନ ଭିତରର ଫଟୋ';
+
+  @override
+  String get setupWorkPhotos => 'ଆପଣଙ୍କ କାମର ଫଟୋ';
+
+  @override
+  String get setupIdProof => 'ଆପଣଙ୍କ ପରିଚୟ ପ୍ରମାଣ';
+
+  @override
+  String get setupShopProof => 'ଦୋକାନର ପ୍ରମାଣ';
+
+  @override
+  String get setupAgreement => 'ପାର୍ଟନର ଚୁକ୍ତି';
+
+  @override
+  String setupCount(int have, int need) {
+    return '$needରୁ $have';
+  }
+
+  @override
+  String get setupOptional => 'ଇଚ୍ଛାଧୀନ';
+
+  @override
+  String get setupDone => 'ହୋଇଗଲା';
+
+  @override
+  String get setupToDo => 'ବାକି ଅଛି';
+
+  @override
+  String get loadingChecklist => 'ଆପଣଙ୍କ ତାଲିକା ଲୋଡ୍ ହେଉଛି';
+
+  @override
+  String get checklistLoadError => 'ଆପଣଙ୍କ ତାଲିକା ଲୋଡ୍ ହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
 }

@@ -1218,5 +1218,198 @@
   "loadingReviews": "Loading reviews",
   "@loadingReviews": {
     "description": "Screen-reader label while more reviews load"
+  },
+  "chooseShopTitle": "Choose a shop",
+  "@chooseShopTitle": {
+    "description": "Partner app: picker when the person works at several shops"
+  },
+  "chooseShopBody": "You work at more than one shop. You can switch any time from Profile.",
+  "@chooseShopBody": {
+    "description": "Under the shop picker title"
+  },
+  "switchShop": "Switch shop",
+  "@switchShop": {
+    "description": "Profile row to pick another shop"
+  },
+  "roleOwner": "Owner",
+  "@roleOwner": {
+    "description": "Shop role"
+  },
+  "roleManager": "Manager",
+  "@roleManager": {
+    "description": "Shop role"
+  },
+  "roleStaff": "Staff",
+  "@roleStaff": {
+    "description": "Shop role"
+  },
+  "roleRunner": "Runner",
+  "@roleRunner": {
+    "description": "Shop role (pickup and drop)"
+  },
+  "membershipLine": "{role} · {code}",
+  "@membershipLine": {
+    "description": "Role and employee ID, e.g. Owner · EMP-01",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "shopStatusDraft": "Setting up",
+  "@shopStatusDraft": {
+    "description": "Shop status pill"
+  },
+  "shopStatusSubmitted": "Sent for approval",
+  "@shopStatusSubmitted": {
+    "description": "Shop status pill"
+  },
+  "shopStatusUnderReview": "Being checked",
+  "@shopStatusUnderReview": {
+    "description": "Shop status pill"
+  },
+  "shopStatusLive": "Live",
+  "@shopStatusLive": {
+    "description": "Shop status pill: customers can find the shop"
+  },
+  "shopStatusRejected": "Changes needed",
+  "@shopStatusRejected": {
+    "description": "Shop status pill after admin sent it back"
+  },
+  "shopStatusSuspended": "Paused by Dwaartak",
+  "@shopStatusSuspended": {
+    "description": "Shop status pill when admin paused the shop"
+  },
+  "shopSetupTitle": "Finish setting up your shop",
+  "@shopSetupTitle": {
+    "description": "Partner home, draft shop"
+  },
+  "shopSetupBody": "Customers can find you once Dwaartak approves your shop.",
+  "@shopSetupBody": {
+    "description": "Partner home, draft shop"
+  },
+  "setupProgress": "{done} of {total} done",
+  "@setupProgress": {
+    "description": "Checklist progress",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setupStaffBody": "The owner is setting up the shop. Requests show up here once it’s live.",
+  "@setupStaffBody": {
+    "description": "Partner home for staff while the shop is not live"
+  },
+  "reviewTitle": "We’re checking your shop",
+  "@reviewTitle": {
+    "description": "Partner home while admin reviews the shop"
+  },
+  "reviewBody": "We’ll look at your details, photos and documents, and tell you here once it’s approved. Nothing to do for now.",
+  "@reviewBody": {
+    "description": "Partner home while admin reviews the shop"
+  },
+  "rejectedTitle": "Some changes are needed",
+  "@rejectedTitle": {
+    "description": "Partner home after admin sent the shop back"
+  },
+  "rejectedBody": "Fix these, then send your shop again.",
+  "@rejectedBody": {
+    "description": "Partner home after admin sent the shop back"
+  },
+  "statusReason": "Reason from Dwaartak: {reason}",
+  "@statusReason": {
+    "description": "Admin's reason for rejecting or pausing",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "suspendedTitle": "Your shop is paused",
+  "@suspendedTitle": {
+    "description": "Partner home when admin paused the shop"
+  },
+  "suspendedBody": "Customers can’t find your shop or send requests. Contact Dwaartak support to sort it out.",
+  "@suspendedBody": {
+    "description": "Partner home when admin paused the shop"
+  },
+  "checklistTitle": "Before approval",
+  "@checklistTitle": {
+    "description": "Heading over the setup checklist"
+  },
+  "setupLocation": "Shop location",
+  "@setupLocation": {
+    "description": "Checklist item"
+  },
+  "setupHours": "Opening hours",
+  "@setupHours": {
+    "description": "Checklist item"
+  },
+  "setupServices": "Price list",
+  "@setupServices": {
+    "description": "Checklist item"
+  },
+  "setupFrontPhoto": "Photo of the shop front",
+  "@setupFrontPhoto": {
+    "description": "Checklist item"
+  },
+  "setupInsidePhoto": "Photo inside the shop",
+  "@setupInsidePhoto": {
+    "description": "Checklist item"
+  },
+  "setupWorkPhotos": "Photos of your work",
+  "@setupWorkPhotos": {
+    "description": "Checklist item"
+  },
+  "setupIdProof": "Your ID proof",
+  "@setupIdProof": {
+    "description": "Checklist item"
+  },
+  "setupShopProof": "Shop proof",
+  "@setupShopProof": {
+    "description": "Checklist item: trade licence, rent agreement or similar"
+  },
+  "setupAgreement": "Partner agreement",
+  "@setupAgreement": {
+    "description": "Checklist item"
+  },
+  "setupCount": "{have} of {need}",
+  "@setupCount": {
+    "description": "Counted checklist item, e.g. 3 of 5 photos",
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "need": {
+        "type": "int"
+      }
+    }
+  },
+  "setupOptional": "Optional",
+  "@setupOptional": {
+    "description": "Checklist item that doesn't block approval"
+  },
+  "setupDone": "Done",
+  "@setupDone": {
+    "description": "Checklist state, read by TalkBack"
+  },
+  "setupToDo": "To do",
+  "@setupToDo": {
+    "description": "Checklist state, read by TalkBack"
+  },
+  "loadingChecklist": "Loading your checklist",
+  "@loadingChecklist": {
+    "description": "Skeleton label on partner home"
+  },
+  "checklistLoadError": "Couldn’t load your checklist. Check your connection and try again.",
+  "@checklistLoadError": {
+    "description": "Partner home error"
   }
 }

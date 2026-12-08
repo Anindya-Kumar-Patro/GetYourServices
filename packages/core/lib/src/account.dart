@@ -63,15 +63,57 @@ class AreaItem {
   String nameFor(String languageCode) => names[languageCode] ?? names['en']!;
 }
 
+/// Where a shop is in its life: set up (draft), with admin (submitted /
+/// under review), live, sent back (rejected), paused by admin (suspended).
+enum ShopStatus {
+  draft,
+  submitted,
+  underReview,
+  live,
+  rejected,
+  suspended;
+
+  static ShopStatus parse(String value) => switch (value) {
+    'draft' => draft,
+    'submitted' => submitted,
+    'under_review' => underReview,
+    'live' => live,
+    'rejected' => rejected,
+    'suspended' => suspended,
+    _ => throw FormatException('unknown shop status', value),
+  };
+
+  /// Admin is looking at it; the shop waits.
+  bool get inReview => this == submitted || this == underReview;
+
+  /// The owner can still change what they send for review.
+  bool get settingUp => this == draft || this == rejected;
+}
+
 /// A shop the person works at (partner app).
 @immutable
 class ShopMembership {
-  const new({required this.partnerId, required this.shopName, required this.role, required this.employeeCode});
+  const new({
+    required this.partnerId,
+    required this.shopName,
+    required this.role,
+    required this.employeeCode,
+    this.status = ShopStatus.live,
+    this.statusReason,
+  });
 
   final String partnerId;
   final String shopName;
+
+  /// owner, manager, staff or runner.
   final String role;
   final String employeeCode;
+  final ShopStatus status;
+
+  /// Admin's reason for the last status change (rejected, suspended).
+  final String? statusReason;
+
+  bool get isOwner => role == 'owner';
 }
 
 /// Account data for the signed-in person. Every method returns a [Result];
@@ -231,18 +273,17 @@ class SupabaseAccountRepository implements AccountRepository {
 
   @override
   Future<Result<List<ShopMembership>>> memberships() => _guard(() async {
-    final rows = await _client
-        .from('partner_members')
-        .select('partner_id, role, employee_code, partners(shop_name)')
-        .eq('user_id', _uid)
-        .eq('status', 'active');
+    // Oldest membership first; closed shops and paused people are left out.
+    final rows = await _client.rpc<List<dynamic>>('my_shops');
     return [
-      for (final r in rows)
+      for (final r in rows.cast<Map<String, dynamic>>())
         ShopMembership(
           partnerId: r['partner_id'] as String,
-          shopName: (r['partners'] as Map)['shop_name'] as String,
+          shopName: r['shop_name'] as String,
           role: r['role'] as String,
           employeeCode: r['employee_code'] as String,
+          status: ShopStatus.parse(r['status'] as String),
+          statusReason: r['status_reason'] as String?,
         ),
     ];
   });

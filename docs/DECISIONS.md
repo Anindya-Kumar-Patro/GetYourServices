@@ -273,6 +273,32 @@ Model:
 - **Blank test numbers** +91 90000 00010–12 (no seed data) to see first-time setup and try linking.
 - **Advisor note:** the one remaining advisor warning is "leaked password protection" (an Auth password setting). Dwaartak has no passwords; left as is.
 
+## 2026-12-08 · Pay in the app, discount and cashback (user; changes spec §11 and §21)
+- **Pay after the work is done, at the shop, through the app** (user, corrected 2026-12-08): nothing is paid in advance. When the customer collects (the shop has set the final amount), they choose: pay through the app right there (with the offer) or pay the shop directly in cash/UPI (no offer). The shop sees the app payment arrive before handing over.
+- **Offer, split with the shop:** the shop gives a discount (example 10 %) on orders paid in the app, as an opt-in shown as "Pay in app, save 10 %"; Dwaartak gives cashback (example 10 %) out of its commission. Exact percentages are admin settings.
+- **Cashback = reward points, not money:** credited when the order completes (cancelling can't keep it); usable on any later app booking, up to the full amount; never withdrawable or transferable; expires after 12 months. Kept this way so it stays a loyalty programme, not an RBI-regulated prepaid wallet.
+- **Money flows through Dwaartak for app payments** (was: v1 holds no money). Needs a payment gateway that splits each payment between Dwaartak and the shop (e.g. Razorpay Route) and the business KYC from the user. Pay-at-shop orders keep the monthly commission statement.
+- **When:** built with booking in Section 5, after shop onboarding. Paying only at collection means no refunds for cancellations (nothing was paid); refunds only through disputes. **Commission is taken on the amount after the shop's discount** (user, 2026-12-08).
+- **Proposed by Claude, to confirm in the Section 5 plan:**
+  - Cashback 5 % of the amount paid, capped at ₹100 per order. At 10 % Dwaartak keeps ₹0 (₹1,000 order, 10 % off → ₹900; commission ₹90 = cashback ₹90) and loses the gateway fee. 10 % can run as a time-boxed launch offer (admin setting).
+  - Dwaartak absorbs the gateway fee from its commission; UPI is the default method in the app.
+  - Points used on an order are funded by Dwaartak (the shop gets its full share); new cashback accrues only on the part paid with money.
+  - The shop's share is transferred automatically when paid, settled on the gateway's normal cycle (~T+2); no hold.
+  - Failed payment at the counter: retry, or pay the shop in cash/UPI without the offer. The shop hands over only on a server-confirmed (webhook) payment, never a screenshot.
+  - Dispute refund for a shop-caused problem: taken from the shop's share, Dwaartak returns its commission on that amount, the order's cashback is reversed.
+  - Tax: collecting payments makes Dwaartak an e-commerce operator (GST on commission, GST TCS, income-tax TDS under 194-O). Rates and registration to be confirmed with a CA before launch.
+- Still open: the numbers (discount, cashback rate and cap, launch offer, fee handling) are set from research at the start of Section 5 (user, 2026-12-08): gateway pricing (Razorpay Route and alternatives), cashback norms on Indian local-services apps, unit economics per order, GST/TCS/194-O rules; then confirmed by the user and a CA.
+
+## 2026-12-08 · Section 4 steps 1-2 (onboarding data, partner app frame)
+- **Scope (user):** shop onboarding before quick jobs; small admin web queue; Simple mode later; 5 work photos + front + inside to go live; "I'm at the shop" GPS for the location; admin signs in with email + password + authenticator; Claude drafts the agreement (`v0-draft`, legal review before launch). Staff management added (user): EMP IDs, optional password after a first WhatsApp sign-in (shop code + EMP ID + password), masked Aadhaar + last 4 digits only (Aadhaar Act: no full number stored), remove keeps history.
+- **Photos in a table, files in the public bucket.** `partner_photos` rows are public only once the shop is live; the files themselves sit in the public `work-photos` bucket at unguessable paths, as Section 2 set up. One front + one inside (replace = delete then add), 40 work photos max (shop row locked while counting so two uploads can't both pass).
+- **Checklist in the database.** `onboarding_checklist()` is the single source for both the app's list and `submit_shop`'s refusal, so they can't disagree. A price list means one active service (quote-only counts) or one stock item (fabric shops). Rejected documents don't count. Location is listed but optional (distances fall back to the area centre).
+- **`my_shops()` instead of reading `partner_members`:** one call with the shop status and admin reason, closed shops and paused people left out.
+- **Partner tabs Home · Shop · Profile.** Orders returns with quick jobs rather than sitting as an empty tab.
+- **Shop choice lives in memory**: several shops → picker after each cold start (spec: "picks the shop after login"); Profile → Switch shop.
+- **The sign-in gate keeps the current page while the shop list reloads** (uses the previous value), so pull to refresh on Home doesn't flash the splash.
+- **Staff see a note, not the checklist,** while the shop is being set up: only owner and manager can act on it.
+
 ## 2026-12-08 · Section 3 audit (Impeccable, on a phone at 200 % text, dark)
 - **Bug found on the device:** postgrest-dart's `.order(column)` sorts *descending* by default, so the home shortcuts showed the last three categories (Fabric, Embroidery, Dry cleaning) and the area list was reversed. Fakes in tests hid it. Fixed (`ascending: true`), and a core test now fails on any `.order()` that does not say which way.
 - **Large text (≥ 150 %) stacks instead of squeezing** (`isLargeText`): shop cards put the photo above the details; price rows put the price under the name; home shortcuts go 2 × 2; the status pill wraps (up to 3 lines, rounded rectangle instead of a capsule). At 200 % the side-by-side versions broke words mid-word and cut off "Closed · opens …". The 200 % goldens only caught overflow, not ellipsis; `large_text_test.dart` pins the stacked layouts.

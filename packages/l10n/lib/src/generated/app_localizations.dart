@@ -1586,6 +1586,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading reviews'**
   String get loadingReviews;
+
+  /// Partner app: picker when the person works at several shops
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a shop'**
+  String get chooseShopTitle;
+
+  /// Under the shop picker title
+  ///
+  /// In en, this message translates to:
+  /// **'You work at more than one shop. You can switch any time from Profile.'**
+  String get chooseShopBody;
+
+  /// Profile row to pick another shop
+  ///
+  /// In en, this message translates to:
+  /// **'Switch shop'**
+  String get switchShop;
+
+  /// Shop role
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get roleOwner;
+
+  /// Shop role
+  ///
+  /// In en, this message translates to:
+  /// **'Manager'**
+  String get roleManager;
+
+  /// Shop role
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get roleStaff;
+
+  /// Shop role (pickup and drop)
+  ///
+  /// In en, this message translates to:
+  /// **'Runner'**
+  String get roleRunner;
+
+  /// Role and employee ID, e.g. Owner · EMP-01
+  ///
+  /// In en, this message translates to:
+  /// **'{role} · {code}'**
+  String membershipLine(String role, String code);
+
+  /// Shop status pill
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up'**
+  String get shopStatusDraft;
+
+  /// Shop status pill
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for approval'**
+  String get shopStatusSubmitted;
+
+  /// Shop status pill
+  ///
+  /// In en, this message translates to:
+  /// **'Being checked'**
+  String get shopStatusUnderReview;
+
+  /// Shop status pill: customers can find the shop
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get shopStatusLive;
+
+  /// Shop status pill after admin sent it back
+  ///
+  /// In en, this message translates to:
+  /// **'Changes needed'**
+  String get shopStatusRejected;
+
+  /// Shop status pill when admin paused the shop
+  ///
+  /// In en, this message translates to:
+  /// **'Paused by Dwaartak'**
+  String get shopStatusSuspended;
+
+  /// Partner home, draft shop
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setting up your shop'**
+  String get shopSetupTitle;
+
+  /// Partner home, draft shop
+  ///
+  /// In en, this message translates to:
+  /// **'Customers can find you once Dwaartak approves your shop.'**
+  String get shopSetupBody;
+
+  /// Checklist progress
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String setupProgress(int done, int total);
+
+  /// Partner home for staff while the shop is not live
+  ///
+  /// In en, this message translates to:
+  /// **'The owner is setting up the shop. Requests show up here once it’s live.'**
+  String get setupStaffBody;
+
+  /// Partner home while admin reviews the shop
+  ///
+  /// In en, this message translates to:
+  /// **'We’re checking your shop'**
+  String get reviewTitle;
+
+  /// Partner home while admin reviews the shop
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll look at your details, photos and documents, and tell you here once it’s approved. Nothing to do for now.'**
+  String get reviewBody;
+
+  /// Partner home after admin sent the shop back
+  ///
+  /// In en, this message translates to:
+  /// **'Some changes are needed'**
+  String get rejectedTitle;
+
+  /// Partner home after admin sent the shop back
+  ///
+  /// In en, this message translates to:
+  /// **'Fix these, then send your shop again.'**
+  String get rejectedBody;
+
+  /// Admin's reason for rejecting or pausing
+  ///
+  /// In en, this message translates to:
+  /// **'Reason from Dwaartak: {reason}'**
+  String statusReason(String reason);
+
+  /// Partner home when admin paused the shop
+  ///
+  /// In en, this message translates to:
+  /// **'Your shop is paused'**
+  String get suspendedTitle;
+
+  /// Partner home when admin paused the shop
+  ///
+  /// In en, this message translates to:
+  /// **'Customers can’t find your shop or send requests. Contact Dwaartak support to sort it out.'**
+  String get suspendedBody;
+
+  /// Heading over the setup checklist
+  ///
+  /// In en, this message translates to:
+  /// **'Before approval'**
+  String get checklistTitle;
+
+  /// Checklist item
+  ///
+  /// In en, this message translates to:
+  /// **'Shop location'**
+  String get setupLocation;
+
+  /// Checklist item
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get setupHours;
+
+  /// Checklist item
+  ///
+  /// In en, this message translates to:
+  /// **'Price list'**
+  String get setupServices;
+
+  /// Checklist item
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the shop front'**
+  String get setupFrontPhoto;
+
+  /// Checklist item
+  ///
+  /// In en, this message translates to:
+  /// **'Photo inside the shop'**
+  String get setupInsidePhoto;
+
+  /// Checklist item
+  ///
+  /// In en, this message translates to:
+  /// **'Photos of your work'**
+  String get setupWorkPhotos;
+
+  /// Checklist item
+  ///
+  /// In en, this message translates to:
+  /// **'Your ID proof'**
+  String get setupIdProof;
+
+  /// Checklist item: trade licence, rent agreement or similar
+  ///
+  /// In en, this message translates to:
+  /// **'Shop proof'**
+  String get setupShopProof;
+
+  /// Checklist item
+  ///
+  /// In en, this message translates to:
+  /// **'Partner agreement'**
+  String get setupAgreement;
+
+  /// Counted checklist item, e.g. 3 of 5 photos
+  ///
+  /// In en, this message translates to:
+  /// **'{have} of {need}'**
+  String setupCount(int have, int need);
+
+  /// Checklist item that doesn't block approval
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get setupOptional;
+
+  /// Checklist state, read by TalkBack
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get setupDone;
+
+  /// Checklist state, read by TalkBack
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get setupToDo;
+
+  /// Skeleton label on partner home
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your checklist'**
+  String get loadingChecklist;
+
+  /// Partner home error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your checklist. Check your connection and try again.'**
+  String get checklistLoadError;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

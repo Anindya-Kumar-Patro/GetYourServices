@@ -71,6 +71,22 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S3-22 | Un-saving by mistake in Saved shops | handled — Undo puts it back in place | `removing a shop in the list hides it, and Undo…` |
 | S2-G6 | Shop staff try Google | handled — button only in the customer app | `google_button_customer_app_only_and_only_when_configured` |
 
+## Section 4 (shop onboarding)
+
+| # | Edge case | Status | Test |
+|---|---|---|---|
+| S4-1 | Submit before everything is ready | prevented — error names the first missing item; the app shows the checklist | `onboarding.test.sql` "submit names the first missing item" |
+| S4-2 | A rejected ID / shop proof still counts as uploaded | prevented — rejected documents don't count | `onboarding.test.sql` "a rejected ID proof does not count" |
+| S4-3 | Two front photos, or a photo pointing at another shop's folder | prevented — one front + one inside, path checked against the shop | `onboarding.test.sql` |
+| S4-4 | Endless work photos (two uploads racing past the cap) | prevented — 40 max, shop row locked while counting | `onboarding.test.sql` "no more than 40 work photos" |
+| S4-5 | A draft shop's photos leak before approval | prevented — rows public only while live (files sit at unguessable paths) | `onboarding.test.sql` |
+| S4-6 | Paused employee opens the partner app | handled — no shop listed | `onboarding.test.sql` "a paused employee has no shop to open" |
+| S4-7 | Fabric-only shop has no services | handled — stock items count as the price list | `private.onboarding_checklist` |
+| S4-9 | Staff open the app while the shop is still being set up | handled — a note, no checklist | `shop_home_test.dart` "staff of a shop being set up…" |
+| S4-10 | Person works at two shops | handled — picker after sign-in, Switch shop in Profile | `shop_home_test.dart` "two shops…" |
+| S4-11 | Pull to refresh on Home flashed the splash (shop list reloading) | prevented — the gate keeps the page while it reloads | `shop_home_test.dart` "checklist failing to load offers a retry" |
+| S4-8 | Owner not at the shop while registering | handled — area centre until they set the spot; doesn't block submit | `onboarding.test.sql` "location still missing" |
+
 ## Discovered while building
 | # | Edge case | Status |
 |---|---|---|

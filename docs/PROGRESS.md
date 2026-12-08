@@ -1,5 +1,13 @@
 # Progress
 
+## Section 4 — Shop onboarding + admin approval (planning, 2026-12-08)
+- Plan: `docs/sections/SECTION_4.md` (9 steps, staff management added). Your answers recorded there. Plan approved 2026-12-08 (staff management added at your request).
+- Step 1 ✅ onboarding data (pushed to dev): `partner_photos` (front, inside, up to 40 work photos; public only once live), `my_shops()`, `onboarding_checklist()` (9 items; location doesn't block), `submit_shop` now needs a price list or stock, both shop photos, 5 work photos, ID + shop proof, agreement. pgTAP onboarding 30, 453 total; advisors: only leaked-password protection (to switch on before passwords arrive).
+- Step 2 ✅ partner app frame: tabs Home · Shop · Profile (Orders comes back with quick jobs). Shop list now from `my_shops()` with each shop's status. No shop → join with a code (register arrives in step 3); several shops → "Choose a shop", and Profile shows the shop, your role and EMP ID with "Switch shop". Home by status: setup checklist with progress for owner/manager (draft, or sent back with the admin's reason), a note for staff, "We're checking your shop" while in review, paused with reason, live = requests home. New `ChecklistTile` in the design system (and gallery). Partner tests 24 (goldens en/or/hi, 200 %), all suites green, analyzer clean. Not yet on the phone (none connected).
+- Fixed a time-of-day flaky discovery test (44 dev shops vs the 40-row default; tests now ask for 100).
+- Decided 2026-12-08: pay through the app at the shop after the work is done (no advance payment), shop-funded discount + Dwaartak cashback points, pay at shop still allowed. Built in Section 5 with booking. **Waiting on you before Section 5:** a payment gateway account (e.g. Razorpay) with business KYC.
+- Paused at your request: Google sign-in keys, WhatsApp setup, Odia/Hindi review, area centre check.
+
 ## Section 3 — Discovery (in progress, started 2026-12-06)
 - Plan: `docs/sections/SECTION_3.md`.
 - Step 1 ✅ discovery data: area centres, `distance_m`, `discover_shops` (pgTAP 16), shoe laundry category (+4 services), 44 sample shops with real order history (metrics computed by the nightly job). pgTAP 381 total, advisors clean (one Auth password note, not applicable).
@@ -9,7 +17,7 @@
 - Dev sample shops now have dummy public numbers (+91 12345 00NNN, not a mobile series) and shop 1 has a leave on 24–26 Dec.
 - Step 5 ✅ saved shops (2026-12-08): `favourite_shops` + `saved_shops()` (pushed to dev; pgTAP 17, 422 total). Heart on every shop card and on the shop page (fills at once, rolls back with a toast if it fails); Profile → Saved shops, newest first, remove with Undo, empty state. Private to the customer. Customer tests 68, gallery 113.
 - Section 3 audit ✅ (2026-12-08, on your phone, dark, 200 % text): 15/20. Fixed: home shortcuts and area list were sorted backwards on the real server (bug, guard test added); shop cards, price rows, shortcuts and the status pill now stack or wrap at large text; hours one range per line; lazy reviews list; pull-to-refresh on results; status wording. Left for later: shop name in the shop page's top bar after scrolling (P3).
-- Next: your review of Section 3 on the phone; Section 4 starts when you say so.
+- Next: Section 4 (started 2026-12-08).
 - Deferred within Section 3: work-photo gallery and saving work photos (need partner photo upload), "languages spoken" filter, price sort/filter.
 
 ## Section 2 — Database, security and sign-in (done, pending your review)

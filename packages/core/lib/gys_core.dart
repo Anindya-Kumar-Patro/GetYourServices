@@ -16,4 +16,5 @@ export 'src/log.dart';
 export 'src/remote_app_config.dart';
 export 'src/result.dart';
 export 'src/shop_page.dart';
+export 'src/shop_setup.dart';
 export 'src/supabase.dart';

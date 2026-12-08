@@ -843,4 +843,137 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loadingReviews => 'Loading reviews';
+
+  @override
+  String get chooseShopTitle => 'Choose a shop';
+
+  @override
+  String get chooseShopBody => 'You work at more than one shop. You can switch any time from Profile.';
+
+  @override
+  String get switchShop => 'Switch shop';
+
+  @override
+  String get roleOwner => 'Owner';
+
+  @override
+  String get roleManager => 'Manager';
+
+  @override
+  String get roleStaff => 'Staff';
+
+  @override
+  String get roleRunner => 'Runner';
+
+  @override
+  String membershipLine(String role, String code) {
+    return '$role · $code';
+  }
+
+  @override
+  String get shopStatusDraft => 'Setting up';
+
+  @override
+  String get shopStatusSubmitted => 'Sent for approval';
+
+  @override
+  String get shopStatusUnderReview => 'Being checked';
+
+  @override
+  String get shopStatusLive => 'Live';
+
+  @override
+  String get shopStatusRejected => 'Changes needed';
+
+  @override
+  String get shopStatusSuspended => 'Paused by Dwaartak';
+
+  @override
+  String get shopSetupTitle => 'Finish setting up your shop';
+
+  @override
+  String get shopSetupBody => 'Customers can find you once Dwaartak approves your shop.';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get setupStaffBody => 'The owner is setting up the shop. Requests show up here once it’s live.';
+
+  @override
+  String get reviewTitle => 'We’re checking your shop';
+
+  @override
+  String get reviewBody =>
+      'We’ll look at your details, photos and documents, and tell you here once it’s approved. Nothing to do for now.';
+
+  @override
+  String get rejectedTitle => 'Some changes are needed';
+
+  @override
+  String get rejectedBody => 'Fix these, then send your shop again.';
+
+  @override
+  String statusReason(String reason) {
+    return 'Reason from Dwaartak: $reason';
+  }
+
+  @override
+  String get suspendedTitle => 'Your shop is paused';
+
+  @override
+  String get suspendedBody =>
+      'Customers can’t find your shop or send requests. Contact Dwaartak support to sort it out.';
+
+  @override
+  String get checklistTitle => 'Before approval';
+
+  @override
+  String get setupLocation => 'Shop location';
+
+  @override
+  String get setupHours => 'Opening hours';
+
+  @override
+  String get setupServices => 'Price list';
+
+  @override
+  String get setupFrontPhoto => 'Photo of the shop front';
+
+  @override
+  String get setupInsidePhoto => 'Photo inside the shop';
+
+  @override
+  String get setupWorkPhotos => 'Photos of your work';
+
+  @override
+  String get setupIdProof => 'Your ID proof';
+
+  @override
+  String get setupShopProof => 'Shop proof';
+
+  @override
+  String get setupAgreement => 'Partner agreement';
+
+  @override
+  String setupCount(int have, int need) {
+    return '$have of $need';
+  }
+
+  @override
+  String get setupOptional => 'Optional';
+
+  @override
+  String get setupDone => 'Done';
+
+  @override
+  String get setupToDo => 'To do';
+
+  @override
+  String get loadingChecklist => 'Loading your checklist';
+
+  @override
+  String get checklistLoadError => 'Couldn’t load your checklist. Check your connection and try again.';
 }

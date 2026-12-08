@@ -838,4 +838,137 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get loadingReviews => 'समीक्षाएँ लोड हो रही हैं';
+
+  @override
+  String get chooseShopTitle => 'दुकान चुनें';
+
+  @override
+  String get chooseShopBody => 'आप एक से ज़्यादा दुकानों में काम करते हैं। प्रोफ़ाइल से कभी भी बदल सकते हैं।';
+
+  @override
+  String get switchShop => 'दुकान बदलें';
+
+  @override
+  String get roleOwner => 'मालिक';
+
+  @override
+  String get roleManager => 'मैनेजर';
+
+  @override
+  String get roleStaff => 'स्टाफ़';
+
+  @override
+  String get roleRunner => 'रनर';
+
+  @override
+  String membershipLine(String role, String code) {
+    return '$role · $code';
+  }
+
+  @override
+  String get shopStatusDraft => 'सेटअप जारी';
+
+  @override
+  String get shopStatusSubmitted => 'मंज़ूरी के लिए भेजा गया';
+
+  @override
+  String get shopStatusUnderReview => 'जाँच जारी';
+
+  @override
+  String get shopStatusLive => 'लाइव';
+
+  @override
+  String get shopStatusRejected => 'बदलाव ज़रूरी';
+
+  @override
+  String get shopStatusSuspended => 'द्वारतक ने रोका';
+
+  @override
+  String get shopSetupTitle => 'अपनी दुकान का सेटअप पूरा करें';
+
+  @override
+  String get shopSetupBody => 'द्वारतक की मंज़ूरी के बाद ग्राहक आपको ढूँढ पाएँगे।';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '$total में से $done पूरे';
+  }
+
+  @override
+  String get setupStaffBody => 'मालिक दुकान सेट कर रहे हैं। दुकान लाइव होने पर अनुरोध यहाँ दिखेंगे।';
+
+  @override
+  String get reviewTitle => 'हम आपकी दुकान जाँच रहे हैं';
+
+  @override
+  String get reviewBody =>
+      'हम आपकी जानकारी, फ़ोटो और दस्तावेज़ देखकर मंज़ूरी मिलने पर यहाँ बताएँगे। अभी कुछ करने की ज़रूरत नहीं।';
+
+  @override
+  String get rejectedTitle => 'कुछ बदलाव ज़रूरी हैं';
+
+  @override
+  String get rejectedBody => 'इन्हें ठीक करके दुकान फिर से भेजें।';
+
+  @override
+  String statusReason(String reason) {
+    return 'द्वारतक का कारण: $reason';
+  }
+
+  @override
+  String get suspendedTitle => 'आपकी दुकान रोकी गई है';
+
+  @override
+  String get suspendedBody =>
+      'ग्राहक आपकी दुकान नहीं देख सकते और अनुरोध नहीं भेज सकते। हल के लिए द्वारतक सहायता से संपर्क करें।';
+
+  @override
+  String get checklistTitle => 'मंज़ूरी से पहले';
+
+  @override
+  String get setupLocation => 'दुकान की लोकेशन';
+
+  @override
+  String get setupHours => 'खुलने का समय';
+
+  @override
+  String get setupServices => 'रेट लिस्ट';
+
+  @override
+  String get setupFrontPhoto => 'दुकान के सामने की फ़ोटो';
+
+  @override
+  String get setupInsidePhoto => 'दुकान के अंदर की फ़ोटो';
+
+  @override
+  String get setupWorkPhotos => 'आपके काम की फ़ोटो';
+
+  @override
+  String get setupIdProof => 'आपका पहचान प्रमाण';
+
+  @override
+  String get setupShopProof => 'दुकान का प्रमाण';
+
+  @override
+  String get setupAgreement => 'पार्टनर अनुबंध';
+
+  @override
+  String setupCount(int have, int need) {
+    return '$need में से $have';
+  }
+
+  @override
+  String get setupOptional => 'वैकल्पिक';
+
+  @override
+  String get setupDone => 'पूरा';
+
+  @override
+  String get setupToDo => 'बाकी';
+
+  @override
+  String get loadingChecklist => 'आपकी सूची लोड हो रही है';
+
+  @override
+  String get checklistLoadError => 'आपकी सूची लोड नहीं हुई। इंटरनेट जाँचकर फिर कोशिश करें।';
 }

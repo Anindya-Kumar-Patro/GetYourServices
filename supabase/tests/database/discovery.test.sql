@@ -53,18 +53,18 @@ select ok(
 -- ------------------------------------------------------------ visibility
 select tests.as_anon();
 select is(
-  (select count(*)::int from public.discover_shops(tests.val('patia')::int) d, mine m where d.id in (m.a, m.b)),
+  (select count(*)::int from public.discover_shops(tests.val('patia')::int, p_limit => 100) d, mine m where d.id in (m.a, m.b)),
   2, 'anon sees both live shops'
 );
 select is(
-  (select count(*)::int from public.discover_shops(tests.val('patia')::int) d, mine m where d.id = m.c),
+  (select count(*)::int from public.discover_shops(tests.val('patia')::int, p_limit => 100) d, mine m where d.id = m.c),
   0, 'a draft shop never appears'
 );
 select tests.logout();
 
 select tests.login_as('dina');
 select is(
-  (select count(*)::int from public.discover_shops(tests.val('patia')::int) d, mine m where d.id = m.c),
+  (select count(*)::int from public.discover_shops(tests.val('patia')::int, p_limit => 100) d, mine m where d.id = m.c),
   0, 'not even to its own owner (customer list shows live shops only)'
 );
 select tests.logout();
@@ -72,23 +72,23 @@ select tests.logout();
 -- ------------------------------------------------------------ what each row says
 select tests.as_anon();
 select is(
-  (select d.distance_m from public.discover_shops(tests.val('patia')::int) d, mine m where d.id = m.a),
+  (select d.distance_m from public.discover_shops(tests.val('patia')::int, p_limit => 100) d, mine m where d.id = m.a),
   0, 'a shop without its own coordinates sits at its area centre'
 );
 select ok(
-  (select d.distance_m from public.discover_shops(tests.val('patia')::int) d, mine m where d.id = m.b) > 5000,
+  (select d.distance_m from public.discover_shops(tests.val('patia')::int, p_limit => 100) d, mine m where d.id = m.b) > 5000,
   'the Nayapalli shop is measured from Patia'
 );
 select is(
-  (select array[d.pickup, d.express, d.home_measurement] from public.discover_shops(tests.val('patia')::int) d, mine m where d.id = m.a),
+  (select array[d.pickup, d.express, d.home_measurement] from public.discover_shops(tests.val('patia')::int, p_limit => 100) d, mine m where d.id = m.a),
   array[true, true, false], 'says what the shop offers'
 );
 select is(
-  (select d.open_now from public.discover_shops(tests.val('patia')::int) d, mine m where d.id = m.a),
+  (select d.open_now from public.discover_shops(tests.val('patia')::int, p_limit => 100) d, mine m where d.id = m.a),
   true, 'open now within its hours'
 );
 select is(
-  (select d.open_now from public.discover_shops(tests.val('patia')::int) d, mine m where d.id = m.b),
+  (select d.open_now from public.discover_shops(tests.val('patia')::int, p_limit => 100) d, mine m where d.id = m.b),
   false, 'closed with no hours'
 );
 

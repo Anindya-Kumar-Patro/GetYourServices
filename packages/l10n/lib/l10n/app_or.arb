@@ -1105,5 +1105,169 @@
   "loadingReviews": "ସମୀକ୍ଷା ଲୋଡ୍ ହେଉଛି",
   "@loadingReviews": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseShopTitle": "ଦୋକାନ ବାଛନ୍ତୁ",
+  "@chooseShopTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseShopBody": "ଆପଣ ଏକାଧିକ ଦୋକାନରେ କାମ କରନ୍ତି। ପ୍ରୋଫାଇଲରୁ ଯେକୌଣସି ସମୟରେ ବଦଳାଇ ପାରିବେ।",
+  "@chooseShopBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "switchShop": "ଦୋକାନ ବଦଳାନ୍ତୁ",
+  "@switchShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "roleOwner": "ମାଲିକ",
+  "@roleOwner": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "roleManager": "ମ୍ୟାନେଜର",
+  "@roleManager": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "roleStaff": "କର୍ମଚାରୀ",
+  "@roleStaff": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "roleRunner": "ରନର",
+  "@roleRunner": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "membershipLine": "{role} · {code}",
+  "@membershipLine": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopStatusDraft": "ସେଟଅପ ଚାଲିଛି",
+  "@shopStatusDraft": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopStatusSubmitted": "ଅନୁମୋଦନ ପାଇଁ ପଠାଯାଇଛି",
+  "@shopStatusSubmitted": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopStatusUnderReview": "ଯାଞ୍ଚ ଚାଲିଛି",
+  "@shopStatusUnderReview": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopStatusLive": "ଲାଇଭ",
+  "@shopStatusLive": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopStatusRejected": "ପରିବର୍ତ୍ତନ ଦରକାର",
+  "@shopStatusRejected": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopStatusSuspended": "ଦ୍ୱାରତକ ଦ୍ୱାରା ବନ୍ଦ",
+  "@shopStatusSuspended": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopSetupTitle": "ଆପଣଙ୍କ ଦୋକାନର ସେଟଅପ ଶେଷ କରନ୍ତୁ",
+  "@shopSetupTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopSetupBody": "ଦ୍ୱାରତକ ଅନୁମୋଦନ କଲା ପରେ ଗ୍ରାହକମାନେ ଆପଣଙ୍କୁ ଖୋଜି ପାଇବେ।",
+  "@shopSetupBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupProgress": "{total}ରୁ {done} ହୋଇଗଲା",
+  "@setupProgress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupStaffBody": "ମାଲିକ ଦୋକାନ ସେଟଅପ କରୁଛନ୍ତି। ଦୋକାନ ଲାଇଭ ହେଲେ ଅନୁରୋଧ ଏଠାରେ ଦେଖାଯିବ।",
+  "@setupStaffBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reviewTitle": "ଆମେ ଆପଣଙ୍କ ଦୋକାନ ଯାଞ୍ଚ କରୁଛୁ",
+  "@reviewTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reviewBody": "ଆମେ ଆପଣଙ୍କ ବିବରଣୀ, ଫଟୋ ଓ କାଗଜପତ୍ର ଦେଖି ଅନୁମୋଦନ ହେଲେ ଏଠାରେ ଜଣାଇବୁ। ଏବେ କିଛି କରିବାକୁ ନାହିଁ।",
+  "@reviewBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "rejectedTitle": "କିଛି ପରିବର୍ତ୍ତନ ଦରକାର",
+  "@rejectedTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "rejectedBody": "ଏଗୁଡ଼ିକ ଠିକ କରି ଦୋକାନଟି ପୁଣି ପଠାନ୍ତୁ।",
+  "@rejectedBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusReason": "ଦ୍ୱାରତକର କାରଣ: {reason}",
+  "@statusReason": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "suspendedTitle": "ଆପଣଙ୍କ ଦୋକାନ ବନ୍ଦ ରଖାଯାଇଛି",
+  "@suspendedTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "suspendedBody": "ଗ୍ରାହକମାନେ ଆପଣଙ୍କ ଦୋକାନ ଦେଖିପାରିବେ ନାହିଁ କି ଅନୁରୋଧ ପଠାଇପାରିବେ ନାହିଁ। ସମାଧାନ ପାଇଁ ଦ୍ୱାରତକ ସହାୟତା ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ।",
+  "@suspendedBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "checklistTitle": "ଅନୁମୋଦନ ପୂର୍ବରୁ",
+  "@checklistTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupLocation": "ଦୋକାନର ଅବସ୍ଥାନ",
+  "@setupLocation": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupHours": "ଖୋଲା ରହିବା ସମୟ",
+  "@setupHours": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupServices": "ଦର ତାଲିକା",
+  "@setupServices": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupFrontPhoto": "ଦୋକାନ ସାମ୍ନାର ଫଟୋ",
+  "@setupFrontPhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupInsidePhoto": "ଦୋକାନ ଭିତରର ଫଟୋ",
+  "@setupInsidePhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupWorkPhotos": "ଆପଣଙ୍କ କାମର ଫଟୋ",
+  "@setupWorkPhotos": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupIdProof": "ଆପଣଙ୍କ ପରିଚୟ ପ୍ରମାଣ",
+  "@setupIdProof": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupShopProof": "ଦୋକାନର ପ୍ରମାଣ",
+  "@setupShopProof": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupAgreement": "ପାର୍ଟନର ଚୁକ୍ତି",
+  "@setupAgreement": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupCount": "{need}ରୁ {have}",
+  "@setupCount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupOptional": "ଇଚ୍ଛାଧୀନ",
+  "@setupOptional": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupDone": "ହୋଇଗଲା",
+  "@setupDone": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupToDo": "ବାକି ଅଛି",
+  "@setupToDo": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "loadingChecklist": "ଆପଣଙ୍କ ତାଲିକା ଲୋଡ୍ ହେଉଛି",
+  "@loadingChecklist": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "checklistLoadError": "ଆପଣଙ୍କ ତାଲିକା ଲୋଡ୍ ହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@checklistLoadError": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

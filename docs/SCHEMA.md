@@ -94,6 +94,7 @@ Opening-hours clock `private.add_open_minutes(partner_id, from, minutes)`: walks
 | `reviews` | order_id unique, customer_id, partner_id, rating, text, photos, partner_reply, status | public read `published`; customer writes own once after completion; owner/manager replies once |
 | `shop_reports` | partner_id, reporter_id, reason (closed_or_moved, wrong_details, rude_or_unsafe, fake_or_stolen, other + note), status open/actioned/dismissed | customer inserts own about a live shop (one open per shop); reporter + admin read; admin resolves; the shop never sees them |
 | `favourite_shops` | customer_id, partner_id (pk pair), created_at; `saved_shops(area)` lists live ones | customer reads, adds (live shops) and removes own; no update; shops, admins and anon see nothing |
+| `partner_photos` | partner_id, kind front/inside/work (one front, one inside, ≤ 40 work), storage_path in the shop's folder, garment_type_id (work only), caption, sort; `my_shops()`, `onboarding_checklist(shop)` | public while the shop is live; members read always; owner/manager add, arrange, remove; file path never changes |
 | `tickets`, `ticket_messages` | order_id?, raised_by, category, status, assigned_to, resolution | raiser + involved shop + admin |
 | `commission_ledger` | order_id unique, partner_id, base_paise, rate_bps, commission_paise, period, status | owner (`view_money`) + admin; written by functions |
 | `partner_invoices` | partner_id, period, totals, pdf_path, status, due_date, paid_at, reference | owner + admin |

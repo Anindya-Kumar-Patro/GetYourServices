@@ -25,6 +25,32 @@ final membershipsProvider = FutureProvider<Result<List<ShopMembership>>>((ref) a
   return await ref.watch(accountRepositoryProvider).memberships();
 });
 
+/// The shop picked on the shop picker (partner app, several shops). Cleared
+/// when the person changes; "Switch shop" in Profile clears it too.
+final selectedShopIdProvider = NotifierProvider<SelectedShopId, String?>(SelectedShopId.new);
+
+class SelectedShopId extends Notifier<String?> {
+  @override
+  String? build() {
+    ref.watch(currentUserIdProvider);
+    return null;
+  }
+
+  // A method reads better at call sites (`select(null)` = show the picker).
+  // ignore: use_setters_to_change_properties
+  void select(String? partnerId) => state = partnerId;
+}
+
+/// The shop the partner app works in: the only one, or the one picked.
+/// Null while loading, with no shop, or before picking among several.
+final currentShopProvider = Provider<ShopMembership?>((ref) {
+  final list = ref.watch(membershipsProvider).value?.valueOrNull;
+  if (list == null || list.isEmpty) return null;
+  if (list.length == 1) return list.single;
+  final picked = ref.watch(selectedShopIdProvider);
+  return list.where((m) => m.partnerId == picked).firstOrNull;
+});
+
 final areasProvider = FutureProvider<Result<List<AreaItem>>>((ref) => ref.watch(accountRepositoryProvider).areas());
 
 /// A Google sign-in whose mobile belongs to an older account: the number
@@ -60,12 +86,7 @@ class SessionGate extends ConsumerWidget {
         // Every account needs a verified mobile (Google sign-ins confirm one).
         AsyncData(value: Ok(value: final p)) when p.phone == null => const ConfirmPhoneScreen(),
         AsyncData(value: Ok(value: final p)) when !p.onboarded => const ProfileSetupScreen(),
-        AsyncData(value: Ok()) when role == AppRole.partner => switch (ref.watch(membershipsProvider)) {
-          AsyncData(value: Ok(value: final list)) when list.isEmpty => const JoinShopScreen(),
-          AsyncData(value: Ok()) => home,
-          AsyncData(value: Err()) || AsyncError() => _LoadError(onRetry: () => ref.invalidate(membershipsProvider)),
-          _ => const _Loading(),
-        },
+        AsyncData(value: Ok()) when role == AppRole.partner => _partnerPage(ref),
         AsyncData(value: Ok()) => home,
         AsyncData(value: Err()) || AsyncError() => _LoadError(onRetry: () => ref.invalidate(profileProvider)),
         _ => const _Loading(),
@@ -80,6 +101,20 @@ class SessionGate extends ConsumerWidget {
       switchInCurve: AppMotion.emphasisCurve,
       child: KeyedSubtree(key: ValueKey(page.runtimeType), child: page),
     );
+  }
+
+  /// Partner app: no shop → join one; several → pick one; else [home]. Keeps
+  /// the current page while the list refreshes (pull to refresh on Home).
+  Widget _partnerPage(WidgetRef ref) {
+    final shops = ref.watch(membershipsProvider);
+    return switch (shops.value) {
+      Ok(value: final list) when list.isEmpty => const JoinShopScreen(),
+      Ok() when ref.watch(currentShopProvider) == null => const ShopPickerScreen(),
+      Ok() => home,
+      Err() => _LoadError(onRetry: () => ref.invalidate(membershipsProvider)),
+      null when shops.hasError => _LoadError(onRetry: () => ref.invalidate(membershipsProvider)),
+      null => const _Loading(),
+    };
   }
 }
 
@@ -115,12 +150,14 @@ class _LoadError extends StatelessWidget {
 /// A page with the brand mark, a title, a body and one action pinned to the
 /// bottom (above the keyboard).
 class _FormPage extends StatelessWidget {
-  const new({required this.title, required this.children, required this.action, this.body, this.leading});
+  const new({required this.title, required this.children, this.action, this.body, this.leading});
 
   final String title;
   final String? body;
   final List<Widget> children;
-  final Widget action;
+
+  /// Pinned to the bottom; none for pages whose rows are the actions.
+  final Widget? action;
   final Widget? leading;
 
   @override
@@ -157,17 +194,19 @@ class _FormPage extends StatelessWidget {
           },
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(
-            AppSpacing.screen,
-            AppSpacing.s8,
-            AppSpacing.screen,
-            AppSpacing.s16 + MediaQuery.viewInsetsOf(context).bottom,
-          ),
-          child: action,
-        ),
-      ),
+      bottomNavigationBar: action == null
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  AppSpacing.screen,
+                  AppSpacing.s8,
+                  AppSpacing.screen,
+                  AppSpacing.s16 + MediaQuery.viewInsetsOf(context).bottom,
+                ),
+                child: action,
+              ),
+            ),
     );
   }
 }
@@ -911,6 +950,71 @@ class _JoinShopScreenState extends ConsumerState<JoinShopScreen> {
         ),
         const SizedBox(height: AppSpacing.s24),
         Text(l.registerShopSoon, style: t.bodySm.copyWith(color: c.ink2)),
+      ],
+    );
+  }
+}
+
+/// Localised name of a shop role.
+String roleLabel(AppLocalizations l, String role) => switch (role) {
+  'owner' => l.roleOwner,
+  'manager' => l.roleManager,
+  'runner' => l.roleRunner,
+  _ => l.roleStaff,
+};
+
+/// Partner app, several shops: pick the one to work in.
+class ShopPickerScreen extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final shops = ref.watch(membershipsProvider).value?.valueOrNull ?? const <ShopMembership>[];
+    return _FormPage(
+      title: l.chooseShopTitle,
+      body: l.chooseShopBody,
+      children: [
+        SettingsGroup(
+          children: [
+            for (final m in shops)
+              SettingsTile(
+                icon: AppIcons.stitching,
+                title: m.shopName,
+                subtitle: l.membershipLine(roleLabel(l, m.role), m.employeeCode),
+                onTap: () => ref.read(selectedShopIdProvider.notifier).select(m.partnerId),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Partner Profile: the shop you're in, your role and employee ID, and
+/// "Switch shop" when you work at more than one.
+class CurrentShopGroup extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final shop = ref.watch(currentShopProvider);
+    final count = ref.watch(membershipsProvider).value?.valueOrNull?.length ?? 0;
+    if (shop == null) return const SizedBox.shrink();
+    return SettingsGroup(
+      children: [
+        SettingsTile(
+          icon: AppIcons.stitching,
+          title: shop.shopName,
+          subtitle: l.membershipLine(roleLabel(l, shop.role), shop.employeeCode),
+        ),
+        if (count > 1)
+          SettingsTile(
+            icon: AppIcons.sort,
+            title: l.switchShop,
+            onTap: () => ref.read(selectedShopIdProvider.notifier).select(null),
+          ),
       ],
     );
   }

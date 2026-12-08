@@ -222,6 +222,8 @@ completed triggers: commission_ledger accrual, review request (after 2 h), on-ti
 
 ## 11. BUSINESS RULES
 
+- **Changed 2026-12-08 (user):** customers may pay through the app at the shop when they collect, after the work is done (no advance payment), with a discount (funded by the shop, opt-in) and cashback reward points (funded by Dwaartak); paying at the shop stays. See `docs/DECISIONS.md` "Pay in the app, discount and cashback". Section 5.
+
 - Commission: rate per partner, set only by the master admin after talking to the shop: 8–12 % of amount_final, default 10 % (decided 2026-12-03). Changes apply from an effective date to new orders only; the partner is notified and must re-accept the agreement if the rate goes up. Minimum fee per order and a flat monthly plan are undecided: admin settings, off by default. Accrues only on completed orders that originated on the app. Monthly statement on the 1st; due in 10 days; reminders day 7, 10, 15; auto-pause new requests at 30 days overdue (admin can override).
 - Pricing transparency: customer always sees estimate before submitting. If final > estimate by more than 15% (configurable), partner must get customer approval in-app before marking received/confirmed.
 - Capacity rule: earliest ready date = first day D, counting from the drop-off/visit day + the service's turnaround days and skipping holidays and closed days, on which that service still has free capacity. Shown before the customer submits; the customer may choose any later date. The shop can still change it in the quote.
@@ -428,6 +430,6 @@ Definition of done for every milestone: tests green, analyzer clean, no TODO wit
 
 ## 21. OUT OF SCOPE FOR v1 (design for, don't build)
 
-Online payments & payouts, iOS release, delivery-agent mode, ready-made/rental group, multi-branch partners, subscriptions for partners, in-app chat (use WhatsApp deep links), AI measurement from photos, other cities, pet-services vertical (but keep partners.vertical so pets can reuse this platform later).
+Online payments & payouts (moved into v1 on 2026-12-08: pay through the app at collection, Section 5), iOS release, delivery-agent mode, ready-made/rental group, multi-branch partners, subscriptions for partners, in-app chat (use WhatsApp deep links), AI measurement from photos, other cities, pet-services vertical (but keep partners.vertical so pets can reuse this platform later).
 
 Start now with section 0, step 1: read everything, then give me your questions and the M0 plan. Do not write app code yet.

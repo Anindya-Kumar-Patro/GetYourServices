@@ -672,5 +672,29 @@ List<Widget> _navigation(BuildContext context, PreviewCopy k) {
       title: 'SettingsTile · SettingsGroup',
       children: [SettingsDemo(copy: k)],
     ),
+    GallerySection(
+      title: 'ChecklistTile',
+      children: [
+        SettingsGroup(
+          title: k['checklistTitle'],
+          children: [
+            ChecklistTile(title: k['setupHours'], done: true, stateLabel: k['setupDone']),
+            ChecklistTile(
+              title: k['setupWorkPhotos'],
+              done: false,
+              stateLabel: k['setupToDo'],
+              detail: k['setupWorkCount'],
+              onTap: () {},
+            ),
+            ChecklistTile(
+              title: k['setupLocation'],
+              done: false,
+              stateLabel: k['setupToDo'],
+              detail: k['setupOptional'],
+            ),
+          ],
+        ),
+      ],
+    ),
   ];
 }

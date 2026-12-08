@@ -1105,5 +1105,169 @@
   "loadingReviews": "समीक्षाएँ लोड हो रही हैं",
   "@loadingReviews": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseShopTitle": "दुकान चुनें",
+  "@chooseShopTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseShopBody": "आप एक से ज़्यादा दुकानों में काम करते हैं। प्रोफ़ाइल से कभी भी बदल सकते हैं।",
+  "@chooseShopBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "switchShop": "दुकान बदलें",
+  "@switchShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "roleOwner": "मालिक",
+  "@roleOwner": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "roleManager": "मैनेजर",
+  "@roleManager": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "roleStaff": "स्टाफ़",
+  "@roleStaff": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "roleRunner": "रनर",
+  "@roleRunner": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "membershipLine": "{role} · {code}",
+  "@membershipLine": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopStatusDraft": "सेटअप जारी",
+  "@shopStatusDraft": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopStatusSubmitted": "मंज़ूरी के लिए भेजा गया",
+  "@shopStatusSubmitted": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopStatusUnderReview": "जाँच जारी",
+  "@shopStatusUnderReview": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopStatusLive": "लाइव",
+  "@shopStatusLive": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopStatusRejected": "बदलाव ज़रूरी",
+  "@shopStatusRejected": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopStatusSuspended": "द्वारतक ने रोका",
+  "@shopStatusSuspended": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopSetupTitle": "अपनी दुकान का सेटअप पूरा करें",
+  "@shopSetupTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopSetupBody": "द्वारतक की मंज़ूरी के बाद ग्राहक आपको ढूँढ पाएँगे।",
+  "@shopSetupBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupProgress": "{total} में से {done} पूरे",
+  "@setupProgress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupStaffBody": "मालिक दुकान सेट कर रहे हैं। दुकान लाइव होने पर अनुरोध यहाँ दिखेंगे।",
+  "@setupStaffBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reviewTitle": "हम आपकी दुकान जाँच रहे हैं",
+  "@reviewTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reviewBody": "हम आपकी जानकारी, फ़ोटो और दस्तावेज़ देखकर मंज़ूरी मिलने पर यहाँ बताएँगे। अभी कुछ करने की ज़रूरत नहीं।",
+  "@reviewBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "rejectedTitle": "कुछ बदलाव ज़रूरी हैं",
+  "@rejectedTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "rejectedBody": "इन्हें ठीक करके दुकान फिर से भेजें।",
+  "@rejectedBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusReason": "द्वारतक का कारण: {reason}",
+  "@statusReason": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "suspendedTitle": "आपकी दुकान रोकी गई है",
+  "@suspendedTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "suspendedBody": "ग्राहक आपकी दुकान नहीं देख सकते और अनुरोध नहीं भेज सकते। हल के लिए द्वारतक सहायता से संपर्क करें।",
+  "@suspendedBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "checklistTitle": "मंज़ूरी से पहले",
+  "@checklistTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupLocation": "दुकान की लोकेशन",
+  "@setupLocation": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupHours": "खुलने का समय",
+  "@setupHours": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupServices": "रेट लिस्ट",
+  "@setupServices": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupFrontPhoto": "दुकान के सामने की फ़ोटो",
+  "@setupFrontPhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupInsidePhoto": "दुकान के अंदर की फ़ोटो",
+  "@setupInsidePhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupWorkPhotos": "आपके काम की फ़ोटो",
+  "@setupWorkPhotos": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupIdProof": "आपका पहचान प्रमाण",
+  "@setupIdProof": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupShopProof": "दुकान का प्रमाण",
+  "@setupShopProof": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupAgreement": "पार्टनर अनुबंध",
+  "@setupAgreement": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupCount": "{need} में से {have}",
+  "@setupCount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupOptional": "वैकल्पिक",
+  "@setupOptional": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupDone": "पूरा",
+  "@setupDone": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "setupToDo": "बाकी",
+  "@setupToDo": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "loadingChecklist": "आपकी सूची लोड हो रही है",
+  "@loadingChecklist": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "checklistLoadError": "आपकी सूची लोड नहीं हुई। इंटरनेट जाँचकर फिर कोशिश करें।",
+  "@checklistLoadError": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }
