@@ -684,4 +684,64 @@ class FakeShopSetupRepository implements ShopSetupRepository {
     calls.add('checklist $partnerId');
     return _fail() ?? Ok(List.of(steps));
   }
+
+  /// What [profile] returns; saves write back into it.
+  ShopSettings shop = const ShopSettings(details: ShopDetails());
+  int _nextLeave = 1;
+
+  @override
+  Future<Result<ShopSettings>> profile(String partnerId) async {
+    calls.add('profile $partnerId');
+    return _fail() ?? Ok(shop);
+  }
+
+  @override
+  Future<Result<void>> saveDetails(String partnerId, ShopDetails details) async {
+    calls.add('saveDetails $partnerId');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    shop = ShopSettings(details: details, hours: shop.hours, leave: shop.leave);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> saveHours(String partnerId, List<OpeningHours> hours) async {
+    calls.add('saveHours $partnerId ${hours.length}');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    shop = ShopSettings(details: shop.details, hours: List.of(hours), leave: shop.leave);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<int>> addLeave(String partnerId, DateTime from, DateTime to, {String? note}) async {
+    calls.add('addLeave $partnerId');
+    final failed = _fail<int>();
+    if (failed != null) return failed;
+    if (shop.leave.any((x) => x.overlaps(from, to))) return const Err(ConflictFailure());
+    final id = _nextLeave++;
+    shop = ShopSettings(
+      details: shop.details,
+      hours: shop.hours,
+      leave: [...shop.leave, ShopLeave(id: id, from: from, to: to, note: note)]
+        ..sort((a, b) => a.from.compareTo(b.from)),
+    );
+    return Ok(id);
+  }
+
+  @override
+  Future<Result<void>> removeLeave(int leaveId) async {
+    calls.add('removeLeave $leaveId');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    shop = ShopSettings(
+      details: shop.details,
+      hours: shop.hours,
+      leave: [
+        for (final x in shop.leave)
+          if (x.id != leaveId) x,
+      ],
+    );
+    return const Ok(null);
+  }
 }

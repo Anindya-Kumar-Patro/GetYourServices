@@ -19,22 +19,6 @@ final FutureProviderFamily<Result<ShopProfile?>, String> shopProfileProvider =
 final nowProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
 /// Language names in their own script: the same in every app language.
-const _endonyms = {
-  'or': 'ଓଡ଼ିଆ',
-  'hi': 'हिन्दी',
-  'en': 'English',
-  'bn': 'বাংলা',
-  'te': 'తెలుగు',
-  'ta': 'தமிழ்',
-  'kn': 'ಕನ್ನಡ',
-  'ml': 'മലയാളം',
-  'mr': 'मराठी',
-  'gu': 'ગુજરાતી',
-  'pa': 'ਪੰਜਾਬੀ',
-  'ur': 'اردو',
-  'as': 'অসমীয়া',
-};
-
 /// Open, closed until when, on leave, or paused: one line under the name.
 ({String label, StatusTone tone, IconData icon}) shopStatus(AppLocalizations l, ShopProfile shop, DateTime now) {
   final f = GysFormat(l);
@@ -281,7 +265,7 @@ class _ShopBody extends ConsumerWidget {
         _InfoRow(
           icon: AppIcons.language,
           title: l.speaks,
-          detail: [for (final x in shop.languages) _endonyms[x] ?? x].join(' · '),
+          detail: [for (final x in shop.languages) languageEndonyms[x] ?? x].join(' · '),
         ),
     ];
 

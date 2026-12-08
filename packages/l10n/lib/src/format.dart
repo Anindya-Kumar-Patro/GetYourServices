@@ -121,6 +121,9 @@ class GysFormat {
   /// Short weekday name, ISO numbering (1 = Monday): "Mon", "ସୋମ".
   String weekday(int isoWeekday) => (_names[_lang] ?? _names['en']!).weekdays[isoWeekday - 1];
 
+  /// Full weekday name: "Monday", "ସୋମବାର".
+  String weekdayLong(int isoWeekday) => (_names[_lang] ?? _names['en']!).weekdaysLong[isoWeekday - 1];
+
   static DateTime _noonIst(DateTime date) => DateTime.utc(date.year, date.month, date.day, 12).subtract(istOffset);
 
   /// "Mon, 1 Dec · 6:05 PM".
@@ -128,29 +131,51 @@ class GysFormat {
 }
 
 class _Names {
-  const new(this.weekdays, this.months, [this.dayParts]);
+  const new(this.weekdays, this.months, this.weekdaysLong, [this.dayParts]);
 
   final List<String> weekdays;
+  final List<String> weekdaysLong;
   final List<String> months;
 
   /// Morning, afternoon, evening, night.
   final List<String>? dayParts;
 }
 
-// TODO(l10n-review): Odia and Hindi short names are machine drafts.
+// TODO(l10n-review): Odia and Hindi names are machine drafts.
 const _names = <String, _Names>{
   'en': _Names(
     ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
   ),
   'or': _Names(
     ['ସୋମ', 'ମଙ୍ଗଳ', 'ବୁଧ', 'ଗୁରୁ', 'ଶୁକ୍ର', 'ଶନି', 'ରବି'],
     ['ଜାନୁ.', 'ଫେବ୍ରୁ.', 'ମାର୍ଚ୍ଚ', 'ଅପ୍ରେଲ', 'ମଇ', 'ଜୁନ', 'ଜୁଲାଇ', 'ଅଗ.', 'ସେପ୍ଟେ.', 'ଅକ୍ଟୋ.', 'ନଭେ.', 'ଡିସେ.'],
+    ['ସୋମବାର', 'ମଙ୍ଗଳବାର', 'ବୁଧବାର', 'ଗୁରୁବାର', 'ଶୁକ୍ରବାର', 'ଶନିବାର', 'ରବିବାର'],
     ['ସକାଳ', 'ଦିନ', 'ସନ୍ଧ୍ୟା', 'ରାତି'],
   ),
   'hi': _Names(
     ['सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि'],
     ['जन.', 'फ़र.', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अग.', 'सित.', 'अक्टू.', 'नवं.', 'दिस.'],
+    ['सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार', 'रविवार'],
     ['सुबह', 'दोपहर', 'शाम', 'रात'],
   ),
+};
+
+/// Each language a shop can speak, in its own script (the same everywhere,
+/// so not translated). Keys match `partners.languages`.
+const languageEndonyms = {
+  'or': 'ଓଡ଼ିଆ',
+  'hi': 'हिन्दी',
+  'en': 'English',
+  'bn': 'বাংলা',
+  'te': 'తెలుగు',
+  'ta': 'தமிழ்',
+  'kn': 'ಕನ್ನಡ',
+  'ml': 'മലയാളം',
+  'mr': 'मराठी',
+  'gu': 'ગુજરાતી',
+  'pa': 'ਪੰਜਾਬੀ',
+  'ur': 'اردو',
+  'as': 'অসমীয়া',
 };

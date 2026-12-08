@@ -1,0 +1,158 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
+import 'package:gys_core/gys_core.dart';
+import 'package:gys_design_system/gys_design_system.dart';
+import 'package:gys_l10n/gys_l10n.dart';
+import 'package:gys_partner/src/home.dart' show setupChecklistProvider;
+import 'package:gys_partner/src/hours.dart';
+import 'package:gys_partner/src/leave.dart';
+import 'package:gys_partner/src/shop_details.dart';
+import 'package:gys_shell/gys_shell.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Details, hours and upcoming leave of the shop `partnerId`.
+final FutureProviderFamily<Result<ShopSettings>, String> shopSettingsProvider = FutureProvider.autoDispose
+    .family<Result<ShopSettings>, String>(
+      (ref, partnerId) => ref.watch(shopSetupRepositoryProvider).profile(partnerId),
+    );
+
+/// After a save: the Shop tab and the Home checklist read again.
+void refreshShop(WidgetRef ref, String partnerId) {
+  ref
+    ..invalidate(shopSettingsProvider(partnerId))
+    ..invalidate(setupChecklistProvider(partnerId));
+}
+
+/// Owner and manager only (the database enforces the same).
+bool canEditShop(ShopMembership shop) => shop.role == 'owner' || shop.role == 'manager';
+
+/// Labels for `partners.serves`.
+String serveLabel(AppLocalizations l, String code) => switch (code) {
+  'women' => l.serveWomen,
+  'men' => l.serveMen,
+  _ => l.serveKids,
+};
+
+/// The Shop tab: everything customers read about the shop, one row each.
+/// Price list, photos, documents and staff join as their steps land.
+class ShopTab extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final shop = ref.watch(currentShopProvider);
+    if (shop == null) return const SizedBox.shrink();
+    final l = context.l10n;
+    final c = AppColors.of(context);
+    final t = AppTypography.of(context);
+
+    final List<Widget> body;
+    if (!canEditShop(shop)) {
+      body = [Text(l.staffCantEditShop, style: t.body.copyWith(color: c.ink2))];
+    } else {
+      body = switch (ref.watch(shopSettingsProvider(shop.partnerId))) {
+        AsyncValue(value: Ok(value: final s)) => [
+          Text(l.shopTabBody, style: t.body.copyWith(color: c.ink2)),
+          const SizedBox(height: AppSpacing.s24),
+          SettingsGroup(
+            children: [
+              SettingsTile(
+                icon: AppIcons.stitching,
+                title: l.shopDetailsTitle,
+                subtitle: _detailsSummary(l, s.details),
+                onTap: () => _open(context, ShopDetailsScreen(partnerId: shop.partnerId, initial: s.details)),
+              ),
+              SettingsTile(
+                icon: AppIcons.clock,
+                title: l.openingHours,
+                subtitle: s.hours.isEmpty ? l.hoursNotSet : l.hoursSummary({for (final h in s.hours) h.weekday}.length),
+                onTap: () => _open(context, HoursScreen(partnerId: shop.partnerId, initial: s.hours)),
+              ),
+              SettingsTile(
+                icon: AppIcons.calendar,
+                title: l.leaveTitle,
+                subtitle: s.leave.isEmpty ? l.noLeave : l.leaveSummary(s.leave.length),
+                onTap: () => _open(context, LeaveScreen(partnerId: shop.partnerId)),
+              ),
+            ],
+          ),
+        ],
+        AsyncValue(value: Err()) || AsyncError() => [
+          ErrorState(
+            title: l.somethingWrong,
+            body: l.shopDetailsLoadError,
+            retryLabel: l.retry,
+            onRetry: () => ref.invalidate(shopSettingsProvider(shop.partnerId)),
+          ),
+        ],
+        _ => [
+          SkeletonScope(
+            semanticLabel: l.shopDetailsTitle,
+            child: const Column(
+              children: [
+                SkeletonCard(),
+                SizedBox(height: AppSpacing.s12),
+                SkeletonCard(),
+              ],
+            ),
+          ),
+        ],
+      };
+    }
+
+    return RefreshIndicator(
+      onRefresh: () async {
+        ref.invalidate(shopSettingsProvider(shop.partnerId));
+        await ref.read(shopSettingsProvider(shop.partnerId).future);
+      },
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final side = ((box.maxWidth - AppSpacing.contentMaxWidth) / 2).clamp(AppSpacing.screen, double.infinity);
+          return ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: EdgeInsets.fromLTRB(side, AppSpacing.screen, side, AppSpacing.s40),
+            children: [
+              Semantics(header: true, child: Text(l.shop, style: t.h2)),
+              const SizedBox(height: AppSpacing.s8),
+              ...body,
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  static void _open(BuildContext context, Widget page) =>
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+
+  static String _detailsSummary(AppLocalizations l, ShopDetails d) {
+    final parts = [for (final x in d.languages) languageEndonyms[x] ?? x, for (final x in d.serves) serveLabel(l, x)];
+    if (parts.isEmpty && (d.description ?? '').trim().isEmpty) return l.notFilledIn;
+    return parts.isEmpty ? d.description!.trim() : parts.join(' · ');
+  }
+}
+
+/// The hours editor, opened from the Home checklist: loads the week first.
+class HoursLoader extends ConsumerWidget {
+  const new({required this.partnerId, super.key});
+
+  final String partnerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    return switch (ref.watch(shopSettingsProvider(partnerId))) {
+      AsyncValue(value: Ok(value: final s)) => HoursScreen(partnerId: partnerId, initial: s.hours),
+      AsyncValue(value: Err()) || AsyncError() => Scaffold(
+        appBar: AppBar(leading: const FormBackButton(), automaticallyImplyLeading: false),
+        body: ErrorState(
+          title: l.somethingWrong,
+          body: l.shopDetailsLoadError,
+          retryLabel: l.retry,
+          onRetry: () => ref.invalidate(shopSettingsProvider(partnerId)),
+        ),
+      ),
+      _ => const Scaffold(body: Center(child: CircularProgressIndicator())),
+    };
+  }
+}

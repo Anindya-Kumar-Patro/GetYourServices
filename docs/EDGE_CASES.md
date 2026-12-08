@@ -91,6 +91,13 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S4-15 | Shop landline typed with a leading 0 | handled — stored as +91 + 10 digits | `register_shop_test.dart` "registering a shop at the shop…" |
 | S4-16 | Owner has two branches | handled — a same-named shop in another area is a new shop | `onboarding.test.sql` "a same-named shop in another area…" |
 | S4-8 | Owner not at the shop while registering | handled — area centre until they set the spot; doesn't block submit | `onboarding.test.sql` "location still missing" |
+| S4-17 | Connection drops while saving the week's hours | prevented — the whole week is replaced in one call; a refused week leaves the old one | `shop_details.test.sql` "a refused week leaves the old week untouched" |
+| S4-18 | Overlapping stretches or closing before opening | refused — in the day sheet, and by the database | `shop_tab_test.dart`, `shop_details.test.sql` "overlapping opening times…" |
+| S4-19 | Leave overlapping other leave, in the past, or over 90 days | refused — before sending, and by the database | `shop_tab_test.dart` "overlapping or too long leave…", `shop_details.test.sql` |
+| S4-20 | Staff try to change the shop's details or hours | prevented — note in the app; RLS / permission check in the database | `shop_tab_test.dart` "staff see a note…", `shop_details.test.sql` |
+| S4-21 | Leaving the details or hours form with unsaved changes | asked — "Discard your changes?" | `shop_tab_test.dart` "leaving with unsaved changes asks first" |
+| S4-22 | Home measurement switched on without a radius | refused — form error; database check | `shop_tab_test.dart`, `shop_details.test.sql` |
+| S4-23 | Day sheet taller than the screen at 200 % text (Odia) | handled — sheet body scrolls | `shop_tab_test.dart` "hours editor or 200" |
 
 ## Discovered while building
 | # | Edge case | Status |

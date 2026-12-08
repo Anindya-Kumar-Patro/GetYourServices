@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/src/app_failure.dart';
 import 'package:gys_core/src/result.dart';
+import 'package:gys_core/src/shop_page.dart' show OpeningHours;
 import 'package:gys_core/src/supabase.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -82,6 +83,79 @@ class NewShop {
   final String? phone;
 }
 
+/// A visit the shop makes: home measurement or pickup & drop. [radiusKm]
+/// is required when [enabled]; a null or zero fee means free.
+@immutable
+class ShopReach {
+  const new({this.enabled = false, this.radiusKm, this.feePaise});
+
+  final bool enabled;
+  final int? radiusKm;
+  final int? feePaise;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ShopReach && other.enabled == enabled && other.radiusKm == radiusKm && other.feePaise == feePaise;
+
+  @override
+  int get hashCode => Object.hash(enabled, radiusKm, feePaise);
+}
+
+/// What customers read about the shop besides its prices.
+@immutable
+class ShopDetails {
+  const new({
+    this.description,
+    this.languages = const [],
+    this.serves = const [],
+    this.homeMeasurement = const ShopReach(),
+    this.pickup = const ShopReach(),
+    this.expressEnabled = false,
+    this.expressSurchargePct,
+  });
+
+  /// "About the shop", up to 1000 characters.
+  final String? description;
+
+  /// Language codes the shop speaks (`or`, `hi`, `en`, …).
+  final List<String> languages;
+
+  /// `women`, `men`, `kids`.
+  final List<String> serves;
+  final ShopReach homeMeasurement;
+  final ShopReach pickup;
+  final bool expressEnabled;
+
+  /// Extra charge for an earlier ready date, 0–200 %. Required when express
+  /// is on.
+  final int? expressSurchargePct;
+}
+
+/// A closed day or stretch of leave (calendar dates, IST, both included).
+@immutable
+class ShopLeave {
+  const new({required this.id, required this.from, required this.to, this.note});
+
+  final int id;
+  final DateTime from;
+  final DateTime to;
+  final String? note;
+
+  bool overlaps(DateTime otherFrom, DateTime otherTo) => !from.isAfter(otherTo) && !to.isBefore(otherFrom);
+}
+
+/// A shop's details, weekly hours and upcoming leave, as its owner edits them.
+@immutable
+class ShopSettings {
+  const new({required this.details, this.hours = const [], this.leave = const []});
+
+  final ShopDetails details;
+  final List<OpeningHours> hours;
+
+  /// Leave that hasn't ended yet, soonest first.
+  final List<ShopLeave> leave;
+}
+
 /// Setting a shop up (partner app). Grows with each onboarding step.
 abstract interface class ShopSetupRepository {
   /// Creates a draft shop with the caller as owner (EMP-01); returns its id.
@@ -90,6 +164,36 @@ abstract interface class ShopSetupRepository {
 
   /// What [partnerId] still needs. Readable by anyone in the shop.
   Future<Result<List<SetupStep>>> checklist(String partnerId);
+
+  /// Details, hours and upcoming leave of [partnerId] (owner or manager).
+  Future<Result<ShopSettings>> profile(String partnerId);
+
+  Future<Result<void>> saveDetails(String partnerId, ShopDetails details);
+
+  /// Replaces the whole week. Empty = no hours set.
+  Future<Result<void>> saveHours(String partnerId, List<OpeningHours> hours);
+
+  /// From today onwards, at most 90 days, not overlapping other leave
+  /// ([ConflictFailure] when it does). Returns the new leave's id.
+  Future<Result<int>> addLeave(String partnerId, DateTime from, DateTime to, {String? note});
+
+  Future<Result<void>> removeLeave(int leaveId);
+}
+
+String _isoDate(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+DateTime _parseDate(String v) {
+  final p = v.split('-').map(int.parse).toList();
+  return DateTime.utc(p[0], p[1], p[2]);
+}
+
+String _hhmm(int minute) => '${(minute ~/ 60).toString().padLeft(2, '0')}:${(minute % 60).toString().padLeft(2, '0')}';
+
+/// Today's date in India (IST, UTC+05:30), as a UTC midnight.
+DateTime todayInIndia([DateTime? now]) {
+  final ist = (now ?? DateTime.now()).toUtc().add(const Duration(hours: 5, minutes: 30));
+  return DateTime.utc(ist.year, ist.month, ist.day);
 }
 
 class SupabaseShopSetupRepository implements ShopSetupRepository {
@@ -138,6 +242,128 @@ class SupabaseShopSetupRepository implements ShopSetupRepository {
             need: r['need'] as int,
           ),
     ];
+  });
+
+  static const _detailColumns =
+      'description, languages, serves, home_measurement_enabled, home_measurement_radius_km, '
+      'home_measurement_fee_paise, pickup_enabled, pickup_radius_km, pickup_fee_paise, express_enabled, '
+      'express_surcharge_pct';
+
+  @override
+  Future<Result<ShopSettings>> profile(String partnerId) => _guard(() async {
+    final row = await _client
+        .from('partners')
+        .select(
+          '$_detailColumns, partner_hours(weekday, opens, closes), partner_holidays(id, from_date, to_date, note)',
+        )
+        .eq('id', partnerId)
+        .gte('partner_holidays.to_date', _isoDate(todayInIndia()))
+        .single();
+    int? n(Object? v) => (v as num?)?.toInt();
+    final hours = [
+      for (final h in (row['partner_hours'] as List).cast<Map<String, dynamic>>()) OpeningHours.fromJson(h),
+    ]..sort((a, b) => a.weekday != b.weekday ? a.weekday - b.weekday : a.opensMinute - b.opensMinute);
+    final leave = [
+      for (final h in (row['partner_holidays'] as List).cast<Map<String, dynamic>>())
+        ShopLeave(
+          id: n(h['id'])!,
+          from: _parseDate(h['from_date'] as String),
+          to: _parseDate(h['to_date'] as String),
+          note: h['note'] as String?,
+        ),
+    ]..sort((a, b) => a.from.compareTo(b.from));
+    return ShopSettings(
+      details: ShopDetails(
+        description: row['description'] as String?,
+        languages: (row['languages'] as List).cast<String>(),
+        serves: (row['serves'] as List).cast<String>(),
+        homeMeasurement: ShopReach(
+          enabled: row['home_measurement_enabled'] as bool,
+          radiusKm: n(row['home_measurement_radius_km']),
+          feePaise: n(row['home_measurement_fee_paise']),
+        ),
+        pickup: ShopReach(
+          enabled: row['pickup_enabled'] as bool,
+          radiusKm: n(row['pickup_radius_km']),
+          feePaise: n(row['pickup_fee_paise']),
+        ),
+        expressEnabled: row['express_enabled'] as bool,
+        expressSurchargePct: n(row['express_surcharge_pct']),
+      ),
+      hours: hours,
+      leave: leave,
+    );
+  });
+
+  @override
+  Future<Result<void>> saveDetails(String partnerId, ShopDetails d) async {
+    final saved = await _guard(() {
+      final about = d.description?.trim();
+      return _client
+          .from('partners')
+          .update({
+            'description': about == null || about.isEmpty ? null : about,
+            'languages': d.languages,
+            'serves': d.serves,
+            'home_measurement_enabled': d.homeMeasurement.enabled,
+            'home_measurement_radius_km': d.homeMeasurement.radiusKm,
+            'home_measurement_fee_paise': d.homeMeasurement.feePaise,
+            'pickup_enabled': d.pickup.enabled,
+            'pickup_radius_km': d.pickup.radiusKm,
+            'pickup_fee_paise': d.pickup.feePaise,
+            'express_enabled': d.expressEnabled,
+            'express_surcharge_pct': d.expressSurchargePct,
+          })
+          .eq('id', partnerId)
+          .select('id');
+      // Row-level security skips rows silently: nothing updated = not allowed.
+    });
+    // Row-level security skips rows silently: nothing updated = not allowed.
+    return switch (saved) {
+      Ok(value: final rows) when rows.isEmpty => const Err(ForbiddenFailure(debugMessage: 'details not updated')),
+      Ok() => const Ok(null),
+      Err(:final failure) => Err(failure),
+    };
+  }
+
+  @override
+  Future<Result<void>> saveHours(String partnerId, List<OpeningHours> hours) => _guard(
+    () => _client.rpc<int>(
+      'set_shop_hours',
+      params: {
+        'p_partner': partnerId,
+        'p_hours': [
+          for (final h in hours) {'weekday': h.weekday, 'opens': _hhmm(h.opensMinute), 'closes': _hhmm(h.closesMinute)},
+        ],
+      },
+    ),
+  );
+
+  @override
+  Future<Result<int>> addLeave(String partnerId, DateTime from, DateTime to, {String? note}) async {
+    try {
+      return Ok(
+        await _client
+            .rpc<int>(
+              'add_shop_holiday',
+              params: {'p_partner': partnerId, 'p_from': _isoDate(from), 'p_to': _isoDate(to), 'p_note': note},
+            )
+            .timeout(_timeout),
+      );
+    } on PostgrestException catch (e) {
+      // Raised by add_shop_holiday; the text is ours, not user input.
+      if (e.code == 'P0001' && e.message.contains('overlap')) {
+        return const Err(ConflictFailure(debugMessage: 'leave overlaps'));
+      }
+      return Err(AppFailure.from(e));
+    } on Object catch (e) {
+      return Err(AppFailure.from(e));
+    }
+  }
+
+  @override
+  Future<Result<void>> removeLeave(int leaveId) => _guard(() async {
+    await _client.from('partner_holidays').delete().eq('id', leaveId);
   });
 }
 

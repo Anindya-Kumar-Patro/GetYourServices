@@ -37,6 +37,16 @@ class OpeningHours {
   /// Minutes after midnight, IST.
   final int opensMinute;
   final int closesMinute;
+
+  @override
+  bool operator ==(Object other) =>
+      other is OpeningHours &&
+      other.weekday == weekday &&
+      other.opensMinute == opensMinute &&
+      other.closesMinute == closesMinute;
+
+  @override
+  int get hashCode => Object.hash(weekday, opensMinute, closesMinute);
 }
 
 @immutable

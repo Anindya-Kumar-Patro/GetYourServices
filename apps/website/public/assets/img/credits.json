@@ -130,6 +130,65 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Bhura_Singh%27s_sewing_machine_02.jpg",
    "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f68214967.webp",
+   "files": [
+    "photo-f68214967-500.webp",
+    "photo-f68214967-960.webp",
+    "photo-f68214967.webp"
+   ],
+   "id": "f68214967",
+   "alt": "Bespoke Tailor is taking measurement",
+   "by": "Sebastian Hoofs",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bespoke_Tailor_is_taking_measurement.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f147704010.webp",
+   "files": [
+    "photo-f147704010-500.webp",
+    "photo-f147704010-960.webp",
+    "photo-f147704010.webp"
+   ],
+   "id": "f147704010",
+   "alt": "Cutting fabric for tailoring purposes",
+   "by": "Martin Hipangwa",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cutting_fabric_for_tailoring_purposes.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f10616892.webp",
+   "files": [
+    "photo-f10616892-500.webp",
+    "photo-f10616892-960.webp",
+    "photo-f10616892.webp"
+   ],
+   "id": "f10616892",
+   "alt": "Chikan embroidery, Lucknow",
+   "by": "Joey Berzowska",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Chikan_embroidery,_Lucknow.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f85697543-960.webp",
+   "files": [
+    "photo-f85697543-500.webp",
+    "photo-f85697543-960.webp"
+   ],
+   "id": "f85697543",
+   "alt": "Spanish tailoring lapel",
+   "by": "Cantabrucu",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Spanish_tailoring_lapel.jpg",
+   "source": "Wikimedia Commons"
   }
  ]
 }

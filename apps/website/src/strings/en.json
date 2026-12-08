@@ -68,6 +68,14 @@
     "m3": "An order's steps with times, and a ready date moved by a day with the shop's reason",
     "m4": "One price list row in Odia, Hindi and English"
   },
+  "craft": {
+    "h2": "Made to your measurements",
+    "line": "Suits, blouses and kurtas measured, cut, embroidered and finished by tailors near you.",
+    "alt1": "A tailor measuring a customer's back for a suit",
+    "alt2": "Fabric being cut along chalk lines",
+    "alt3": "Hand embroidery in a hoop",
+    "alt4": "The lapel and buttonhole of a finished suit"
+  },
   "promise": {
     "h2": "Know the price before you go",
     "line": "Every shop on Dwaartak shows its rates and its next free date, so the first visit is the one where you hand over the cloth.",
@@ -318,20 +326,20 @@
   ],
   "measures": [
     [
-      "Bust",
-      "34"
-    ],
-    [
-      "Waist",
-      "28"
-    ],
-    [
       "Shoulder",
       "14½"
     ],
     [
       "Sleeve length",
       "9"
+    ],
+    [
+      "Blouse length",
+      "15"
+    ],
+    [
+      "Armhole",
+      "16"
     ]
   ],
   "days": [

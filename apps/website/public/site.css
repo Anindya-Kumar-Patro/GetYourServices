@@ -215,3 +215,24 @@ html[lang="or"] .hero--triptych h1, html[lang="hi"] .hero--triptych h1 { font-si
   #app .app__intro { font-size: 16px; }
 }
 @media (max-width: 639px) { #app .app.ui { height: 360px; } #app > .wrap { padding-top: var(--s-6); } }
+
+/* Made to your measurements: one row from measuring to the finished suit,
+   widest first (the measuring), the lapel narrow and tall; one screen */
+.craft__row {
+  margin-top: var(--s-8);
+  grid-template-areas: "a a a a a b b b c c d d";
+  grid-template-rows: clamp(280px, 48vh, 460px);
+}
+.craft__photo { border-radius: var(--r-lg); overflow: hidden; height: 100%; }
+.craft__photo img { width: 100%; height: 100%; object-fit: cover; }
+.craft__photo--a { grid-area: a; }
+.craft__photo--b { grid-area: b; }
+.craft__photo--c { grid-area: c; }
+.craft__photo--d { grid-area: d; }
+@media (max-width: 1023px) {
+  .craft__row { grid-template-areas: "a a a a a a a b b b b b"; grid-template-rows: clamp(260px, 36vh, 380px); }
+  .craft__photo--c, .craft__photo--d { display: none; }
+}
+@media (max-width: 639px) {
+  .craft__row { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a b"; grid-template-rows: 300px; }
+}

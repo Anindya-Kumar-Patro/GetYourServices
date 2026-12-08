@@ -2036,6 +2036,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose the shop’s area'**
   String get chooseShopArea;
+
+  /// Shop tab: intro line
+  ///
+  /// In en, this message translates to:
+  /// **'What customers see about your shop.'**
+  String get shopTabBody;
+
+  /// Shop tab / form title: about, languages, visits
+  ///
+  /// In en, this message translates to:
+  /// **'Shop details'**
+  String get shopDetailsTitle;
+
+  /// Shop details form: intro
+  ///
+  /// In en, this message translates to:
+  /// **'About the shop, languages, who you make for and the visits you offer. Customers see this on your shop page.'**
+  String get shopDetailsBody;
+
+  /// Shop tab: a section with nothing saved yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not filled in yet'**
+  String get notFilledIn;
+
+  /// Shop tab: shown to staff
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner or a manager can change the shop’s details.'**
+  String get staffCantEditShop;
+
+  /// Shop tab: load error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your shop’s details.'**
+  String get shopDetailsLoadError;
+
+  /// Shop details: description field
+  ///
+  /// In en, this message translates to:
+  /// **'About your shop'**
+  String get fieldAbout;
+
+  /// Shop details: description helper
+  ///
+  /// In en, this message translates to:
+  /// **'What you’re known for, since when, your specialities'**
+  String get aboutHelper;
+
+  /// Shop details: languages chips label
+  ///
+  /// In en, this message translates to:
+  /// **'Languages you speak'**
+  String get languagesLabel;
+
+  /// Shop details: women/men/kids chips label
+  ///
+  /// In en, this message translates to:
+  /// **'Who you make for'**
+  String get servesLabel;
+
+  /// Shop details: home measurement switch subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the customer’s home to take measurements'**
+  String get homeMeasureSub;
+
+  /// Shop details: pickup switch subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Collect clothes from the customer and bring them back'**
+  String get pickupSub;
+
+  /// Shop details: express switch subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Finish sooner than usual for an extra charge'**
+  String get expressSub;
+
+  /// Shop details: radius field for home measurement / pickup
+  ///
+  /// In en, this message translates to:
+  /// **'How far you go'**
+  String get fieldRadius;
+
+  /// Unit suffix: kilometres
+  ///
+  /// In en, this message translates to:
+  /// **'km'**
+  String get kmUnit;
+
+  /// Shop details: radius validation
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to 50 km.'**
+  String get radiusError;
+
+  /// Shop details: fee field
+  ///
+  /// In en, this message translates to:
+  /// **'Fee for the visit'**
+  String get fieldVisitFee;
+
+  /// Shop details: fee helper
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty if it’s free'**
+  String get visitFeeHelper;
+
+  /// Shop details: express surcharge field
+  ///
+  /// In en, this message translates to:
+  /// **'Extra charge for express'**
+  String get fieldExpressPct;
+
+  /// Shop details: surcharge validation
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0 to 200 %.'**
+  String get expressPctError;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Shop details saved'**
+  String get detailsSaved;
+
+  /// Button: save a form
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveChanges;
+
+  /// Toast: saving a form failed
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save. Check your connection and try again.'**
+  String get saveChangesFailed;
+
+  /// Dialog: leaving a form with unsaved changes
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your changes?'**
+  String get discardTitle;
+
+  /// Dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'What you changed here won’t be saved.'**
+  String get discardBody;
+
+  /// Dialog button
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discardAction;
+
+  /// Dialog button
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
+  /// Hours screen: intro
+  ///
+  /// In en, this message translates to:
+  /// **'When customers can visit. Add a break if you close for lunch.'**
+  String get hoursBody;
+
+  /// Shop tab: hours not set
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get hoursNotSet;
+
+  /// Shop tab: hours summary
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Open 1 day a week} other{Open {count} days a week}}'**
+  String hoursSummary(int count);
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours saved'**
+  String get hoursSaved;
+
+  /// Hours screen: nothing open
+  ///
+  /// In en, this message translates to:
+  /// **'Open the shop on at least one day.'**
+  String get hoursNeedOneDay;
+
+  /// Day hours sheet title; day is a short weekday
+  ///
+  /// In en, this message translates to:
+  /// **'Hours on {day}'**
+  String hoursOnDay(String day);
+
+  /// Day hours sheet: switch
+  ///
+  /// In en, this message translates to:
+  /// **'Open on this day'**
+  String get openThisDay;
+
+  /// Day hours sheet: opening time button label
+  ///
+  /// In en, this message translates to:
+  /// **'Opens'**
+  String get opensLabel;
+
+  /// Day hours sheet: closing time button label
+  ///
+  /// In en, this message translates to:
+  /// **'Closes'**
+  String get closesLabel;
+
+  /// Day hours sheet: split the day
+  ///
+  /// In en, this message translates to:
+  /// **'Add a break'**
+  String get addBreak;
+
+  /// Day hours sheet: remove a range (screen reader)
+  ///
+  /// In en, this message translates to:
+  /// **'Remove these times'**
+  String get removeTimes;
+
+  /// Day hours sheet: validation
+  ///
+  /// In en, this message translates to:
+  /// **'Closing time must be after opening time.'**
+  String get closeAfterOpen;
+
+  /// Day hours sheet: validation
+  ///
+  /// In en, this message translates to:
+  /// **'These times overlap.'**
+  String get timesOverlap;
+
+  /// Day hours sheet: copy to other days
+  ///
+  /// In en, this message translates to:
+  /// **'Use the same hours on'**
+  String get alsoUseFor;
+
+  /// Button: finish a sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get doneAction;
+
+  /// Leave screen title / Shop tab row
+  ///
+  /// In en, this message translates to:
+  /// **'Holidays and leave'**
+  String get leaveTitle;
+
+  /// Leave screen intro
+  ///
+  /// In en, this message translates to:
+  /// **'Days the shop is closed. Customers can’t choose these days and see when you reopen.'**
+  String get leaveBody;
+
+  /// Leave screen / Shop tab: empty
+  ///
+  /// In en, this message translates to:
+  /// **'No holidays or leave planned'**
+  String get noLeave;
+
+  /// Shop tab: leave summary
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 coming up} other{{count} coming up}}'**
+  String leaveSummary(int count);
+
+  /// Leave screen: add button
+  ///
+  /// In en, this message translates to:
+  /// **'Add holiday or leave'**
+  String get addLeave;
+
+  /// Add leave sheet: date range button
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the dates'**
+  String get pickDates;
+
+  /// A range of dates
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String dateRange(String from, String to);
+
+  /// Add leave sheet: note field
+  ///
+  /// In en, this message translates to:
+  /// **'Note for customers (optional)'**
+  String get leaveNote;
+
+  /// Add leave sheet: note helper
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Raja festival'**
+  String get leaveNoteHelper;
+
+  /// Button: add
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addAction;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Leave added'**
+  String get leaveAdded;
+
+  /// Add leave: validation
+  ///
+  /// In en, this message translates to:
+  /// **'These days overlap leave you’ve already added.'**
+  String get leaveOverlap;
+
+  /// Add leave: validation
+  ///
+  /// In en, this message translates to:
+  /// **'Leave can be at most 90 days.'**
+  String get leaveTooLong;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t add the leave. Check your connection and try again.'**
+  String get leaveAddFailed;
+
+  /// Dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this leave?'**
+  String get removeLeaveTitle;
+
+  /// Dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'Customers will be able to choose these days again.'**
+  String get removeLeaveBody;
+
+  /// Button: remove
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeAction;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Leave removed'**
+  String get leaveRemoved;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t remove the leave. Try again.'**
+  String get leaveRemoveFailed;
+
+  /// Leave row remove button (screen reader)
+  ///
+  /// In en, this message translates to:
+  /// **'Remove leave {dates}'**
+  String removeLeaveFor(String dates);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

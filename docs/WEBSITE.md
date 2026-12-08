@@ -38,7 +38,7 @@ Later, with a domain: Cloudflare Pages, free: connect the repo, build command `t
 - Copy lint: 0 FAIL, 1 WARN (the measurement and calendar numbers inside the drawn app screens).
 
 ## Still needed from you
-- Photographs: the 4 pictures are licensed stand-ins from Wikimedia Commons (a Sambalpuri saree pallu, a sewing machine, tape and scissors, two tailors in Varanasi), credited on `/credits.html`. Real photos of Bhubaneswar shops replace them later.
+- Photographs: the 8 pictures are licensed stand-ins (4 added 2026-12-09 in "Made to your measurements": measuring for a suit, cutting, chikan embroidery, a suit lapel) from Wikimedia Commons (a Sambalpuri saree pallu, a sewing machine, tape and scissors, two tailors in Varanasi), credited on `/credits.html`. Real photos of Bhubaneswar shops replace them later.
 - Odia and Hindi text is a machine draft (`TODO(l10n-review)`), like the app's.
 - Email: "Email us" points to `hello@dwaartak.example` until there is a real address.
 - Privacy policy and terms pages: not on the site yet (the app has the consents; the legal text is owed before launch).

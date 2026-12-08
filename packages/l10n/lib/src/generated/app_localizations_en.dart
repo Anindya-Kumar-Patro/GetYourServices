@@ -1082,4 +1082,208 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chooseShopArea => 'Choose the shop’s area';
+
+  @override
+  String get shopTabBody => 'What customers see about your shop.';
+
+  @override
+  String get shopDetailsTitle => 'Shop details';
+
+  @override
+  String get shopDetailsBody =>
+      'About the shop, languages, who you make for and the visits you offer. Customers see this on your shop page.';
+
+  @override
+  String get notFilledIn => 'Not filled in yet';
+
+  @override
+  String get staffCantEditShop => 'Only the owner or a manager can change the shop’s details.';
+
+  @override
+  String get shopDetailsLoadError => 'Couldn’t load your shop’s details.';
+
+  @override
+  String get fieldAbout => 'About your shop';
+
+  @override
+  String get aboutHelper => 'What you’re known for, since when, your specialities';
+
+  @override
+  String get languagesLabel => 'Languages you speak';
+
+  @override
+  String get servesLabel => 'Who you make for';
+
+  @override
+  String get homeMeasureSub => 'Go to the customer’s home to take measurements';
+
+  @override
+  String get pickupSub => 'Collect clothes from the customer and bring them back';
+
+  @override
+  String get expressSub => 'Finish sooner than usual for an extra charge';
+
+  @override
+  String get fieldRadius => 'How far you go';
+
+  @override
+  String get kmUnit => 'km';
+
+  @override
+  String get radiusError => 'Enter 1 to 50 km.';
+
+  @override
+  String get fieldVisitFee => 'Fee for the visit';
+
+  @override
+  String get visitFeeHelper => 'Leave empty if it’s free';
+
+  @override
+  String get fieldExpressPct => 'Extra charge for express';
+
+  @override
+  String get expressPctError => 'Enter 0 to 200 %.';
+
+  @override
+  String get detailsSaved => 'Shop details saved';
+
+  @override
+  String get saveChanges => 'Save';
+
+  @override
+  String get saveChangesFailed => 'Couldn’t save. Check your connection and try again.';
+
+  @override
+  String get discardTitle => 'Discard your changes?';
+
+  @override
+  String get discardBody => 'What you changed here won’t be saved.';
+
+  @override
+  String get discardAction => 'Discard';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get hoursBody => 'When customers can visit. Add a break if you close for lunch.';
+
+  @override
+  String get hoursNotSet => 'Not set';
+
+  @override
+  String hoursSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Open $count days a week',
+      one: 'Open 1 day a week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hoursSaved => 'Opening hours saved';
+
+  @override
+  String get hoursNeedOneDay => 'Open the shop on at least one day.';
+
+  @override
+  String hoursOnDay(String day) {
+    return 'Hours on $day';
+  }
+
+  @override
+  String get openThisDay => 'Open on this day';
+
+  @override
+  String get opensLabel => 'Opens';
+
+  @override
+  String get closesLabel => 'Closes';
+
+  @override
+  String get addBreak => 'Add a break';
+
+  @override
+  String get removeTimes => 'Remove these times';
+
+  @override
+  String get closeAfterOpen => 'Closing time must be after opening time.';
+
+  @override
+  String get timesOverlap => 'These times overlap.';
+
+  @override
+  String get alsoUseFor => 'Use the same hours on';
+
+  @override
+  String get doneAction => 'Done';
+
+  @override
+  String get leaveTitle => 'Holidays and leave';
+
+  @override
+  String get leaveBody => 'Days the shop is closed. Customers can’t choose these days and see when you reopen.';
+
+  @override
+  String get noLeave => 'No holidays or leave planned';
+
+  @override
+  String leaveSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count coming up', one: '1 coming up');
+    return '$_temp0';
+  }
+
+  @override
+  String get addLeave => 'Add holiday or leave';
+
+  @override
+  String get pickDates => 'Choose the dates';
+
+  @override
+  String dateRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get leaveNote => 'Note for customers (optional)';
+
+  @override
+  String get leaveNoteHelper => 'For example: Raja festival';
+
+  @override
+  String get addAction => 'Add';
+
+  @override
+  String get leaveAdded => 'Leave added';
+
+  @override
+  String get leaveOverlap => 'These days overlap leave you’ve already added.';
+
+  @override
+  String get leaveTooLong => 'Leave can be at most 90 days.';
+
+  @override
+  String get leaveAddFailed => 'Couldn’t add the leave. Check your connection and try again.';
+
+  @override
+  String get removeLeaveTitle => 'Remove this leave?';
+
+  @override
+  String get removeLeaveBody => 'Customers will be able to choose these days again.';
+
+  @override
+  String get removeAction => 'Remove';
+
+  @override
+  String get leaveRemoved => 'Leave removed';
+
+  @override
+  String get leaveRemoveFailed => 'Couldn’t remove the leave. Try again.';
+
+  @override
+  String removeLeaveFor(String dates) {
+    return 'Remove leave $dates';
+  }
 }

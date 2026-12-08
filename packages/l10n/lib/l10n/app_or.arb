@@ -1405,5 +1405,253 @@
   "chooseShopArea": "ଦୋକାନର ଅଞ୍ଚଳ ବାଛନ୍ତୁ",
   "@chooseShopArea": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "shopTabBody": "ଗ୍ରାହକମାନେ ଆପଣଙ୍କ ଦୋକାନ ବିଷୟରେ ଯାହା ଦେଖନ୍ତି।",
+  "@shopTabBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopDetailsTitle": "ଦୋକାନ ବିବରଣୀ",
+  "@shopDetailsTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopDetailsBody": "ଦୋକାନ ବିଷୟରେ, ଭାଷା, କାହା ପାଇଁ ତିଆରି କରନ୍ତି ଓ ଆପଣ ଦେଉଥିବା ଘର ସେବା। ଗ୍ରାହକମାନେ ଏହା ଆପଣଙ୍କ ଦୋକାନ ପୃଷ୍ଠାରେ ଦେଖନ୍ତି।",
+  "@shopDetailsBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notFilledIn": "ଏପର୍ଯ୍ୟନ୍ତ ଭରା ହୋଇନାହିଁ",
+  "@notFilledIn": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "staffCantEditShop": "କେବଳ ମାଲିକ କିମ୍ବା ମ୍ୟାନେଜର ଦୋକାନ ବିବରଣୀ ବଦଳାଇ ପାରିବେ।",
+  "@staffCantEditShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopDetailsLoadError": "ଆପଣଙ୍କ ଦୋକାନ ବିବରଣୀ ଲୋଡ୍ ହେଲା ନାହିଁ।",
+  "@shopDetailsLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldAbout": "ଆପଣଙ୍କ ଦୋକାନ ବିଷୟରେ",
+  "@fieldAbout": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "aboutHelper": "ଆପଣ କାହା ପାଇଁ ଜଣାଶୁଣା, କେବେଠାରୁ, ଆପଣଙ୍କ ବିଶେଷତା",
+  "@aboutHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "languagesLabel": "ଆପଣ କହୁଥିବା ଭାଷା",
+  "@languagesLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "servesLabel": "କାହା ପାଇଁ ତିଆରି କରନ୍ତି",
+  "@servesLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "homeMeasureSub": "ମାପ ନେବାକୁ ଗ୍ରାହକଙ୍କ ଘରକୁ ଯାଆନ୍ତି",
+  "@homeMeasureSub": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pickupSub": "ଗ୍ରାହକଙ୍କଠାରୁ ଲୁଗା ଆଣି ପୁଣି ପହଞ୍ଚାଇ ଦିଅନ୍ତି",
+  "@pickupSub": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "expressSub": "ଅତିରିକ୍ତ ଶୁଳ୍କରେ ସାଧାରଣଠାରୁ ଶୀଘ୍ର ସାରନ୍ତି",
+  "@expressSub": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldRadius": "କେତେ ଦୂର ଯାଆନ୍ତି",
+  "@fieldRadius": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "kmUnit": "କି.ମି.",
+  "@kmUnit": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "radiusError": "1 ରୁ 50 କି.ମି. ଲେଖନ୍ତୁ।",
+  "@radiusError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldVisitFee": "ଯିବା ପାଇଁ ଶୁଳ୍କ",
+  "@fieldVisitFee": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "visitFeeHelper": "ମାଗଣା ହେଲେ ଖାଲି ଛାଡ଼ନ୍ତୁ",
+  "@visitFeeHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldExpressPct": "ଏକ୍ସପ୍ରେସ ପାଇଁ ଅତିରିକ୍ତ ଶୁଳ୍କ",
+  "@fieldExpressPct": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "expressPctError": "0 ରୁ 200 % ଲେଖନ୍ତୁ।",
+  "@expressPctError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "detailsSaved": "ଦୋକାନ ବିବରଣୀ ସେଭ୍ ହେଲା",
+  "@detailsSaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "saveChanges": "ସେଭ୍ କରନ୍ତୁ",
+  "@saveChanges": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "saveChangesFailed": "ସେଭ୍ ହେଲା ନାହିଁ। ଆପଣଙ୍କ କନେକ୍ସନ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@saveChangesFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "discardTitle": "ଆପଣଙ୍କ ପରିବର୍ତ୍ତନ ବାଦ୍ ଦେବେ?",
+  "@discardTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "discardBody": "ଏଠାରେ ଯାହା ବଦଳାଇଲେ ତାହା ସେଭ୍ ହେବ ନାହିଁ।",
+  "@discardBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "discardAction": "ବାଦ୍ ଦିଅନ୍ତୁ",
+  "@discardAction": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "keepEditing": "ଏଡିଟ୍ ଜାରି ରଖନ୍ତୁ",
+  "@keepEditing": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "hoursBody": "ଗ୍ରାହକମାନେ କେବେ ଆସିପାରିବେ। ମଧ୍ୟାହ୍ନ ଭୋଜନ ପାଇଁ ବନ୍ଦ କଲେ ବିରତି ଯୋଡନ୍ତୁ।",
+  "@hoursBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "hoursNotSet": "ସେଟ୍ ହୋଇନାହିଁ",
+  "@hoursNotSet": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "hoursSummary": "{count, plural, =1{ସପ୍ତାହରେ 1 ଦିନ ଖୋଲା} other{ସପ୍ତାହରେ {count} ଦିନ ଖୋଲା}}",
+  "@hoursSummary": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "hoursSaved": "ଖୋଲା ସମୟ ସେଭ୍ ହେଲା",
+  "@hoursSaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "hoursNeedOneDay": "ଅତି କମରେ ଗୋଟିଏ ଦିନ ଦୋକାନ ଖୋଲା ରଖନ୍ତୁ।",
+  "@hoursNeedOneDay": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "hoursOnDay": "{day} ର ସମୟ",
+  "@hoursOnDay": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "openThisDay": "ଏହି ଦିନ ଖୋଲା",
+  "@openThisDay": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "opensLabel": "ଖୋଲେ",
+  "@opensLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "closesLabel": "ବନ୍ଦ ହୁଏ",
+  "@closesLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addBreak": "ବିରତି ଯୋଡନ୍ତୁ",
+  "@addBreak": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeTimes": "ଏହି ସମୟ ହଟାନ୍ତୁ",
+  "@removeTimes": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "closeAfterOpen": "ବନ୍ଦ ସମୟ ଖୋଲା ସମୟ ପରେ ହେବା ଦରକାର।",
+  "@closeAfterOpen": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "timesOverlap": "ଏହି ସମୟ ଗୁଡ଼ିକ ଏକାଠି ପଡ଼ୁଛି।",
+  "@timesOverlap": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "alsoUseFor": "ଏହି ସମୟ ଆଉ ଏହି ଦିନରେ",
+  "@alsoUseFor": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "doneAction": "ହୋଇଗଲା",
+  "@doneAction": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "leaveTitle": "ଛୁଟି",
+  "@leaveTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "leaveBody": "ଦୋକାନ ବନ୍ଦ ଥିବା ଦିନ। ଗ୍ରାହକମାନେ ଏହି ଦିନ ବାଛିପାରିବେ ନାହିଁ ଓ କେବେ ଖୋଲିବ ଦେଖିବେ।",
+  "@leaveBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noLeave": "କୌଣସି ଛୁଟି ସ୍ଥିର ହୋଇନାହିଁ",
+  "@noLeave": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "leaveSummary": "{count, plural, =1{1 ଆସୁଛି} other{{count} ଆସୁଛି}}",
+  "@leaveSummary": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addLeave": "ଛୁଟି ଯୋଡନ୍ତୁ",
+  "@addLeave": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pickDates": "ତାରିଖ ବାଛନ୍ତୁ",
+  "@pickDates": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dateRange": "{from} – {to}",
+  "@dateRange": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "leaveNote": "ଗ୍ରାହକଙ୍କ ପାଇଁ ନୋଟ୍ (ଇଚ୍ଛାଧୀନ)",
+  "@leaveNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "leaveNoteHelper": "ଉଦାହରଣ: ରଜ ପର୍ବ",
+  "@leaveNoteHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addAction": "ଯୋଡନ୍ତୁ",
+  "@addAction": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "leaveAdded": "ଛୁଟି ଯୋଡାଗଲା",
+  "@leaveAdded": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "leaveOverlap": "ଏହି ଦିନ ଆଗରୁ ଯୋଡିଥିବା ଛୁଟି ସହ ପଡ଼ୁଛି।",
+  "@leaveOverlap": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "leaveTooLong": "ଛୁଟି ସର୍ବାଧିକ 90 ଦିନ ହୋଇପାରିବ।",
+  "@leaveTooLong": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "leaveAddFailed": "ଛୁଟି ଯୋଡି ହେଲା ନାହିଁ। କନେକ୍ସନ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@leaveAddFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeLeaveTitle": "ଏହି ଛୁଟି ହଟାଇବେ?",
+  "@removeLeaveTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeLeaveBody": "ଗ୍ରାହକମାନେ ପୁଣି ଏହି ଦିନ ବାଛିପାରିବେ।",
+  "@removeLeaveBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeAction": "ହଟାନ୍ତୁ",
+  "@removeAction": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "leaveRemoved": "ଛୁଟି ହଟାଗଲା",
+  "@leaveRemoved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "leaveRemoveFailed": "ଛୁଟି ହଟିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@leaveRemoveFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeLeaveFor": "{dates} ଛୁଟି ହଟାନ୍ତୁ",
+  "@removeLeaveFor": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

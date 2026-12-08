@@ -45,8 +45,8 @@ Postgres 17 on Supabase (dev `dkehjmdkydsdjxffzsgs`, Mumbai). This is the design
 | Table | Key columns | RLS |
 |---|---|---|
 | `partners` | owner_id, shop_name, slug, description, groups[], address, area_id, lat/lng, landmark, languages[], serves[], home_measurement/pickup/express settings, status, verified_at, women_tailors_declared, women_tailors_verified_at, hold_policy, token_paise, upi_id, metrics (reply_rate_pct, reply_p50_min, on_time_pct, rating_avg/count) | anyone reads `live` shops (public columns via a `security_invoker` view); members read own shop; owner/manager edit allowed columns (name/address change on a live shop → `under_review`); status/verified/metrics only by admin or functions |
-| `partner_hours` | partner_id, weekday, opens, closes (several rows a day allowed) | public read for live shops; owner/manager write |
-| `partner_holidays` | partner_id, from_date, to_date, note | same |
+| `partner_hours` | partner_id, weekday, opens, closes (several rows a day allowed) | public read for live shops; owner/manager write; the app saves the whole week with `set_shop_hours(shop, [{weekday, opens, closes}])` (≤ 3 a day, atomic) |
+| `partner_holidays` | partner_id, from_date, to_date, note | same; the app adds with `add_shop_holiday(shop, from, to, note)` (from today IST, ≤ 90 days, no overlap) and removes with a delete |
 | `partner_members` | partner_id, user_id, role, status, employee_code `EMP-01…`, can_edit_prices, can_send_quotes, can_see_customer_phone, invited_by | members of the shop read; only owner changes (via RPC); one active owner per shop (partial unique index) |
 | `partner_invites` | partner_id, phone, role, toggles, code_hash, expires_at (48 h), accepted_by/at | owner read/create/revoke; accepted through `accept_invite(code)` |
 | `partner_documents` | partner_id, kind, storage_path, status, reviewer note | owner + admin only |

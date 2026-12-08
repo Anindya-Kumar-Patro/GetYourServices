@@ -1076,4 +1076,208 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get chooseShopArea => 'ଦୋକାନର ଅଞ୍ଚଳ ବାଛନ୍ତୁ';
+
+  @override
+  String get shopTabBody => 'ଗ୍ରାହକମାନେ ଆପଣଙ୍କ ଦୋକାନ ବିଷୟରେ ଯାହା ଦେଖନ୍ତି।';
+
+  @override
+  String get shopDetailsTitle => 'ଦୋକାନ ବିବରଣୀ';
+
+  @override
+  String get shopDetailsBody =>
+      'ଦୋକାନ ବିଷୟରେ, ଭାଷା, କାହା ପାଇଁ ତିଆରି କରନ୍ତି ଓ ଆପଣ ଦେଉଥିବା ଘର ସେବା। ଗ୍ରାହକମାନେ ଏହା ଆପଣଙ୍କ ଦୋକାନ ପୃଷ୍ଠାରେ ଦେଖନ୍ତି।';
+
+  @override
+  String get notFilledIn => 'ଏପର୍ଯ୍ୟନ୍ତ ଭରା ହୋଇନାହିଁ';
+
+  @override
+  String get staffCantEditShop => 'କେବଳ ମାଲିକ କିମ୍ବା ମ୍ୟାନେଜର ଦୋକାନ ବିବରଣୀ ବଦଳାଇ ପାରିବେ।';
+
+  @override
+  String get shopDetailsLoadError => 'ଆପଣଙ୍କ ଦୋକାନ ବିବରଣୀ ଲୋଡ୍ ହେଲା ନାହିଁ।';
+
+  @override
+  String get fieldAbout => 'ଆପଣଙ୍କ ଦୋକାନ ବିଷୟରେ';
+
+  @override
+  String get aboutHelper => 'ଆପଣ କାହା ପାଇଁ ଜଣାଶୁଣା, କେବେଠାରୁ, ଆପଣଙ୍କ ବିଶେଷତା';
+
+  @override
+  String get languagesLabel => 'ଆପଣ କହୁଥିବା ଭାଷା';
+
+  @override
+  String get servesLabel => 'କାହା ପାଇଁ ତିଆରି କରନ୍ତି';
+
+  @override
+  String get homeMeasureSub => 'ମାପ ନେବାକୁ ଗ୍ରାହକଙ୍କ ଘରକୁ ଯାଆନ୍ତି';
+
+  @override
+  String get pickupSub => 'ଗ୍ରାହକଙ୍କଠାରୁ ଲୁଗା ଆଣି ପୁଣି ପହଞ୍ଚାଇ ଦିଅନ୍ତି';
+
+  @override
+  String get expressSub => 'ଅତିରିକ୍ତ ଶୁଳ୍କରେ ସାଧାରଣଠାରୁ ଶୀଘ୍ର ସାରନ୍ତି';
+
+  @override
+  String get fieldRadius => 'କେତେ ଦୂର ଯାଆନ୍ତି';
+
+  @override
+  String get kmUnit => 'କି.ମି.';
+
+  @override
+  String get radiusError => '1 ରୁ 50 କି.ମି. ଲେଖନ୍ତୁ।';
+
+  @override
+  String get fieldVisitFee => 'ଯିବା ପାଇଁ ଶୁଳ୍କ';
+
+  @override
+  String get visitFeeHelper => 'ମାଗଣା ହେଲେ ଖାଲି ଛାଡ଼ନ୍ତୁ';
+
+  @override
+  String get fieldExpressPct => 'ଏକ୍ସପ୍ରେସ ପାଇଁ ଅତିରିକ୍ତ ଶୁଳ୍କ';
+
+  @override
+  String get expressPctError => '0 ରୁ 200 % ଲେଖନ୍ତୁ।';
+
+  @override
+  String get detailsSaved => 'ଦୋକାନ ବିବରଣୀ ସେଭ୍ ହେଲା';
+
+  @override
+  String get saveChanges => 'ସେଭ୍ କରନ୍ତୁ';
+
+  @override
+  String get saveChangesFailed => 'ସେଭ୍ ହେଲା ନାହିଁ। ଆପଣଙ୍କ କନେକ୍ସନ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get discardTitle => 'ଆପଣଙ୍କ ପରିବର୍ତ୍ତନ ବାଦ୍ ଦେବେ?';
+
+  @override
+  String get discardBody => 'ଏଠାରେ ଯାହା ବଦଳାଇଲେ ତାହା ସେଭ୍ ହେବ ନାହିଁ।';
+
+  @override
+  String get discardAction => 'ବାଦ୍ ଦିଅନ୍ତୁ';
+
+  @override
+  String get keepEditing => 'ଏଡିଟ୍ ଜାରି ରଖନ୍ତୁ';
+
+  @override
+  String get hoursBody => 'ଗ୍ରାହକମାନେ କେବେ ଆସିପାରିବେ। ମଧ୍ୟାହ୍ନ ଭୋଜନ ପାଇଁ ବନ୍ଦ କଲେ ବିରତି ଯୋଡନ୍ତୁ।';
+
+  @override
+  String get hoursNotSet => 'ସେଟ୍ ହୋଇନାହିଁ';
+
+  @override
+  String hoursSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ସପ୍ତାହରେ $count ଦିନ ଖୋଲା',
+      one: 'ସପ୍ତାହରେ 1 ଦିନ ଖୋଲା',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hoursSaved => 'ଖୋଲା ସମୟ ସେଭ୍ ହେଲା';
+
+  @override
+  String get hoursNeedOneDay => 'ଅତି କମରେ ଗୋଟିଏ ଦିନ ଦୋକାନ ଖୋଲା ରଖନ୍ତୁ।';
+
+  @override
+  String hoursOnDay(String day) {
+    return '$day ର ସମୟ';
+  }
+
+  @override
+  String get openThisDay => 'ଏହି ଦିନ ଖୋଲା';
+
+  @override
+  String get opensLabel => 'ଖୋଲେ';
+
+  @override
+  String get closesLabel => 'ବନ୍ଦ ହୁଏ';
+
+  @override
+  String get addBreak => 'ବିରତି ଯୋଡନ୍ତୁ';
+
+  @override
+  String get removeTimes => 'ଏହି ସମୟ ହଟାନ୍ତୁ';
+
+  @override
+  String get closeAfterOpen => 'ବନ୍ଦ ସମୟ ଖୋଲା ସମୟ ପରେ ହେବା ଦରକାର।';
+
+  @override
+  String get timesOverlap => 'ଏହି ସମୟ ଗୁଡ଼ିକ ଏକାଠି ପଡ଼ୁଛି।';
+
+  @override
+  String get alsoUseFor => 'ଏହି ସମୟ ଆଉ ଏହି ଦିନରେ';
+
+  @override
+  String get doneAction => 'ହୋଇଗଲା';
+
+  @override
+  String get leaveTitle => 'ଛୁଟି';
+
+  @override
+  String get leaveBody => 'ଦୋକାନ ବନ୍ଦ ଥିବା ଦିନ। ଗ୍ରାହକମାନେ ଏହି ଦିନ ବାଛିପାରିବେ ନାହିଁ ଓ କେବେ ଖୋଲିବ ଦେଖିବେ।';
+
+  @override
+  String get noLeave => 'କୌଣସି ଛୁଟି ସ୍ଥିର ହୋଇନାହିଁ';
+
+  @override
+  String leaveSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ଆସୁଛି', one: '1 ଆସୁଛି');
+    return '$_temp0';
+  }
+
+  @override
+  String get addLeave => 'ଛୁଟି ଯୋଡନ୍ତୁ';
+
+  @override
+  String get pickDates => 'ତାରିଖ ବାଛନ୍ତୁ';
+
+  @override
+  String dateRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get leaveNote => 'ଗ୍ରାହକଙ୍କ ପାଇଁ ନୋଟ୍ (ଇଚ୍ଛାଧୀନ)';
+
+  @override
+  String get leaveNoteHelper => 'ଉଦାହରଣ: ରଜ ପର୍ବ';
+
+  @override
+  String get addAction => 'ଯୋଡନ୍ତୁ';
+
+  @override
+  String get leaveAdded => 'ଛୁଟି ଯୋଡାଗଲା';
+
+  @override
+  String get leaveOverlap => 'ଏହି ଦିନ ଆଗରୁ ଯୋଡିଥିବା ଛୁଟି ସହ ପଡ଼ୁଛି।';
+
+  @override
+  String get leaveTooLong => 'ଛୁଟି ସର୍ବାଧିକ 90 ଦିନ ହୋଇପାରିବ।';
+
+  @override
+  String get leaveAddFailed => 'ଛୁଟି ଯୋଡି ହେଲା ନାହିଁ। କନେକ୍ସନ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get removeLeaveTitle => 'ଏହି ଛୁଟି ହଟାଇବେ?';
+
+  @override
+  String get removeLeaveBody => 'ଗ୍ରାହକମାନେ ପୁଣି ଏହି ଦିନ ବାଛିପାରିବେ।';
+
+  @override
+  String get removeAction => 'ହଟାନ୍ତୁ';
+
+  @override
+  String get leaveRemoved => 'ଛୁଟି ହଟାଗଲା';
+
+  @override
+  String get leaveRemoveFailed => 'ଛୁଟି ହଟିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String removeLeaveFor(String dates) {
+    return '$dates ଛୁଟି ହଟାନ୍ତୁ';
+  }
 }

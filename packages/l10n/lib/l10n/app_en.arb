@@ -1555,5 +1555,281 @@
   "chooseShopArea": "Choose the shop’s area",
   "@chooseShopArea": {
     "description": "Register shop: area placeholder"
+  },
+  "shopTabBody": "What customers see about your shop.",
+  "@shopTabBody": {
+    "description": "Shop tab: intro line"
+  },
+  "shopDetailsTitle": "Shop details",
+  "@shopDetailsTitle": {
+    "description": "Shop tab / form title: about, languages, visits"
+  },
+  "shopDetailsBody": "About the shop, languages, who you make for and the visits you offer. Customers see this on your shop page.",
+  "@shopDetailsBody": {
+    "description": "Shop details form: intro"
+  },
+  "notFilledIn": "Not filled in yet",
+  "@notFilledIn": {
+    "description": "Shop tab: a section with nothing saved yet"
+  },
+  "staffCantEditShop": "Only the owner or a manager can change the shop’s details.",
+  "@staffCantEditShop": {
+    "description": "Shop tab: shown to staff"
+  },
+  "shopDetailsLoadError": "Couldn’t load your shop’s details.",
+  "@shopDetailsLoadError": {
+    "description": "Shop tab: load error"
+  },
+  "fieldAbout": "About your shop",
+  "@fieldAbout": {
+    "description": "Shop details: description field"
+  },
+  "aboutHelper": "What you’re known for, since when, your specialities",
+  "@aboutHelper": {
+    "description": "Shop details: description helper"
+  },
+  "languagesLabel": "Languages you speak",
+  "@languagesLabel": {
+    "description": "Shop details: languages chips label"
+  },
+  "servesLabel": "Who you make for",
+  "@servesLabel": {
+    "description": "Shop details: women/men/kids chips label"
+  },
+  "homeMeasureSub": "Go to the customer’s home to take measurements",
+  "@homeMeasureSub": {
+    "description": "Shop details: home measurement switch subtitle"
+  },
+  "pickupSub": "Collect clothes from the customer and bring them back",
+  "@pickupSub": {
+    "description": "Shop details: pickup switch subtitle"
+  },
+  "expressSub": "Finish sooner than usual for an extra charge",
+  "@expressSub": {
+    "description": "Shop details: express switch subtitle"
+  },
+  "fieldRadius": "How far you go",
+  "@fieldRadius": {
+    "description": "Shop details: radius field for home measurement / pickup"
+  },
+  "kmUnit": "km",
+  "@kmUnit": {
+    "description": "Unit suffix: kilometres"
+  },
+  "radiusError": "Enter 1 to 50 km.",
+  "@radiusError": {
+    "description": "Shop details: radius validation"
+  },
+  "fieldVisitFee": "Fee for the visit",
+  "@fieldVisitFee": {
+    "description": "Shop details: fee field"
+  },
+  "visitFeeHelper": "Leave empty if it’s free",
+  "@visitFeeHelper": {
+    "description": "Shop details: fee helper"
+  },
+  "fieldExpressPct": "Extra charge for express",
+  "@fieldExpressPct": {
+    "description": "Shop details: express surcharge field"
+  },
+  "expressPctError": "Enter 0 to 200 %.",
+  "@expressPctError": {
+    "description": "Shop details: surcharge validation"
+  },
+  "detailsSaved": "Shop details saved",
+  "@detailsSaved": {
+    "description": "Toast"
+  },
+  "saveChanges": "Save",
+  "@saveChanges": {
+    "description": "Button: save a form"
+  },
+  "saveChangesFailed": "Couldn’t save. Check your connection and try again.",
+  "@saveChangesFailed": {
+    "description": "Toast: saving a form failed"
+  },
+  "discardTitle": "Discard your changes?",
+  "@discardTitle": {
+    "description": "Dialog: leaving a form with unsaved changes"
+  },
+  "discardBody": "What you changed here won’t be saved.",
+  "@discardBody": {
+    "description": "Dialog body"
+  },
+  "discardAction": "Discard",
+  "@discardAction": {
+    "description": "Dialog button"
+  },
+  "keepEditing": "Keep editing",
+  "@keepEditing": {
+    "description": "Dialog button"
+  },
+  "hoursBody": "When customers can visit. Add a break if you close for lunch.",
+  "@hoursBody": {
+    "description": "Hours screen: intro"
+  },
+  "hoursNotSet": "Not set",
+  "@hoursNotSet": {
+    "description": "Shop tab: hours not set"
+  },
+  "hoursSummary": "{count, plural, =1{Open 1 day a week} other{Open {count} days a week}}",
+  "@hoursSummary": {
+    "description": "Shop tab: hours summary",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursSaved": "Opening hours saved",
+  "@hoursSaved": {
+    "description": "Toast"
+  },
+  "hoursNeedOneDay": "Open the shop on at least one day.",
+  "@hoursNeedOneDay": {
+    "description": "Hours screen: nothing open"
+  },
+  "hoursOnDay": "Hours on {day}",
+  "@hoursOnDay": {
+    "description": "Day hours sheet title; day is a short weekday",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "openThisDay": "Open on this day",
+  "@openThisDay": {
+    "description": "Day hours sheet: switch"
+  },
+  "opensLabel": "Opens",
+  "@opensLabel": {
+    "description": "Day hours sheet: opening time button label"
+  },
+  "closesLabel": "Closes",
+  "@closesLabel": {
+    "description": "Day hours sheet: closing time button label"
+  },
+  "addBreak": "Add a break",
+  "@addBreak": {
+    "description": "Day hours sheet: split the day"
+  },
+  "removeTimes": "Remove these times",
+  "@removeTimes": {
+    "description": "Day hours sheet: remove a range (screen reader)"
+  },
+  "closeAfterOpen": "Closing time must be after opening time.",
+  "@closeAfterOpen": {
+    "description": "Day hours sheet: validation"
+  },
+  "timesOverlap": "These times overlap.",
+  "@timesOverlap": {
+    "description": "Day hours sheet: validation"
+  },
+  "alsoUseFor": "Use the same hours on",
+  "@alsoUseFor": {
+    "description": "Day hours sheet: copy to other days"
+  },
+  "doneAction": "Done",
+  "@doneAction": {
+    "description": "Button: finish a sheet"
+  },
+  "leaveTitle": "Holidays and leave",
+  "@leaveTitle": {
+    "description": "Leave screen title / Shop tab row"
+  },
+  "leaveBody": "Days the shop is closed. Customers can’t choose these days and see when you reopen.",
+  "@leaveBody": {
+    "description": "Leave screen intro"
+  },
+  "noLeave": "No holidays or leave planned",
+  "@noLeave": {
+    "description": "Leave screen / Shop tab: empty"
+  },
+  "leaveSummary": "{count, plural, =1{1 coming up} other{{count} coming up}}",
+  "@leaveSummary": {
+    "description": "Shop tab: leave summary",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addLeave": "Add holiday or leave",
+  "@addLeave": {
+    "description": "Leave screen: add button"
+  },
+  "pickDates": "Choose the dates",
+  "@pickDates": {
+    "description": "Add leave sheet: date range button"
+  },
+  "dateRange": "{from} – {to}",
+  "@dateRange": {
+    "description": "A range of dates",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveNote": "Note for customers (optional)",
+  "@leaveNote": {
+    "description": "Add leave sheet: note field"
+  },
+  "leaveNoteHelper": "For example: Raja festival",
+  "@leaveNoteHelper": {
+    "description": "Add leave sheet: note helper"
+  },
+  "addAction": "Add",
+  "@addAction": {
+    "description": "Button: add"
+  },
+  "leaveAdded": "Leave added",
+  "@leaveAdded": {
+    "description": "Toast"
+  },
+  "leaveOverlap": "These days overlap leave you’ve already added.",
+  "@leaveOverlap": {
+    "description": "Add leave: validation"
+  },
+  "leaveTooLong": "Leave can be at most 90 days.",
+  "@leaveTooLong": {
+    "description": "Add leave: validation"
+  },
+  "leaveAddFailed": "Couldn’t add the leave. Check your connection and try again.",
+  "@leaveAddFailed": {
+    "description": "Toast"
+  },
+  "removeLeaveTitle": "Remove this leave?",
+  "@removeLeaveTitle": {
+    "description": "Dialog"
+  },
+  "removeLeaveBody": "Customers will be able to choose these days again.",
+  "@removeLeaveBody": {
+    "description": "Dialog body"
+  },
+  "removeAction": "Remove",
+  "@removeAction": {
+    "description": "Button: remove"
+  },
+  "leaveRemoved": "Leave removed",
+  "@leaveRemoved": {
+    "description": "Toast"
+  },
+  "leaveRemoveFailed": "Couldn’t remove the leave. Try again.",
+  "@leaveRemoveFailed": {
+    "description": "Toast"
+  },
+  "removeLeaveFor": "Remove leave {dates}",
+  "@removeLeaveFor": {
+    "description": "Leave row remove button (screen reader)",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
   }
 }

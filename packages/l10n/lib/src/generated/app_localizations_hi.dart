@@ -1077,4 +1077,208 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chooseShopArea => 'दुकान का इलाका चुनें';
+
+  @override
+  String get shopTabBody => 'ग्राहक आपकी दुकान के बारे में जो देखते हैं।';
+
+  @override
+  String get shopDetailsTitle => 'दुकान की जानकारी';
+
+  @override
+  String get shopDetailsBody =>
+      'दुकान के बारे में, भाषाएँ, किनके लिए बनाते हैं और घर की सेवाएँ। ग्राहक इसे आपकी दुकान के पेज पर देखते हैं।';
+
+  @override
+  String get notFilledIn => 'अभी भरा नहीं गया';
+
+  @override
+  String get staffCantEditShop => 'सिर्फ़ मालिक या मैनेजर दुकान की जानकारी बदल सकते हैं।';
+
+  @override
+  String get shopDetailsLoadError => 'आपकी दुकान की जानकारी लोड नहीं हुई।';
+
+  @override
+  String get fieldAbout => 'आपकी दुकान के बारे में';
+
+  @override
+  String get aboutHelper => 'आप किस लिए जाने जाते हैं, कब से, आपकी खासियत';
+
+  @override
+  String get languagesLabel => 'आप कौन सी भाषाएँ बोलते हैं';
+
+  @override
+  String get servesLabel => 'किनके लिए बनाते हैं';
+
+  @override
+  String get homeMeasureSub => 'नाप लेने ग्राहक के घर जाते हैं';
+
+  @override
+  String get pickupSub => 'ग्राहक से कपड़े लेकर वापस पहुँचाते हैं';
+
+  @override
+  String get expressSub => 'अतिरिक्त शुल्क पर सामान्य से जल्दी पूरा करते हैं';
+
+  @override
+  String get fieldRadius => 'कितनी दूर तक जाते हैं';
+
+  @override
+  String get kmUnit => 'कि.मी.';
+
+  @override
+  String get radiusError => '1 से 50 कि.मी. लिखें।';
+
+  @override
+  String get fieldVisitFee => 'आने-जाने का शुल्क';
+
+  @override
+  String get visitFeeHelper => 'मुफ़्त हो तो खाली छोड़ें';
+
+  @override
+  String get fieldExpressPct => 'एक्सप्रेस का अतिरिक्त शुल्क';
+
+  @override
+  String get expressPctError => '0 से 200 % लिखें।';
+
+  @override
+  String get detailsSaved => 'दुकान की जानकारी सेव हो गई';
+
+  @override
+  String get saveChanges => 'सेव करें';
+
+  @override
+  String get saveChangesFailed => 'सेव नहीं हुआ। अपना कनेक्शन देखकर फिर कोशिश करें।';
+
+  @override
+  String get discardTitle => 'अपने बदलाव छोड़ दें?';
+
+  @override
+  String get discardBody => 'यहाँ जो बदला वह सेव नहीं होगा।';
+
+  @override
+  String get discardAction => 'छोड़ दें';
+
+  @override
+  String get keepEditing => 'बदलाव जारी रखें';
+
+  @override
+  String get hoursBody => 'ग्राहक कब आ सकते हैं। दोपहर के खाने पर बंद करते हैं तो ब्रेक जोड़ें।';
+
+  @override
+  String get hoursNotSet => 'सेट नहीं है';
+
+  @override
+  String hoursSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'हफ़्ते में $count दिन खुला',
+      one: 'हफ़्ते में 1 दिन खुला',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hoursSaved => 'खुलने का समय सेव हो गया';
+
+  @override
+  String get hoursNeedOneDay => 'कम से कम एक दिन दुकान खुली रखें।';
+
+  @override
+  String hoursOnDay(String day) {
+    return '$day का समय';
+  }
+
+  @override
+  String get openThisDay => 'इस दिन खुला';
+
+  @override
+  String get opensLabel => 'खुलता है';
+
+  @override
+  String get closesLabel => 'बंद होता है';
+
+  @override
+  String get addBreak => 'ब्रेक जोड़ें';
+
+  @override
+  String get removeTimes => 'यह समय हटाएँ';
+
+  @override
+  String get closeAfterOpen => 'बंद होने का समय खुलने के बाद होना चाहिए।';
+
+  @override
+  String get timesOverlap => 'ये समय आपस में टकरा रहे हैं।';
+
+  @override
+  String get alsoUseFor => 'यही समय इन दिनों भी';
+
+  @override
+  String get doneAction => 'हो गया';
+
+  @override
+  String get leaveTitle => 'छुट्टियाँ';
+
+  @override
+  String get leaveBody => 'जिन दिनों दुकान बंद है। ग्राहक ये दिन नहीं चुन सकते और देखते हैं कि दुकान कब खुलेगी।';
+
+  @override
+  String get noLeave => 'कोई छुट्टी तय नहीं है';
+
+  @override
+  String leaveSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count आने वाली', one: '1 आने वाली');
+    return '$_temp0';
+  }
+
+  @override
+  String get addLeave => 'छुट्टी जोड़ें';
+
+  @override
+  String get pickDates => 'तारीख़ें चुनें';
+
+  @override
+  String dateRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get leaveNote => 'ग्राहकों के लिए नोट (वैकल्पिक)';
+
+  @override
+  String get leaveNoteHelper => 'उदाहरण: रजो पर्व';
+
+  @override
+  String get addAction => 'जोड़ें';
+
+  @override
+  String get leaveAdded => 'छुट्टी जोड़ दी गई';
+
+  @override
+  String get leaveOverlap => 'ये दिन पहले से जोड़ी गई छुट्टी से टकरा रहे हैं।';
+
+  @override
+  String get leaveTooLong => 'छुट्टी ज़्यादा से ज़्यादा 90 दिन की हो सकती है।';
+
+  @override
+  String get leaveAddFailed => 'छुट्टी नहीं जुड़ी। कनेक्शन देखकर फिर कोशिश करें।';
+
+  @override
+  String get removeLeaveTitle => 'यह छुट्टी हटाएँ?';
+
+  @override
+  String get removeLeaveBody => 'ग्राहक ये दिन फिर से चुन पाएँगे।';
+
+  @override
+  String get removeAction => 'हटाएँ';
+
+  @override
+  String get leaveRemoved => 'छुट्टी हटा दी गई';
+
+  @override
+  String get leaveRemoveFailed => 'छुट्टी नहीं हटी। फिर कोशिश करें।';
+
+  @override
+  String removeLeaveFor(String dates) {
+    return '$dates की छुट्टी हटाएँ';
+  }
 }

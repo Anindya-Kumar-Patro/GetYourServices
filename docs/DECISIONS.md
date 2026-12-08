@@ -273,6 +273,21 @@ Model:
 - **Blank test numbers** +91 90000 00010–12 (no seed data) to see first-time setup and try linking.
 - **Advisor note:** the one remaining advisor warning is "leaked password protection" (an Auth password setting). Dwaartak has no passwords; left as is.
 
+## 2026-12-09 · Admin website scope, web parity, website feedback (user)
+- **Admin:** one admin website (no admin app). Step 8 is its first version: dashboard, shops, owners and workers, customers, complaints, GST/Udyam and documents, audit log. Only the user (super admin) for now; admins may edit everything, each edit with a reason, audited. Earnings, refunds, commission owed, cashback and payouts arrive with Section 5.
+- **Web and app:** every step works in both; each step's report says how it was checked on the web.
+- **Website:** the drawn measurement card no longer shows bust or waist (could read as intrusive at first glance): Shoulder, Sleeve length, Blouse length, Armhole. New section "Made to your measurements" with four licensed stand-in photographs (measuring for a suit, cutting along chalk lines, chikan embroidery, a finished suit lapel), credited on /credits.html; real Bhubaneswar shop photos replace them later.
+
+## 2026-12-09 · Section 4 step 4 (shop details, hours, leave)
+- **Details are a plain table update** (existing RLS + column grants: owner/manager only; status and metrics columns stay out of reach). The app checks that a row was actually updated, since RLS skips rows silently.
+- **Hours save as a whole week in one call** (`set_shop_hours`), so a dropped connection can't leave a half-deleted week. At most 3 stretches a day (morning, after lunch, evening). Overlaps and closing-before-opening are refused by the existing constraints and reported in plain words.
+- **"Add a break"** splits the last stretch around its middle with an hour off (10:00–20:00 → 10:00–14:30, 15:30–20:00), else adds a 3-hour evening stretch; the owner then adjusts the times. A newly opened day starts at 10 AM–8 PM (a starting point, not a rule).
+- **Leave rules** (`add_shop_holiday`): from today (IST), at most 90 days per entry, no overlap with other leave. These are app limits, not your business rules: 90 days keeps a typo (a year instead of a week) from closing a shop silently; longer breaks can be added as two entries or by pausing the shop. Removing leave is a plain delete. The Shop tab shows only leave that hasn't ended.
+- **Notifying customers with active orders about new leave** (spec §7) waits for orders (Section 5).
+- **No fee cap** for visits beyond 5 digits of rupees in the form; radius 1–50 km and express 0–200 % come from the existing schema.
+- Languages offered as chips: Odia, Hindi, English, Bengali, Telugu, Urdu (plus any already saved). Endonym list moved to `gys_l10n` (`languageEndonyms`) so both apps share it. In widget goldens the Bengali/Telugu/Urdu chips show boxes because the test fonts don't include those scripts; phones and browsers draw them with system fonts.
+- Bottom sheets with form content wrap their body in a scroll view: at 200 % text in Odia the day sheet was taller than the screen (caught by the 200 % test).
+
 ## 2026-12-08 · Website and the apps on the web (user request)
 - **Front page + the same apps in the browser** (user): a static front page in `apps/website` (English, Odia, Hindi), and the customer and shop apps built with Flutter web at `/app/` and `/pro/`, so shops and customers can use a laptop. One codebase for phone and laptop; the front page stays plain HTML so it loads in about 0.1 s while the app download happens only after "Sign in". Plan and checks: `docs/WEBSITE.md`.
 - **Design by the `design-taste-frontend` skill, brand wins** on logo, colours and fonts (its font list bans Plus Jakarta Sans and does not deal Fraunces to software; both forced, recorded here). Kind software, no shader effects (house rule 8: the trade is not technical). Fonts self-hosted and subset to woff2 (17 to 78 KB each) instead of Google Fonts: fewer connections, no third-party request on the front page.
