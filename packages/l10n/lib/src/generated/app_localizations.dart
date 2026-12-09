@@ -2768,6 +2768,1596 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stock item saved'**
   String get itemSaved;
+
+  /// Photos screen title / Shop tab row
+  ///
+  /// In en, this message translates to:
+  /// **'Shop photos'**
+  String get photosTitle;
+
+  /// Photos screen intro
+  ///
+  /// In en, this message translates to:
+  /// **'Customers choose a shop by its photos. Add the shop front, the inside, and at least 5 photos of your work.'**
+  String get photosBody;
+
+  /// Photos screen: work photos count before the minimum
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {need} needed'**
+  String workPhotosProgress(int count, int need);
+
+  /// Photos screen / Shop tab: work photo count
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}}'**
+  String workPhotosCount(int count);
+
+  /// Button: add work photos
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get addPhotos;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Replace photo'**
+  String get replacePhoto;
+
+  /// Picker option
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhoto;
+
+  /// Picker option
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get chooseFromGallery;
+
+  /// Picker option for documents
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo or PDF'**
+  String get chooseFile;
+
+  /// Progress
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading…'**
+  String get uploading;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Photo added} other{{count} photos added}}'**
+  String photosAdded(int count);
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t upload. Check your connection and try again.'**
+  String get uploadFailed;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'This file is over {mb} MB. Choose a smaller one.'**
+  String fileTooBig(int mb);
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo (JPG, PNG) or a PDF.'**
+  String get fileWrongType;
+
+  /// Semantics label for a work photo tile
+  ///
+  /// In en, this message translates to:
+  /// **'Work photo {n}'**
+  String workPhotoLabel(int n);
+
+  /// Photo sheet action
+  ///
+  /// In en, this message translates to:
+  /// **'Move earlier'**
+  String get moveEarlier;
+
+  /// Photo sheet action
+  ///
+  /// In en, this message translates to:
+  /// **'Move later'**
+  String get moveLater;
+
+  /// Photo sheet: garment chips
+  ///
+  /// In en, this message translates to:
+  /// **'What’s in this photo (optional)'**
+  String get photoGarment;
+
+  /// Photo sheet action
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
+  /// Dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this photo?'**
+  String get removePhotoTitle;
+
+  /// Dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'Customers won’t see it any more.'**
+  String get removePhotoBody;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Photo removed'**
+  String get photoRemoved;
+
+  /// Note when the cap is reached
+  ///
+  /// In en, this message translates to:
+  /// **'You can have up to {max} work photos.'**
+  String workPhotoLimit(int max);
+
+  /// Documents screen title / Shop tab row
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get documentsTitle;
+
+  /// Documents intro
+  ///
+  /// In en, this message translates to:
+  /// **'We check these before your shop goes live. Only you and the Dwaartak team can see them.'**
+  String get documentsBody;
+
+  /// Documents: what counts as ID proof
+  ///
+  /// In en, this message translates to:
+  /// **'Masked Aadhaar (shows only the last 4 digits), PAN, voter ID or driving licence'**
+  String get idProofHelp;
+
+  /// Documents: what counts as shop proof
+  ///
+  /// In en, this message translates to:
+  /// **'Trade licence, Udyam or GST certificate, rent agreement, or an electricity bill for the shop'**
+  String get shopProofHelp;
+
+  /// Document state
+  ///
+  /// In en, this message translates to:
+  /// **'Not uploaded'**
+  String get docNotUploaded;
+
+  /// Document state
+  ///
+  /// In en, this message translates to:
+  /// **'Being checked'**
+  String get docPending;
+
+  /// Document state
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get docApproved;
+
+  /// Document state
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back'**
+  String get docRejected;
+
+  /// Document detail
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded {date}'**
+  String docUploadedOn(String date);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get uploadAction;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Upload again'**
+  String get uploadAgain;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Document uploaded'**
+  String get docUploaded;
+
+  /// Agreement intro
+  ///
+  /// In en, this message translates to:
+  /// **'Please read this before sending your shop for approval.'**
+  String get agreementIntro;
+
+  /// Agreement point
+  ///
+  /// In en, this message translates to:
+  /// **'Commission: Dwaartak takes {rate}% of each order completed through the app, worked out after any discount you give. Walk-in orders you record yourself are free.'**
+  String agreementP1(String rate);
+
+  /// Agreement point
+  ///
+  /// In en, this message translates to:
+  /// **'Your prices: customers book against the prices and ready dates you show. Change them any time; orders already placed keep their price.'**
+  String get agreementP2;
+
+  /// Agreement point
+  ///
+  /// In en, this message translates to:
+  /// **'Replying: answer new requests within the reply time shown in the app, or they expire and the customer is shown other shops.'**
+  String get agreementP3;
+
+  /// Agreement point
+  ///
+  /// In en, this message translates to:
+  /// **'Customer details: use a customer’s phone number and measurements only for their order. Don’t share them or keep them for anything else.'**
+  String get agreementP4;
+
+  /// Agreement point
+  ///
+  /// In en, this message translates to:
+  /// **'Photos: show only your own shop and your own work.'**
+  String get agreementP5;
+
+  /// Agreement point
+  ///
+  /// In en, this message translates to:
+  /// **'Complaints: Dwaartak may pause a shop after serious or repeated complaints, and will tell you why.'**
+  String get agreementP6;
+
+  /// Agreement point
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving: you can stop using Dwaartak at any time. Orders you have already accepted must be finished, or cancelled with the customer.'**
+  String get agreementP7;
+
+  /// Agreement point
+  ///
+  /// In en, this message translates to:
+  /// **'Changes: if the commission goes up, you’ll be asked to accept again before it applies to you.'**
+  String get agreementP8;
+
+  /// Agreement footnote
+  ///
+  /// In en, this message translates to:
+  /// **'Draft {version}. A lawyer will review it before Dwaartak launches, and you’ll be asked to accept the final version.'**
+  String agreementDraftNote(String version);
+
+  /// Agreement checkbox
+  ///
+  /// In en, this message translates to:
+  /// **'I have read this and I agree'**
+  String get agreeCheck;
+
+  /// Agreement validation
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the box to agree first.'**
+  String get agreeFirst;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get acceptAction;
+
+  /// Agreement state
+  ///
+  /// In en, this message translates to:
+  /// **'You accepted version {version} on {date}.'**
+  String agreementAcceptedOn(String version, String date);
+
+  /// Toast / summary
+  ///
+  /// In en, this message translates to:
+  /// **'Agreement accepted'**
+  String get agreementDone;
+
+  /// Shop tab summary
+  ///
+  /// In en, this message translates to:
+  /// **'To accept'**
+  String get agreementToAccept;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the agreement.'**
+  String get agreementLoadError;
+
+  /// Home: submit button
+  ///
+  /// In en, this message translates to:
+  /// **'Send for approval'**
+  String get sendForApproval;
+
+  /// Dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Send your shop for approval?'**
+  String get submitTitle;
+
+  /// Dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll check your details, photos and documents and show the result here.'**
+  String get submitBody;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for approval'**
+  String get submitted;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send. Check your connection and try again.'**
+  String get submitFailed;
+
+  /// Home: under the checklist when not ready
+  ///
+  /// In en, this message translates to:
+  /// **'Finish every item marked To do to send your shop for approval.'**
+  String get submitNotReady;
+
+  /// Home: manager note
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner can send the shop for approval.'**
+  String get ownerSubmits;
+
+  /// Shop tab: manager note
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner can see and upload documents.'**
+  String get ownerOnlyDocuments;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your photos.'**
+  String get photosLoadError;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your documents.'**
+  String get documentsLoadError;
+
+  /// Partner sign-in: link to password sign-in
+  ///
+  /// In en, this message translates to:
+  /// **'Shop phone? Sign in with shop code'**
+  String get shopCodeSignInLink;
+
+  /// Screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with shop code'**
+  String get shopCodeSignInTitle;
+
+  /// Screen intro
+  ///
+  /// In en, this message translates to:
+  /// **'For staff who have set a password. First time? Sign in with your mobile and set a password in Profile.'**
+  String get shopCodeSignInBody;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Shop code'**
+  String get fieldShopCode;
+
+  /// Field: employee id like EMP-02
+  ///
+  /// In en, this message translates to:
+  /// **'EMP ID'**
+  String get fieldEmployeeId;
+
+  /// Field hint
+  ///
+  /// In en, this message translates to:
+  /// **'EMP-02'**
+  String get employeeIdHint;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get fieldPassword;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInAction;
+
+  /// Error (same for every miss)
+  ///
+  /// In en, this message translates to:
+  /// **'Shop code, EMP ID or password is wrong.'**
+  String get staffLoginWrong;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait 15 minutes, or sign in with your mobile.'**
+  String get staffLoginLimited;
+
+  /// Note
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password? Sign in with your mobile and set a new one in Profile.'**
+  String get forgotPasswordHint;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with mobile instead'**
+  String get useMobileInstead;
+
+  /// Screen title / Shop tab row
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get staffTitle;
+
+  /// Staff screen intro
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone who works at the shop, with their EMP ID. Each one signs in to the shop app with their own mobile.'**
+  String get staffBody;
+
+  /// Shop tab summary
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Only you} other{{count} people}}'**
+  String staffSummary(int count);
+
+  /// Staff screen
+  ///
+  /// In en, this message translates to:
+  /// **'Shop code: {code}'**
+  String shopCodeLabel(String code);
+
+  /// Staff screen
+  ///
+  /// In en, this message translates to:
+  /// **'Staff who set a password can sign in on a shared shop phone with this code, their EMP ID and password.'**
+  String get shopCodeHelp;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get copyCode;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get codeCopied;
+
+  /// Button / title
+  ///
+  /// In en, this message translates to:
+  /// **'Add employee'**
+  String get addEmployee;
+
+  /// Staff list: the owner's own row
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get youLabel;
+
+  /// Staff list: member without a name
+  ///
+  /// In en, this message translates to:
+  /// **'No name yet'**
+  String get noName;
+
+  /// Member status
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get memberActive;
+
+  /// Member status
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get memberPaused;
+
+  /// Member status
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get memberRemoved;
+
+  /// Staff list: masked Aadhaar on file
+  ///
+  /// In en, this message translates to:
+  /// **'Aadhaar ••••{last4}'**
+  String idOnFile(String last4);
+
+  /// Staff list
+  ///
+  /// In en, this message translates to:
+  /// **'No ID yet'**
+  String get noIdYet;
+
+  /// Staff list
+  ///
+  /// In en, this message translates to:
+  /// **'Password set'**
+  String get passwordSet;
+
+  /// Staff screen section
+  ///
+  /// In en, this message translates to:
+  /// **'Invites not used yet'**
+  String get invitesTitle;
+
+  /// Invite row detail
+  ///
+  /// In en, this message translates to:
+  /// **'{role} · mobile ending {last4} · until {date}'**
+  String inviteLine(String role, String last4, String date);
+
+  /// Button / tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invite'**
+  String get cancelInvite;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Invite cancelled'**
+  String get inviteCancelled;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your staff.'**
+  String get staffLoadError;
+
+  /// Add employee intro
+  ///
+  /// In en, this message translates to:
+  /// **'They’ll sign in with their own mobile and this invite code. You can change what they can do later.'**
+  String get addEmployeeBody;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Their name'**
+  String get fieldEmployeeName;
+
+  /// Validation
+  ///
+  /// In en, this message translates to:
+  /// **'Enter their name.'**
+  String get employeeNameError;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Their mobile number'**
+  String get fieldEmployeeMobile;
+
+  /// Field helper
+  ///
+  /// In en, this message translates to:
+  /// **'They must sign in with this number to join'**
+  String get employeeMobileHelper;
+
+  /// Validation
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 10-digit mobile number.'**
+  String get mobileError;
+
+  /// Chips label
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get roleLabel;
+
+  /// Role help
+  ///
+  /// In en, this message translates to:
+  /// **'Runs the shop day to day: requests, orders, hours'**
+  String get managerHelp;
+
+  /// Role help
+  ///
+  /// In en, this message translates to:
+  /// **'Takes requests and updates orders'**
+  String get staffHelp;
+
+  /// Switches label
+  ///
+  /// In en, this message translates to:
+  /// **'They may also'**
+  String get allowLabel;
+
+  /// Switch (managers only)
+  ///
+  /// In en, this message translates to:
+  /// **'Change prices'**
+  String get allowEditPrices;
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'Send quotes to customers'**
+  String get allowSendQuotes;
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'See customers’ phone numbers'**
+  String get allowSeePhone;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Create invite'**
+  String get createInvite;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'This number already works at your shop.'**
+  String get alreadyWorksHere;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t create the invite. Check your connection and try again.'**
+  String get inviteFailed;
+
+  /// Invite code screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Invite for {name}'**
+  String inviteReadyTitle(String name);
+
+  /// Invite code screen
+  ///
+  /// In en, this message translates to:
+  /// **'Ask them to open Dwaartak Pro, sign in with their mobile, choose “I work at a shop” and enter this code within 48 hours. It works once, only for their number.'**
+  String get inviteReadyBody;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Send on WhatsApp'**
+  String get sendOnWhatsApp;
+
+  /// WhatsApp message text
+  ///
+  /// In en, this message translates to:
+  /// **'{shop} added you on Dwaartak Pro. Sign in with this mobile, choose “I work at a shop” and enter code {code}. It works for 48 hours.'**
+  String inviteMessage(String shop, String code);
+
+  /// Screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit employee'**
+  String get editEmployee;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pauseEmployee;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'Paused people can’t open the shop app until you resume them.'**
+  String get pauseHelp;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resumeEmployee;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from shop'**
+  String get removeEmployee;
+
+  /// Dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String removeEmployeeTitle(String name);
+
+  /// Dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'They can’t use the shop app any more. Their EMP ID stays in your records; their ID copy is deleted after 90 days.'**
+  String get removeEmployeeBody;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paused'**
+  String employeePausedToast(String name);
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can use the shop app again'**
+  String employeeResumedToast(String name);
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed'**
+  String employeeRemovedToast(String name);
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get employeeSaved;
+
+  /// Member screen
+  ///
+  /// In en, this message translates to:
+  /// **'Removed. Their EMP ID stays in your records.'**
+  String get removedNote;
+
+  /// Button: reactivate a removed member
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back'**
+  String get bringBack;
+
+  /// Section / screen title
+  ///
+  /// In en, this message translates to:
+  /// **'ID (masked Aadhaar)'**
+  String get idTitle;
+
+  /// ID explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a masked Aadhaar: it shows only the last 4 digits. Download it from the UIDAI website or the mAadhaar app. Only the owner and the Dwaartak team can see it.'**
+  String get idBody;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Last 4 digits of the Aadhaar number'**
+  String get fieldLast4;
+
+  /// Validation
+  ///
+  /// In en, this message translates to:
+  /// **'Enter exactly 4 digits.'**
+  String get last4Error;
+
+  /// Consent checkbox (employee)
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to share my masked Aadhaar with the shop owner and Dwaartak'**
+  String get idConsentSelf;
+
+  /// Consent checkbox (owner uploading)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} agreed to share their masked Aadhaar'**
+  String idConsentOwner(String name);
+
+  /// Validation
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the box first.'**
+  String get idConsentError;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the file and save'**
+  String get chooseIdFile;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'ID saved'**
+  String get idSaved;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'ID removed'**
+  String get idRemoved;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Remove ID'**
+  String get removeId;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Replace ID'**
+  String get replaceId;
+
+  /// ID row
+  ///
+  /// In en, this message translates to:
+  /// **'Aadhaar ••••{last4} · uploaded {date}'**
+  String idUploadedLine(String last4, String date);
+
+  /// Profile line for staff
+  ///
+  /// In en, this message translates to:
+  /// **'Shop code {code} · {emp}'**
+  String myShopCodeLine(String code, String emp);
+
+  /// Profile row / sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Password for the shop phone'**
+  String get passwordTitle;
+
+  /// Profile row subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Set or change it, to sign in with the shop code'**
+  String get passwordRowSub;
+
+  /// Sheet body
+  ///
+  /// In en, this message translates to:
+  /// **'With a password you can sign in on a shared shop phone with the shop code and your EMP ID, without a WhatsApp code.'**
+  String get passwordBody;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get fieldNewPassword;
+
+  /// Field helper
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters. Don’t use your mobile number or name.'**
+  String get passwordHelper;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Type it again'**
+  String get fieldRepeatPassword;
+
+  /// Validation
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get passwordTooShort;
+
+  /// Validation
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords don’t match.'**
+  String get passwordMismatch;
+
+  /// Server refused
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a stronger password.'**
+  String get passwordWeak;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Password saved'**
+  String get passwordSaved;
+
+  /// Tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// Tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// Admin website name
+  ///
+  /// In en, this message translates to:
+  /// **'Dwaartak Admin'**
+  String get adminTitle;
+
+  /// Admin sign-in intro
+  ///
+  /// In en, this message translates to:
+  /// **'For the Dwaartak team only.'**
+  String get adminSignInBody;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get fieldEmail;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Email or password is wrong.'**
+  String get adminLoginWrong;
+
+  /// MFA enrolment title
+  ///
+  /// In en, this message translates to:
+  /// **'Add an authenticator app'**
+  String get adminEnrolTitle;
+
+  /// MFA enrolment body
+  ///
+  /// In en, this message translates to:
+  /// **'Admin access needs a second step. Scan this code with Google Authenticator, Microsoft Authenticator or a similar app, then type the 6-digit code it shows.'**
+  String get adminEnrolBody;
+
+  /// MFA enrolment manual key
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t scan? Type this key: {secret}'**
+  String adminSecretLabel(String secret);
+
+  /// MFA code title
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your authenticator code'**
+  String get adminCodeTitle;
+
+  /// MFA code body
+  ///
+  /// In en, this message translates to:
+  /// **'Open your authenticator app and type the 6-digit code for Dwaartak Admin.'**
+  String get adminCodeBody;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get fieldSixDigits;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'That code didn’t work. Codes change every 30 seconds; try the current one.'**
+  String get adminCodeWrong;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verifyAction;
+
+  /// Title
+  ///
+  /// In en, this message translates to:
+  /// **'This account isn’t an admin'**
+  String get adminNotAdminTitle;
+
+  /// Body
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the Dwaartak owner to grant admin access, then sign in again.'**
+  String get adminNotAdminBody;
+
+  /// Admin nav
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get navDashboard;
+
+  /// Admin nav
+  ///
+  /// In en, this message translates to:
+  /// **'Shops'**
+  String get navShops;
+
+  /// Admin nav
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get navCustomers;
+
+  /// Admin nav
+  ///
+  /// In en, this message translates to:
+  /// **'Owners & workers'**
+  String get navShopPeople;
+
+  /// Admin nav
+  ///
+  /// In en, this message translates to:
+  /// **'Complaints'**
+  String get navComplaints;
+
+  /// Admin nav
+  ///
+  /// In en, this message translates to:
+  /// **'GST & documents'**
+  String get navGst;
+
+  /// Admin nav
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log'**
+  String get navAudit;
+
+  /// Dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'Shops waiting for approval'**
+  String get dashWaiting;
+
+  /// Dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'Documents to check'**
+  String get dashDocs;
+
+  /// Dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'Open complaints'**
+  String get dashReports;
+
+  /// Dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'Live shops that changed name or address'**
+  String get dashReviewRequests;
+
+  /// Dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'Live shops'**
+  String get dashLive;
+
+  /// Dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'Shops being set up'**
+  String get dashDraft;
+
+  /// Dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'Paused shops'**
+  String get dashSuspended;
+
+  /// Dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get dashCustomers;
+
+  /// Dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'Owners and workers'**
+  String get dashShopPeople;
+
+  /// Dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'New sign-ups this week'**
+  String get dashNewPeople;
+
+  /// Dashboard note
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings, payments and refunds arrive with booking and payments (Section 5).'**
+  String get dashMoneyLater;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this. Check your connection and try again.'**
+  String get adminLoadError;
+
+  /// Search hint
+  ///
+  /// In en, this message translates to:
+  /// **'Shop name, shop code or owner’s number'**
+  String get adminSearchShops;
+
+  /// Search hint
+  ///
+  /// In en, this message translates to:
+  /// **'Name, number or EMP ID'**
+  String get adminSearchPeople;
+
+  /// Filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allStatuses;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here'**
+  String get adminNothingHere;
+
+  /// Shop row subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'{area} · {code} · owner {owner}'**
+  String adminShopLine(String area, String code, String owner);
+
+  /// Shop row
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 document to check} other{{count} documents to check}}'**
+  String adminDocsPending(int count);
+
+  /// Shop row
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 open complaint} other{{count} open complaints}}'**
+  String adminReportsOpen(int count);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Approve: go live'**
+  String get approveShop;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Send back with a reason'**
+  String get rejectShop;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Start review'**
+  String get startReview;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Pause shop'**
+  String get pauseShop;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Make live again'**
+  String get reopenShop;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Close shop for good'**
+  String get closeShop;
+
+  /// Button: clear review request
+  ///
+  /// In en, this message translates to:
+  /// **'Name and address checked'**
+  String get clearReview;
+
+  /// Reason dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Why?'**
+  String get reasonTitle;
+
+  /// Reason dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'Saved in the audit log. When you send a shop back or pause it, the shop sees this reason.'**
+  String get reasonBody;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get fieldReason;
+
+  /// Validation
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reason.'**
+  String get reasonError;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirmAction;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get adminDone;
+
+  /// Toast with the database's reason
+  ///
+  /// In en, this message translates to:
+  /// **'Not done: {message}'**
+  String adminRefused(String message);
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t do that. Check your connection and try again.'**
+  String get adminFailed;
+
+  /// Shop detail section
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get sectionDetails;
+
+  /// Shop detail section
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get sectionPhotos;
+
+  /// Shop detail section
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get sectionDocuments;
+
+  /// Shop detail section
+  ///
+  /// In en, this message translates to:
+  /// **'Price list'**
+  String get sectionPrices;
+
+  /// Shop detail section
+  ///
+  /// In en, this message translates to:
+  /// **'Owner and staff'**
+  String get sectionStaffAdmin;
+
+  /// Shop detail section
+  ///
+  /// In en, this message translates to:
+  /// **'Commission and agreement'**
+  String get sectionMoney;
+
+  /// Shop detail section
+  ///
+  /// In en, this message translates to:
+  /// **'GST, Udyam and UPI'**
+  String get sectionTaxIds;
+
+  /// Shop detail section
+  ///
+  /// In en, this message translates to:
+  /// **'Complaints'**
+  String get sectionComplaints;
+
+  /// Empty value
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get noneYet;
+
+  /// Empty value
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
+  /// Button: open a document
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openDocument;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get approveDocument;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Send back'**
+  String get rejectDocument;
+
+  /// Document kind
+  ///
+  /// In en, this message translates to:
+  /// **'ID proof'**
+  String get docKindIdProof;
+
+  /// Document kind
+  ///
+  /// In en, this message translates to:
+  /// **'Shop proof'**
+  String get docKindShopProof;
+
+  /// Document kind
+  ///
+  /// In en, this message translates to:
+  /// **'Other document'**
+  String get docKindOther;
+
+  /// Shop detail
+  ///
+  /// In en, this message translates to:
+  /// **'Commission {rate}%'**
+  String commissionLine(String rate);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Change commission'**
+  String get changeCommission;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'New rate (8 to 12 %)'**
+  String get fieldCommission;
+
+  /// Validation
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 8 to 12.'**
+  String get commissionError;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to new orders from today; a rise asks the owner to accept again.'**
+  String get commissionFrom;
+
+  /// Shop detail
+  ///
+  /// In en, this message translates to:
+  /// **'Agreement {version} accepted {date} at {rate}%'**
+  String agreementLine(String version, String date, String rate);
+
+  /// Shop detail
+  ///
+  /// In en, this message translates to:
+  /// **'Says women tailors work here'**
+  String get womenTailorsDeclared;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Verify women tailors'**
+  String get verifyWomenTailors;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the badge'**
+  String get removeWomenBadge;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editAction;
+
+  /// Dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit shop details'**
+  String get editShopTitle;
+
+  /// Dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit GST, Udyam and UPI'**
+  String get editTaxTitle;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'GST number'**
+  String get fieldGst;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Udyam number'**
+  String get fieldUdyam;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID'**
+  String get fieldUpi;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'About the shop'**
+  String get fieldDescription;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get fieldPersonName;
+
+  /// Dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit name'**
+  String get editPersonTitle;
+
+  /// Staff row
+  ///
+  /// In en, this message translates to:
+  /// **'{code} · {role} · {status}'**
+  String memberLineAdmin(String code, String role, String status);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Open ID'**
+  String get openId;
+
+  /// Staff row
+  ///
+  /// In en, this message translates to:
+  /// **'ID copy deleted on {date}'**
+  String idDeletesOn(String date);
+
+  /// Person row
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No orders} =1{1 order} other{{count} orders}}'**
+  String ordersCount(int count);
+
+  /// Person row
+  ///
+  /// In en, this message translates to:
+  /// **'Joined {date}'**
+  String joinedOn(String date);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Open shop'**
+  String get openShop;
+
+  /// Report reason
+  ///
+  /// In en, this message translates to:
+  /// **'Closed or wrong address'**
+  String get reportReasonClosed;
+
+  /// Report reason
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong prices or details'**
+  String get reportReasonDetails;
+
+  /// Report reason
+  ///
+  /// In en, this message translates to:
+  /// **'Rude or unsafe'**
+  String get reportReasonRude;
+
+  /// Report reason
+  ///
+  /// In en, this message translates to:
+  /// **'Fake shop or stolen photos'**
+  String get reportReasonFake;
+
+  /// Report reason
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get reportReasonOther;
+
+  /// Report button / status
+  ///
+  /// In en, this message translates to:
+  /// **'Action taken'**
+  String get reportActioned;
+
+  /// Report button / status
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get reportDismissed;
+
+  /// Report status
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get reportOpen;
+
+  /// Filter
+  ///
+  /// In en, this message translates to:
+  /// **'Show closed ones too'**
+  String get showClosed;
+
+  /// GST page intro
+  ///
+  /// In en, this message translates to:
+  /// **'Shops with GST or Udyam numbers and documents to check.'**
+  String get gstHeader;
+
+  /// GST row
+  ///
+  /// In en, this message translates to:
+  /// **'GST {gst} · Udyam {udyam}'**
+  String gstLine(String gst, String udyam);
+
+  /// Audit row
+  ///
+  /// In en, this message translates to:
+  /// **'Before: {value}'**
+  String auditBefore(String value);
+
+  /// Audit row
+  ///
+  /// In en, this message translates to:
+  /// **'After: {value}'**
+  String auditAfter(String value);
+
+  /// Audit row
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String auditReason(String reason);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOutAction;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refreshAction;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

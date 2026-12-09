@@ -1,5 +1,5 @@
 name: gys_admin
-description: Dwaartak app.
+description: Dwaartak admin website.
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -11,12 +11,20 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_riverpod: ^3.5.0
+  flutter_svg: ^2.5.1
+  gys_core: any
   gys_design_system: any
+  gys_l10n: any
+  gys_shell: any
+  lucide_icons_flutter: ^4.0.5
   material_ui: ^1.11.1
+  supabase_flutter: ^2.18.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  gys_test_support: any
 
 flutter:
   uses-material-design: true

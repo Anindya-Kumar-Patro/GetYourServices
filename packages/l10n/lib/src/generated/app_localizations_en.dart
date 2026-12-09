@@ -1491,4 +1491,914 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemSaved => 'Stock item saved';
+
+  @override
+  String get photosTitle => 'Shop photos';
+
+  @override
+  String get photosBody =>
+      'Customers choose a shop by its photos. Add the shop front, the inside, and at least 5 photos of your work.';
+
+  @override
+  String workPhotosProgress(int count, int need) {
+    return '$count of $need needed';
+  }
+
+  @override
+  String workPhotosCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count photos', one: '1 photo');
+    return '$_temp0';
+  }
+
+  @override
+  String get addPhotos => 'Add photos';
+
+  @override
+  String get replacePhoto => 'Replace photo';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get chooseFile => 'Choose a photo or PDF';
+
+  @override
+  String get uploading => 'Uploading…';
+
+  @override
+  String photosAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count photos added', one: 'Photo added');
+    return '$_temp0';
+  }
+
+  @override
+  String get uploadFailed => 'Couldn’t upload. Check your connection and try again.';
+
+  @override
+  String fileTooBig(int mb) {
+    return 'This file is over $mb MB. Choose a smaller one.';
+  }
+
+  @override
+  String get fileWrongType => 'Choose a photo (JPG, PNG) or a PDF.';
+
+  @override
+  String workPhotoLabel(int n) {
+    return 'Work photo $n';
+  }
+
+  @override
+  String get moveEarlier => 'Move earlier';
+
+  @override
+  String get moveLater => 'Move later';
+
+  @override
+  String get photoGarment => 'What’s in this photo (optional)';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get removePhotoTitle => 'Remove this photo?';
+
+  @override
+  String get removePhotoBody => 'Customers won’t see it any more.';
+
+  @override
+  String get photoRemoved => 'Photo removed';
+
+  @override
+  String workPhotoLimit(int max) {
+    return 'You can have up to $max work photos.';
+  }
+
+  @override
+  String get documentsTitle => 'Documents';
+
+  @override
+  String get documentsBody => 'We check these before your shop goes live. Only you and the Dwaartak team can see them.';
+
+  @override
+  String get idProofHelp => 'Masked Aadhaar (shows only the last 4 digits), PAN, voter ID or driving licence';
+
+  @override
+  String get shopProofHelp =>
+      'Trade licence, Udyam or GST certificate, rent agreement, or an electricity bill for the shop';
+
+  @override
+  String get docNotUploaded => 'Not uploaded';
+
+  @override
+  String get docPending => 'Being checked';
+
+  @override
+  String get docApproved => 'Approved';
+
+  @override
+  String get docRejected => 'Sent back';
+
+  @override
+  String docUploadedOn(String date) {
+    return 'Uploaded $date';
+  }
+
+  @override
+  String get uploadAction => 'Upload';
+
+  @override
+  String get uploadAgain => 'Upload again';
+
+  @override
+  String get docUploaded => 'Document uploaded';
+
+  @override
+  String get agreementIntro => 'Please read this before sending your shop for approval.';
+
+  @override
+  String agreementP1(String rate) {
+    return 'Commission: Dwaartak takes $rate% of each order completed through the app, worked out after any discount you give. Walk-in orders you record yourself are free.';
+  }
+
+  @override
+  String get agreementP2 =>
+      'Your prices: customers book against the prices and ready dates you show. Change them any time; orders already placed keep their price.';
+
+  @override
+  String get agreementP3 =>
+      'Replying: answer new requests within the reply time shown in the app, or they expire and the customer is shown other shops.';
+
+  @override
+  String get agreementP4 =>
+      'Customer details: use a customer’s phone number and measurements only for their order. Don’t share them or keep them for anything else.';
+
+  @override
+  String get agreementP5 => 'Photos: show only your own shop and your own work.';
+
+  @override
+  String get agreementP6 =>
+      'Complaints: Dwaartak may pause a shop after serious or repeated complaints, and will tell you why.';
+
+  @override
+  String get agreementP7 =>
+      'Leaving: you can stop using Dwaartak at any time. Orders you have already accepted must be finished, or cancelled with the customer.';
+
+  @override
+  String get agreementP8 =>
+      'Changes: if the commission goes up, you’ll be asked to accept again before it applies to you.';
+
+  @override
+  String agreementDraftNote(String version) {
+    return 'Draft $version. A lawyer will review it before Dwaartak launches, and you’ll be asked to accept the final version.';
+  }
+
+  @override
+  String get agreeCheck => 'I have read this and I agree';
+
+  @override
+  String get agreeFirst => 'Tick the box to agree first.';
+
+  @override
+  String get acceptAction => 'Accept';
+
+  @override
+  String agreementAcceptedOn(String version, String date) {
+    return 'You accepted version $version on $date.';
+  }
+
+  @override
+  String get agreementDone => 'Agreement accepted';
+
+  @override
+  String get agreementToAccept => 'To accept';
+
+  @override
+  String get agreementLoadError => 'Couldn’t load the agreement.';
+
+  @override
+  String get sendForApproval => 'Send for approval';
+
+  @override
+  String get submitTitle => 'Send your shop for approval?';
+
+  @override
+  String get submitBody => 'We’ll check your details, photos and documents and show the result here.';
+
+  @override
+  String get submitted => 'Sent for approval';
+
+  @override
+  String get submitFailed => 'Couldn’t send. Check your connection and try again.';
+
+  @override
+  String get submitNotReady => 'Finish every item marked To do to send your shop for approval.';
+
+  @override
+  String get ownerSubmits => 'Only the owner can send the shop for approval.';
+
+  @override
+  String get ownerOnlyDocuments => 'Only the owner can see and upload documents.';
+
+  @override
+  String get photosLoadError => 'Couldn’t load your photos.';
+
+  @override
+  String get documentsLoadError => 'Couldn’t load your documents.';
+
+  @override
+  String get shopCodeSignInLink => 'Shop phone? Sign in with shop code';
+
+  @override
+  String get shopCodeSignInTitle => 'Sign in with shop code';
+
+  @override
+  String get shopCodeSignInBody =>
+      'For staff who have set a password. First time? Sign in with your mobile and set a password in Profile.';
+
+  @override
+  String get fieldShopCode => 'Shop code';
+
+  @override
+  String get fieldEmployeeId => 'EMP ID';
+
+  @override
+  String get employeeIdHint => 'EMP-02';
+
+  @override
+  String get fieldPassword => 'Password';
+
+  @override
+  String get signInAction => 'Sign in';
+
+  @override
+  String get staffLoginWrong => 'Shop code, EMP ID or password is wrong.';
+
+  @override
+  String get staffLoginLimited => 'Too many tries. Wait 15 minutes, or sign in with your mobile.';
+
+  @override
+  String get forgotPasswordHint => 'Forgot your password? Sign in with your mobile and set a new one in Profile.';
+
+  @override
+  String get useMobileInstead => 'Sign in with mobile instead';
+
+  @override
+  String get staffTitle => 'Staff';
+
+  @override
+  String get staffBody =>
+      'Everyone who works at the shop, with their EMP ID. Each one signs in to the shop app with their own mobile.';
+
+  @override
+  String staffSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count people', one: 'Only you');
+    return '$_temp0';
+  }
+
+  @override
+  String shopCodeLabel(String code) {
+    return 'Shop code: $code';
+  }
+
+  @override
+  String get shopCodeHelp =>
+      'Staff who set a password can sign in on a shared shop phone with this code, their EMP ID and password.';
+
+  @override
+  String get copyCode => 'Copy code';
+
+  @override
+  String get codeCopied => 'Code copied';
+
+  @override
+  String get addEmployee => 'Add employee';
+
+  @override
+  String get youLabel => 'You';
+
+  @override
+  String get noName => 'No name yet';
+
+  @override
+  String get memberActive => 'Active';
+
+  @override
+  String get memberPaused => 'Paused';
+
+  @override
+  String get memberRemoved => 'Removed';
+
+  @override
+  String idOnFile(String last4) {
+    return 'Aadhaar ••••$last4';
+  }
+
+  @override
+  String get noIdYet => 'No ID yet';
+
+  @override
+  String get passwordSet => 'Password set';
+
+  @override
+  String get invitesTitle => 'Invites not used yet';
+
+  @override
+  String inviteLine(String role, String last4, String date) {
+    return '$role · mobile ending $last4 · until $date';
+  }
+
+  @override
+  String get cancelInvite => 'Cancel invite';
+
+  @override
+  String get inviteCancelled => 'Invite cancelled';
+
+  @override
+  String get staffLoadError => 'Couldn’t load your staff.';
+
+  @override
+  String get addEmployeeBody =>
+      'They’ll sign in with their own mobile and this invite code. You can change what they can do later.';
+
+  @override
+  String get fieldEmployeeName => 'Their name';
+
+  @override
+  String get employeeNameError => 'Enter their name.';
+
+  @override
+  String get fieldEmployeeMobile => 'Their mobile number';
+
+  @override
+  String get employeeMobileHelper => 'They must sign in with this number to join';
+
+  @override
+  String get mobileError => 'Enter a 10-digit mobile number.';
+
+  @override
+  String get roleLabel => 'Role';
+
+  @override
+  String get managerHelp => 'Runs the shop day to day: requests, orders, hours';
+
+  @override
+  String get staffHelp => 'Takes requests and updates orders';
+
+  @override
+  String get allowLabel => 'They may also';
+
+  @override
+  String get allowEditPrices => 'Change prices';
+
+  @override
+  String get allowSendQuotes => 'Send quotes to customers';
+
+  @override
+  String get allowSeePhone => 'See customers’ phone numbers';
+
+  @override
+  String get createInvite => 'Create invite';
+
+  @override
+  String get alreadyWorksHere => 'This number already works at your shop.';
+
+  @override
+  String get inviteFailed => 'Couldn’t create the invite. Check your connection and try again.';
+
+  @override
+  String inviteReadyTitle(String name) {
+    return 'Invite for $name';
+  }
+
+  @override
+  String get inviteReadyBody =>
+      'Ask them to open Dwaartak Pro, sign in with their mobile, choose “I work at a shop” and enter this code within 48 hours. It works once, only for their number.';
+
+  @override
+  String get sendOnWhatsApp => 'Send on WhatsApp';
+
+  @override
+  String inviteMessage(String shop, String code) {
+    return '$shop added you on Dwaartak Pro. Sign in with this mobile, choose “I work at a shop” and enter code $code. It works for 48 hours.';
+  }
+
+  @override
+  String get editEmployee => 'Edit employee';
+
+  @override
+  String get pauseEmployee => 'Pause';
+
+  @override
+  String get pauseHelp => 'Paused people can’t open the shop app until you resume them.';
+
+  @override
+  String get resumeEmployee => 'Resume';
+
+  @override
+  String get removeEmployee => 'Remove from shop';
+
+  @override
+  String removeEmployeeTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get removeEmployeeBody =>
+      'They can’t use the shop app any more. Their EMP ID stays in your records; their ID copy is deleted after 90 days.';
+
+  @override
+  String employeePausedToast(String name) {
+    return '$name paused';
+  }
+
+  @override
+  String employeeResumedToast(String name) {
+    return '$name can use the shop app again';
+  }
+
+  @override
+  String employeeRemovedToast(String name) {
+    return '$name removed';
+  }
+
+  @override
+  String get employeeSaved => 'Saved';
+
+  @override
+  String get removedNote => 'Removed. Their EMP ID stays in your records.';
+
+  @override
+  String get bringBack => 'Bring back';
+
+  @override
+  String get idTitle => 'ID (masked Aadhaar)';
+
+  @override
+  String get idBody =>
+      'Upload a masked Aadhaar: it shows only the last 4 digits. Download it from the UIDAI website or the mAadhaar app. Only the owner and the Dwaartak team can see it.';
+
+  @override
+  String get fieldLast4 => 'Last 4 digits of the Aadhaar number';
+
+  @override
+  String get last4Error => 'Enter exactly 4 digits.';
+
+  @override
+  String get idConsentSelf => 'I agree to share my masked Aadhaar with the shop owner and Dwaartak';
+
+  @override
+  String idConsentOwner(String name) {
+    return '$name agreed to share their masked Aadhaar';
+  }
+
+  @override
+  String get idConsentError => 'Tick the box first.';
+
+  @override
+  String get chooseIdFile => 'Choose the file and save';
+
+  @override
+  String get idSaved => 'ID saved';
+
+  @override
+  String get idRemoved => 'ID removed';
+
+  @override
+  String get removeId => 'Remove ID';
+
+  @override
+  String get replaceId => 'Replace ID';
+
+  @override
+  String idUploadedLine(String last4, String date) {
+    return 'Aadhaar ••••$last4 · uploaded $date';
+  }
+
+  @override
+  String myShopCodeLine(String code, String emp) {
+    return 'Shop code $code · $emp';
+  }
+
+  @override
+  String get passwordTitle => 'Password for the shop phone';
+
+  @override
+  String get passwordRowSub => 'Set or change it, to sign in with the shop code';
+
+  @override
+  String get passwordBody =>
+      'With a password you can sign in on a shared shop phone with the shop code and your EMP ID, without a WhatsApp code.';
+
+  @override
+  String get fieldNewPassword => 'New password';
+
+  @override
+  String get passwordHelper => 'At least 8 characters. Don’t use your mobile number or name.';
+
+  @override
+  String get fieldRepeatPassword => 'Type it again';
+
+  @override
+  String get passwordTooShort => 'Use at least 8 characters.';
+
+  @override
+  String get passwordMismatch => 'The two passwords don’t match.';
+
+  @override
+  String get passwordWeak => 'Choose a stronger password.';
+
+  @override
+  String get passwordSaved => 'Password saved';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get adminTitle => 'Dwaartak Admin';
+
+  @override
+  String get adminSignInBody => 'For the Dwaartak team only.';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get adminLoginWrong => 'Email or password is wrong.';
+
+  @override
+  String get adminEnrolTitle => 'Add an authenticator app';
+
+  @override
+  String get adminEnrolBody =>
+      'Admin access needs a second step. Scan this code with Google Authenticator, Microsoft Authenticator or a similar app, then type the 6-digit code it shows.';
+
+  @override
+  String adminSecretLabel(String secret) {
+    return 'Can’t scan? Type this key: $secret';
+  }
+
+  @override
+  String get adminCodeTitle => 'Enter your authenticator code';
+
+  @override
+  String get adminCodeBody => 'Open your authenticator app and type the 6-digit code for Dwaartak Admin.';
+
+  @override
+  String get fieldSixDigits => '6-digit code';
+
+  @override
+  String get adminCodeWrong => 'That code didn’t work. Codes change every 30 seconds; try the current one.';
+
+  @override
+  String get verifyAction => 'Verify';
+
+  @override
+  String get adminNotAdminTitle => 'This account isn’t an admin';
+
+  @override
+  String get adminNotAdminBody => 'Ask the Dwaartak owner to grant admin access, then sign in again.';
+
+  @override
+  String get navDashboard => 'Dashboard';
+
+  @override
+  String get navShops => 'Shops';
+
+  @override
+  String get navCustomers => 'Customers';
+
+  @override
+  String get navShopPeople => 'Owners & workers';
+
+  @override
+  String get navComplaints => 'Complaints';
+
+  @override
+  String get navGst => 'GST & documents';
+
+  @override
+  String get navAudit => 'Audit log';
+
+  @override
+  String get dashWaiting => 'Shops waiting for approval';
+
+  @override
+  String get dashDocs => 'Documents to check';
+
+  @override
+  String get dashReports => 'Open complaints';
+
+  @override
+  String get dashReviewRequests => 'Live shops that changed name or address';
+
+  @override
+  String get dashLive => 'Live shops';
+
+  @override
+  String get dashDraft => 'Shops being set up';
+
+  @override
+  String get dashSuspended => 'Paused shops';
+
+  @override
+  String get dashCustomers => 'Customers';
+
+  @override
+  String get dashShopPeople => 'Owners and workers';
+
+  @override
+  String get dashNewPeople => 'New sign-ups this week';
+
+  @override
+  String get dashMoneyLater => 'Earnings, payments and refunds arrive with booking and payments (Section 5).';
+
+  @override
+  String get adminLoadError => 'Couldn’t load this. Check your connection and try again.';
+
+  @override
+  String get adminSearchShops => 'Shop name, shop code or owner’s number';
+
+  @override
+  String get adminSearchPeople => 'Name, number or EMP ID';
+
+  @override
+  String get allStatuses => 'All';
+
+  @override
+  String get adminNothingHere => 'Nothing here';
+
+  @override
+  String adminShopLine(String area, String code, String owner) {
+    return '$area · $code · owner $owner';
+  }
+
+  @override
+  String adminDocsPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documents to check',
+      one: '1 document to check',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminReportsOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open complaints',
+      one: '1 open complaint',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get approveShop => 'Approve: go live';
+
+  @override
+  String get rejectShop => 'Send back with a reason';
+
+  @override
+  String get startReview => 'Start review';
+
+  @override
+  String get pauseShop => 'Pause shop';
+
+  @override
+  String get reopenShop => 'Make live again';
+
+  @override
+  String get closeShop => 'Close shop for good';
+
+  @override
+  String get clearReview => 'Name and address checked';
+
+  @override
+  String get reasonTitle => 'Why?';
+
+  @override
+  String get reasonBody => 'Saved in the audit log. When you send a shop back or pause it, the shop sees this reason.';
+
+  @override
+  String get fieldReason => 'Reason';
+
+  @override
+  String get reasonError => 'Write a reason.';
+
+  @override
+  String get confirmAction => 'Confirm';
+
+  @override
+  String get adminDone => 'Done';
+
+  @override
+  String adminRefused(String message) {
+    return 'Not done: $message';
+  }
+
+  @override
+  String get adminFailed => 'Couldn’t do that. Check your connection and try again.';
+
+  @override
+  String get sectionDetails => 'Details';
+
+  @override
+  String get sectionPhotos => 'Photos';
+
+  @override
+  String get sectionDocuments => 'Documents';
+
+  @override
+  String get sectionPrices => 'Price list';
+
+  @override
+  String get sectionStaffAdmin => 'Owner and staff';
+
+  @override
+  String get sectionMoney => 'Commission and agreement';
+
+  @override
+  String get sectionTaxIds => 'GST, Udyam and UPI';
+
+  @override
+  String get sectionComplaints => 'Complaints';
+
+  @override
+  String get noneYet => 'None yet';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get openDocument => 'Open';
+
+  @override
+  String get approveDocument => 'Approve';
+
+  @override
+  String get rejectDocument => 'Send back';
+
+  @override
+  String get docKindIdProof => 'ID proof';
+
+  @override
+  String get docKindShopProof => 'Shop proof';
+
+  @override
+  String get docKindOther => 'Other document';
+
+  @override
+  String commissionLine(String rate) {
+    return 'Commission $rate%';
+  }
+
+  @override
+  String get changeCommission => 'Change commission';
+
+  @override
+  String get fieldCommission => 'New rate (8 to 12 %)';
+
+  @override
+  String get commissionError => 'Enter 8 to 12.';
+
+  @override
+  String get commissionFrom => 'Applies to new orders from today; a rise asks the owner to accept again.';
+
+  @override
+  String agreementLine(String version, String date, String rate) {
+    return 'Agreement $version accepted $date at $rate%';
+  }
+
+  @override
+  String get womenTailorsDeclared => 'Says women tailors work here';
+
+  @override
+  String get verifyWomenTailors => 'Verify women tailors';
+
+  @override
+  String get removeWomenBadge => 'Remove the badge';
+
+  @override
+  String get editAction => 'Edit';
+
+  @override
+  String get editShopTitle => 'Edit shop details';
+
+  @override
+  String get editTaxTitle => 'Edit GST, Udyam and UPI';
+
+  @override
+  String get fieldGst => 'GST number';
+
+  @override
+  String get fieldUdyam => 'Udyam number';
+
+  @override
+  String get fieldUpi => 'UPI ID';
+
+  @override
+  String get fieldDescription => 'About the shop';
+
+  @override
+  String get fieldPersonName => 'Name';
+
+  @override
+  String get editPersonTitle => 'Edit name';
+
+  @override
+  String memberLineAdmin(String code, String role, String status) {
+    return '$code · $role · $status';
+  }
+
+  @override
+  String get openId => 'Open ID';
+
+  @override
+  String idDeletesOn(String date) {
+    return 'ID copy deleted on $date';
+  }
+
+  @override
+  String ordersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orders',
+      one: '1 order',
+      zero: 'No orders',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String joinedOn(String date) {
+    return 'Joined $date';
+  }
+
+  @override
+  String get openShop => 'Open shop';
+
+  @override
+  String get reportReasonClosed => 'Closed or wrong address';
+
+  @override
+  String get reportReasonDetails => 'Wrong prices or details';
+
+  @override
+  String get reportReasonRude => 'Rude or unsafe';
+
+  @override
+  String get reportReasonFake => 'Fake shop or stolen photos';
+
+  @override
+  String get reportReasonOther => 'Other';
+
+  @override
+  String get reportActioned => 'Action taken';
+
+  @override
+  String get reportDismissed => 'Dismiss';
+
+  @override
+  String get reportOpen => 'Open';
+
+  @override
+  String get showClosed => 'Show closed ones too';
+
+  @override
+  String get gstHeader => 'Shops with GST or Udyam numbers and documents to check.';
+
+  @override
+  String gstLine(String gst, String udyam) {
+    return 'GST $gst · Udyam $udyam';
+  }
+
+  @override
+  String auditBefore(String value) {
+    return 'Before: $value';
+  }
+
+  @override
+  String auditAfter(String value) {
+    return 'After: $value';
+  }
+
+  @override
+  String auditReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get signOutAction => 'Sign out';
+
+  @override
+  String get refreshAction => 'Refresh';
 }

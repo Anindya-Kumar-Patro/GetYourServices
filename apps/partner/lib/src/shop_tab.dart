@@ -3,11 +3,14 @@ import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
+import 'package:gys_partner/src/documents.dart';
 import 'package:gys_partner/src/home.dart' show setupChecklistProvider;
 import 'package:gys_partner/src/hours.dart';
 import 'package:gys_partner/src/leave.dart';
+import 'package:gys_partner/src/photos.dart';
 import 'package:gys_partner/src/price_list.dart';
 import 'package:gys_partner/src/shop_details.dart';
+import 'package:gys_partner/src/staff.dart';
 import 'package:gys_shell/gys_shell.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -67,6 +70,18 @@ class ShopTab extends ConsumerWidget {
                 onTap: () => _open(context, PriceListScreen(shop: shop)),
               ),
               SettingsTile(
+                icon: AppIcons.image,
+                title: l.photosTitle,
+                subtitle: switch (ref.watch(shopPhotosProvider(shop.partnerId)).value?.valueOrNull) {
+                  final List<ShopPhoto> p => switch (p.where((x) => x.kind == PhotoKind.work).length) {
+                    < minWorkPhotos && final n => l.workPhotosProgress(n, minWorkPhotos),
+                    final n => l.workPhotosCount(n),
+                  },
+                  null => null,
+                },
+                onTap: () => _open(context, PhotosScreen(partnerId: shop.partnerId)),
+              ),
+              SettingsTile(
                 icon: AppIcons.stitching,
                 title: l.shopDetailsTitle,
                 subtitle: _detailsSummary(l, s.details),
@@ -86,6 +101,40 @@ class ShopTab extends ConsumerWidget {
               ),
             ],
           ),
+          const SizedBox(height: AppSpacing.s24),
+          if (shop.isOwner)
+            SettingsGroup(
+              children: [
+                SettingsTile(
+                  icon: AppIcons.staff,
+                  title: l.staffTitle,
+                  subtitle: switch (ref.watch(staffProvider(shop.partnerId)).value?.valueOrNull) {
+                    (final List<StaffMember> m, _) => l.staffSummary(
+                      m.where((x) => x.status != MemberStatus.removed).length,
+                    ),
+                    null => null,
+                  },
+                  onTap: () => _open(context, StaffScreen(shop: shop)),
+                ),
+                SettingsTile(
+                  icon: AppIcons.verified,
+                  title: l.documentsTitle,
+                  onTap: () => _open(context, DocumentsScreen(partnerId: shop.partnerId)),
+                ),
+                SettingsTile(
+                  icon: AppIcons.edit,
+                  title: l.setupAgreement,
+                  subtitle: switch (ref.watch(agreementProvider(shop.partnerId)).value?.valueOrNull) {
+                    AgreementState(needed: true) => l.agreementToAccept,
+                    AgreementState() => l.agreementDone,
+                    null => null,
+                  },
+                  onTap: () => _open(context, AgreementScreen(partnerId: shop.partnerId)),
+                ),
+              ],
+            )
+          else
+            Text(l.ownerOnlyDocuments, style: t.bodySm.copyWith(color: c.ink2)),
         ],
         AsyncValue(value: Err()) || AsyncError() => [
           ErrorState(
@@ -114,7 +163,8 @@ class ShopTab extends ConsumerWidget {
       onRefresh: () async {
         ref
           ..invalidate(shopSettingsProvider(shop.partnerId))
-          ..invalidate(priceListProvider(shop.partnerId));
+          ..invalidate(priceListProvider(shop.partnerId))
+          ..invalidate(shopPhotosProvider(shop.partnerId));
         await ref.read(shopSettingsProvider(shop.partnerId).future);
       },
       child: LayoutBuilder(
@@ -156,7 +206,7 @@ class HoursLoader extends ConsumerWidget {
     return switch (ref.watch(shopSettingsProvider(partnerId))) {
       AsyncValue(value: Ok(value: final s)) => HoursScreen(partnerId: partnerId, initial: s.hours),
       AsyncValue(value: Err()) || AsyncError() => Scaffold(
-        appBar: AppBar(leading: const FormBackButton(), automaticallyImplyLeading: false),
+        appBar: backAppBar(context),
         body: ErrorState(
           title: l.somethingWrong,
           body: l.shopDetailsLoadError,

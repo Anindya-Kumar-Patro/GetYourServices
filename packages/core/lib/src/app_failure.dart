@@ -55,6 +55,7 @@ sealed class AppFailure {
     PhoneInUseFailure() => 'PhoneInUseFailure',
     DeletionBlockedFailure() => 'DeletionBlockedFailure',
     ServerFailure() => 'ServerFailure',
+    FileRefused() => 'FileRefused',
     UnknownFailure() => 'UnknownFailure',
   };
 
@@ -117,6 +118,16 @@ final class PhoneInUseFailure extends AppFailure {
 /// Too many attempts (codes sent or tried). Wait, then retry.
 final class RateLimitedFailure extends AppFailure {
   const new({super.debugMessage});
+}
+
+/// Why a file was refused before upload.
+enum FileProblem { tooBig, wrongType }
+
+/// A file refused before any upload: too big, or not a photo / PDF.
+final class FileRefused extends AppFailure {
+  const new(this.problem) : super(debugMessage: 'file refused');
+
+  final FileProblem problem;
 }
 
 final class ServerFailure extends AppFailure {

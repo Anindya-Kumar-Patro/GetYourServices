@@ -142,7 +142,7 @@ class SettingsGroup extends StatelessWidget {
       children: [
         if (title != null)
           Padding(
-            padding: const EdgeInsets.only(left: AppSpacing.s4, bottom: AppSpacing.s8),
+            padding: const EdgeInsets.only(bottom: AppSpacing.s8),
             child: Semantics(
               header: true,
               child: Text(title!, style: t.title.copyWith(color: c.ink2)),

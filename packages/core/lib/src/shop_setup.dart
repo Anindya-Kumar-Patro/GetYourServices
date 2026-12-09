@@ -178,6 +178,9 @@ abstract interface class ShopSetupRepository {
   Future<Result<int>> addLeave(String partnerId, DateTime from, DateTime to, {String? note});
 
   Future<Result<void>> removeLeave(int leaveId);
+
+  /// The shop's door, from "I'm at the shop" (a public business address).
+  Future<Result<void>> saveLocation(String partnerId, double lat, double lng);
 }
 
 String _isoDate(DateTime d) =>
@@ -359,6 +362,22 @@ class SupabaseShopSetupRepository implements ShopSetupRepository {
     } on Object catch (e) {
       return Err(AppFailure.from(e));
     }
+  }
+
+  @override
+  Future<Result<void>> saveLocation(String partnerId, double lat, double lng) async {
+    final saved = await _guard(
+      () => _client
+          .from('partners')
+          .update({'lat': double.parse(lat.toStringAsFixed(6)), 'lng': double.parse(lng.toStringAsFixed(6))})
+          .eq('id', partnerId)
+          .select('id'),
+    );
+    return switch (saved) {
+      Ok(value: final rows) when rows.isEmpty => const Err(ForbiddenFailure(debugMessage: 'location not updated')),
+      Ok() => const Ok(null),
+      Err(:final failure) => Err(failure),
+    };
   }
 
   @override

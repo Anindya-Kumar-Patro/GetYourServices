@@ -69,7 +69,7 @@ jobs:
       - name: Test
         run: |
           status=0
-          for d in packages/* apps/gallery apps/customer apps/partner; do
+          for d in packages/* apps/gallery apps/customer apps/partner apps/admin; do
             [ -d "$d/test" ] || continue
             echo "::group::$d"
             (cd "$d" && flutter test) || status=1

@@ -104,6 +104,28 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S4-27 | Festival rush or a day off for one service | one-day capacity (0 = not that day) | `price_list_test.dart` "one day with no blouses…" |
 | S4-28 | Service not in the admin garment list | "Something else" with the shop's own name | `price_list_test.dart` "own name and quote-only…" |
 | S4-29 | Express allowed on a service while the shop's express is off | switch disabled with "Turn on express in Shop details first" | `price_list_test.dart` "express needs the shop setting first" |
+| S4-30 | A file that isn't a photo (or a renamed one) picked as a photo | refused by its bytes, says which types work | `onboarding_media_test.dart` "a file that is not a photo…", `shop_media_test.dart` |
+| S4-31 | Document over 10 MB | refused before reading or uploading | `onboarding_media_test.dart` "a file over 10 MB…" |
+| S4-32 | Row insert fails after the file uploaded | file deleted (no orphan) | `SupabaseShopMediaRepository.addPhoto/addDocument` (live check) |
+| S4-33 | Removing or replacing a photo left the old file | fixed — select policy so Storage can delete | `storage.test.sql`, live check |
+| S4-34 | Staff, customers or managers reaching documents | refused (upload and read) | `storage.test.sql`, live check |
+| S4-35 | Owner picked the wrong document | upload again replaces the pending one; reviewed ones stay as history | `onboarding_media_test.dart` "documents: upload ID proof…" |
+| S4-36 | Agreement accepted without reading / record stuffed with personal data | tick required; only device facts + IP kept | `onboarding_media_test.dart` "agreement…", `agreement.test.sql` |
+| S4-37 | Sending for approval with items missing / by a manager | no button, says what to do / only the owner; database refuses too | `onboarding_media_test.dart`, `onboarding.test.sql` |
+| S4-38 | Phone gives only an approximate location when setting it later | explains Precise location, opens Settings | `onboarding_media_test.dart` "location: approximate only…" |
+| S4-39 | Guessing EMP IDs or passwords on the shop-code sign-in | same answer for every miss; locks after 5 misses per EMP ID / 15 min, 20 per address / hour | `staff.test.sql`, `staff-sign-in/handler_test.ts`, live check |
+| S4-40 | Shop-code sign-in revealing the phone number | only tokens returned | `handler_test.ts` "tokens only…", live check |
+| S4-41 | Removed or paused employee tries to sign in | access stops at once (no shop; password sign-in refused) | `staff.test.sql` "his access stopped at once" |
+| S4-42 | Owner invites a number that already works at the shop / invites twice | refused / the new invite replaces the old | `staff.test.sql`, `staff_test.dart` |
+| S4-43 | Full Aadhaar number stored | impossible: last 4 digits only, masked copy; consent required | `staff.test.sql` |
+| S4-44 | Other staff or a manager opening someone's ID | refused (owner, the employee and admins only) | `staff.test.sql`, live check |
+| S4-45 | Removed employee's ID kept forever | marked for deletion after 90 days; brought back = kept | `staff.test.sql`; deletion job pending (paused storage clean-up) |
+| S4-46 | Forgot password | sign in with mobile + WhatsApp code, set a new one in Profile | `session_test.dart`, `staff_test.dart` |
+| S4-47 | Admin without the authenticator step, or a shop owner, calls admin functions | refused (42501) | `admin_console.test.sql`, live check |
+| S4-48 | Admin change without a reason | refused; the website asks for one first | `admin_console.test.sql`, `admin_test.dart` |
+| S4-49 | Admin moves a shop to a status that isn't allowed | refused with the database's reason shown | `admin_test.dart` "a refused change…" |
+| S4-50 | Admin edits the owner as a member / a customer's phone | refused (ownership transfer / Auth only) | `admin_console.test.sql` |
+| S4-51 | First admin sign-in, lost authenticator | QR + key enrol; a half-added authenticator is replaced; lost phone = reset the factor in Supabase | `admin_test.dart` "first time…" |
 
 ## Discovered while building
 | # | Edge case | Status |

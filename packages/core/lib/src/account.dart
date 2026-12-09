@@ -101,6 +101,8 @@ class ShopMembership {
     this.status = ShopStatus.live,
     this.statusReason,
     this.canEditPrices = false,
+    this.memberId,
+    this.shopCode,
   });
 
   final String partnerId;
@@ -116,6 +118,12 @@ class ShopMembership {
 
   /// The owner's switch for a manager ("may change prices").
   final bool canEditPrices;
+
+  /// This person's row in the shop (their ID upload goes under it).
+  final String? memberId;
+
+  /// The shop's 6-character code, for password sign-in.
+  final String? shopCode;
 
   bool get isOwner => role == 'owner';
 
@@ -295,6 +303,8 @@ class SupabaseAccountRepository implements AccountRepository {
           status: ShopStatus.parse(r['status'] as String),
           statusReason: r['status_reason'] as String?,
           canEditPrices: r['can_edit_prices'] as bool? ?? false,
+          memberId: r['member_id'] as String?,
+          shopCode: r['shop_code'] as String?,
         ),
     ];
   });

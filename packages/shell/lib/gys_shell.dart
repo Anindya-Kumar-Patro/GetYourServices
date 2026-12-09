@@ -6,4 +6,5 @@ export 'src/locale_controller.dart';
 export 'src/screens.dart';
 export 'src/session.dart';
 export 'src/shell_app.dart';
+export 'src/shop_code_sign_in.dart';
 export 'src/startup.dart';

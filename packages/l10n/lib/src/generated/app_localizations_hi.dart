@@ -1485,4 +1485,917 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get itemSaved => 'स्टॉक का सामान सेव हो गया';
+
+  @override
+  String get photosTitle => 'दुकान की फ़ोटो';
+
+  @override
+  String get photosBody =>
+      'ग्राहक फ़ोटो देखकर दुकान चुनते हैं। दुकान का सामने का हिस्सा, अंदर का, और अपने काम की कम से कम 5 फ़ोटो जोड़ें।';
+
+  @override
+  String workPhotosProgress(int count, int need) {
+    return '$need में से $count';
+  }
+
+  @override
+  String workPhotosCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count फ़ोटो', one: '1 फ़ोटो');
+    return '$_temp0';
+  }
+
+  @override
+  String get addPhotos => 'फ़ोटो जोड़ें';
+
+  @override
+  String get replacePhoto => 'फ़ोटो बदलें';
+
+  @override
+  String get takePhoto => 'फ़ोटो खींचें';
+
+  @override
+  String get chooseFromGallery => 'गैलरी से चुनें';
+
+  @override
+  String get chooseFile => 'फ़ोटो या PDF चुनें';
+
+  @override
+  String get uploading => 'अपलोड हो रहा है…';
+
+  @override
+  String photosAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ोटो जुड़ गईं',
+      one: 'फ़ोटो जुड़ गई',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get uploadFailed => 'अपलोड नहीं हुआ। कनेक्शन देखकर फिर कोशिश करें।';
+
+  @override
+  String fileTooBig(int mb) {
+    return 'यह फ़ाइल $mb MB से बड़ी है। छोटी फ़ाइल चुनें।';
+  }
+
+  @override
+  String get fileWrongType => 'फ़ोटो (JPG, PNG) या PDF चुनें।';
+
+  @override
+  String workPhotoLabel(int n) {
+    return 'काम की फ़ोटो $n';
+  }
+
+  @override
+  String get moveEarlier => 'पहले करें';
+
+  @override
+  String get moveLater => 'बाद में करें';
+
+  @override
+  String get photoGarment => 'इस फ़ोटो में क्या है (वैकल्पिक)';
+
+  @override
+  String get removePhoto => 'फ़ोटो हटाएँ';
+
+  @override
+  String get removePhotoTitle => 'यह फ़ोटो हटाएँ?';
+
+  @override
+  String get removePhotoBody => 'ग्राहक इसे अब नहीं देखेंगे।';
+
+  @override
+  String get photoRemoved => 'फ़ोटो हटा दी गई';
+
+  @override
+  String workPhotoLimit(int max) {
+    return 'ज़्यादा से ज़्यादा $max काम की फ़ोटो रख सकते हैं।';
+  }
+
+  @override
+  String get documentsTitle => 'दस्तावेज़';
+
+  @override
+  String get documentsBody =>
+      'दुकान चालू होने से पहले हम इन्हें जाँचते हैं। सिर्फ़ आप और द्वारतक की टीम इन्हें देख सकते हैं।';
+
+  @override
+  String get idProofHelp => 'मास्क्ड आधार (सिर्फ़ आख़िरी 4 अंक दिखते हैं), PAN, वोटर ID या ड्राइविंग लाइसेंस';
+
+  @override
+  String get shopProofHelp => 'ट्रेड लाइसेंस, उद्यम या GST सर्टिफ़िकेट, किराया अनुबंध, या दुकान का बिजली बिल';
+
+  @override
+  String get docNotUploaded => 'अपलोड नहीं हुआ';
+
+  @override
+  String get docPending => 'जाँच हो रही है';
+
+  @override
+  String get docApproved => 'मंज़ूर';
+
+  @override
+  String get docRejected => 'लौटाया गया';
+
+  @override
+  String docUploadedOn(String date) {
+    return '$date को अपलोड';
+  }
+
+  @override
+  String get uploadAction => 'अपलोड करें';
+
+  @override
+  String get uploadAgain => 'फिर से अपलोड करें';
+
+  @override
+  String get docUploaded => 'दस्तावेज़ अपलोड हो गया';
+
+  @override
+  String get agreementIntro => 'दुकान मंज़ूरी के लिए भेजने से पहले इसे पढ़ें।';
+
+  @override
+  String agreementP1(String rate) {
+    return 'कमीशन: ऐप से पूरे हुए हर ऑर्डर का $rate% द्वारतक लेता है, आपकी दी गई छूट के बाद। ख़ुद दर्ज किए गए सीधे आए ऑर्डर मुफ़्त हैं।';
+  }
+
+  @override
+  String get agreementP2 =>
+      'आपके दाम: ग्राहक आपके दिखाए दाम और तैयार होने की तारीख़ पर बुक करते हैं। कभी भी बदलें; पहले के ऑर्डर का दाम नहीं बदलता।';
+
+  @override
+  String get agreementP3 =>
+      'जवाब: ऐप में दिखे समय में नए अनुरोधों का जवाब दें, वरना वे ख़त्म हो जाते हैं और ग्राहक को दूसरी दुकानें दिखती हैं।';
+
+  @override
+  String get agreementP4 =>
+      'ग्राहक की जानकारी: ग्राहक का फ़ोन नंबर और नाप सिर्फ़ उनके ऑर्डर के लिए इस्तेमाल करें। किसी और को न दें, न किसी और काम के लिए रखें।';
+
+  @override
+  String get agreementP5 => 'फ़ोटो: सिर्फ़ अपनी दुकान और अपना काम दिखाएँ।';
+
+  @override
+  String get agreementP6 => 'शिकायतें: गंभीर या बार-बार शिकायत पर द्वारतक दुकान रोक सकता है, और कारण बताएगा।';
+
+  @override
+  String get agreementP7 =>
+      'छोड़ना: आप कभी भी द्वारतक छोड़ सकते हैं। पहले से स्वीकार किए ऑर्डर पूरे करने होंगे, या ग्राहक के साथ रद्द करने होंगे।';
+
+  @override
+  String get agreementP8 => 'बदलाव: कमीशन बढ़ने पर, लागू होने से पहले आपसे फिर से मंज़ूरी माँगी जाएगी।';
+
+  @override
+  String agreementDraftNote(String version) {
+    return 'ड्राफ़्ट $version। द्वारतक शुरू होने से पहले एक वकील इसे जाँचेगा, और आपसे अंतिम संस्करण स्वीकार करने को कहा जाएगा।';
+  }
+
+  @override
+  String get agreeCheck => 'मैंने इसे पढ़ लिया है और मैं सहमत हूँ';
+
+  @override
+  String get agreeFirst => 'पहले बॉक्स पर टिक करें।';
+
+  @override
+  String get acceptAction => 'स्वीकार करें';
+
+  @override
+  String agreementAcceptedOn(String version, String date) {
+    return 'आपने $date को संस्करण $version स्वीकार किया।';
+  }
+
+  @override
+  String get agreementDone => 'अनुबंध स्वीकार किया';
+
+  @override
+  String get agreementToAccept => 'स्वीकार करना बाकी';
+
+  @override
+  String get agreementLoadError => 'अनुबंध लोड नहीं हुआ।';
+
+  @override
+  String get sendForApproval => 'मंज़ूरी के लिए भेजें';
+
+  @override
+  String get submitTitle => 'अपनी दुकान मंज़ूरी के लिए भेजें?';
+
+  @override
+  String get submitBody => 'हम आपकी जानकारी, फ़ोटो और दस्तावेज़ जाँचकर नतीजा यहाँ दिखाएँगे।';
+
+  @override
+  String get submitted => 'मंज़ूरी के लिए भेज दिया';
+
+  @override
+  String get submitFailed => 'भेजा नहीं जा सका। कनेक्शन देखकर फिर कोशिश करें।';
+
+  @override
+  String get submitNotReady => 'मंज़ूरी के लिए भेजने को बाकी सभी काम पूरे करें।';
+
+  @override
+  String get ownerSubmits => 'सिर्फ़ मालिक दुकान मंज़ूरी के लिए भेज सकते हैं।';
+
+  @override
+  String get ownerOnlyDocuments => 'सिर्फ़ मालिक दस्तावेज़ देख और अपलोड कर सकते हैं।';
+
+  @override
+  String get photosLoadError => 'आपकी फ़ोटो लोड नहीं हुईं।';
+
+  @override
+  String get documentsLoadError => 'आपके दस्तावेज़ लोड नहीं हुए।';
+
+  @override
+  String get shopCodeSignInLink => 'दुकान का फ़ोन? दुकान कोड से साइन इन करें';
+
+  @override
+  String get shopCodeSignInTitle => 'दुकान कोड से साइन इन';
+
+  @override
+  String get shopCodeSignInBody =>
+      'पासवर्ड सेट कर चुके कर्मचारियों के लिए। पहली बार? मोबाइल से साइन इन करें और प्रोफ़ाइल में पासवर्ड सेट करें।';
+
+  @override
+  String get fieldShopCode => 'दुकान कोड';
+
+  @override
+  String get fieldEmployeeId => 'EMP ID';
+
+  @override
+  String get employeeIdHint => 'EMP-02';
+
+  @override
+  String get fieldPassword => 'पासवर्ड';
+
+  @override
+  String get signInAction => 'साइन इन करें';
+
+  @override
+  String get staffLoginWrong => 'दुकान कोड, EMP ID या पासवर्ड ग़लत है।';
+
+  @override
+  String get staffLoginLimited => 'बहुत ज़्यादा कोशिशें। 15 मिनट रुकें, या मोबाइल से साइन इन करें।';
+
+  @override
+  String get forgotPasswordHint => 'पासवर्ड भूल गए? मोबाइल से साइन इन करें और प्रोफ़ाइल में नया सेट करें।';
+
+  @override
+  String get useMobileInstead => 'इसकी जगह मोबाइल से साइन इन';
+
+  @override
+  String get staffTitle => 'कर्मचारी';
+
+  @override
+  String get staffBody =>
+      'दुकान में काम करने वाले सभी, उनकी EMP ID के साथ। हर कोई अपने मोबाइल से दुकान ऐप में साइन इन करता है।';
+
+  @override
+  String staffSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count लोग', one: 'सिर्फ़ आप');
+    return '$_temp0';
+  }
+
+  @override
+  String shopCodeLabel(String code) {
+    return 'दुकान कोड: $code';
+  }
+
+  @override
+  String get shopCodeHelp =>
+      'पासवर्ड सेट कर चुके कर्मचारी इस कोड, अपनी EMP ID और पासवर्ड से दुकान के साझा फ़ोन पर साइन इन कर सकते हैं।';
+
+  @override
+  String get copyCode => 'कोड कॉपी करें';
+
+  @override
+  String get codeCopied => 'कोड कॉपी हो गया';
+
+  @override
+  String get addEmployee => 'कर्मचारी जोड़ें';
+
+  @override
+  String get youLabel => 'आप';
+
+  @override
+  String get noName => 'अभी कोई नाम नहीं';
+
+  @override
+  String get memberActive => 'सक्रिय';
+
+  @override
+  String get memberPaused => 'रुका हुआ';
+
+  @override
+  String get memberRemoved => 'हटाया गया';
+
+  @override
+  String idOnFile(String last4) {
+    return 'आधार ••••$last4';
+  }
+
+  @override
+  String get noIdYet => 'अभी ID नहीं';
+
+  @override
+  String get passwordSet => 'पासवर्ड सेट';
+
+  @override
+  String get invitesTitle => 'अभी इस्तेमाल न हुए न्योते';
+
+  @override
+  String inviteLine(String role, String last4, String date) {
+    return '$role · मोबाइल के आख़िरी अंक $last4 · $date तक';
+  }
+
+  @override
+  String get cancelInvite => 'न्योता रद्द करें';
+
+  @override
+  String get inviteCancelled => 'न्योता रद्द हो गया';
+
+  @override
+  String get staffLoadError => 'आपके कर्मचारी लोड नहीं हुए।';
+
+  @override
+  String get addEmployeeBody =>
+      'वे अपने मोबाइल और इस न्योता कोड से साइन इन करेंगे। वे क्या कर सकते हैं, यह बाद में बदल सकते हैं।';
+
+  @override
+  String get fieldEmployeeName => 'उनका नाम';
+
+  @override
+  String get employeeNameError => 'उनका नाम लिखें।';
+
+  @override
+  String get fieldEmployeeMobile => 'उनका मोबाइल नंबर';
+
+  @override
+  String get employeeMobileHelper => 'जुड़ने के लिए उन्हें इसी नंबर से साइन इन करना होगा';
+
+  @override
+  String get mobileError => '10 अंकों का मोबाइल नंबर लिखें।';
+
+  @override
+  String get roleLabel => 'भूमिका';
+
+  @override
+  String get managerHelp => 'रोज़ दुकान चलाते हैं: अनुरोध, ऑर्डर, समय';
+
+  @override
+  String get staffHelp => 'अनुरोध लेते हैं और ऑर्डर अपडेट करते हैं';
+
+  @override
+  String get allowLabel => 'वे यह भी कर सकते हैं';
+
+  @override
+  String get allowEditPrices => 'दाम बदलना';
+
+  @override
+  String get allowSendQuotes => 'ग्राहकों को कोटेशन भेजना';
+
+  @override
+  String get allowSeePhone => 'ग्राहकों के फ़ोन नंबर देखना';
+
+  @override
+  String get createInvite => 'न्योता बनाएँ';
+
+  @override
+  String get alreadyWorksHere => 'यह नंबर पहले से आपकी दुकान में काम करता है।';
+
+  @override
+  String get inviteFailed => 'न्योता नहीं बना। कनेक्शन देखकर फिर कोशिश करें।';
+
+  @override
+  String inviteReadyTitle(String name) {
+    return '$name के लिए न्योता';
+  }
+
+  @override
+  String get inviteReadyBody =>
+      'उनसे कहें कि द्वारतक प्रो खोलें, मोबाइल से साइन इन करें, “मैं दुकान में काम करता/करती हूँ” चुनें और 48 घंटे के अंदर यह कोड डालें। यह एक बार, सिर्फ़ उनके नंबर के लिए काम करता है।';
+
+  @override
+  String get sendOnWhatsApp => 'WhatsApp पर भेजें';
+
+  @override
+  String inviteMessage(String shop, String code) {
+    return '$shop ने आपको द्वारतक प्रो पर जोड़ा है। इसी मोबाइल से साइन इन करें, “मैं दुकान में काम करता/करती हूँ” चुनें और कोड $code डालें। यह 48 घंटे तक चलेगा।';
+  }
+
+  @override
+  String get editEmployee => 'कर्मचारी बदलें';
+
+  @override
+  String get pauseEmployee => 'रोकें';
+
+  @override
+  String get pauseHelp => 'रोके गए लोग तब तक दुकान ऐप नहीं खोल सकते जब तक आप फिर चालू न करें।';
+
+  @override
+  String get resumeEmployee => 'फिर चालू करें';
+
+  @override
+  String get removeEmployee => 'दुकान से हटाएँ';
+
+  @override
+  String removeEmployeeTitle(String name) {
+    return '$name को हटाएँ?';
+  }
+
+  @override
+  String get removeEmployeeBody =>
+      'वे अब दुकान ऐप इस्तेमाल नहीं कर सकेंगे। उनकी EMP ID आपके रिकॉर्ड में रहेगी; ID की कॉपी 90 दिन बाद मिटा दी जाएगी।';
+
+  @override
+  String employeePausedToast(String name) {
+    return '$name रोके गए';
+  }
+
+  @override
+  String employeeResumedToast(String name) {
+    return '$name फिर से दुकान ऐप इस्तेमाल कर सकते हैं';
+  }
+
+  @override
+  String employeeRemovedToast(String name) {
+    return '$name हटाए गए';
+  }
+
+  @override
+  String get employeeSaved => 'सेव हो गया';
+
+  @override
+  String get removedNote => 'हटाया गया। उनकी EMP ID आपके रिकॉर्ड में रहेगी।';
+
+  @override
+  String get bringBack => 'वापस लाएँ';
+
+  @override
+  String get idTitle => 'ID (मास्क्ड आधार)';
+
+  @override
+  String get idBody =>
+      'मास्क्ड आधार अपलोड करें: इसमें सिर्फ़ आख़िरी 4 अंक दिखते हैं। UIDAI वेबसाइट या mAadhaar ऐप से डाउनलोड करें। इसे सिर्फ़ मालिक और द्वारतक की टीम देख सकती है।';
+
+  @override
+  String get fieldLast4 => 'आधार नंबर के आख़िरी 4 अंक';
+
+  @override
+  String get last4Error => 'ठीक 4 अंक लिखें।';
+
+  @override
+  String get idConsentSelf => 'मैं अपना मास्क्ड आधार दुकान मालिक और द्वारतक के साथ साझा करने को सहमत हूँ';
+
+  @override
+  String idConsentOwner(String name) {
+    return '$name अपना मास्क्ड आधार साझा करने को सहमत हैं';
+  }
+
+  @override
+  String get idConsentError => 'पहले बॉक्स पर टिक करें।';
+
+  @override
+  String get chooseIdFile => 'फ़ाइल चुनकर सेव करें';
+
+  @override
+  String get idSaved => 'ID सेव हो गई';
+
+  @override
+  String get idRemoved => 'ID हटा दी गई';
+
+  @override
+  String get removeId => 'ID हटाएँ';
+
+  @override
+  String get replaceId => 'ID बदलें';
+
+  @override
+  String idUploadedLine(String last4, String date) {
+    return 'आधार ••••$last4 · $date को अपलोड';
+  }
+
+  @override
+  String myShopCodeLine(String code, String emp) {
+    return 'दुकान कोड $code · $emp';
+  }
+
+  @override
+  String get passwordTitle => 'दुकान के फ़ोन के लिए पासवर्ड';
+
+  @override
+  String get passwordRowSub => 'दुकान कोड से साइन इन के लिए सेट करें या बदलें';
+
+  @override
+  String get passwordBody =>
+      'पासवर्ड से आप दुकान के साझा फ़ोन पर दुकान कोड और अपनी EMP ID से, बिना WhatsApp कोड के साइन इन कर सकते हैं।';
+
+  @override
+  String get fieldNewPassword => 'नया पासवर्ड';
+
+  @override
+  String get passwordHelper => 'कम से कम 8 अक्षर। मोबाइल नंबर या नाम इस्तेमाल न करें।';
+
+  @override
+  String get fieldRepeatPassword => 'फिर से लिखें';
+
+  @override
+  String get passwordTooShort => 'कम से कम 8 अक्षर इस्तेमाल करें।';
+
+  @override
+  String get passwordMismatch => 'दोनों पासवर्ड मेल नहीं खाते।';
+
+  @override
+  String get passwordWeak => 'ज़्यादा मज़बूत पासवर्ड चुनें।';
+
+  @override
+  String get passwordSaved => 'पासवर्ड सेव हो गया';
+
+  @override
+  String get showPassword => 'पासवर्ड दिखाएँ';
+
+  @override
+  String get hidePassword => 'पासवर्ड छिपाएँ';
+
+  @override
+  String get adminTitle => 'द्वारतक एडमिन';
+
+  @override
+  String get adminSignInBody => 'सिर्फ़ द्वारतक टीम के लिए।';
+
+  @override
+  String get fieldEmail => 'ईमेल';
+
+  @override
+  String get adminLoginWrong => 'ईमेल या पासवर्ड ग़लत है।';
+
+  @override
+  String get adminEnrolTitle => 'एक ऑथेंटिकेटर ऐप जोड़ें';
+
+  @override
+  String get adminEnrolBody =>
+      'एडमिन एक्सेस के लिए दूसरा कदम ज़रूरी है। Google Authenticator, Microsoft Authenticator या ऐसे ऐप से यह कोड स्कैन करें, फिर दिखा 6 अंकों का कोड लिखें।';
+
+  @override
+  String adminSecretLabel(String secret) {
+    return 'स्कैन नहीं हो रहा? यह कुंजी लिखें: $secret';
+  }
+
+  @override
+  String get adminCodeTitle => 'ऑथेंटिकेटर कोड लिखें';
+
+  @override
+  String get adminCodeBody => 'ऑथेंटिकेटर ऐप खोलें और द्वारतक एडमिन का 6 अंकों का कोड लिखें।';
+
+  @override
+  String get fieldSixDigits => '6 अंकों का कोड';
+
+  @override
+  String get adminCodeWrong => 'वह कोड नहीं चला। कोड हर 30 सेकंड में बदलता है; अभी वाला आज़माएँ।';
+
+  @override
+  String get verifyAction => 'सत्यापित करें';
+
+  @override
+  String get adminNotAdminTitle => 'यह खाता एडमिन नहीं है';
+
+  @override
+  String get adminNotAdminBody => 'द्वारतक मालिक से एडमिन एक्सेस देने को कहें, फिर दोबारा साइन इन करें।';
+
+  @override
+  String get navDashboard => 'डैशबोर्ड';
+
+  @override
+  String get navShops => 'दुकानें';
+
+  @override
+  String get navCustomers => 'ग्राहक';
+
+  @override
+  String get navShopPeople => 'मालिक और कर्मचारी';
+
+  @override
+  String get navComplaints => 'शिकायतें';
+
+  @override
+  String get navGst => 'GST और दस्तावेज़';
+
+  @override
+  String get navAudit => 'ऑडिट लॉग';
+
+  @override
+  String get dashWaiting => 'मंज़ूरी के इंतज़ार में दुकानें';
+
+  @override
+  String get dashDocs => 'जाँचने बाकी दस्तावेज़';
+
+  @override
+  String get dashReports => 'खुली शिकायतें';
+
+  @override
+  String get dashReviewRequests => 'नाम या पता बदलने वाली चालू दुकानें';
+
+  @override
+  String get dashLive => 'चालू दुकानें';
+
+  @override
+  String get dashDraft => 'सेट हो रही दुकानें';
+
+  @override
+  String get dashSuspended => 'रोकी गई दुकानें';
+
+  @override
+  String get dashCustomers => 'ग्राहक';
+
+  @override
+  String get dashShopPeople => 'मालिक और कर्मचारी';
+
+  @override
+  String get dashNewPeople => 'इस हफ़्ते नए साइन-अप';
+
+  @override
+  String get dashMoneyLater => 'कमाई, भुगतान और रिफ़ंड बुकिंग और भुगतान के साथ आएँगे (भाग 5)।';
+
+  @override
+  String get adminLoadError => 'यह लोड नहीं हुआ। कनेक्शन देखकर फिर कोशिश करें।';
+
+  @override
+  String get adminSearchShops => 'दुकान का नाम, कोड या मालिक का नंबर';
+
+  @override
+  String get adminSearchPeople => 'नाम, नंबर या EMP ID';
+
+  @override
+  String get allStatuses => 'सभी';
+
+  @override
+  String get adminNothingHere => 'यहाँ कुछ नहीं';
+
+  @override
+  String adminShopLine(String area, String code, String owner) {
+    return '$area · $code · मालिक $owner';
+  }
+
+  @override
+  String adminDocsPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दस्तावेज़ जाँचने बाकी',
+      one: '1 दस्तावेज़ जाँचना बाकी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminReportsOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count खुली शिकायतें',
+      one: '1 खुली शिकायत',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get approveShop => 'मंज़ूर: चालू करें';
+
+  @override
+  String get rejectShop => 'कारण के साथ लौटाएँ';
+
+  @override
+  String get startReview => 'जाँच शुरू करें';
+
+  @override
+  String get pauseShop => 'दुकान रोकें';
+
+  @override
+  String get reopenShop => 'फिर चालू करें';
+
+  @override
+  String get closeShop => 'दुकान हमेशा के लिए बंद करें';
+
+  @override
+  String get clearReview => 'नाम और पता जाँच लिया';
+
+  @override
+  String get reasonTitle => 'क्यों?';
+
+  @override
+  String get reasonBody => 'ऑडिट लॉग में सेव होता है। दुकान लौटाने या रोकने पर दुकान यह कारण देखती है।';
+
+  @override
+  String get fieldReason => 'कारण';
+
+  @override
+  String get reasonError => 'कारण लिखें।';
+
+  @override
+  String get confirmAction => 'पक्का करें';
+
+  @override
+  String get adminDone => 'हो गया';
+
+  @override
+  String adminRefused(String message) {
+    return 'नहीं हुआ: $message';
+  }
+
+  @override
+  String get adminFailed => 'यह नहीं हुआ। कनेक्शन देखकर फिर कोशिश करें।';
+
+  @override
+  String get sectionDetails => 'जानकारी';
+
+  @override
+  String get sectionPhotos => 'फ़ोटो';
+
+  @override
+  String get sectionDocuments => 'दस्तावेज़';
+
+  @override
+  String get sectionPrices => 'रेट लिस्ट';
+
+  @override
+  String get sectionStaffAdmin => 'मालिक और कर्मचारी';
+
+  @override
+  String get sectionMoney => 'कमीशन और अनुबंध';
+
+  @override
+  String get sectionTaxIds => 'GST, उद्यम और UPI';
+
+  @override
+  String get sectionComplaints => 'शिकायतें';
+
+  @override
+  String get noneYet => 'अभी नहीं';
+
+  @override
+  String get notSet => 'सेट नहीं';
+
+  @override
+  String get openDocument => 'खोलें';
+
+  @override
+  String get approveDocument => 'मंज़ूर';
+
+  @override
+  String get rejectDocument => 'लौटाएँ';
+
+  @override
+  String get docKindIdProof => 'पहचान प्रमाण';
+
+  @override
+  String get docKindShopProof => 'दुकान का प्रमाण';
+
+  @override
+  String get docKindOther => 'अन्य दस्तावेज़';
+
+  @override
+  String commissionLine(String rate) {
+    return 'कमीशन $rate%';
+  }
+
+  @override
+  String get changeCommission => 'कमीशन बदलें';
+
+  @override
+  String get fieldCommission => 'नई दर (8 से 12 %)';
+
+  @override
+  String get commissionError => '8 से 12 लिखें।';
+
+  @override
+  String get commissionFrom => 'आज से नए ऑर्डर पर लागू; बढ़ाने पर मालिक से फिर मंज़ूरी माँगी जाती है।';
+
+  @override
+  String agreementLine(String version, String date, String rate) {
+    return 'अनुबंध $version $date को $rate% पर स्वीकार';
+  }
+
+  @override
+  String get womenTailorsDeclared => 'कहते हैं महिला दर्ज़ी काम करती हैं';
+
+  @override
+  String get verifyWomenTailors => 'महिला दर्ज़ी सत्यापित करें';
+
+  @override
+  String get removeWomenBadge => 'बैज हटाएँ';
+
+  @override
+  String get editAction => 'बदलें';
+
+  @override
+  String get editShopTitle => 'दुकान की जानकारी बदलें';
+
+  @override
+  String get editTaxTitle => 'GST, उद्यम और UPI बदलें';
+
+  @override
+  String get fieldGst => 'GST नंबर';
+
+  @override
+  String get fieldUdyam => 'उद्यम नंबर';
+
+  @override
+  String get fieldUpi => 'UPI ID';
+
+  @override
+  String get fieldDescription => 'दुकान के बारे में';
+
+  @override
+  String get fieldPersonName => 'नाम';
+
+  @override
+  String get editPersonTitle => 'नाम बदलें';
+
+  @override
+  String memberLineAdmin(String code, String role, String status) {
+    return '$code · $role · $status';
+  }
+
+  @override
+  String get openId => 'ID खोलें';
+
+  @override
+  String idDeletesOn(String date) {
+    return '$date को ID की कॉपी मिटेगी';
+  }
+
+  @override
+  String ordersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ऑर्डर',
+      one: '1 ऑर्डर',
+      zero: 'कोई ऑर्डर नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String joinedOn(String date) {
+    return '$date को जुड़े';
+  }
+
+  @override
+  String get openShop => 'दुकान खोलें';
+
+  @override
+  String get reportReasonClosed => 'बंद या ग़लत पता';
+
+  @override
+  String get reportReasonDetails => 'ग़लत दाम या जानकारी';
+
+  @override
+  String get reportReasonRude => 'अभद्र या असुरक्षित';
+
+  @override
+  String get reportReasonFake => 'नकली दुकान या चोरी की फ़ोटो';
+
+  @override
+  String get reportReasonOther => 'अन्य';
+
+  @override
+  String get reportActioned => 'कार्रवाई की गई';
+
+  @override
+  String get reportDismissed => 'ख़ारिज करें';
+
+  @override
+  String get reportOpen => 'खुली';
+
+  @override
+  String get showClosed => 'बंद वाली भी दिखाएँ';
+
+  @override
+  String get gstHeader => 'GST या उद्यम नंबर और जाँचने बाकी दस्तावेज़ वाली दुकानें।';
+
+  @override
+  String gstLine(String gst, String udyam) {
+    return 'GST $gst · उद्यम $udyam';
+  }
+
+  @override
+  String auditBefore(String value) {
+    return 'पहले: $value';
+  }
+
+  @override
+  String auditAfter(String value) {
+    return 'बाद में: $value';
+  }
+
+  @override
+  String auditReason(String reason) {
+    return 'कारण: $reason';
+  }
+
+  @override
+  String get signOutAction => 'साइन आउट';
+
+  @override
+  String get refreshAction => 'रीफ़्रेश';
 }

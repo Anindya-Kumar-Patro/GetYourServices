@@ -28,6 +28,15 @@ abstract interface class AuthRepository {
   Future<Result<void>> verifyCode(String phone, String code);
   Future<void> signOut();
 
+  /// Staff on a shared shop phone: shop code + EMP ID + their password.
+  /// A wrong combination is [ValidationFailure] (field `staff_login`, the
+  /// same for every miss); too many tries is [RateLimitedFailure].
+  Future<Result<void>> signInWithShopCode(String shopCode, String employeeCode, String password);
+
+  /// Sets or changes the signed-in person's password (for shop-code sign-in).
+  /// A password Auth refuses is [ValidationFailure] (field `password`).
+  Future<Result<void>> setPassword(String password);
+
   /// Whether this build can offer Google (a client id was configured).
   bool get googleAvailable;
 
@@ -89,6 +98,41 @@ class SupabaseAuthRepository implements AuthRepository {
     try {
       await _client.auth.verifyOTP(phone: phone, token: code, type: OtpType.sms).timeout(const Duration(seconds: 20));
       return const Ok(null);
+    } on Object catch (e) {
+      return Err(AppFailure.from(e));
+    }
+  }
+
+  @override
+  Future<Result<void>> signInWithShopCode(String shopCode, String employeeCode, String password) async {
+    try {
+      final res = await _client.functions
+          .invoke('staff-sign-in', body: {'shop_code': shopCode, 'employee_code': employeeCode, 'password': password})
+          .timeout(_timeout);
+      final data = (res.data as Map).cast<String, dynamic>();
+      await _client.auth.setSession(data['refresh_token'] as String).timeout(_timeout);
+      return const Ok(null);
+    } on FunctionException catch (e) {
+      return Err(switch (e.status) {
+        401 => const ValidationFailure(field: 'staff_login'),
+        429 => const RateLimitedFailure(),
+        _ => ServerFailure(debugMessage: 'staff sign-in ${e.status}'),
+      });
+    } on Object catch (e) {
+      return Err(AppFailure.from(e));
+    }
+  }
+
+  @override
+  Future<Result<void>> setPassword(String password) async {
+    try {
+      await _client.auth.updateUser(UserAttributes(password: password)).timeout(_timeout);
+      return const Ok(null);
+    } on AuthException catch (e) {
+      if (e.code == 'weak_password' || e.code == 'same_password' || e.statusCode == '422') {
+        return const Err(ValidationFailure(field: 'password'));
+      }
+      return Err(AppFailure.from(e));
     } on Object catch (e) {
       return Err(AppFailure.from(e));
     }

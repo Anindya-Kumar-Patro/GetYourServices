@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
+import 'package:gys_partner/src/documents.dart';
+import 'package:gys_partner/src/location_sheet.dart';
+import 'package:gys_partner/src/photos.dart';
 import 'package:gys_partner/src/price_list.dart';
 import 'package:gys_partner/src/shop_tab.dart' show HoursLoader;
 import 'package:gys_shell/gys_shell.dart';
@@ -129,6 +132,8 @@ class _Checklist extends ConsumerWidget {
     final c = AppColors.of(context);
     final t = AppTypography.of(context);
     final shop = ref.watch(currentShopProvider);
+    final isOwner = shop?.isOwner ?? false;
+    void open(Widget page) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
     return switch (ref.watch(setupChecklistProvider(partnerId))) {
       AsyncValue(value: Ok(value: final steps)) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -151,17 +156,27 @@ class _Checklist extends ConsumerWidget {
                       ? l.setupCount(s.have, s.need)
                       : null,
                   onTap: switch (s.item) {
-                    SetupItem.hours => () => Navigator.of(
-                      context,
-                    ).push(MaterialPageRoute<void>(builder: (_) => HoursLoader(partnerId: partnerId))),
-                    SetupItem.services when shop != null => () => Navigator.of(
-                      context,
-                    ).push(MaterialPageRoute<void>(builder: (_) => PriceListScreen(shop: shop))),
+                    SetupItem.location => () => setShopLocation(context, partnerId),
+                    SetupItem.hours => () => open(HoursLoader(partnerId: partnerId)),
+                    SetupItem.services when shop != null => () => open(PriceListScreen(shop: shop)),
+                    SetupItem.frontPhoto ||
+                    SetupItem.insidePhoto ||
+                    SetupItem.workPhotos => () => open(PhotosScreen(partnerId: partnerId)),
+                    SetupItem.idProof ||
+                    SetupItem.shopProof when isOwner => () => open(DocumentsScreen(partnerId: partnerId)),
+                    SetupItem.agreement when isOwner => () => open(AgreementScreen(partnerId: partnerId)),
                     _ => null,
                   },
                 ),
             ],
           ),
+          const SizedBox(height: AppSpacing.s24),
+          if (!isOwner)
+            Text(l.ownerSubmits, style: t.bodySm.copyWith(color: c.ink2))
+          else if (steps.readyToSubmit)
+            _SubmitButton(partnerId: partnerId)
+          else
+            Text(l.submitNotReady, style: t.bodySm.copyWith(color: c.ink2)),
         ],
       ),
       AsyncValue(value: Err()) || AsyncError() => ErrorState(
@@ -194,4 +209,44 @@ class _Checklist extends ConsumerWidget {
     SetupItem.shopProof => l.setupShopProof,
     SetupItem.agreement => l.setupAgreement,
   };
+}
+
+/// "Send for approval": confirm, submit, then Home shows "We're checking".
+class _SubmitButton extends ConsumerStatefulWidget {
+  const new({required this.partnerId});
+
+  final String partnerId;
+
+  @override
+  ConsumerState<_SubmitButton> createState() => _SubmitButtonState();
+}
+
+class _SubmitButtonState extends ConsumerState<_SubmitButton> {
+  bool _busy = false;
+
+  Future<void> _submit() async {
+    final l = context.l10n;
+    final ok = await AppDialog.show(
+      context,
+      AppDialog(title: l.submitTitle, body: l.submitBody, confirmLabel: l.sendForApproval, cancelLabel: l.cancel),
+    );
+    if (!ok || !mounted) return;
+    setState(() => _busy = true);
+    final result = await ref.read(shopMediaRepositoryProvider).submit(widget.partnerId);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    switch (result) {
+      case Ok():
+        AppToast.show(context, message: l.submitted, tone: AppToastTone.success);
+        // The shop's status comes with the shop list.
+        ref.invalidate(membershipsProvider);
+      case Err():
+        ref.invalidate(setupChecklistProvider(widget.partnerId));
+        AppToast.show(context, message: l.submitFailed, tone: AppToastTone.error);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      AppButton(label: context.l10n.sendForApproval, expand: true, haptic: true, loading: _busy, onPressed: _submit);
 }

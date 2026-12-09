@@ -78,6 +78,8 @@ void main() {
             ),
           ),
           shopSetupRepositoryProvider.overrideWithValue(setup),
+          shopMediaRepositoryProvider.overrideWithValue(FakeShopMediaRepository()),
+          staffRepositoryProvider.overrideWithValue(FakeStaffRepository()),
           priceListRepositoryProvider.overrideWithValue(prices),
           pickDayProvider.overrideWithValue((context, first) async => nextDay),
         ],

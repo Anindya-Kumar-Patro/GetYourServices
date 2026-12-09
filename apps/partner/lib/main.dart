@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/gys_core.dart' show AppRole;
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_partner/src/home.dart';
+import 'package:gys_partner/src/my_staff.dart';
 import 'package:gys_partner/src/register_shop.dart';
 import 'package:gys_partner/src/shop_tab.dart';
 import 'package:gys_shell/gys_shell.dart';
@@ -33,6 +34,6 @@ final tabs = <ShellTab>[
   ShellTab(
     icon: AppIcons.profile,
     label: (l) => l.profile,
-    builder: (_) => const ProfilePlaceholder(top: [CurrentShopGroup()]),
+    builder: (_) => const ProfilePlaceholder(top: [CurrentShopGroup(), MyStaffGroup()]),
   ),
 ];

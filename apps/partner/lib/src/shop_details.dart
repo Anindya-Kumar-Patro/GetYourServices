@@ -164,7 +164,7 @@ class _ShopDetailsScreenState extends ConsumerState<ShopDetailsScreen> {
 
     Widget label(String text) => Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.s8),
-      child: Text(text, style: t.label.copyWith(color: c.ink2)),
+      child: Text(text, style: t.label.copyWith(color: c.ink)),
     );
     const gap = SizedBox(height: AppSpacing.s24);
     void changed(String _) => setState(() {});

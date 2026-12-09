@@ -121,7 +121,7 @@ class _RegisterShopScreenState extends ConsumerState<RegisterShopScreen> {
 
     Widget label(String text) => Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.s8),
-      child: Text(text, style: t.label.copyWith(color: c.ink2)),
+      child: Text(text, style: t.label.copyWith(color: c.ink)),
     );
     const gap = SizedBox(height: AppSpacing.s24);
 
@@ -318,7 +318,7 @@ class _ShopSpot extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l.shopSpotTitle, style: t.label.copyWith(color: c.ink2)),
+        Text(l.shopSpotTitle, style: t.label.copyWith(color: c.ink)),
         const SizedBox(height: AppSpacing.s4),
         Text(l.shopSpotBody, style: t.bodySm.copyWith(color: c.ink2)),
         const SizedBox(height: AppSpacing.s12),

@@ -7,7 +7,7 @@ Source of truth for scope: `docs/SPEC.md` and `docs/sections/SECTION_<n>.md`. Th
 ```
 apps/customer   Flutter, Android (iOS-ready)      customer app
 apps/partner    Flutter, Android (iOS-ready)      partner app: owner, staff, later delivery mode
-apps/admin      Flutter web → Cloudflare Pages    admin + support panel
+apps/admin      Flutter web → GitHub Pages /admin/  admin + support panel
 apps/gallery    Flutter, Android + web            design-system gallery (never shipped)
 packages/design_system   tokens, theme, components, motif, icons, fonts
 packages/l10n            ARB (en, or, hi), ₹/Indian grouping, IST dates, mm↔in/cm
@@ -50,10 +50,13 @@ Section 2 steps: `docs/sections/SECTION_2.md` (all 12 done, pending review).
 ```sh
 dart pub get                                   # whole workspace, from repo root
 flutter analyze                                # whole workspace (expect zero issues)
-for d in packages/* apps/gallery apps/customer apps/partner; do (cd $d && flutter test); done
+for d in packages/* apps/gallery apps/customer apps/partner apps/admin; do (cd $d && flutter test); done
 # CI runs the tests on a macOS runner, exact (Linux text anti-aliasing differs 0.6-6 %)
 dart format --set-exit-if-changed --output=none .   # CI fails on unformatted code
 git config core.hooksPath .githooks                  # once per clone: pre-commit format + analyze
+
+# Design audit: every golden-tested screen in dark mode at 200 % text (goldens untouched)
+tool/audit_shots.sh partner          # -> build/audit/partner/*.png (also: customer, admin, gallery)
 
 # Frame timings on a connected phone (profile mode)
 (cd apps/gallery && flutter drive --profile --no-dds -d <device> \
@@ -83,8 +86,10 @@ supabase db advisors --remote      # security + performance lints
 # Dashboard > Project Settings > API: URL + publishable key -> .env.dev (git-ignored)
 
 # Edge Functions (WhatsApp code sender)
-deno test supabase/functions/whatsapp-otp
+deno test supabase/functions/                     # all Edge Function tests
 supabase functions deploy whatsapp-otp --use-api --no-verify-jwt --yes
+supabase functions deploy staff-sign-in --use-api --no-verify-jwt --remote=<ref> --yes   # caller isn't signed in yet
+# purge-staff-ids: deploy WITH JWT checks and schedule it with the storage clean-up (not yet)
 # Auth settings: edit supabase/config.jsonc, then
 supabase config diff && supabase config push --yes   # secrets come from supabase/.env (git-ignored)
 # Dev sign-in: +91 90000 00001..9 with DEV_TEST_OTP from supabase/.env (who is who: top of supabase/seed/dev_seed.sql)

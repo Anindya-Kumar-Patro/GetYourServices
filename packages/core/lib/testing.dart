@@ -2,6 +2,7 @@
 library;
 
 import 'dart:async';
+import 'dart:typed_data' show Uint8List;
 
 import 'package:gys_core/gys_core.dart';
 
@@ -61,6 +62,32 @@ class FakeAuthRepository implements AuthRepository {
     if (code != validCode) return const Err(ValidationFailure(field: 'code'));
     _uid = 'user-$phone';
     _changes.add(_uid);
+    return const Ok(null);
+  }
+
+  /// Shop-code sign-in that works: (shop code, EMP ID, password) → user id.
+  final staffLogins = <(String, String, String), String>{};
+
+  /// Make shop-code sign-in answer "too many tries".
+  bool staffLoginLimited = false;
+  String? password;
+
+  @override
+  Future<Result<void>> signInWithShopCode(String shopCode, String employeeCode, String password) async {
+    calls.add('signInWithShopCode');
+    if (staffLoginLimited) return const Err(RateLimitedFailure());
+    final uid = staffLogins[(shopCode.toUpperCase(), employeeCode.toUpperCase(), password)];
+    if (uid == null) return const Err(ValidationFailure(field: 'staff_login'));
+    _uid = uid;
+    _changes.add(_uid);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> setPassword(String password) async {
+    calls.add('setPassword');
+    if (password.length < 8) return const Err(ValidationFailure(field: 'password'));
+    this.password = password;
     return const Ok(null);
   }
 
@@ -729,6 +756,21 @@ class FakeShopSetupRepository implements ShopSetupRepository {
     return Ok(id);
   }
 
+  (double, double)? savedLocation;
+
+  @override
+  Future<Result<void>> saveLocation(String partnerId, double lat, double lng) async {
+    calls.add('saveLocation $partnerId');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    savedLocation = (lat, lng);
+    steps = [
+      for (final s in steps)
+        if (s.item == SetupItem.location) SetupStep(item: s.item, done: true, required: s.required) else s,
+    ];
+    return const Ok(null);
+  }
+
   @override
   Future<Result<void>> removeLeave(int leaveId) async {
     calls.add('removeLeave $leaveId');
@@ -928,5 +970,310 @@ class FakePriceListRepository implements PriceListRepository {
       ],
     );
     return const Ok(null);
+  }
+}
+
+/// A tiny JPEG header: enough for [sniffMime].
+final Uint8List fakeJpeg = Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xE0, ...List.filled(32, 0)]);
+
+/// A tiny PDF header.
+final Uint8List fakePdf = Uint8List.fromList([0x25, 0x50, 0x44, 0x46, ...List.filled(32, 0)]);
+
+class FakeShopMediaRepository implements ShopMediaRepository {
+  new({List<ShopPhoto>? photos, this.docs = const [], AgreementState? agreement})
+    : photoList = photos ?? [],
+      agreementState = agreement ?? const AgreementState(rateBps: 1000, needed: true);
+
+  List<ShopPhoto> photoList;
+  List<ShopDocument> docs;
+  AgreementState agreementState;
+  final calls = <String>[];
+  Map<String, Object>? acceptedWith;
+  int _next = 1;
+
+  /// Fail the next call with this, once.
+  AppFailure? failure;
+
+  Result<T>? _fail<T>() {
+    final f = failure;
+    if (f == null) return null;
+    failure = null;
+    return Err(f);
+  }
+
+  @override
+  Future<Result<List<ShopPhoto>>> photos(String partnerId) async {
+    calls.add('photos');
+    return _fail() ?? Ok(List.of(photoList));
+  }
+
+  @override
+  Future<Result<ShopPhoto>> addPhoto(String partnerId, PhotoKind kind, Uint8List bytes, {int sort = 0}) async {
+    calls.add('addPhoto ${kind.name}');
+    final failed = _fail<ShopPhoto>();
+    if (failed != null) return failed;
+    if (sniffMime(bytes) == null) return const Err(FileRefused(FileProblem.wrongType));
+    final id = 'ph${_next++}';
+    final photo = ShopPhoto(
+      id: id,
+      kind: kind,
+      path: '$partnerId/$id.jpg',
+      url: 'https://example.invalid/$id.jpg',
+      sort: sort,
+    );
+    photoList = [
+      for (final p in photoList)
+        if (kind == PhotoKind.work || p.kind != kind) p,
+      photo,
+    ];
+    return Ok(photo);
+  }
+
+  @override
+  Future<Result<void>> removePhoto(ShopPhoto photo) async {
+    calls.add('removePhoto ${photo.id}');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    photoList = [
+      for (final p in photoList)
+        if (p.id != photo.id) p,
+    ];
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> arrangeWorkPhotos(List<String> ids) async {
+    calls.add('arrange ${ids.join(',')}');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    photoList = [
+      for (final p in photoList)
+        ShopPhoto(
+          id: p.id,
+          kind: p.kind,
+          path: p.path,
+          url: p.url,
+          garmentTypeId: p.garmentTypeId,
+          sort: p.kind == PhotoKind.work ? ids.indexOf(p.id) : 0,
+        ),
+    ]..sort((a, b) => a.sort.compareTo(b.sort));
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> setPhotoGarment(String photoId, int? garmentTypeId) async {
+    calls.add('garment $photoId $garmentTypeId');
+    return _fail() ?? const Ok(null);
+  }
+
+  @override
+  Future<Result<List<ShopDocument>>> documents(String partnerId) async {
+    calls.add('documents');
+    return _fail() ?? Ok(List.of(docs));
+  }
+
+  @override
+  Future<Result<void>> addDocument(String partnerId, DocKind kind, Uint8List bytes) async {
+    calls.add('addDocument ${kind.name}');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    if (sniffMime(bytes) == null) return const Err(FileRefused(FileProblem.wrongType));
+    docs = [
+      for (final d in docs)
+        if (d.kind != kind) d,
+      ShopDocument(id: 'd${_next++}', kind: kind, status: DocStatus.pending, uploadedAt: DateTime.utc(2026, 12, 9, 6)),
+    ];
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<AgreementState>> agreement(String partnerId) async {
+    calls.add('agreement');
+    return _fail() ?? Ok(agreementState);
+  }
+
+  @override
+  Future<Result<void>> acceptAgreement(String partnerId, Map<String, Object> deviceInfo) async {
+    calls.add('accept');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    acceptedWith = deviceInfo;
+    agreementState = AgreementState(
+      rateBps: agreementState.rateBps,
+      needed: false,
+      acceptedVersion: agreementVersion,
+      acceptedAt: DateTime.utc(2026, 12, 9, 6),
+    );
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> submit(String partnerId) async {
+    calls.add('submit');
+    return _fail() ?? const Ok(null);
+  }
+}
+
+class FakeStaffRepository implements StaffRepository {
+  new({List<StaffMember>? staff, List<StaffInvite>? invites}) : members = staff ?? [], openInvites = invites ?? [];
+
+  List<StaffMember> members;
+  List<StaffInvite> openInvites;
+  final calls = <String>[];
+  MyEmployeeId? mine;
+
+  /// Numbers that already work at the shop.
+  final memberPhones = <String>{};
+
+  /// Fail the next call with this, once.
+  AppFailure? failure;
+
+  Result<T>? _fail<T>() {
+    final f = failure;
+    if (f == null) return null;
+    failure = null;
+    return Err(f);
+  }
+
+  @override
+  Future<Result<List<StaffMember>>> staff(String partnerId) async {
+    calls.add('staff');
+    return _fail() ?? Ok(List.of(members));
+  }
+
+  @override
+  Future<Result<List<StaffInvite>>> invites(String partnerId) async {
+    calls.add('invites');
+    return _fail() ?? Ok(List.of(openInvites));
+  }
+
+  ({String name, String phone, String role, StaffPermissions permissions})? lastInvite;
+
+  @override
+  Future<Result<String>> invite(
+    String partnerId, {
+    required String name,
+    required String phone,
+    required String role,
+    required StaffPermissions permissions,
+  }) async {
+    calls.add('invite');
+    final failed = _fail<String>();
+    if (failed != null) return failed;
+    if (memberPhones.contains(phone)) return const Err(ConflictFailure());
+    lastInvite = (name: name, phone: phone, role: role, permissions: permissions);
+    openInvites = [
+      StaffInvite(
+        id: 'inv${openInvites.length + 1}',
+        name: name,
+        role: role,
+        phoneLast4: phone.substring(phone.length - 4),
+        expiresAt: DateTime.utc(2026, 12, 11, 6),
+      ),
+      ...openInvites,
+    ];
+    return const Ok('K7MPQ2XA');
+  }
+
+  @override
+  Future<Result<void>> revokeInvite(String inviteId) async {
+    calls.add('revokeInvite $inviteId');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    openInvites = [
+      for (final i in openInvites)
+        if (i.id != inviteId) i,
+    ];
+    return const Ok(null);
+  }
+
+  StaffMember _copy(
+    StaffMember m, {
+    String? name,
+    String? role,
+    MemberStatus? status,
+    StaffPermissions? permissions,
+    String? idLast4,
+    bool clearId = false,
+  }) => StaffMember(
+    memberId: m.memberId,
+    employeeCode: m.employeeCode,
+    role: role ?? m.role,
+    status: status ?? m.status,
+    joinedAt: m.joinedAt,
+    name: name ?? m.name,
+    permissions: permissions ?? m.permissions,
+    hasPassword: m.hasPassword,
+    idLast4: clearId ? null : (idLast4 ?? m.idLast4),
+    idUploadedAt: clearId ? null : (idLast4 != null ? DateTime.utc(2026, 12, 9, 6) : m.idUploadedAt),
+  );
+
+  @override
+  Future<Result<void>> updateMember(
+    String memberId, {
+    required String role,
+    required MemberStatus status,
+    required StaffPermissions permissions,
+  }) async {
+    calls.add('updateMember $memberId ${status.name}');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    members = [
+      for (final m in members)
+        if (m.memberId == memberId) _copy(m, role: role, status: status, permissions: permissions) else m,
+    ];
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> rename(String memberId, String name) async {
+    calls.add('rename $memberId');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    members = [
+      for (final m in members)
+        if (m.memberId == memberId) _copy(m, name: name) else m,
+    ];
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> saveEmployeeId(
+    String partnerId,
+    String memberId,
+    Uint8List bytes, {
+    required String last4,
+    required bool consent,
+  }) async {
+    calls.add('saveEmployeeId $memberId $last4');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    if (!consent) return const Err(ValidationFailure(field: 'consent'));
+    if (sniffMime(bytes) == null) return const Err(FileRefused(FileProblem.wrongType));
+    members = [
+      for (final m in members)
+        if (m.memberId == memberId) _copy(m, idLast4: last4) else m,
+    ];
+    mine = MyEmployeeId(last4: last4, uploadedAt: DateTime.utc(2026, 12, 9, 6));
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> removeEmployeeId(String memberId) async {
+    calls.add('removeEmployeeId $memberId');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    members = [
+      for (final m in members)
+        if (m.memberId == memberId) _copy(m, clearId: true) else m,
+    ];
+    mine = null;
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<MyEmployeeId?>> myEmployeeId(String memberId) async {
+    calls.add('myEmployeeId');
+    return _fail() ?? Ok(mine);
   }
 }

@@ -166,7 +166,7 @@ class _ServiceFormScreenState extends ConsumerState<ServiceFormScreen> {
 
     Widget label(String text) => Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.s8),
-      child: Text(text, style: t.label.copyWith(color: c.ink2)),
+      child: Text(text, style: t.label.copyWith(color: c.ink)),
     );
     Widget chips(List<Widget> children) => Wrap(spacing: AppSpacing.s8, runSpacing: AppSpacing.s8, children: children);
     const gap = SizedBox(height: AppSpacing.s24);
@@ -348,7 +348,7 @@ class _CapacityDays extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l.capacityDaysTitle, style: t.label.copyWith(color: c.ink2)),
+        Text(l.capacityDaysTitle, style: t.label.copyWith(color: c.ink)),
         const SizedBox(height: AppSpacing.s4),
         Text(l.capacityDaysBody, style: t.bodySm.copyWith(color: c.ink2)),
         const SizedBox(height: AppSpacing.s12),
@@ -432,7 +432,7 @@ class _DayCapacitySheetState extends State<_DayCapacitySheet> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l.fieldDayCapacity, style: t.label.copyWith(color: c.ink2)),
+            Text(l.fieldDayCapacity, style: t.label.copyWith(color: c.ink)),
             const SizedBox(height: AppSpacing.s8),
             QuantityStepper(
               value: _count,

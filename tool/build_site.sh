@@ -3,6 +3,7 @@
 #   /          front page (English), /or/ Odia, /hi/ Hindi   (apps/website: node build.mjs)
 #   /app/      customer app (Flutter web)
 #   /pro/      shop app, Dwaartak Pro (Flutter web)
+#   /admin/    admin website (Flutter web; email + password + authenticator)
 # Usage: tool/build_site.sh [env file, default .env.dev]
 #   BASE_PATH=/GetYourServices/ tool/build_site.sh   when the site is served under a sub-path (GitHub Pages)
 # The env file holds only public values (Supabase URL + publishable key, flavor); never a secret key.
@@ -24,6 +25,7 @@ build_app() { # app dir, base path
 }
 build_app customer app
 build_app partner pro
+build_app admin admin
 
 # GitHub Pages: serve files as they are (no Jekyll). Cloudflare Pages: the apps route
 # everything under their base to their index.html.
@@ -31,5 +33,6 @@ touch "$OUT/.nojekyll"
 cat > "$OUT/_redirects" <<'R'
 /app/*  /app/index.html  200
 /pro/*  /pro/index.html  200
+/admin/*  /admin/index.html  200
 R
 echo "site ready in $OUT ($(du -sh "$OUT" | cut -f1))"

@@ -387,4 +387,63 @@ void main() {
     expect(find.text('Confirm your mobile'), findsOneWidget);
     expect(auth.calls.where((c) => c.startsWith('switch')), isEmpty);
   });
+
+  group('shop code sign-in', () {
+    FakeAuthRepository staffAuth() =>
+        FakeAuthRepository()..staffLogins[('K7M2QX', 'EMP-02', 'stitch-2026')] = 'u-staff';
+    final team = FakeAccountRepository(
+      profile: onboardedProfile,
+      memberships: const [
+        ShopMembership(partnerId: 'p1', shopName: 'Olga Tailors', role: 'staff', employeeCode: 'EMP-02'),
+      ],
+    );
+
+    Future<void> openShopCode(WidgetTester tester, FakeAuthRepository auth) async {
+      await pumpApp(tester, auth: auth, account: team, role: AppRole.partner);
+      await tester.tap(find.text('Shop phone? Sign in with shop code'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sign in with shop code'), findsOneWidget);
+    }
+
+    Future<void> fill(WidgetTester tester, String code, String emp, String password) async {
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.at(0), code);
+      await tester.enterText(fields.at(1), emp);
+      await tester.enterText(fields.at(2), password);
+      await tester.tap(find.text('Sign in'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('customer sign-in has no shop code option', (tester) async {
+      await pumpApp(tester, auth: FakeAuthRepository(), account: team);
+      expect(find.text('Shop phone? Sign in with shop code'), findsNothing);
+    });
+
+    testWidgets('right code, EMP ID and password open the shop app', (tester) async {
+      final auth = staffAuth();
+      await openShopCode(tester, auth);
+      await fill(tester, 'k7m2qx', 'emp-02', 'stitch-2026');
+      expect(auth.calls, contains('signInWithShopCode'));
+      expect(find.byType(ShellHome), findsOneWidget);
+    });
+
+    testWidgets('every miss gets the same message; the password stays hidden', (tester) async {
+      final auth = staffAuth();
+      await openShopCode(tester, auth);
+      final password = tester.widget<TextField>(find.byType(TextField).at(2));
+      expect(password.obscureText, isTrue);
+      await fill(tester, 'K7M2QX', 'EMP-02', 'wrong-pass');
+      expect(find.text('Shop code, EMP ID or password is wrong.'), findsOneWidget);
+      await fill(tester, 'K7M2QX', 'EMP-09', 'stitch-2026');
+      expect(find.text('Shop code, EMP ID or password is wrong.'), findsOneWidget);
+      expect(find.byType(ShellHome), findsNothing);
+    });
+
+    testWidgets('too many tries says to wait or use the mobile', (tester) async {
+      final auth = staffAuth()..staffLoginLimited = true;
+      await openShopCode(tester, auth);
+      await fill(tester, 'K7M2QX', 'EMP-02', 'stitch-2026');
+      expect(find.text('Too many tries. Wait 15 minutes, or sign in with your mobile.'), findsOneWidget);
+    });
+  });
 }

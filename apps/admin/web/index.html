@@ -1,58 +1,34 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
-
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
-
-  <!-- iOS meta tags & icons -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dwaartak team only.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#7B1E2E">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="gys_admin">
+  <meta name="apple-mobile-web-app-title" content="Dwaartak Admin">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>gys_admin</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>Dwaartak Admin</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    /* Shown while the app downloads (a few seconds on the first visit): the brand mark on linen,
+       the same as the native splash. Removed on the first frame (the script below). */
+    html, body { margin: 0; height: 100%; background: #FAF6EF; }
+    @media (prefers-color-scheme: dark) { html, body { background: #151210; } }
+    #splash { position: fixed; inset: 0; display: grid; place-items: center; }
+    #splash svg { animation: breathe 1.6s ease-in-out infinite; }
+    @keyframes breathe { 50% { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) { #splash svg { animation: none; } }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <div id="splash" aria-label="Dwaartak Admin" role="img"><svg viewBox="0 0 200 190" width="72" height="68" aria-hidden="true" focusable="false"><g fill="none" stroke="#7B1E2E" stroke-linecap="round" stroke-linejoin="round"><path d="M45 151 V76 C45 48 68 29 100 12 C132 29 155 48 155 76 V119" stroke-width="9"/><path d="M65 147 V83 C65 62 80 48 100 36 C120 48 135 62 135 83 V126" stroke-width="7.5"/><path d="M24 151 C44 168 66 159 87 145 C108 131 126 117 145 119 C165 121 174 136 165 151 C157 165 138 164 132 151 C127 140 135 130 146 131 C154 132 158 139 155 146" stroke-width="8"/></g><path d="M100 62 L113 75 L100 88 L87 75 Z" fill="#A67C2E"/></svg></div>
+  <noscript>Dwaartak Admin needs JavaScript switched on.</noscript>
+  <script>window.addEventListener("flutter-first-frame", () => document.getElementById("splash")?.remove());</script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

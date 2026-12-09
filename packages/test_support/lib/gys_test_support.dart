@@ -2,7 +2,10 @@
 library;
 
 import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
+
+import 'package:flutter/widgets.dart' show Brightness;
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -15,6 +18,17 @@ final double goldenTolerancePercent = double.tryParse(const String.fromEnvironme
 /// Installs [TolerantGoldenComparator] (when a tolerance is set), then runs
 /// the package's tests. Call from `flutter_test_config.dart`.
 Future<void> runWithGoldenTolerance(FutureOr<void> Function() testMain) async {
+  if (auditShotsDir.isNotEmpty) {
+    // Audit mode: every golden becomes a screenshot in [auditShotsDir], taken
+    // in dark mode at 200 % text. Nothing is compared or overwritten.
+    final binding = TestWidgetsFlutterBinding.ensureInitialized();
+    binding.platformDispatcher
+      ..platformBrightnessTestValue = Brightness.dark
+      ..textScaleFactorTestValue = 2;
+    goldenFileComparator = AuditShotComparator(Directory(auditShotsDir));
+    await testMain();
+    return;
+  }
   if (goldenTolerancePercent > 0 && goldenFileComparator is LocalFileComparator) {
     final local = goldenFileComparator as LocalFileComparator;
     goldenFileComparator = TolerantGoldenComparator(
@@ -44,5 +58,28 @@ class TolerantGoldenComparator extends LocalFileComparator {
     final error = await generateFailureOutput(result, golden, basedir);
     result.dispose();
     throw TestFailure(error);
+  }
+}
+
+/// Folder for audit screenshots, from `--dart-define=AUDIT_SHOTS=/abs/dir`.
+/// Empty (off) by default. See `tool/audit_shots.sh`.
+const String auditShotsDir = String.fromEnvironment('AUDIT_SHOTS');
+
+/// Writes each golden image to [dir] instead of comparing it.
+class AuditShotComparator extends GoldenFileComparator {
+  new(this.dir);
+
+  final Directory dir;
+
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    await update(golden, imageBytes);
+    return true;
+  }
+
+  @override
+  Future<void> update(Uri golden, Uint8List imageBytes) async {
+    dir.createSync(recursive: true);
+    await File('${dir.path}/${golden.pathSegments.last}').writeAsBytes(imageBytes);
   }
 }

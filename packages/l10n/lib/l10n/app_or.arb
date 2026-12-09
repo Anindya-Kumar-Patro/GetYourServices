@@ -1893,5 +1893,1065 @@
   "itemSaved": "ଷ୍ଟକ୍ ଜିନିଷ ସେଭ୍ ହେଲା",
   "@itemSaved": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "photosTitle": "ଦୋକାନ ଫଟୋ",
+  "@photosTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "photosBody": "ଗ୍ରାହକମାନେ ଫଟୋ ଦେଖି ଦୋକାନ ବାଛନ୍ତି। ଦୋକାନର ସାମ୍ନା, ଭିତର ଓ ଆପଣଙ୍କ କାମର ଅତି କମରେ 5ଟି ଫଟୋ ଯୋଡନ୍ତୁ।",
+  "@photosBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "workPhotosProgress": "{need} ମଧ୍ୟରୁ {count}",
+  "@workPhotosProgress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "workPhotosCount": "{count, plural, =1{1ଟି ଫଟୋ} other{{count}ଟି ଫଟୋ}}",
+  "@workPhotosCount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addPhotos": "ଫଟୋ ଯୋଡନ୍ତୁ",
+  "@addPhotos": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "replacePhoto": "ଫଟୋ ବଦଳାନ୍ତୁ",
+  "@replacePhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "takePhoto": "ଫଟୋ ଉଠାନ୍ତୁ",
+  "@takePhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseFromGallery": "ଗ୍ୟାଲେରୀରୁ ବାଛନ୍ତୁ",
+  "@chooseFromGallery": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseFile": "ଫଟୋ ବା PDF ବାଛନ୍ତୁ",
+  "@chooseFile": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "uploading": "ଅପଲୋଡ୍ ହେଉଛି…",
+  "@uploading": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "photosAdded": "{count, plural, =1{ଫଟୋ ଯୋଡାଗଲା} other{{count}ଟି ଫଟୋ ଯୋଡାଗଲା}}",
+  "@photosAdded": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "uploadFailed": "ଅପଲୋଡ୍ ହେଲା ନାହିଁ। କନେକ୍ସନ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@uploadFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fileTooBig": "ଏହି ଫାଇଲ୍ {mb} MB ରୁ ବଡ଼। ଛୋଟ ଫାଇଲ୍ ବାଛନ୍ତୁ।",
+  "@fileTooBig": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fileWrongType": "ଫଟୋ (JPG, PNG) ବା PDF ବାଛନ୍ତୁ।",
+  "@fileWrongType": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "workPhotoLabel": "କାମର ଫଟୋ {n}",
+  "@workPhotoLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "moveEarlier": "ଆଗକୁ ନିଅନ୍ତୁ",
+  "@moveEarlier": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "moveLater": "ପଛକୁ ନିଅନ୍ତୁ",
+  "@moveLater": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "photoGarment": "ଏହି ଫଟୋରେ କ’ଣ ଅଛି (ଇଚ୍ଛାଧୀନ)",
+  "@photoGarment": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removePhoto": "ଫଟୋ ହଟାନ୍ତୁ",
+  "@removePhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removePhotoTitle": "ଏହି ଫଟୋ ହଟାଇବେ?",
+  "@removePhotoTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removePhotoBody": "ଗ୍ରାହକମାନେ ଆଉ ଏହା ଦେଖିବେ ନାହିଁ।",
+  "@removePhotoBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "photoRemoved": "ଫଟୋ ହଟାଗଲା",
+  "@photoRemoved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "workPhotoLimit": "ସର୍ବାଧିକ {max}ଟି କାମର ଫଟୋ ରଖିପାରିବେ।",
+  "@workPhotoLimit": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "documentsTitle": "ଦଲିଲ",
+  "@documentsTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "documentsBody": "ଆପଣଙ୍କ ଦୋକାନ ଚାଲୁ ହେବା ଆଗରୁ ଆମେ ଏଗୁଡ଼ିକ ଯାଞ୍ଚ କରୁ। କେବଳ ଆପଣ ଓ ଦ୍ୱାରତକ ଦଳ ଏହା ଦେଖିପାରିବେ।",
+  "@documentsBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "idProofHelp": "ମାସ୍କଡ୍ ଆଧାର (କେବଳ ଶେଷ 4 ଅଙ୍କ ଦେଖାଏ), PAN, ଭୋଟର ID ବା ଡ୍ରାଇଭିଂ ଲାଇସେନ୍ସ",
+  "@idProofHelp": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopProofHelp": "ଟ୍ରେଡ୍ ଲାଇସେନ୍ସ, ଉଦ୍ୟମ ବା GST ସାର୍ଟିଫିକେଟ୍, ଭଡ଼ା ଚୁକ୍ତି, ବା ଦୋକାନର ବିଜୁଳି ବିଲ୍",
+  "@shopProofHelp": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "docNotUploaded": "ଅପଲୋଡ୍ ହୋଇନାହିଁ",
+  "@docNotUploaded": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "docPending": "ଯାଞ୍ଚ ଚାଲିଛି",
+  "@docPending": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "docApproved": "ଅନୁମୋଦିତ",
+  "@docApproved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "docRejected": "ଫେରାଯାଇଛି",
+  "@docRejected": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "docUploadedOn": "{date} ରେ ଅପଲୋଡ୍",
+  "@docUploadedOn": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "uploadAction": "ଅପଲୋଡ୍ କରନ୍ତୁ",
+  "@uploadAction": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "uploadAgain": "ପୁଣି ଅପଲୋଡ୍ କରନ୍ତୁ",
+  "@uploadAgain": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "docUploaded": "ଦଲିଲ ଅପଲୋଡ୍ ହେଲା",
+  "@docUploaded": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementIntro": "ଦୋକାନ ଅନୁମୋଦନ ପାଇଁ ପଠାଇବା ଆଗରୁ ଏହା ପଢ଼ନ୍ତୁ।",
+  "@agreementIntro": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementP1": "କମିଶନ: ଆପ୍ ମାଧ୍ୟମରେ ସରିଥିବା ପ୍ରତି ଅର୍ଡରରୁ ଦ୍ୱାରତକ {rate}% ନିଏ, ଆପଣ ଦେଉଥିବା ରିହାତି ପରେ ହିସାବ। ନିଜେ ଲେଖୁଥିବା ସିଧା ଆସିଥିବା ଅର୍ଡର ମାଗଣା।",
+  "@agreementP1": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementP2": "ଆପଣଙ୍କ ଦାମ: ଆପଣ ଦେଖାଉଥିବା ଦାମ ଓ ପ୍ରସ୍ତୁତ ତାରିଖରେ ଗ୍ରାହକ ବୁକ୍ କରନ୍ତି। ଯେକୌଣସି ସମୟରେ ବଦଳାନ୍ତୁ; ଆଗରୁ ଦିଆଯାଇଥିବା ଅର୍ଡରର ଦାମ ବଦଳେ ନାହିଁ।",
+  "@agreementP2": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementP3": "ଉତ୍ତର: ଆପରେ ଦେଖାଯାଉଥିବା ସମୟ ଭିତରେ ନୂଆ ଅନୁରୋଧର ଉତ୍ତର ଦିଅନ୍ତୁ, ନଚେତ୍ ତାହା ଶେଷ ହୋଇଯାଏ ଓ ଗ୍ରାହକଙ୍କୁ ଅନ୍ୟ ଦୋକାନ ଦେଖାଯାଏ।",
+  "@agreementP3": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementP4": "ଗ୍ରାହକ ବିବରଣୀ: ଗ୍ରାହକଙ୍କ ଫୋନ୍ ନମ୍ବର ଓ ମାପ କେବଳ ତାଙ୍କ ଅର୍ଡର ପାଇଁ ବ୍ୟବହାର କରନ୍ତୁ। ଅନ୍ୟ କାହାକୁ ଦିଅନ୍ତୁ ନାହିଁ ବା ଅନ୍ୟ କାମରେ ରଖନ୍ତୁ ନାହିଁ।",
+  "@agreementP4": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementP5": "ଫଟୋ: କେବଳ ଆପଣଙ୍କ ନିଜ ଦୋକାନ ଓ ନିଜ କାମ ଦେଖାନ୍ତୁ।",
+  "@agreementP5": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementP6": "ଅଭିଯୋଗ: ଗମ୍ଭୀର ବା ବାରମ୍ବାର ଅଭିଯୋଗ ପରେ ଦ୍ୱାରତକ ଦୋକାନ ବିରତ କରିପାରେ, ଓ କାରଣ ଜଣାଇବ।",
+  "@agreementP6": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementP7": "ଛାଡ଼ିବା: ଯେକୌଣସି ସମୟରେ ଦ୍ୱାରତକ ବ୍ୟବହାର ବନ୍ଦ କରିପାରିବେ। ଆଗରୁ ଗ୍ରହଣ କରିଥିବା ଅର୍ଡର ସାରିବାକୁ ହେବ, ବା ଗ୍ରାହକଙ୍କ ସହ ବାତିଲ କରିବାକୁ ହେବ।",
+  "@agreementP7": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementP8": "ପରିବର୍ତ୍ତନ: କମିଶନ ବଢ଼ିଲେ, ତାହା ଲାଗୁ ହେବା ଆଗରୁ ଆପଣଙ୍କୁ ପୁଣି ସ୍ୱୀକାର କରିବାକୁ କୁହାଯିବ।",
+  "@agreementP8": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementDraftNote": "ଡ୍ରାଫ୍ଟ {version}। ଦ୍ୱାରତକ ଆରମ୍ଭ ହେବା ଆଗରୁ ଜଣେ ଓକିଲ ଏହା ଯାଞ୍ଚ କରିବେ, ଓ ଆପଣଙ୍କୁ ଅନ୍ତିମ ସଂସ୍କରଣ ସ୍ୱୀକାର କରିବାକୁ କୁହାଯିବ।",
+  "@agreementDraftNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreeCheck": "ମୁଁ ଏହା ପଢ଼ିଛି ଓ ରାଜି",
+  "@agreeCheck": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreeFirst": "ପ୍ରଥମେ ବାକ୍ସରେ ଟିକ୍ ଦିଅନ୍ତୁ।",
+  "@agreeFirst": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "acceptAction": "ସ୍ୱୀକାର କରନ୍ତୁ",
+  "@acceptAction": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementAcceptedOn": "ଆପଣ {date} ରେ ସଂସ୍କରଣ {version} ସ୍ୱୀକାର କରିଛନ୍ତି।",
+  "@agreementAcceptedOn": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementDone": "ଚୁକ୍ତି ସ୍ୱୀକୃତ",
+  "@agreementDone": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementToAccept": "ସ୍ୱୀକାର କରିବାକୁ ବାକି",
+  "@agreementToAccept": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementLoadError": "ଚୁକ୍ତି ଲୋଡ୍ ହେଲା ନାହିଁ।",
+  "@agreementLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sendForApproval": "ଅନୁମୋଦନ ପାଇଁ ପଠାନ୍ତୁ",
+  "@sendForApproval": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "submitTitle": "ଆପଣଙ୍କ ଦୋକାନ ଅନୁମୋଦନ ପାଇଁ ପଠାଇବେ?",
+  "@submitTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "submitBody": "ଆମେ ଆପଣଙ୍କ ବିବରଣୀ, ଫଟୋ ଓ ଦଲିଲ ଯାଞ୍ଚ କରି ଫଳାଫଳ ଏଠାରେ ଦେଖାଇବୁ।",
+  "@submitBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "submitted": "ଅନୁମୋଦନ ପାଇଁ ପଠାଗଲା",
+  "@submitted": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "submitFailed": "ପଠାଯାଇପାରିଲା ନାହିଁ। କନେକ୍ସନ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@submitFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "submitNotReady": "ଅନୁମୋଦନ ପାଇଁ ପଠାଇବାକୁ ବାକି ଥିବା ସବୁ ସାରନ୍ତୁ।",
+  "@submitNotReady": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ownerSubmits": "କେବଳ ମାଲିକ ଦୋକାନ ଅନୁମୋଦନ ପାଇଁ ପଠାଇପାରିବେ।",
+  "@ownerSubmits": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ownerOnlyDocuments": "କେବଳ ମାଲିକ ଦଲିଲ ଦେଖି ଓ ଅପଲୋଡ୍ କରିପାରିବେ।",
+  "@ownerOnlyDocuments": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "photosLoadError": "ଆପଣଙ୍କ ଫଟୋ ଲୋଡ୍ ହେଲା ନାହିଁ।",
+  "@photosLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "documentsLoadError": "ଆପଣଙ୍କ ଦଲିଲ ଲୋଡ୍ ହେଲା ନାହିଁ।",
+  "@documentsLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopCodeSignInLink": "ଦୋକାନ ଫୋନ୍? ଦୋକାନ କୋଡ୍‌ରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ",
+  "@shopCodeSignInLink": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopCodeSignInTitle": "ଦୋକାନ କୋଡ୍‌ରେ ସାଇନ୍ ଇନ୍",
+  "@shopCodeSignInTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopCodeSignInBody": "ପାସୱାର୍ଡ ସେଟ୍ କରିଥିବା କର୍ମଚାରୀଙ୍କ ପାଇଁ। ପ୍ରଥମ ଥର? ମୋବାଇଲ୍‌ରେ ସାଇନ୍ ଇନ୍ କରି ପ୍ରୋଫାଇଲ୍‌ରେ ପାସୱାର୍ଡ ସେଟ୍ କରନ୍ତୁ।",
+  "@shopCodeSignInBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldShopCode": "ଦୋକାନ କୋଡ୍",
+  "@fieldShopCode": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldEmployeeId": "EMP ID",
+  "@fieldEmployeeId": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "employeeIdHint": "EMP-02",
+  "@employeeIdHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldPassword": "ପାସୱାର୍ଡ",
+  "@fieldPassword": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "signInAction": "ସାଇନ୍ ଇନ୍ କରନ୍ତୁ",
+  "@signInAction": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "staffLoginWrong": "ଦୋକାନ କୋଡ୍, EMP ID ବା ପାସୱାର୍ଡ ଭୁଲ।",
+  "@staffLoginWrong": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "staffLoginLimited": "ଅତ୍ୟଧିକ ଚେଷ୍ଟା। 15 ମିନିଟ୍ ଅପେକ୍ଷା କରନ୍ତୁ, ବା ମୋବାଇଲ୍‌ରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।",
+  "@staffLoginLimited": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "forgotPasswordHint": "ପାସୱାର୍ଡ ଭୁଲିଗଲେ? ମୋବାଇଲ୍‌ରେ ସାଇନ୍ ଇନ୍ କରି ପ୍ରୋଫାଇଲ୍‌ରେ ନୂଆ ସେଟ୍ କରନ୍ତୁ।",
+  "@forgotPasswordHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "useMobileInstead": "ବଦଳରେ ମୋବାଇଲ୍‌ରେ ସାଇନ୍ ଇନ୍",
+  "@useMobileInstead": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "staffTitle": "କର୍ମଚାରୀ",
+  "@staffTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "staffBody": "ଦୋକାନରେ କାମ କରୁଥିବା ସମସ୍ତେ, ସେମାନଙ୍କ EMP ID ସହ। ପ୍ରତ୍ୟେକ ନିଜ ମୋବାଇଲ୍‌ରେ ଦୋକାନ ଆପ୍‌ରେ ସାଇନ୍ ଇନ୍ କରନ୍ତି।",
+  "@staffBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "staffSummary": "{count, plural, =1{କେବଳ ଆପଣ} other{{count} ଜଣ}}",
+  "@staffSummary": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopCodeLabel": "ଦୋକାନ କୋଡ୍: {code}",
+  "@shopCodeLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopCodeHelp": "ପାସୱାର୍ଡ ସେଟ୍ କରିଥିବା କର୍ମଚାରୀ ଏହି କୋଡ୍, ନିଜ EMP ID ଓ ପାସୱାର୍ଡରେ ଦୋକାନର ସାଧାରଣ ଫୋନ୍‌ରେ ସାଇନ୍ ଇନ୍ କରିପାରିବେ।",
+  "@shopCodeHelp": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "copyCode": "କୋଡ୍ କପି କରନ୍ତୁ",
+  "@copyCode": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "codeCopied": "କୋଡ୍ କପି ହେଲା",
+  "@codeCopied": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addEmployee": "କର୍ମଚାରୀ ଯୋଡନ୍ତୁ",
+  "@addEmployee": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "youLabel": "ଆପଣ",
+  "@youLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noName": "ଏପର୍ଯ୍ୟନ୍ତ ନାମ ନାହିଁ",
+  "@noName": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "memberActive": "ସକ୍ରିୟ",
+  "@memberActive": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "memberPaused": "ବିରତ",
+  "@memberPaused": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "memberRemoved": "ହଟାଯାଇଛି",
+  "@memberRemoved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "idOnFile": "ଆଧାର ••••{last4}",
+  "@idOnFile": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noIdYet": "ଏପର୍ଯ୍ୟନ୍ତ ID ନାହିଁ",
+  "@noIdYet": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "passwordSet": "ପାସୱାର୍ଡ ସେଟ୍",
+  "@passwordSet": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "invitesTitle": "ଏପର୍ଯ୍ୟନ୍ତ ବ୍ୟବହାର ହୋଇନଥିବା ନିମନ୍ତ୍ରଣ",
+  "@invitesTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "inviteLine": "{role} · ଶେଷ ଅଙ୍କ {last4} · {date} ପର୍ଯ୍ୟନ୍ତ",
+  "@inviteLine": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancelInvite": "ନିମନ୍ତ୍ରଣ ବାତିଲ୍ କରନ୍ତୁ",
+  "@cancelInvite": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "inviteCancelled": "ନିମନ୍ତ୍ରଣ ବାତିଲ୍ ହେଲା",
+  "@inviteCancelled": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "staffLoadError": "ଆପଣଙ୍କ କର୍ମଚାରୀ ଲୋଡ୍ ହେଲେ ନାହିଁ।",
+  "@staffLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addEmployeeBody": "ସେମାନେ ନିଜ ମୋବାଇଲ୍ ଓ ଏହି ନିମନ୍ତ୍ରଣ କୋଡ୍‌ରେ ସାଇନ୍ ଇନ୍ କରିବେ। ସେମାନେ କ’ଣ କରିପାରିବେ ପରେ ବଦଳାଇପାରିବେ।",
+  "@addEmployeeBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldEmployeeName": "ତାଙ୍କ ନାମ",
+  "@fieldEmployeeName": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "employeeNameError": "ତାଙ୍କ ନାମ ଲେଖନ୍ତୁ।",
+  "@employeeNameError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldEmployeeMobile": "ତାଙ୍କ ମୋବାଇଲ୍ ନମ୍ବର",
+  "@fieldEmployeeMobile": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "employeeMobileHelper": "ଯୋଗ ଦେବାକୁ ସେମାନେ ଏହି ନମ୍ବରରେ ସାଇନ୍ ଇନ୍ କରିବା ଦରକାର",
+  "@employeeMobileHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "mobileError": "10 ଅଙ୍କର ମୋବାଇଲ୍ ନମ୍ବର ଲେଖନ୍ତୁ।",
+  "@mobileError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "roleLabel": "ଭୂମିକା",
+  "@roleLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "managerHelp": "ଦୈନିକ ଦୋକାନ ଚଳାନ୍ତି: ଅନୁରୋଧ, ଅର୍ଡର, ସମୟ",
+  "@managerHelp": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "staffHelp": "ଅନୁରୋଧ ନିଅନ୍ତି ଓ ଅର୍ଡର ଅପଡେଟ୍ କରନ୍ତି",
+  "@staffHelp": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "allowLabel": "ସେମାନେ ଏହା ମଧ୍ୟ କରିପାରିବେ",
+  "@allowLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "allowEditPrices": "ଦାମ ବଦଳାଇବା",
+  "@allowEditPrices": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "allowSendQuotes": "ଗ୍ରାହକଙ୍କୁ କୋଟ୍ ପଠାଇବା",
+  "@allowSendQuotes": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "allowSeePhone": "ଗ୍ରାହକଙ୍କ ଫୋନ୍ ନମ୍ବର ଦେଖିବା",
+  "@allowSeePhone": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "createInvite": "ନିମନ୍ତ୍ରଣ ତିଆରି କରନ୍ତୁ",
+  "@createInvite": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "alreadyWorksHere": "ଏହି ନମ୍ବର ଆଗରୁ ଆପଣଙ୍କ ଦୋକାନରେ କାମ କରୁଛି।",
+  "@alreadyWorksHere": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "inviteFailed": "ନିମନ୍ତ୍ରଣ ତିଆରି ହେଲା ନାହିଁ। କନେକ୍ସନ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@inviteFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "inviteReadyTitle": "{name} ପାଇଁ ନିମନ୍ତ୍ରଣ",
+  "@inviteReadyTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "inviteReadyBody": "ସେମାନଙ୍କୁ ଦ୍ୱାରତକ ପ୍ରୋ ଖୋଲି, ମୋବାଇଲ୍‌ରେ ସାଇନ୍ ଇନ୍ କରି, “ମୁଁ ଦୋକାନରେ କାମ କରେ” ବାଛି 48 ଘଣ୍ଟା ଭିତରେ ଏହି କୋଡ୍ ଦେବାକୁ କୁହନ୍ତୁ। ଏହା ଥରେ, କେବଳ ତାଙ୍କ ନମ୍ବର ପାଇଁ କାମ କରେ।",
+  "@inviteReadyBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sendOnWhatsApp": "WhatsApp ରେ ପଠାନ୍ତୁ",
+  "@sendOnWhatsApp": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "inviteMessage": "{shop} ଆପଣଙ୍କୁ ଦ୍ୱାରତକ ପ୍ରୋରେ ଯୋଡିଛି। ଏହି ମୋବାଇଲ୍‌ରେ ସାଇନ୍ ଇନ୍ କରି “ମୁଁ ଦୋକାନରେ କାମ କରେ” ବାଛନ୍ତୁ ଓ କୋଡ୍ {code} ଦିଅନ୍ତୁ। 48 ଘଣ୍ଟା ପାଇଁ କାମ କରିବ।",
+  "@inviteMessage": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "editEmployee": "କର୍ମଚାରୀ ବଦଳାନ୍ତୁ",
+  "@editEmployee": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pauseEmployee": "ବିରତ କରନ୍ତୁ",
+  "@pauseEmployee": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pauseHelp": "ବିରତ ଲୋକ ଆପଣ ପୁଣି ଚାଲୁ ନକରିବା ପର୍ଯ୍ୟନ୍ତ ଦୋକାନ ଆପ୍ ଖୋଲିପାରିବେ ନାହିଁ।",
+  "@pauseHelp": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "resumeEmployee": "ପୁଣି ଚାଲୁ କରନ୍ତୁ",
+  "@resumeEmployee": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeEmployee": "ଦୋକାନରୁ ହଟାନ୍ତୁ",
+  "@removeEmployee": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeEmployeeTitle": "{name} ଙ୍କୁ ହଟାଇବେ?",
+  "@removeEmployeeTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeEmployeeBody": "ସେମାନେ ଆଉ ଦୋକାନ ଆପ୍ ବ୍ୟବହାର କରିପାରିବେ ନାହିଁ। ସେମାନଙ୍କ EMP ID ଆପଣଙ୍କ ରେକର୍ଡରେ ରହିବ; ID କପି 90 ଦିନ ପରେ ଡିଲିଟ୍ ହେବ।",
+  "@removeEmployeeBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "employeePausedToast": "{name} ବିରତ",
+  "@employeePausedToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "employeeResumedToast": "{name} ପୁଣି ଦୋକାନ ଆପ୍ ବ୍ୟବହାର କରିପାରିବେ",
+  "@employeeResumedToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "employeeRemovedToast": "{name} ହଟାଗଲେ",
+  "@employeeRemovedToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "employeeSaved": "ସେଭ୍ ହେଲା",
+  "@employeeSaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removedNote": "ହଟାଯାଇଛି। ସେମାନଙ୍କ EMP ID ଆପଣଙ୍କ ରେକର୍ଡରେ ରହିବ।",
+  "@removedNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bringBack": "ଫେରାନ୍ତୁ",
+  "@bringBack": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "idTitle": "ID (ମାସ୍କଡ୍ ଆଧାର)",
+  "@idTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "idBody": "ମାସ୍କଡ୍ ଆଧାର ଅପଲୋଡ୍ କରନ୍ତୁ: ଏଥିରେ କେବଳ ଶେଷ 4 ଅଙ୍କ ଦେଖାଯାଏ। UIDAI ୱେବସାଇଟ୍ ବା mAadhaar ଆପ୍‌ରୁ ଡାଉନଲୋଡ୍ କରନ୍ତୁ। କେବଳ ମାଲିକ ଓ ଦ୍ୱାରତକ ଦଳ ଏହା ଦେଖିପାରିବେ।",
+  "@idBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldLast4": "ଆଧାର ନମ୍ବରର ଶେଷ 4 ଅଙ୍କ",
+  "@fieldLast4": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "last4Error": "ଠିକ୍ 4 ଅଙ୍କ ଲେଖନ୍ତୁ।",
+  "@last4Error": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "idConsentSelf": "ମୁଁ ମୋର ମାସ୍କଡ୍ ଆଧାର ଦୋକାନ ମାଲିକ ଓ ଦ୍ୱାରତକ ସହ ଦେବାକୁ ରାଜି",
+  "@idConsentSelf": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "idConsentOwner": "{name} ନିଜ ମାସ୍କଡ୍ ଆଧାର ଦେବାକୁ ରାଜି ହୋଇଛନ୍ତି",
+  "@idConsentOwner": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "idConsentError": "ପ୍ରଥମେ ବାକ୍ସରେ ଟିକ୍ ଦିଅନ୍ତୁ।",
+  "@idConsentError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseIdFile": "ଫାଇଲ୍ ବାଛି ସେଭ୍ କରନ୍ତୁ",
+  "@chooseIdFile": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "idSaved": "ID ସେଭ୍ ହେଲା",
+  "@idSaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "idRemoved": "ID ହଟାଗଲା",
+  "@idRemoved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeId": "ID ହଟାନ୍ତୁ",
+  "@removeId": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "replaceId": "ID ବଦଳାନ୍ତୁ",
+  "@replaceId": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "idUploadedLine": "ଆଧାର ••••{last4} · {date} ରେ ଅପଲୋଡ୍",
+  "@idUploadedLine": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "myShopCodeLine": "ଦୋକାନ କୋଡ୍ {code} · {emp}",
+  "@myShopCodeLine": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "passwordTitle": "ଦୋକାନ ଫୋନ୍ ପାଇଁ ପାସୱାର୍ଡ",
+  "@passwordTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "passwordRowSub": "ଦୋକାନ କୋଡ୍‌ରେ ସାଇନ୍ ଇନ୍ ପାଇଁ ସେଟ୍ ବା ବଦଳାନ୍ତୁ",
+  "@passwordRowSub": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "passwordBody": "ପାସୱାର୍ଡ ଥିଲେ ଦୋକାନର ସାଧାରଣ ଫୋନ୍‌ରେ ଦୋକାନ କୋଡ୍ ଓ ଆପଣଙ୍କ EMP ID ରେ WhatsApp କୋଡ୍ ବିନା ସାଇନ୍ ଇନ୍ କରିପାରିବେ।",
+  "@passwordBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldNewPassword": "ନୂଆ ପାସୱାର୍ଡ",
+  "@fieldNewPassword": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "passwordHelper": "ଅତି କମରେ 8 ଅକ୍ଷର। ମୋବାଇଲ୍ ନମ୍ବର ବା ନାମ ବ୍ୟବହାର କରନ୍ତୁ ନାହିଁ।",
+  "@passwordHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldRepeatPassword": "ପୁଣି ଲେଖନ୍ତୁ",
+  "@fieldRepeatPassword": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "passwordTooShort": "ଅତି କମରେ 8 ଅକ୍ଷର ବ୍ୟବହାର କରନ୍ତୁ।",
+  "@passwordTooShort": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "passwordMismatch": "ଦୁଇଟି ପାସୱାର୍ଡ ମେଳ ଖାଉନାହିଁ।",
+  "@passwordMismatch": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "passwordWeak": "ଅଧିକ ଶକ୍ତ ପାସୱାର୍ଡ ବାଛନ୍ତୁ।",
+  "@passwordWeak": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "passwordSaved": "ପାସୱାର୍ଡ ସେଭ୍ ହେଲା",
+  "@passwordSaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "showPassword": "ପାସୱାର୍ଡ ଦେଖାନ୍ତୁ",
+  "@showPassword": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "hidePassword": "ପାସୱାର୍ଡ ଲୁଚାନ୍ତୁ",
+  "@hidePassword": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminTitle": "ଦ୍ୱାରତକ ଆଡମିନ୍",
+  "@adminTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminSignInBody": "କେବଳ ଦ୍ୱାରତକ ଦଳ ପାଇଁ।",
+  "@adminSignInBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldEmail": "ଇମେଲ୍",
+  "@fieldEmail": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminLoginWrong": "ଇମେଲ୍ ବା ପାସୱାର୍ଡ ଭୁଲ।",
+  "@adminLoginWrong": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminEnrolTitle": "ଏକ ଅଥେଣ୍ଟିକେଟର୍ ଆପ୍ ଯୋଡନ୍ତୁ",
+  "@adminEnrolTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminEnrolBody": "ଆଡମିନ୍ ପ୍ରବେଶ ପାଇଁ ଦ୍ୱିତୀୟ ପଦକ୍ଷେପ ଦରକାର। Google Authenticator, Microsoft Authenticator ବା ସମାନ ଆପ୍‌ରେ ଏହି କୋଡ୍ ସ୍କାନ୍ କରି ଦେଖାଉଥିବା 6 ଅଙ୍କ ଲେଖନ୍ତୁ।",
+  "@adminEnrolBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminSecretLabel": "ସ୍କାନ୍ ହେଉନାହିଁ? ଏହି କି ଲେଖନ୍ତୁ: {secret}",
+  "@adminSecretLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminCodeTitle": "ଅଥେଣ୍ଟିକେଟର୍ କୋଡ୍ ଲେଖନ୍ତୁ",
+  "@adminCodeTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminCodeBody": "ଅଥେଣ୍ଟିକେଟର୍ ଆପ୍ ଖୋଲି ଦ୍ୱାରତକ ଆଡମିନ୍‌ର 6 ଅଙ୍କ କୋଡ୍ ଲେଖନ୍ତୁ।",
+  "@adminCodeBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldSixDigits": "6 ଅଙ୍କର କୋଡ୍",
+  "@fieldSixDigits": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminCodeWrong": "ସେହି କୋଡ୍ କାମ କଲା ନାହିଁ। କୋଡ୍ ପ୍ରତି 30 ସେକେଣ୍ଡରେ ବଦଳେ; ଏବେର କୋଡ୍ ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@adminCodeWrong": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "verifyAction": "ଯାଞ୍ଚ କରନ୍ତୁ",
+  "@verifyAction": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminNotAdminTitle": "ଏହି ଆକାଉଣ୍ଟ ଆଡମିନ୍ ନୁହେଁ",
+  "@adminNotAdminTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminNotAdminBody": "ଦ୍ୱାରତକ ମାଲିକଙ୍କୁ ଆଡମିନ୍ ପ୍ରବେଶ ଦେବାକୁ କୁହନ୍ତୁ, ତାପରେ ପୁଣି ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।",
+  "@adminNotAdminBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "navDashboard": "ଡ୍ୟାସବୋର୍ଡ",
+  "@navDashboard": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "navShops": "ଦୋକାନ",
+  "@navShops": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "navCustomers": "ଗ୍ରାହକ",
+  "@navCustomers": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "navShopPeople": "ମାଲିକ ଓ କର୍ମଚାରୀ",
+  "@navShopPeople": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "navComplaints": "ଅଭିଯୋଗ",
+  "@navComplaints": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "navGst": "GST ଓ ଦଲିଲ",
+  "@navGst": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "navAudit": "ଅଡିଟ୍ ଲଗ୍",
+  "@navAudit": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashWaiting": "ଅନୁମୋଦନ ଅପେକ୍ଷାରେ ଦୋକାନ",
+  "@dashWaiting": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashDocs": "ଯାଞ୍ଚ ବାକି ଦଲିଲ",
+  "@dashDocs": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashReports": "ଖୋଲା ଅଭିଯୋଗ",
+  "@dashReports": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashReviewRequests": "ନାମ ବା ଠିକଣା ବଦଳାଇଥିବା ଚାଲୁ ଦୋକାନ",
+  "@dashReviewRequests": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashLive": "ଚାଲୁ ଦୋକାନ",
+  "@dashLive": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashDraft": "ସେଟ୍ ଅପ୍ ହେଉଥିବା ଦୋକାନ",
+  "@dashDraft": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashSuspended": "ବିରତ ଦୋକାନ",
+  "@dashSuspended": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashCustomers": "ଗ୍ରାହକ",
+  "@dashCustomers": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashShopPeople": "ମାଲିକ ଓ କର୍ମଚାରୀ",
+  "@dashShopPeople": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashNewPeople": "ଏହି ସପ୍ତାହର ନୂଆ ସାଇନ୍ ଅପ୍",
+  "@dashNewPeople": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashMoneyLater": "ଆୟ, ପେମେଣ୍ଟ ଓ ଫେରସ୍ତ ବୁକିଂ ଓ ପେମେଣ୍ଟ ସହ ଆସିବ (ବିଭାଗ 5)।",
+  "@dashMoneyLater": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminLoadError": "ଏହା ଲୋଡ୍ ହେଲା ନାହିଁ। କନେକ୍ସନ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@adminLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminSearchShops": "ଦୋକାନ ନାମ, କୋଡ୍ ବା ମାଲିକଙ୍କ ନମ୍ବର",
+  "@adminSearchShops": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminSearchPeople": "ନାମ, ନମ୍ବର ବା EMP ID",
+  "@adminSearchPeople": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "allStatuses": "ସବୁ",
+  "@allStatuses": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminNothingHere": "ଏଠାରେ କିଛି ନାହିଁ",
+  "@adminNothingHere": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminShopLine": "{area} · {code} · ମାଲିକ {owner}",
+  "@adminShopLine": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminDocsPending": "{count, plural, =1{1ଟି ଦଲିଲ ଯାଞ୍ଚ ବାକି} other{{count}ଟି ଦଲିଲ ଯାଞ୍ଚ ବାକି}}",
+  "@adminDocsPending": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminReportsOpen": "{count, plural, =1{1ଟି ଖୋଲା ଅଭିଯୋଗ} other{{count}ଟି ଖୋଲା ଅଭିଯୋଗ}}",
+  "@adminReportsOpen": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "approveShop": "ଅନୁମୋଦନ: ଚାଲୁ କରନ୍ତୁ",
+  "@approveShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "rejectShop": "କାରଣ ସହ ଫେରାନ୍ତୁ",
+  "@rejectShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "startReview": "ଯାଞ୍ଚ ଆରମ୍ଭ କରନ୍ତୁ",
+  "@startReview": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pauseShop": "ଦୋକାନ ବିରତ କରନ୍ତୁ",
+  "@pauseShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reopenShop": "ପୁଣି ଚାଲୁ କରନ୍ତୁ",
+  "@reopenShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "closeShop": "ଦୋକାନ ସ୍ଥାୟୀ ଭାବେ ବନ୍ଦ କରନ୍ତୁ",
+  "@closeShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "clearReview": "ନାମ ଓ ଠିକଣା ଯାଞ୍ଚ ହେଲା",
+  "@clearReview": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reasonTitle": "କାହିଁକି?",
+  "@reasonTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reasonBody": "ଅଡିଟ୍ ଲଗ୍‌ରେ ସେଭ୍ ହୁଏ। ଦୋକାନ ଫେରାଇଲେ ବା ବିରତ କଲେ ଦୋକାନ ଏହି କାରଣ ଦେଖେ।",
+  "@reasonBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldReason": "କାରଣ",
+  "@fieldReason": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reasonError": "କାରଣ ଲେଖନ୍ତୁ।",
+  "@reasonError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "confirmAction": "ନିଶ୍ଚିତ କରନ୍ତୁ",
+  "@confirmAction": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminDone": "ହୋଇଗଲା",
+  "@adminDone": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminRefused": "ହେଲା ନାହିଁ: {message}",
+  "@adminRefused": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminFailed": "ତାହା ହେଲା ନାହିଁ। କନେକ୍ସନ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@adminFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sectionDetails": "ବିବରଣୀ",
+  "@sectionDetails": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sectionPhotos": "ଫଟୋ",
+  "@sectionPhotos": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sectionDocuments": "ଦଲିଲ",
+  "@sectionDocuments": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sectionPrices": "ଦାମ ତାଲିକା",
+  "@sectionPrices": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sectionStaffAdmin": "ମାଲିକ ଓ କର୍ମଚାରୀ",
+  "@sectionStaffAdmin": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sectionMoney": "କମିଶନ ଓ ଚୁକ୍ତି",
+  "@sectionMoney": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sectionTaxIds": "GST, ଉଦ୍ୟମ ଓ UPI",
+  "@sectionTaxIds": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sectionComplaints": "ଅଭିଯୋଗ",
+  "@sectionComplaints": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noneYet": "ଏପର୍ଯ୍ୟନ୍ତ ନାହିଁ",
+  "@noneYet": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notSet": "ସେଟ୍ ହୋଇନାହିଁ",
+  "@notSet": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "openDocument": "ଖୋଲନ୍ତୁ",
+  "@openDocument": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "approveDocument": "ଅନୁମୋଦନ",
+  "@approveDocument": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "rejectDocument": "ଫେରାନ୍ତୁ",
+  "@rejectDocument": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "docKindIdProof": "ପରିଚୟ ପ୍ରମାଣ",
+  "@docKindIdProof": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "docKindShopProof": "ଦୋକାନ ପ୍ରମାଣ",
+  "@docKindShopProof": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "docKindOther": "ଅନ୍ୟ ଦଲିଲ",
+  "@docKindOther": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "commissionLine": "କମିଶନ {rate}%",
+  "@commissionLine": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "changeCommission": "କମିଶନ ବଦଳାନ୍ତୁ",
+  "@changeCommission": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldCommission": "ନୂଆ ହାର (8 ରୁ 12 %)",
+  "@fieldCommission": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "commissionError": "8 ରୁ 12 ଲେଖନ୍ତୁ।",
+  "@commissionError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "commissionFrom": "ଆଜିଠାରୁ ନୂଆ ଅର୍ଡରରେ ଲାଗୁ; ବଢ଼ିଲେ ମାଲିକଙ୍କୁ ପୁଣି ସ୍ୱୀକାର କରିବାକୁ କୁହାଯାଏ।",
+  "@commissionFrom": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "agreementLine": "ଚୁକ୍ତି {version} {date} ରେ {rate}% ରେ ସ୍ୱୀକୃତ",
+  "@agreementLine": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "womenTailorsDeclared": "ମହିଳା ଦରଜି କାମ କରନ୍ତି ବୋଲି କହନ୍ତି",
+  "@womenTailorsDeclared": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "verifyWomenTailors": "ମହିଳା ଦରଜି ଯାଞ୍ଚ କରନ୍ତୁ",
+  "@verifyWomenTailors": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeWomenBadge": "ବ୍ୟାଜ୍ ହଟାନ୍ତୁ",
+  "@removeWomenBadge": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "editAction": "ବଦଳାନ୍ତୁ",
+  "@editAction": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "editShopTitle": "ଦୋକାନ ବିବରଣୀ ବଦଳାନ୍ତୁ",
+  "@editShopTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "editTaxTitle": "GST, ଉଦ୍ୟମ ଓ UPI ବଦଳାନ୍ତୁ",
+  "@editTaxTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldGst": "GST ନମ୍ବର",
+  "@fieldGst": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldUdyam": "ଉଦ୍ୟମ ନମ୍ବର",
+  "@fieldUdyam": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldUpi": "UPI ID",
+  "@fieldUpi": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldDescription": "ଦୋକାନ ବିଷୟରେ",
+  "@fieldDescription": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldPersonName": "ନାମ",
+  "@fieldPersonName": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "editPersonTitle": "ନାମ ବଦଳାନ୍ତୁ",
+  "@editPersonTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "memberLineAdmin": "{code} · {role} · {status}",
+  "@memberLineAdmin": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "openId": "ID ଖୋଲନ୍ତୁ",
+  "@openId": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "idDeletesOn": "{date} ରେ ID କପି ଡିଲିଟ୍ ହେବ",
+  "@idDeletesOn": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ordersCount": "{count, plural, =0{କୌଣସି ଅର୍ଡର ନାହିଁ} =1{1ଟି ଅର୍ଡର} other{{count}ଟି ଅର୍ଡର}}",
+  "@ordersCount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "joinedOn": "{date} ରେ ଯୋଗ ଦେଲେ",
+  "@joinedOn": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "openShop": "ଦୋକାନ ଖୋଲନ୍ତୁ",
+  "@openShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportReasonClosed": "ବନ୍ଦ ବା ଭୁଲ ଠିକଣା",
+  "@reportReasonClosed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportReasonDetails": "ଭୁଲ ଦାମ ବା ବିବରଣୀ",
+  "@reportReasonDetails": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportReasonRude": "ଅଭଦ୍ର ବା ଅସୁରକ୍ଷିତ",
+  "@reportReasonRude": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportReasonFake": "ନକଲି ଦୋକାନ ବା ଚୋରି ଫଟୋ",
+  "@reportReasonFake": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportReasonOther": "ଅନ୍ୟ",
+  "@reportReasonOther": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportActioned": "ପଦକ୍ଷେପ ନିଆଗଲା",
+  "@reportActioned": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportDismissed": "ଖାରଜ କରନ୍ତୁ",
+  "@reportDismissed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportOpen": "ଖୋଲା",
+  "@reportOpen": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "showClosed": "ବନ୍ଦ ହୋଇଥିବା ମଧ୍ୟ ଦେଖାନ୍ତୁ",
+  "@showClosed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "gstHeader": "GST ବା ଉଦ୍ୟମ ନମ୍ବର ଓ ଯାଞ୍ଚ ବାକି ଦଲିଲ ଥିବା ଦୋକାନ।",
+  "@gstHeader": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "gstLine": "GST {gst} · ଉଦ୍ୟମ {udyam}",
+  "@gstLine": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "auditBefore": "ଆଗରୁ: {value}",
+  "@auditBefore": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "auditAfter": "ପରେ: {value}",
+  "@auditAfter": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "auditReason": "କାରଣ: {reason}",
+  "@auditReason": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "signOutAction": "ସାଇନ୍ ଆଉଟ୍",
+  "@signOutAction": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "refreshAction": "ରିଫ୍ରେସ୍",
+  "@refreshAction": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

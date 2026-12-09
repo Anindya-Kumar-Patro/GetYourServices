@@ -35,6 +35,7 @@ apps/gallery/test/review/
 # Website: generated app builds and the design checks' working files
 apps/website/public/app/
 apps/website/public/pro/
+apps/website/public/admin/
 apps/website/public/_redirects
 apps/website/shots/
 apps/website/.taste-skill/

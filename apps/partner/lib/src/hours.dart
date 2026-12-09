@@ -243,7 +243,7 @@ class _DayHoursSheetState extends State<DayHoursSheet> {
               ],
             ],
             const SizedBox(height: AppSpacing.s24),
-            Text(l.alsoUseFor, style: t.label.copyWith(color: c.ink2)),
+            Text(l.alsoUseFor, style: t.label.copyWith(color: c.ink)),
             const SizedBox(height: AppSpacing.s8),
             Wrap(
               spacing: AppSpacing.s8,

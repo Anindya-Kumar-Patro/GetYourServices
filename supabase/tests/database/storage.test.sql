@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(19);
+select plan(21);
 
 select tests.create_user('olga', '+919811111111');   -- owner
 select tests.create_user('sita', '+919833333333');   -- staff
@@ -45,6 +45,8 @@ select lives_ok($$insert into storage.objects (bucket_id, name, owner) values ('
   'the owner uploads a work photo');
 select lives_ok($$insert into storage.objects (bucket_id, name, owner) values ('partner-docs', tests.val('shop') || '/id.jpg', tests.uid('olga'))$$,
   'the owner uploads an ID document');
+select is((select count(*)::int from storage.objects where bucket_id = 'work-photos' and name like tests.val('shop') || '/%'), 1,
+  'the owner sees the shop''s photo files (Storage needs this to delete them)');
 select tests.logout();
 select tests.login_as('sita');
 select throws_ok($$insert into storage.objects (bucket_id, name, owner) values ('work-photos', tests.val('shop') || '/x.jpg', tests.uid('sita'))$$,
@@ -52,6 +54,8 @@ select throws_ok($$insert into storage.objects (bucket_id, name, owner) values (
 select throws_ok($$insert into storage.objects (bucket_id, name, owner) values ('partner-docs', tests.val('shop') || '/x.pdf', tests.uid('sita'))$$,
   '42501', null, 'staff cannot upload documents');
 select is((select count(*)::int from storage.objects where bucket_id = 'partner-docs'), 0, 'staff cannot see documents');
+select is((select count(*)::int from storage.objects where bucket_id = 'work-photos' and name like tests.val('shop') || '/%'), 0,
+  'staff cannot list the shop''s photo files');
 select lives_ok($$insert into storage.objects (bucket_id, name, owner) values ('order-media', tests.val('order') || '/received.jpg', tests.uid('sita'))$$,
   'staff adds a photo to an order');
 select tests.logout();

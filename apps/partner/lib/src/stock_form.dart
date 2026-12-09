@@ -105,7 +105,7 @@ class _StockFormScreenState extends ConsumerState<StockFormScreen> {
 
     Widget label(String text) => Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.s8),
-      child: Text(text, style: t.label.copyWith(color: c.ink2)),
+      child: Text(text, style: t.label.copyWith(color: c.ink)),
     );
     Widget chips(List<Widget> children) => Wrap(spacing: AppSpacing.s8, runSpacing: AppSpacing.s8, children: children);
     const gap = SizedBox(height: AppSpacing.s24);

@@ -9,6 +9,7 @@ Started 2026-12-08 at the user's request: a fast front page with "Sign in as cus
 | `/` · `/or/` · `/hi/` | Front page in English, Odia, Hindi (static HTML, no framework) | `apps/website/src/template.html` + `src/strings/<lang>.json`, built by `apps/website/build.mjs` |
 | `/app/` | Customer app in the browser (Flutter web, same code as Android) | `apps/customer` |
 | `/pro/` | Shop app, Dwaartak Pro, in the browser | `apps/partner` |
+| `/admin/` | Admin website (email + password + authenticator; not indexed) | `apps/admin` |
 
 Build everything into `apps/website/public` (the folder to host):
 

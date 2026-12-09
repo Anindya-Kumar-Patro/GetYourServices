@@ -2096,5 +2096,1297 @@
   "itemSaved": "Stock item saved",
   "@itemSaved": {
     "description": "Toast"
+  },
+  "photosTitle": "Shop photos",
+  "@photosTitle": {
+    "description": "Photos screen title / Shop tab row"
+  },
+  "photosBody": "Customers choose a shop by its photos. Add the shop front, the inside, and at least 5 photos of your work.",
+  "@photosBody": {
+    "description": "Photos screen intro"
+  },
+  "workPhotosProgress": "{count} of {need} needed",
+  "@workPhotosProgress": {
+    "description": "Photos screen: work photos count before the minimum",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "need": {
+        "type": "int"
+      }
+    }
+  },
+  "workPhotosCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@workPhotosCount": {
+    "description": "Photos screen / Shop tab: work photo count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addPhotos": "Add photos",
+  "@addPhotos": {
+    "description": "Button: add work photos"
+  },
+  "replacePhoto": "Replace photo",
+  "@replacePhoto": {
+    "description": "Button"
+  },
+  "takePhoto": "Take a photo",
+  "@takePhoto": {
+    "description": "Picker option"
+  },
+  "chooseFromGallery": "Choose from gallery",
+  "@chooseFromGallery": {
+    "description": "Picker option"
+  },
+  "chooseFile": "Choose a photo or PDF",
+  "@chooseFile": {
+    "description": "Picker option for documents"
+  },
+  "uploading": "Uploading…",
+  "@uploading": {
+    "description": "Progress"
+  },
+  "photosAdded": "{count, plural, =1{Photo added} other{{count} photos added}}",
+  "@photosAdded": {
+    "description": "Toast",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uploadFailed": "Couldn’t upload. Check your connection and try again.",
+  "@uploadFailed": {
+    "description": "Toast"
+  },
+  "fileTooBig": "This file is over {mb} MB. Choose a smaller one.",
+  "@fileTooBig": {
+    "description": "Toast",
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "fileWrongType": "Choose a photo (JPG, PNG) or a PDF.",
+  "@fileWrongType": {
+    "description": "Toast"
+  },
+  "workPhotoLabel": "Work photo {n}",
+  "@workPhotoLabel": {
+    "description": "Semantics label for a work photo tile",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "moveEarlier": "Move earlier",
+  "@moveEarlier": {
+    "description": "Photo sheet action"
+  },
+  "moveLater": "Move later",
+  "@moveLater": {
+    "description": "Photo sheet action"
+  },
+  "photoGarment": "What’s in this photo (optional)",
+  "@photoGarment": {
+    "description": "Photo sheet: garment chips"
+  },
+  "removePhoto": "Remove photo",
+  "@removePhoto": {
+    "description": "Photo sheet action"
+  },
+  "removePhotoTitle": "Remove this photo?",
+  "@removePhotoTitle": {
+    "description": "Dialog"
+  },
+  "removePhotoBody": "Customers won’t see it any more.",
+  "@removePhotoBody": {
+    "description": "Dialog body"
+  },
+  "photoRemoved": "Photo removed",
+  "@photoRemoved": {
+    "description": "Toast"
+  },
+  "workPhotoLimit": "You can have up to {max} work photos.",
+  "@workPhotoLimit": {
+    "description": "Note when the cap is reached",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "documentsTitle": "Documents",
+  "@documentsTitle": {
+    "description": "Documents screen title / Shop tab row"
+  },
+  "documentsBody": "We check these before your shop goes live. Only you and the Dwaartak team can see them.",
+  "@documentsBody": {
+    "description": "Documents intro"
+  },
+  "idProofHelp": "Masked Aadhaar (shows only the last 4 digits), PAN, voter ID or driving licence",
+  "@idProofHelp": {
+    "description": "Documents: what counts as ID proof"
+  },
+  "shopProofHelp": "Trade licence, Udyam or GST certificate, rent agreement, or an electricity bill for the shop",
+  "@shopProofHelp": {
+    "description": "Documents: what counts as shop proof"
+  },
+  "docNotUploaded": "Not uploaded",
+  "@docNotUploaded": {
+    "description": "Document state"
+  },
+  "docPending": "Being checked",
+  "@docPending": {
+    "description": "Document state"
+  },
+  "docApproved": "Approved",
+  "@docApproved": {
+    "description": "Document state"
+  },
+  "docRejected": "Sent back",
+  "@docRejected": {
+    "description": "Document state"
+  },
+  "docUploadedOn": "Uploaded {date}",
+  "@docUploadedOn": {
+    "description": "Document detail",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "uploadAction": "Upload",
+  "@uploadAction": {
+    "description": "Button"
+  },
+  "uploadAgain": "Upload again",
+  "@uploadAgain": {
+    "description": "Button"
+  },
+  "docUploaded": "Document uploaded",
+  "@docUploaded": {
+    "description": "Toast"
+  },
+  "agreementIntro": "Please read this before sending your shop for approval.",
+  "@agreementIntro": {
+    "description": "Agreement intro"
+  },
+  "agreementP1": "Commission: Dwaartak takes {rate}% of each order completed through the app, worked out after any discount you give. Walk-in orders you record yourself are free.",
+  "@agreementP1": {
+    "description": "Agreement point",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "agreementP2": "Your prices: customers book against the prices and ready dates you show. Change them any time; orders already placed keep their price.",
+  "@agreementP2": {
+    "description": "Agreement point"
+  },
+  "agreementP3": "Replying: answer new requests within the reply time shown in the app, or they expire and the customer is shown other shops.",
+  "@agreementP3": {
+    "description": "Agreement point"
+  },
+  "agreementP4": "Customer details: use a customer’s phone number and measurements only for their order. Don’t share them or keep them for anything else.",
+  "@agreementP4": {
+    "description": "Agreement point"
+  },
+  "agreementP5": "Photos: show only your own shop and your own work.",
+  "@agreementP5": {
+    "description": "Agreement point"
+  },
+  "agreementP6": "Complaints: Dwaartak may pause a shop after serious or repeated complaints, and will tell you why.",
+  "@agreementP6": {
+    "description": "Agreement point"
+  },
+  "agreementP7": "Leaving: you can stop using Dwaartak at any time. Orders you have already accepted must be finished, or cancelled with the customer.",
+  "@agreementP7": {
+    "description": "Agreement point"
+  },
+  "agreementP8": "Changes: if the commission goes up, you’ll be asked to accept again before it applies to you.",
+  "@agreementP8": {
+    "description": "Agreement point"
+  },
+  "agreementDraftNote": "Draft {version}. A lawyer will review it before Dwaartak launches, and you’ll be asked to accept the final version.",
+  "@agreementDraftNote": {
+    "description": "Agreement footnote",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "agreeCheck": "I have read this and I agree",
+  "@agreeCheck": {
+    "description": "Agreement checkbox"
+  },
+  "agreeFirst": "Tick the box to agree first.",
+  "@agreeFirst": {
+    "description": "Agreement validation"
+  },
+  "acceptAction": "Accept",
+  "@acceptAction": {
+    "description": "Button"
+  },
+  "agreementAcceptedOn": "You accepted version {version} on {date}.",
+  "@agreementAcceptedOn": {
+    "description": "Agreement state",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "agreementDone": "Agreement accepted",
+  "@agreementDone": {
+    "description": "Toast / summary"
+  },
+  "agreementToAccept": "To accept",
+  "@agreementToAccept": {
+    "description": "Shop tab summary"
+  },
+  "agreementLoadError": "Couldn’t load the agreement.",
+  "@agreementLoadError": {
+    "description": "Error"
+  },
+  "sendForApproval": "Send for approval",
+  "@sendForApproval": {
+    "description": "Home: submit button"
+  },
+  "submitTitle": "Send your shop for approval?",
+  "@submitTitle": {
+    "description": "Dialog"
+  },
+  "submitBody": "We’ll check your details, photos and documents and show the result here.",
+  "@submitBody": {
+    "description": "Dialog body"
+  },
+  "submitted": "Sent for approval",
+  "@submitted": {
+    "description": "Toast"
+  },
+  "submitFailed": "Couldn’t send. Check your connection and try again.",
+  "@submitFailed": {
+    "description": "Toast"
+  },
+  "submitNotReady": "Finish every item marked To do to send your shop for approval.",
+  "@submitNotReady": {
+    "description": "Home: under the checklist when not ready"
+  },
+  "ownerSubmits": "Only the owner can send the shop for approval.",
+  "@ownerSubmits": {
+    "description": "Home: manager note"
+  },
+  "ownerOnlyDocuments": "Only the owner can see and upload documents.",
+  "@ownerOnlyDocuments": {
+    "description": "Shop tab: manager note"
+  },
+  "photosLoadError": "Couldn’t load your photos.",
+  "@photosLoadError": {
+    "description": "Error"
+  },
+  "documentsLoadError": "Couldn’t load your documents.",
+  "@documentsLoadError": {
+    "description": "Error"
+  },
+  "shopCodeSignInLink": "Shop phone? Sign in with shop code",
+  "@shopCodeSignInLink": {
+    "description": "Partner sign-in: link to password sign-in"
+  },
+  "shopCodeSignInTitle": "Sign in with shop code",
+  "@shopCodeSignInTitle": {
+    "description": "Screen title"
+  },
+  "shopCodeSignInBody": "For staff who have set a password. First time? Sign in with your mobile and set a password in Profile.",
+  "@shopCodeSignInBody": {
+    "description": "Screen intro"
+  },
+  "fieldShopCode": "Shop code",
+  "@fieldShopCode": {
+    "description": "Field"
+  },
+  "fieldEmployeeId": "EMP ID",
+  "@fieldEmployeeId": {
+    "description": "Field: employee id like EMP-02"
+  },
+  "employeeIdHint": "EMP-02",
+  "@employeeIdHint": {
+    "description": "Field hint"
+  },
+  "fieldPassword": "Password",
+  "@fieldPassword": {
+    "description": "Field"
+  },
+  "signInAction": "Sign in",
+  "@signInAction": {
+    "description": "Button"
+  },
+  "staffLoginWrong": "Shop code, EMP ID or password is wrong.",
+  "@staffLoginWrong": {
+    "description": "Error (same for every miss)"
+  },
+  "staffLoginLimited": "Too many tries. Wait 15 minutes, or sign in with your mobile.",
+  "@staffLoginLimited": {
+    "description": "Error"
+  },
+  "forgotPasswordHint": "Forgot your password? Sign in with your mobile and set a new one in Profile.",
+  "@forgotPasswordHint": {
+    "description": "Note"
+  },
+  "useMobileInstead": "Sign in with mobile instead",
+  "@useMobileInstead": {
+    "description": "Button"
+  },
+  "staffTitle": "Staff",
+  "@staffTitle": {
+    "description": "Screen title / Shop tab row"
+  },
+  "staffBody": "Everyone who works at the shop, with their EMP ID. Each one signs in to the shop app with their own mobile.",
+  "@staffBody": {
+    "description": "Staff screen intro"
+  },
+  "staffSummary": "{count, plural, =1{Only you} other{{count} people}}",
+  "@staffSummary": {
+    "description": "Shop tab summary",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopCodeLabel": "Shop code: {code}",
+  "@shopCodeLabel": {
+    "description": "Staff screen",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "shopCodeHelp": "Staff who set a password can sign in on a shared shop phone with this code, their EMP ID and password.",
+  "@shopCodeHelp": {
+    "description": "Staff screen"
+  },
+  "copyCode": "Copy code",
+  "@copyCode": {
+    "description": "Button"
+  },
+  "codeCopied": "Code copied",
+  "@codeCopied": {
+    "description": "Toast"
+  },
+  "addEmployee": "Add employee",
+  "@addEmployee": {
+    "description": "Button / title"
+  },
+  "youLabel": "You",
+  "@youLabel": {
+    "description": "Staff list: the owner's own row"
+  },
+  "noName": "No name yet",
+  "@noName": {
+    "description": "Staff list: member without a name"
+  },
+  "memberActive": "Active",
+  "@memberActive": {
+    "description": "Member status"
+  },
+  "memberPaused": "Paused",
+  "@memberPaused": {
+    "description": "Member status"
+  },
+  "memberRemoved": "Removed",
+  "@memberRemoved": {
+    "description": "Member status"
+  },
+  "idOnFile": "Aadhaar ••••{last4}",
+  "@idOnFile": {
+    "description": "Staff list: masked Aadhaar on file",
+    "placeholders": {
+      "last4": {
+        "type": "String"
+      }
+    }
+  },
+  "noIdYet": "No ID yet",
+  "@noIdYet": {
+    "description": "Staff list"
+  },
+  "passwordSet": "Password set",
+  "@passwordSet": {
+    "description": "Staff list"
+  },
+  "invitesTitle": "Invites not used yet",
+  "@invitesTitle": {
+    "description": "Staff screen section"
+  },
+  "inviteLine": "{role} · mobile ending {last4} · until {date}",
+  "@inviteLine": {
+    "description": "Invite row detail",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "last4": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelInvite": "Cancel invite",
+  "@cancelInvite": {
+    "description": "Button / tooltip"
+  },
+  "inviteCancelled": "Invite cancelled",
+  "@inviteCancelled": {
+    "description": "Toast"
+  },
+  "staffLoadError": "Couldn’t load your staff.",
+  "@staffLoadError": {
+    "description": "Error"
+  },
+  "addEmployeeBody": "They’ll sign in with their own mobile and this invite code. You can change what they can do later.",
+  "@addEmployeeBody": {
+    "description": "Add employee intro"
+  },
+  "fieldEmployeeName": "Their name",
+  "@fieldEmployeeName": {
+    "description": "Field"
+  },
+  "employeeNameError": "Enter their name.",
+  "@employeeNameError": {
+    "description": "Validation"
+  },
+  "fieldEmployeeMobile": "Their mobile number",
+  "@fieldEmployeeMobile": {
+    "description": "Field"
+  },
+  "employeeMobileHelper": "They must sign in with this number to join",
+  "@employeeMobileHelper": {
+    "description": "Field helper"
+  },
+  "mobileError": "Enter a 10-digit mobile number.",
+  "@mobileError": {
+    "description": "Validation"
+  },
+  "roleLabel": "Role",
+  "@roleLabel": {
+    "description": "Chips label"
+  },
+  "managerHelp": "Runs the shop day to day: requests, orders, hours",
+  "@managerHelp": {
+    "description": "Role help"
+  },
+  "staffHelp": "Takes requests and updates orders",
+  "@staffHelp": {
+    "description": "Role help"
+  },
+  "allowLabel": "They may also",
+  "@allowLabel": {
+    "description": "Switches label"
+  },
+  "allowEditPrices": "Change prices",
+  "@allowEditPrices": {
+    "description": "Switch (managers only)"
+  },
+  "allowSendQuotes": "Send quotes to customers",
+  "@allowSendQuotes": {
+    "description": "Switch"
+  },
+  "allowSeePhone": "See customers’ phone numbers",
+  "@allowSeePhone": {
+    "description": "Switch"
+  },
+  "createInvite": "Create invite",
+  "@createInvite": {
+    "description": "Button"
+  },
+  "alreadyWorksHere": "This number already works at your shop.",
+  "@alreadyWorksHere": {
+    "description": "Error"
+  },
+  "inviteFailed": "Couldn’t create the invite. Check your connection and try again.",
+  "@inviteFailed": {
+    "description": "Error"
+  },
+  "inviteReadyTitle": "Invite for {name}",
+  "@inviteReadyTitle": {
+    "description": "Invite code screen title",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteReadyBody": "Ask them to open Dwaartak Pro, sign in with their mobile, choose “I work at a shop” and enter this code within 48 hours. It works once, only for their number.",
+  "@inviteReadyBody": {
+    "description": "Invite code screen"
+  },
+  "sendOnWhatsApp": "Send on WhatsApp",
+  "@sendOnWhatsApp": {
+    "description": "Button"
+  },
+  "inviteMessage": "{shop} added you on Dwaartak Pro. Sign in with this mobile, choose “I work at a shop” and enter code {code}. It works for 48 hours.",
+  "@inviteMessage": {
+    "description": "WhatsApp message text",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "editEmployee": "Edit employee",
+  "@editEmployee": {
+    "description": "Screen title"
+  },
+  "pauseEmployee": "Pause",
+  "@pauseEmployee": {
+    "description": "Button"
+  },
+  "pauseHelp": "Paused people can’t open the shop app until you resume them.",
+  "@pauseHelp": {
+    "description": "Help"
+  },
+  "resumeEmployee": "Resume",
+  "@resumeEmployee": {
+    "description": "Button"
+  },
+  "removeEmployee": "Remove from shop",
+  "@removeEmployee": {
+    "description": "Button"
+  },
+  "removeEmployeeTitle": "Remove {name}?",
+  "@removeEmployeeTitle": {
+    "description": "Dialog",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeEmployeeBody": "They can’t use the shop app any more. Their EMP ID stays in your records; their ID copy is deleted after 90 days.",
+  "@removeEmployeeBody": {
+    "description": "Dialog body"
+  },
+  "employeePausedToast": "{name} paused",
+  "@employeePausedToast": {
+    "description": "Toast",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "employeeResumedToast": "{name} can use the shop app again",
+  "@employeeResumedToast": {
+    "description": "Toast",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "employeeRemovedToast": "{name} removed",
+  "@employeeRemovedToast": {
+    "description": "Toast",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "employeeSaved": "Saved",
+  "@employeeSaved": {
+    "description": "Toast"
+  },
+  "removedNote": "Removed. Their EMP ID stays in your records.",
+  "@removedNote": {
+    "description": "Member screen"
+  },
+  "bringBack": "Bring back",
+  "@bringBack": {
+    "description": "Button: reactivate a removed member"
+  },
+  "idTitle": "ID (masked Aadhaar)",
+  "@idTitle": {
+    "description": "Section / screen title"
+  },
+  "idBody": "Upload a masked Aadhaar: it shows only the last 4 digits. Download it from the UIDAI website or the mAadhaar app. Only the owner and the Dwaartak team can see it.",
+  "@idBody": {
+    "description": "ID explanation"
+  },
+  "fieldLast4": "Last 4 digits of the Aadhaar number",
+  "@fieldLast4": {
+    "description": "Field"
+  },
+  "last4Error": "Enter exactly 4 digits.",
+  "@last4Error": {
+    "description": "Validation"
+  },
+  "idConsentSelf": "I agree to share my masked Aadhaar with the shop owner and Dwaartak",
+  "@idConsentSelf": {
+    "description": "Consent checkbox (employee)"
+  },
+  "idConsentOwner": "{name} agreed to share their masked Aadhaar",
+  "@idConsentOwner": {
+    "description": "Consent checkbox (owner uploading)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "idConsentError": "Tick the box first.",
+  "@idConsentError": {
+    "description": "Validation"
+  },
+  "chooseIdFile": "Choose the file and save",
+  "@chooseIdFile": {
+    "description": "Button"
+  },
+  "idSaved": "ID saved",
+  "@idSaved": {
+    "description": "Toast"
+  },
+  "idRemoved": "ID removed",
+  "@idRemoved": {
+    "description": "Toast"
+  },
+  "removeId": "Remove ID",
+  "@removeId": {
+    "description": "Button"
+  },
+  "replaceId": "Replace ID",
+  "@replaceId": {
+    "description": "Button"
+  },
+  "idUploadedLine": "Aadhaar ••••{last4} · uploaded {date}",
+  "@idUploadedLine": {
+    "description": "ID row",
+    "placeholders": {
+      "last4": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "myShopCodeLine": "Shop code {code} · {emp}",
+  "@myShopCodeLine": {
+    "description": "Profile line for staff",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "emp": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordTitle": "Password for the shop phone",
+  "@passwordTitle": {
+    "description": "Profile row / sheet title"
+  },
+  "passwordRowSub": "Set or change it, to sign in with the shop code",
+  "@passwordRowSub": {
+    "description": "Profile row subtitle"
+  },
+  "passwordBody": "With a password you can sign in on a shared shop phone with the shop code and your EMP ID, without a WhatsApp code.",
+  "@passwordBody": {
+    "description": "Sheet body"
+  },
+  "fieldNewPassword": "New password",
+  "@fieldNewPassword": {
+    "description": "Field"
+  },
+  "passwordHelper": "At least 8 characters. Don’t use your mobile number or name.",
+  "@passwordHelper": {
+    "description": "Field helper"
+  },
+  "fieldRepeatPassword": "Type it again",
+  "@fieldRepeatPassword": {
+    "description": "Field"
+  },
+  "passwordTooShort": "Use at least 8 characters.",
+  "@passwordTooShort": {
+    "description": "Validation"
+  },
+  "passwordMismatch": "The two passwords don’t match.",
+  "@passwordMismatch": {
+    "description": "Validation"
+  },
+  "passwordWeak": "Choose a stronger password.",
+  "@passwordWeak": {
+    "description": "Server refused"
+  },
+  "passwordSaved": "Password saved",
+  "@passwordSaved": {
+    "description": "Toast"
+  },
+  "showPassword": "Show password",
+  "@showPassword": {
+    "description": "Tooltip"
+  },
+  "hidePassword": "Hide password",
+  "@hidePassword": {
+    "description": "Tooltip"
+  },
+  "adminTitle": "Dwaartak Admin",
+  "@adminTitle": {
+    "description": "Admin website name"
+  },
+  "adminSignInBody": "For the Dwaartak team only.",
+  "@adminSignInBody": {
+    "description": "Admin sign-in intro"
+  },
+  "fieldEmail": "Email",
+  "@fieldEmail": {
+    "description": "Field"
+  },
+  "adminLoginWrong": "Email or password is wrong.",
+  "@adminLoginWrong": {
+    "description": "Error"
+  },
+  "adminEnrolTitle": "Add an authenticator app",
+  "@adminEnrolTitle": {
+    "description": "MFA enrolment title"
+  },
+  "adminEnrolBody": "Admin access needs a second step. Scan this code with Google Authenticator, Microsoft Authenticator or a similar app, then type the 6-digit code it shows.",
+  "@adminEnrolBody": {
+    "description": "MFA enrolment body"
+  },
+  "adminSecretLabel": "Can’t scan? Type this key: {secret}",
+  "@adminSecretLabel": {
+    "description": "MFA enrolment manual key",
+    "placeholders": {
+      "secret": {
+        "type": "String"
+      }
+    }
+  },
+  "adminCodeTitle": "Enter your authenticator code",
+  "@adminCodeTitle": {
+    "description": "MFA code title"
+  },
+  "adminCodeBody": "Open your authenticator app and type the 6-digit code for Dwaartak Admin.",
+  "@adminCodeBody": {
+    "description": "MFA code body"
+  },
+  "fieldSixDigits": "6-digit code",
+  "@fieldSixDigits": {
+    "description": "Field"
+  },
+  "adminCodeWrong": "That code didn’t work. Codes change every 30 seconds; try the current one.",
+  "@adminCodeWrong": {
+    "description": "Error"
+  },
+  "verifyAction": "Verify",
+  "@verifyAction": {
+    "description": "Button"
+  },
+  "adminNotAdminTitle": "This account isn’t an admin",
+  "@adminNotAdminTitle": {
+    "description": "Title"
+  },
+  "adminNotAdminBody": "Ask the Dwaartak owner to grant admin access, then sign in again.",
+  "@adminNotAdminBody": {
+    "description": "Body"
+  },
+  "navDashboard": "Dashboard",
+  "@navDashboard": {
+    "description": "Admin nav"
+  },
+  "navShops": "Shops",
+  "@navShops": {
+    "description": "Admin nav"
+  },
+  "navCustomers": "Customers",
+  "@navCustomers": {
+    "description": "Admin nav"
+  },
+  "navShopPeople": "Owners & workers",
+  "@navShopPeople": {
+    "description": "Admin nav"
+  },
+  "navComplaints": "Complaints",
+  "@navComplaints": {
+    "description": "Admin nav"
+  },
+  "navGst": "GST & documents",
+  "@navGst": {
+    "description": "Admin nav"
+  },
+  "navAudit": "Audit log",
+  "@navAudit": {
+    "description": "Admin nav"
+  },
+  "dashWaiting": "Shops waiting for approval",
+  "@dashWaiting": {
+    "description": "Dashboard tile"
+  },
+  "dashDocs": "Documents to check",
+  "@dashDocs": {
+    "description": "Dashboard tile"
+  },
+  "dashReports": "Open complaints",
+  "@dashReports": {
+    "description": "Dashboard tile"
+  },
+  "dashReviewRequests": "Live shops that changed name or address",
+  "@dashReviewRequests": {
+    "description": "Dashboard tile"
+  },
+  "dashLive": "Live shops",
+  "@dashLive": {
+    "description": "Dashboard tile"
+  },
+  "dashDraft": "Shops being set up",
+  "@dashDraft": {
+    "description": "Dashboard tile"
+  },
+  "dashSuspended": "Paused shops",
+  "@dashSuspended": {
+    "description": "Dashboard tile"
+  },
+  "dashCustomers": "Customers",
+  "@dashCustomers": {
+    "description": "Dashboard tile"
+  },
+  "dashShopPeople": "Owners and workers",
+  "@dashShopPeople": {
+    "description": "Dashboard tile"
+  },
+  "dashNewPeople": "New sign-ups this week",
+  "@dashNewPeople": {
+    "description": "Dashboard tile"
+  },
+  "dashMoneyLater": "Earnings, payments and refunds arrive with booking and payments (Section 5).",
+  "@dashMoneyLater": {
+    "description": "Dashboard note"
+  },
+  "adminLoadError": "Couldn’t load this. Check your connection and try again.",
+  "@adminLoadError": {
+    "description": "Error"
+  },
+  "adminSearchShops": "Shop name, shop code or owner’s number",
+  "@adminSearchShops": {
+    "description": "Search hint"
+  },
+  "adminSearchPeople": "Name, number or EMP ID",
+  "@adminSearchPeople": {
+    "description": "Search hint"
+  },
+  "allStatuses": "All",
+  "@allStatuses": {
+    "description": "Filter chip"
+  },
+  "adminNothingHere": "Nothing here",
+  "@adminNothingHere": {
+    "description": "Empty list"
+  },
+  "adminShopLine": "{area} · {code} · owner {owner}",
+  "@adminShopLine": {
+    "description": "Shop row subtitle",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDocsPending": "{count, plural, =1{1 document to check} other{{count} documents to check}}",
+  "@adminDocsPending": {
+    "description": "Shop row",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminReportsOpen": "{count, plural, =1{1 open complaint} other{{count} open complaints}}",
+  "@adminReportsOpen": {
+    "description": "Shop row",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "approveShop": "Approve: go live",
+  "@approveShop": {
+    "description": "Button"
+  },
+  "rejectShop": "Send back with a reason",
+  "@rejectShop": {
+    "description": "Button"
+  },
+  "startReview": "Start review",
+  "@startReview": {
+    "description": "Button"
+  },
+  "pauseShop": "Pause shop",
+  "@pauseShop": {
+    "description": "Button"
+  },
+  "reopenShop": "Make live again",
+  "@reopenShop": {
+    "description": "Button"
+  },
+  "closeShop": "Close shop for good",
+  "@closeShop": {
+    "description": "Button"
+  },
+  "clearReview": "Name and address checked",
+  "@clearReview": {
+    "description": "Button: clear review request"
+  },
+  "reasonTitle": "Why?",
+  "@reasonTitle": {
+    "description": "Reason dialog title"
+  },
+  "reasonBody": "Saved in the audit log. When you send a shop back or pause it, the shop sees this reason.",
+  "@reasonBody": {
+    "description": "Reason dialog body"
+  },
+  "fieldReason": "Reason",
+  "@fieldReason": {
+    "description": "Field"
+  },
+  "reasonError": "Write a reason.",
+  "@reasonError": {
+    "description": "Validation"
+  },
+  "confirmAction": "Confirm",
+  "@confirmAction": {
+    "description": "Button"
+  },
+  "adminDone": "Done",
+  "@adminDone": {
+    "description": "Toast"
+  },
+  "adminRefused": "Not done: {message}",
+  "@adminRefused": {
+    "description": "Toast with the database's reason",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "adminFailed": "Couldn’t do that. Check your connection and try again.",
+  "@adminFailed": {
+    "description": "Toast"
+  },
+  "sectionDetails": "Details",
+  "@sectionDetails": {
+    "description": "Shop detail section"
+  },
+  "sectionPhotos": "Photos",
+  "@sectionPhotos": {
+    "description": "Shop detail section"
+  },
+  "sectionDocuments": "Documents",
+  "@sectionDocuments": {
+    "description": "Shop detail section"
+  },
+  "sectionPrices": "Price list",
+  "@sectionPrices": {
+    "description": "Shop detail section"
+  },
+  "sectionStaffAdmin": "Owner and staff",
+  "@sectionStaffAdmin": {
+    "description": "Shop detail section"
+  },
+  "sectionMoney": "Commission and agreement",
+  "@sectionMoney": {
+    "description": "Shop detail section"
+  },
+  "sectionTaxIds": "GST, Udyam and UPI",
+  "@sectionTaxIds": {
+    "description": "Shop detail section"
+  },
+  "sectionComplaints": "Complaints",
+  "@sectionComplaints": {
+    "description": "Shop detail section"
+  },
+  "noneYet": "None yet",
+  "@noneYet": {
+    "description": "Empty value"
+  },
+  "notSet": "Not set",
+  "@notSet": {
+    "description": "Empty value"
+  },
+  "openDocument": "Open",
+  "@openDocument": {
+    "description": "Button: open a document"
+  },
+  "approveDocument": "Approve",
+  "@approveDocument": {
+    "description": "Button"
+  },
+  "rejectDocument": "Send back",
+  "@rejectDocument": {
+    "description": "Button"
+  },
+  "docKindIdProof": "ID proof",
+  "@docKindIdProof": {
+    "description": "Document kind"
+  },
+  "docKindShopProof": "Shop proof",
+  "@docKindShopProof": {
+    "description": "Document kind"
+  },
+  "docKindOther": "Other document",
+  "@docKindOther": {
+    "description": "Document kind"
+  },
+  "commissionLine": "Commission {rate}%",
+  "@commissionLine": {
+    "description": "Shop detail",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "changeCommission": "Change commission",
+  "@changeCommission": {
+    "description": "Button"
+  },
+  "fieldCommission": "New rate (8 to 12 %)",
+  "@fieldCommission": {
+    "description": "Field"
+  },
+  "commissionError": "Enter 8 to 12.",
+  "@commissionError": {
+    "description": "Validation"
+  },
+  "commissionFrom": "Applies to new orders from today; a rise asks the owner to accept again.",
+  "@commissionFrom": {
+    "description": "Help"
+  },
+  "agreementLine": "Agreement {version} accepted {date} at {rate}%",
+  "@agreementLine": {
+    "description": "Shop detail",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "womenTailorsDeclared": "Says women tailors work here",
+  "@womenTailorsDeclared": {
+    "description": "Shop detail"
+  },
+  "verifyWomenTailors": "Verify women tailors",
+  "@verifyWomenTailors": {
+    "description": "Button"
+  },
+  "removeWomenBadge": "Remove the badge",
+  "@removeWomenBadge": {
+    "description": "Button"
+  },
+  "editAction": "Edit",
+  "@editAction": {
+    "description": "Button"
+  },
+  "editShopTitle": "Edit shop details",
+  "@editShopTitle": {
+    "description": "Dialog title"
+  },
+  "editTaxTitle": "Edit GST, Udyam and UPI",
+  "@editTaxTitle": {
+    "description": "Dialog title"
+  },
+  "fieldGst": "GST number",
+  "@fieldGst": {
+    "description": "Field"
+  },
+  "fieldUdyam": "Udyam number",
+  "@fieldUdyam": {
+    "description": "Field"
+  },
+  "fieldUpi": "UPI ID",
+  "@fieldUpi": {
+    "description": "Field"
+  },
+  "fieldDescription": "About the shop",
+  "@fieldDescription": {
+    "description": "Field"
+  },
+  "fieldPersonName": "Name",
+  "@fieldPersonName": {
+    "description": "Field"
+  },
+  "editPersonTitle": "Edit name",
+  "@editPersonTitle": {
+    "description": "Dialog title"
+  },
+  "memberLineAdmin": "{code} · {role} · {status}",
+  "@memberLineAdmin": {
+    "description": "Staff row",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "openId": "Open ID",
+  "@openId": {
+    "description": "Button"
+  },
+  "idDeletesOn": "ID copy deleted on {date}",
+  "@idDeletesOn": {
+    "description": "Staff row",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersCount": "{count, plural, =0{No orders} =1{1 order} other{{count} orders}}",
+  "@ordersCount": {
+    "description": "Person row",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "joinedOn": "Joined {date}",
+  "@joinedOn": {
+    "description": "Person row",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "openShop": "Open shop",
+  "@openShop": {
+    "description": "Button"
+  },
+  "reportReasonClosed": "Closed or wrong address",
+  "@reportReasonClosed": {
+    "description": "Report reason"
+  },
+  "reportReasonDetails": "Wrong prices or details",
+  "@reportReasonDetails": {
+    "description": "Report reason"
+  },
+  "reportReasonRude": "Rude or unsafe",
+  "@reportReasonRude": {
+    "description": "Report reason"
+  },
+  "reportReasonFake": "Fake shop or stolen photos",
+  "@reportReasonFake": {
+    "description": "Report reason"
+  },
+  "reportReasonOther": "Other",
+  "@reportReasonOther": {
+    "description": "Report reason"
+  },
+  "reportActioned": "Action taken",
+  "@reportActioned": {
+    "description": "Report button / status"
+  },
+  "reportDismissed": "Dismiss",
+  "@reportDismissed": {
+    "description": "Report button / status"
+  },
+  "reportOpen": "Open",
+  "@reportOpen": {
+    "description": "Report status"
+  },
+  "showClosed": "Show closed ones too",
+  "@showClosed": {
+    "description": "Filter"
+  },
+  "gstHeader": "Shops with GST or Udyam numbers and documents to check.",
+  "@gstHeader": {
+    "description": "GST page intro"
+  },
+  "gstLine": "GST {gst} · Udyam {udyam}",
+  "@gstLine": {
+    "description": "GST row",
+    "placeholders": {
+      "gst": {
+        "type": "String"
+      },
+      "udyam": {
+        "type": "String"
+      }
+    }
+  },
+  "auditBefore": "Before: {value}",
+  "@auditBefore": {
+    "description": "Audit row",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "auditAfter": "After: {value}",
+  "@auditAfter": {
+    "description": "Audit row",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "auditReason": "Reason: {reason}",
+  "@auditReason": {
+    "description": "Audit row",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "signOutAction": "Sign out",
+  "@signOutAction": {
+    "description": "Button"
+  },
+  "refreshAction": "Refresh",
+  "@refreshAction": {
+    "description": "Button"
   }
 }

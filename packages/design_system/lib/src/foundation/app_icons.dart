@@ -84,6 +84,13 @@ abstract final class AppIcons {
   static const IconData textSize = LucideIcons300.type;
   static const IconData tune = LucideIcons300.slidersHorizontal;
   static const IconData sort = LucideIcons300.arrowDownUp;
+  static const IconData eye = LucideIcons300.eye;
+  static const IconData eyeOff = LucideIcons300.eyeOff;
+  static const IconData menu = LucideIcons300.menu;
+  static const IconData copy = LucideIcons300.copy;
+  static const IconData staff = LucideIcons300.users;
+  static const IconData idCard = LucideIcons300.idCard;
+  static const IconData password = LucideIcons300.keyRound;
 }
 
 /// An icon that sits in a line of text and grows with the text scale

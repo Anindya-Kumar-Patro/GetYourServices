@@ -7,6 +7,7 @@ import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_shell/src/screens.dart' show BottomActionColumn;
+import 'package:gys_shell/src/shop_code_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Which app this is (set by `GysShellApp`).
@@ -172,7 +173,7 @@ class FormPage extends StatelessWidget {
     final c = AppColors.of(context);
     final t = AppTypography.of(context);
     return Scaffold(
-      appBar: leading == null ? null : AppBar(leading: leading, automaticallyImplyLeading: false),
+      appBar: leading == null ? null : backAppBar(context, leading: leading!),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, box) {
@@ -398,6 +399,19 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 expand: true,
                 loading: _googleBusy,
                 onPressed: _busy ? null : _google,
+              ),
+            ],
+            if (ref.watch(appRoleProvider) == AppRole.partner) ...[
+              const SizedBox(height: AppSpacing.s4),
+              AppButton(
+                label: l.shopCodeSignInLink,
+                variant: AppButtonVariant.ghost,
+                expand: true,
+                onPressed: _busy
+                    ? null
+                    : () =>
+                          Navigator.of(context)
+                              .push(MaterialPageRoute<void>(builder: (_) => const ShopCodeSignInScreen())),
               ),
             ],
             const SizedBox(height: AppSpacing.s8),
@@ -835,7 +849,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
           },
         ),
         const SizedBox(height: AppSpacing.s16),
-        Text(l.areaSheetTitle, style: t.label.copyWith(color: c.ink2)),
+        Text(l.areaSheetTitle, style: t.label.copyWith(color: c.ink)),
         const SizedBox(height: AppSpacing.s8),
         AreaPicker(
           areas: [
@@ -890,6 +904,25 @@ class FormBackButton extends StatelessWidget {
     icon: AppIcons.back,
     tooltip: MaterialLocalizations.of(context).backButtonTooltip,
     onPressed: () => Navigator.of(context).maybePop(),
+  );
+}
+
+/// An app bar whose back button lines up with the page's content edge
+/// (the screen margin, or the side of a centred column of [maxWidth]).
+PreferredSizeWidget backAppBar(
+  BuildContext context, {
+  Widget leading = const FormBackButton(),
+  double maxWidth = AppSpacing.contentMaxWidth,
+}) {
+  final width = MediaQuery.sizeOf(context).width;
+  final side = ((width - maxWidth) / 2).clamp(AppSpacing.screen, double.infinity);
+  return AppBar(
+    automaticallyImplyLeading: false,
+    leadingWidth: side + AppSpacing.minTouch,
+    leading: Padding(
+      padding: EdgeInsetsDirectional.only(start: side),
+      child: Align(alignment: AlignmentDirectional.centerStart, child: leading),
+    ),
   );
 }
 
