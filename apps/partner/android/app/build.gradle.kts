@@ -55,6 +55,13 @@ android {
         }
     }
 
+    // Android lint crashes on image_picker_android's sources in CI
+    // (NoSuchMethodError in JavaDocParser, a lint bug), failing release builds.
+    // flutter analyze and the tests still gate the code.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             // Release signing lands with Play Store prep (spec M10); debug

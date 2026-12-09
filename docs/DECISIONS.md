@@ -280,6 +280,7 @@ Model:
 - **Admin on a narrow window uses a navigation drawer.** Seven pages exceed Material's 3–5 bottom-bar destinations; the bar showed only the selected label and clipped it. Wide windows keep the rail. The menu button uses a Lucide icon (`AppIcons.menu`) like the rest of the app.
 - **Admin dashboard tiles fill equal columns** (min 200 dp, up to 5) instead of fixed 250 dp tiles that left a ragged right gap.
 - **CI now runs `apps/admin` tests** (they were missing from the loop).
+- **Partner release builds skip Android lint** (`lint { checkReleaseBuilds = false }`): lint crashed on image_picker_android's Java sources in CI (NoSuchMethodError in JavaDocParser, a lint bug), failing the APK build. `flutter analyze` and the tests still gate the code; revisit when image_picker or AGP updates.
 
 ## 2026-12-09 · Section 4 step 8 (admin website, first version)
 - **Same stack:** Flutter web in `apps/admin` reusing the design system, strings and Supabase setup, served at `/admin/` next to the apps (one build, one host). `noindex` on the page; security comes from sign-in + authenticator + database rules, not from a hidden URL.
