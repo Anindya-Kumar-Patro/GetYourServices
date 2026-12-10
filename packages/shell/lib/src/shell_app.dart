@@ -3,10 +3,15 @@ import 'package:gys_core/gys_core.dart' show AppRole;
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_shell/src/locale_controller.dart';
+import 'package:gys_shell/src/notifications.dart';
 import 'package:gys_shell/src/screens.dart';
 import 'package:gys_shell/src/session.dart';
 import 'package:gys_shell/src/startup.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// The app's navigator: a tapped push opens its page from outside any
+/// widget's context.
+final shellNavigatorKey = GlobalKey<NavigatorState>();
 
 /// The whole app frame for the customer and partner apps.
 ///
@@ -21,8 +26,12 @@ class GysShellApp extends ConsumerWidget {
     required this.tabs,
     this.role = AppRole.customer,
     this.registerShop,
+    this.openNotification,
     super.key,
   });
+
+  /// What a tapped notification opens (an order, a request).
+  final NotificationOpener? openNotification;
 
   /// Partner app: the register-a-shop form, offered when the person has no
   /// shop yet.
@@ -44,8 +53,13 @@ class GysShellApp extends ConsumerWidget {
     final chosen = ref.watch(localeProvider);
     final locale = chosen ?? deviceLocale(context);
     return ProviderScope(
-      overrides: [appRoleProvider.overrideWithValue(role), registerShopBuilderProvider.overrideWithValue(registerShop)],
+      overrides: [
+        appRoleProvider.overrideWithValue(role),
+        registerShopBuilderProvider.overrideWithValue(registerShop),
+        notificationOpenerProvider.overrideWithValue(openNotification),
+      ],
       child: MaterialApp(
+        navigatorKey: shellNavigatorKey,
         title: title,
         debugShowCheckedModeBanner: false,
         locale: locale,

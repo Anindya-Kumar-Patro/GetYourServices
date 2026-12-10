@@ -3465,5 +3465,153 @@
   "appDiscountError": "0 से 30 लिखें।",
   "@appDiscountError": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "newRequestsTitle": "नए अनुरोध",
+  "@newRequestsTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "replyWithinMinutes": "{minutes} मिनट में जवाब दें",
+  "@replyWithinMinutes": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "replyByWhen": "{time} तक जवाब दें",
+  "@replyByWhen": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "replyClosingNow": "अभी बंद हो रहा है",
+  "@replyClosingNow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "acceptRequest": "स्वीकार करें",
+  "@acceptRequest": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "declineRequest": "मना करें",
+  "@declineRequest": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "requestAcceptedToast": "अनुरोध स्वीकार हुआ। ग्राहक को बता दिया।",
+  "@requestAcceptedToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "requestDeclinedToast": "अनुरोध मना हुआ। ग्राहक को बता दिया।",
+  "@requestDeclinedToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "requestActionFailed": "जवाब सेव नहीं हुआ। फिर कोशिश करें।",
+  "@requestActionFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "requestGone": "इस अनुरोध का जवाब दिया जा चुका है, या यह बंद हो गया है।",
+  "@requestGone": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "declineWhyTitle": "क्यों नहीं ले सकते?",
+  "@declineWhyTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "declineNote": "ग्राहक आपका कारण देखेंगे।",
+  "@declineNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "declineTooBusy": "अभी बहुत व्यस्त हैं",
+  "@declineTooBusy": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "declineNotOffered": "हम यह काम नहीं करते",
+  "@declineNotOffered": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "declineOutsideArea": "पिकअप के लिए बहुत दूर",
+  "@declineOutsideArea": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "declineTimeUnavailable": "वह समय ठीक नहीं",
+  "@declineTimeUnavailable": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "declineOtherHint": "ग्राहक को कारण बताएँ",
+  "@declineOtherHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "customerNamed": "ग्राहक: {name}",
+  "@customerNamed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "customerNotesTitle": "ग्राहक के नोट",
+  "@customerNotesTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "findAnotherShop": "दूसरी दुकान खोजें",
+  "@findAnotherShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notificationsTitle": "सूचनाएँ",
+  "@notificationsTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notificationsUnread": "सूचनाएँ, {count} बिना पढ़ी",
+  "@notificationsUnread": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notificationsEmptyTitle": "अभी कोई सूचना नहीं",
+  "@notificationsEmptyTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notificationsEmptyBody": "आपके ऑर्डर की जानकारी यहाँ दिखेगी।",
+  "@notificationsEmptyBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notificationsLoadError": "सूचनाएँ नहीं खुल सकीं",
+  "@notificationsLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "markAllRead": "सब पढ़ा हुआ मानें",
+  "@markAllRead": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifNewRequest": "नया अनुरोध {code}",
+  "@notifNewRequest": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifRequestAccepted": "{shop} ने आपका अनुरोध स्वीकार किया",
+  "@notifRequestAccepted": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifRequestDeclined": "{shop} आपका अनुरोध नहीं ले सकती",
+  "@notifRequestDeclined": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifRequestExpired": "{shop} से जवाब नहीं",
+  "@notifRequestExpired": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifRequestMissed": "अनुरोध {code} बिना जवाब बंद हुआ",
+  "@notifRequestMissed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifRequestCancelled": "ग्राहक ने अनुरोध {code} रद्द किया",
+  "@notifRequestCancelled": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifOrderCancelledByShop": "{shop} ने ऑर्डर {code} रद्द किया",
+  "@notifOrderCancelledByShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifItemsReceived": "{shop} को आपका सामान मिल गया",
+  "@notifItemsReceived": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifOrderReady": "ऑर्डर {code} तैयार है",
+  "@notifOrderReady": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifChatMessage": "{name} का नया संदेश",
+  "@notifChatMessage": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifOther": "आपके लिए नई जानकारी",
+  "@notifOther": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

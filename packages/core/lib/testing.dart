@@ -1491,3 +1491,180 @@ class FakeAddressRepository implements AddressRepository {
     return const Ok(null);
   }
 }
+
+/// Notifications in memory. [push] adds one and fires [changes], like
+/// Realtime would.
+class FakeNotificationsRepository implements NotificationsRepository {
+  new({List<(NotificationAudience, AppNotification)>? items}) : items = [...?items];
+
+  final List<(NotificationAudience, AppNotification)> items;
+  final tokens = <String, ({String app, String platform})>{};
+  final _changes = StreamController<void>.broadcast();
+
+  /// Make the next call fail with this.
+  AppFailure? failure;
+
+  Err<T>? _fail<T>() {
+    final f = failure;
+    if (f == null) return null;
+    failure = null;
+    return Err(f);
+  }
+
+  void push(NotificationAudience audience, AppNotification n) {
+    items.insert(0, (audience, n));
+    _changes.add(null);
+  }
+
+  @override
+  Future<Result<List<AppNotification>>> list(NotificationAudience audience, {int limit = 50}) async =>
+      _fail() ??
+      Ok(
+        [
+          for (final (a, n) in items)
+            if (a == audience) n,
+        ].take(limit).toList(),
+      );
+
+  @override
+  Stream<void> changes() => _changes.stream;
+
+  @override
+  Future<Result<void>> markRead([List<String>? ids]) async {
+    final f = _fail<void>();
+    if (f != null) return f;
+    for (var i = 0; i < items.length; i++) {
+      final (a, n) = items[i];
+      if (n.readAt == null && (ids == null || ids.contains(n.id))) {
+        items[i] = (
+          a,
+          AppNotification(
+            id: n.id,
+            kind: n.kind,
+            params: n.params,
+            orderId: n.orderId,
+            threadId: n.threadId,
+            partnerId: n.partnerId,
+            createdAt: n.createdAt,
+            readAt: DateTime.utc(2026),
+          ),
+        );
+      }
+    }
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> registerPushToken(String token, {required String app, required String platform}) async {
+    tokens[token] = (app: app, platform: platform);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> unregisterPushToken(String token) async {
+    tokens.remove(token);
+    return const Ok(null);
+  }
+}
+
+/// A shop's requests in memory; accept / decline change the status.
+class FakeShopOrdersRepository implements ShopOrdersRepository {
+  new({List<CustomerOrder>? orders}) : orders = [...?orders];
+
+  final List<CustomerOrder> orders;
+  final calls = <String>[];
+
+  /// Make the next call fail with this.
+  AppFailure? failure;
+
+  Err<T>? _fail<T>() {
+    final f = failure;
+    if (f == null) return null;
+    failure = null;
+    return Err(f);
+  }
+
+  /// A pickup request for 2 kg of wash & iron, replying by [respondBy].
+  static CustomerOrder sampleRequest({
+    required DateTime createdAt,
+    required DateTime respondBy,
+    String id = 'r1',
+    String code = 'BBS-2612-0042',
+    HandOver handOver = HandOver.pickup,
+  }) {
+    final wash = FakeShopRepository.sampleProfile.services.firstWhere((s) => s.id == 'sv4');
+    return CustomerOrder(
+      id: id,
+      code: code,
+      status: OrderStatus.requested,
+      shopId: 's1',
+      shopName: 'Maa Tarini Tailors',
+      customerName: 'Asha',
+      handOver: handOver,
+      createdAt: createdAt,
+      respondBy: respondBy,
+      slotStart: createdAt.add(const Duration(hours: 23)),
+      slotEnd: createdAt.add(const Duration(hours: 24)),
+      readyDate: DateTime.utc(2026, 12, 10),
+      pickupAddress: handOver == HandOver.pickup ? 'Flat 4B, Sai Residency, Patia' : null,
+      notes: 'Starch the cotton sarees',
+      categoryId: 3,
+      lines: [OrderLine(names: wash.names, mode: wash.mode, qty: 1, weightG: 2000, unitPricePaise: 8000)],
+      bill: Bill(itemsPaise: 16000, discountPct: 10, pickupFeePaise: handOver == HandOver.pickup ? 3000 : 0),
+    );
+  }
+
+  CustomerOrder _with(CustomerOrder o, OrderStatus status, [String? note]) => CustomerOrder(
+    id: o.id,
+    code: o.code,
+    status: status,
+    shopId: o.shopId,
+    shopName: o.shopName,
+    customerName: o.customerName,
+    handOver: o.handOver,
+    createdAt: o.createdAt,
+    respondBy: o.respondBy,
+    slotStart: o.slotStart,
+    slotEnd: o.slotEnd,
+    readyDate: o.readyDate,
+    pickupAddress: o.pickupAddress,
+    notes: o.notes,
+    categoryId: o.categoryId,
+    lines: o.lines,
+    bill: o.bill,
+    statusNote: note ?? o.statusNote,
+  );
+
+  @override
+  Future<Result<List<CustomerOrder>>> requests(String partnerId) async =>
+      _fail() ??
+      Ok(
+        [
+          for (final o in orders)
+            if (o.status == OrderStatus.requested) o,
+        ]..sort((a, b) => a.respondBy!.compareTo(b.respondBy!)),
+      );
+
+  @override
+  Future<Result<CustomerOrder?>> order(String id) async => _fail() ?? Ok(orders.where((o) => o.id == id).firstOrNull);
+
+  @override
+  Future<Result<void>> accept(String orderId) async {
+    calls.add('accept $orderId');
+    final f = _fail<void>();
+    if (f != null) return f;
+    final i = orders.indexWhere((o) => o.id == orderId);
+    orders[i] = _with(orders[i], OrderStatus.accepted);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> decline(String orderId, String reason) async {
+    calls.add('decline $orderId $reason');
+    final f = _fail<void>();
+    if (f != null) return f;
+    final i = orders.indexWhere((o) => o.id == orderId);
+    orders[i] = _with(orders[i], OrderStatus.declined, reason);
+    return const Ok(null);
+  }
+}

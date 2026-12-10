@@ -2831,4 +2831,143 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appDiscountError => 'Enter 0 to 30.';
+
+  @override
+  String get newRequestsTitle => 'New requests';
+
+  @override
+  String replyWithinMinutes(int minutes) {
+    return 'Reply within $minutes min';
+  }
+
+  @override
+  String replyByWhen(String time) {
+    return 'Reply by $time';
+  }
+
+  @override
+  String get replyClosingNow => 'Closing now';
+
+  @override
+  String get acceptRequest => 'Accept';
+
+  @override
+  String get declineRequest => 'Decline';
+
+  @override
+  String get requestAcceptedToast => 'Request accepted. The customer has been told.';
+
+  @override
+  String get requestDeclinedToast => 'Request declined. The customer has been told.';
+
+  @override
+  String get requestActionFailed => 'Couldn’t save your answer. Try again.';
+
+  @override
+  String get requestGone => 'This request was already answered, or it has closed.';
+
+  @override
+  String get declineWhyTitle => 'Why can’t you take it?';
+
+  @override
+  String get declineNote => 'The customer sees your reason.';
+
+  @override
+  String get declineTooBusy => 'Too busy right now';
+
+  @override
+  String get declineNotOffered => 'We don’t do this work';
+
+  @override
+  String get declineOutsideArea => 'Too far for pickup';
+
+  @override
+  String get declineTimeUnavailable => 'That time doesn’t work';
+
+  @override
+  String get declineOtherHint => 'Tell the customer why';
+
+  @override
+  String customerNamed(String name) {
+    return 'Customer: $name';
+  }
+
+  @override
+  String get customerNotesTitle => 'Notes from the customer';
+
+  @override
+  String get findAnotherShop => 'Find another shop';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String notificationsUnread(int count) {
+    return 'Notifications, $count unread';
+  }
+
+  @override
+  String get notificationsEmptyTitle => 'No notifications yet';
+
+  @override
+  String get notificationsEmptyBody => 'Updates about your orders show up here.';
+
+  @override
+  String get notificationsLoadError => 'Couldn’t load notifications';
+
+  @override
+  String get markAllRead => 'Mark all as read';
+
+  @override
+  String notifNewRequest(String code) {
+    return 'New request $code';
+  }
+
+  @override
+  String notifRequestAccepted(String shop) {
+    return '$shop accepted your request';
+  }
+
+  @override
+  String notifRequestDeclined(String shop) {
+    return '$shop can’t take your request';
+  }
+
+  @override
+  String notifRequestExpired(String shop) {
+    return 'No reply from $shop';
+  }
+
+  @override
+  String notifRequestMissed(String code) {
+    return 'Request $code closed without a reply';
+  }
+
+  @override
+  String notifRequestCancelled(String code) {
+    return 'The customer cancelled request $code';
+  }
+
+  @override
+  String notifOrderCancelledByShop(String shop, String code) {
+    return '$shop cancelled order $code';
+  }
+
+  @override
+  String notifItemsReceived(String shop) {
+    return '$shop has your items';
+  }
+
+  @override
+  String notifOrderReady(String code) {
+    return 'Order $code is ready';
+  }
+
+  @override
+  String notifChatMessage(String name) {
+    return 'New message from $name';
+  }
+
+  @override
+  String get notifOther => 'You have an update';
 }

@@ -146,7 +146,7 @@ select is((select count(*)::int from public.notifications where thread_id = test
 select tests.logout();
 select is((select count(*)::int from public.notifications where user_id = tests.uid('asha') and thread_id = tests.val('t1')::uuid), 1,
   'the customer is notified once for two quick replies');
-select is((select count(*)::int from public.notifications where user_id = tests.uid('olga') and read_at is null), 1,
+select is((select count(*)::int from public.notifications where user_id = tests.uid('olga') and thread_id = tests.val('t1')::uuid and read_at is null), 1,
   'the owner''s notification stays unread (read markers are per person)');
 
 select tests.login_as('bina');

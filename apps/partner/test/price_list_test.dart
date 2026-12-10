@@ -70,6 +70,8 @@ void main() {
           minimumSplashProvider.overrideWithValue(Duration.zero),
           languagePreferenceProvider.overrideWithValue(_Saved(lang)),
           isOnlineProvider.overrideWith((ref) => Stream.value(true)),
+          notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
+          shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
           authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),
           accountRepositoryProvider.overrideWithValue(
             FakeAccountRepository(

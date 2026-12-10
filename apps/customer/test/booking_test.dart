@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_core/testing.dart';
 import 'package:gys_customer/main.dart';
-import 'package:gys_customer/src/bill.dart';
 import 'package:gys_customer/src/booking_screen.dart';
 import 'package:gys_customer/src/orders_screen.dart';
 import 'package:gys_customer/src/shop_screen.dart';
@@ -94,6 +93,8 @@ void main() {
           minimumSplashProvider.overrideWithValue(Duration.zero),
           languagePreferenceProvider.overrideWithValue(_Saved(lang)),
           isOnlineProvider.overrideWith((ref) => Stream.value(true)),
+          notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
+          shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
           authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),
           accountRepositoryProvider.overrideWithValue(FakeAccountRepository(profile: onboardedProfile)),
           discoveryRepositoryProvider.overrideWithValue(FakeDiscoveryRepository()),

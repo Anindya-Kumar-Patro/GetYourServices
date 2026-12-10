@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/gys_core.dart';
-import 'package:gys_customer/src/bill.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
+import 'package:gys_shell/gys_shell.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The customer's saved places, oldest first.

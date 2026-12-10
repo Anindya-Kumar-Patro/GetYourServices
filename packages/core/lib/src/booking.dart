@@ -281,6 +281,8 @@ class CustomerOrder {
     this.pickupAddress,
     this.notes,
     this.statusNote,
+    this.customerName,
+    this.categoryId,
   });
 
   factory fromJson(Map<String, dynamic> j) {
@@ -301,6 +303,8 @@ class CustomerOrder {
       pickupAddress: j['pickup_address'] as String?,
       notes: j['notes'] as String?,
       statusNote: j['status_note'] as String?,
+      customerName: j['customer_name'] as String?,
+      categoryId: (j['category_id'] as num?)?.toInt(),
       bill: Bill(
         itemsPaise: amountFinal ?? (j['amount_estimated_paise'] as num?)?.toInt(),
         discountPct: (j['discount_pct'] as num?)?.toInt() ?? 0,
@@ -340,8 +344,15 @@ class CustomerOrder {
   final String? pickupAddress;
   final String? notes;
 
-  /// Why the shop declined, or why it was cancelled.
+  /// Why the shop declined, or why it was cancelled: a [CancelReason] or
+  /// [DeclineReason] code, or someone's own words.
   final String? statusNote;
+
+  /// The customer's name as the shop sees it (snapshot when booked).
+  final String? customerName;
+
+  /// The kind of work: used to find similar shops.
+  final int? categoryId;
   final List<OrderLine> lines;
   final Bill bill;
 }
@@ -398,7 +409,7 @@ class SupabaseBookingRepository implements BookingRepository {
   static const _orderColumns =
       'id, code, status, mode, partner_id, created_at, slot_start, slot_end, respond_by, promised_ready_date, '
       'revised_ready_date, amount_estimated_paise, amount_final_paise, discount_pct, pickup_fee_paise, express_pct, '
-      'pickup_address, notes, status_note, partners(shop_name), '
+      'pickup_address, notes, status_note, customer_name, category_id, partners(shop_name), '
       'order_items(label, qty, weight_g, unit_price_paise, pricing_mode, garment_types(name))';
 
   Future<Result<T>> _guard<T>(Future<T> Function() run) async {
@@ -471,6 +482,82 @@ class SupabaseBookingRepository implements BookingRepository {
     ),
   );
 }
+
+/// Why a shop declines a request. Stored as the code; anything else is the
+/// shop's own words.
+enum DeclineReason {
+  tooBusy('too_busy'),
+  notOffered('not_offered'),
+  outsideArea('outside_area'),
+  timeUnavailable('time_unavailable');
+
+  new(this.wire);
+
+  final String wire;
+
+  static DeclineReason? parse(String? v) => values.where((r) => r.wire == v).firstOrNull;
+}
+
+/// The shop's side of orders (partner app). Row-level security limits it to
+/// the shops the person works at.
+abstract interface class ShopOrdersRepository {
+  /// Requests waiting for an answer, the one closing soonest first.
+  Future<Result<List<CustomerOrder>>> requests(String partnerId);
+
+  Future<Result<CustomerOrder?>> order(String id);
+
+  Future<Result<void>> accept(String orderId);
+
+  /// [reason]: a [DeclineReason] code or the shop's own words (2+ letters).
+  Future<Result<void>> decline(String orderId, String reason);
+}
+
+class SupabaseShopOrdersRepository implements ShopOrdersRepository {
+  const new(this._client);
+
+  final SupabaseClient _client;
+  static const _timeout = Duration(seconds: 15);
+
+  Future<Result<T>> _guard<T>(Future<T> Function() run) async {
+    try {
+      return Ok(await run().timeout(_timeout));
+    } on Object catch (e) {
+      return Err(AppFailure.from(e));
+    }
+  }
+
+  @override
+  Future<Result<List<CustomerOrder>>> requests(String partnerId) => _guard(() async {
+    final rows = await _client
+        .from('orders')
+        .select(SupabaseBookingRepository._orderColumns)
+        .eq('partner_id', partnerId)
+        .eq('status', OrderStatus.requested.wire)
+        .order('respond_by', ascending: true)
+        .limit(100);
+    return [for (final r in rows) CustomerOrder.fromJson(r)];
+  });
+
+  @override
+  Future<Result<CustomerOrder?>> order(String id) => _guard(() async {
+    final j = await _client.from('orders').select(SupabaseBookingRepository._orderColumns).eq('id', id).maybeSingle();
+    return j == null ? null : CustomerOrder.fromJson(j);
+  });
+
+  Future<Result<void>> _move(String id, OrderStatus to, [String? note]) => _guard(
+    () => _client.rpc<void>('transition_order', params: {'p_order': id, 'p_to': to.wire, 'p_note': ?note?.trim()}),
+  );
+
+  @override
+  Future<Result<void>> accept(String orderId) => _move(orderId, OrderStatus.accepted);
+
+  @override
+  Future<Result<void>> decline(String orderId, String reason) => _move(orderId, OrderStatus.declined, reason);
+}
+
+final shopOrdersRepositoryProvider = Provider<ShopOrdersRepository>(
+  (ref) => SupabaseShopOrdersRepository(ref.watch(supabaseClientProvider)),
+);
 
 final bookingRepositoryProvider = Provider<BookingRepository>(
   (ref) => SupabaseBookingRepository(ref.watch(supabaseClientProvider)),

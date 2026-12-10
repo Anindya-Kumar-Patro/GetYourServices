@@ -29,6 +29,13 @@ Do them in this order; 1–3 take about 10 minutes.
   - **Database:** migration `shop_profile_booking` (shop page returns the discount and each service's flow); pgTAP 6 new, 681 in total, green on dev.
   - **Checks:** customer tests 83 (booking flow, pickup, refusals, Orders tab; screenshots in English, Odia, Hindi; 200 % text), all other packages green, `flutter analyze` clean everywhere, customer web build OK.
   - **After your review (2026-12-10):** express on the bill only when chosen (earlier date, the shop's surcharge, discount covers it); cancel a request with a reason (listed or own words) until the shop has the items; saved addresses in Profile (Home / Office / own name; add, edit, delete; up to 10) and as chips when booking a pickup, with "Save this address for next time"; the owner sets the app discount in Shop details. Migration `express_addresses` (pgTAP 17; 698 total, green on dev). Customer tests 88, shop app 113.
+- Step 3 ✅ shop requests, notifications and push (2026-12-10):
+  - **Shop app:** Home lists new requests with "Reply within N min"; the request page shows what, when, where and the estimate; Accept, or Decline with a reason (customer sees it). App discount in Shop details (owner).
+  - **Both apps:** a bell with unread count on Home, a Notifications page; tapping opens the order / request. Push on Android phones and in the browser (Firebase), sent every minute by the `send-push` Edge Function from the notifications queue; quiet hours except new requests; sign-out stops pushes to that device.
+  - **Customer app:** declined or unanswered → "Find another shop".
+  - **Database:** migration `request_notifications_push` (who is notified for each order event, the push queue, the every-minute job; Vault holds the function URL and secret). pgTAP 23 new, 721 in total, green on dev. Edge Function tests 21.
+  - **Checks:** customer 88, shop app 124, shell 142, core 42, all green; analyze clean; Android debug APK and web build OK.
+  - **To check on your phone:** install the new dev APKs, allow notifications, book from the customer app and watch the shop app get the push. Not yet verified end to end with a real device.
 
 ## Website + web apps (2026-12-08, your request)
 - Front page (English, Odia, Hindi) in `apps/website` with Sign in as customer / partner at the top; customer and shop apps run in the browser at `/app/` and `/pro/` (Flutter web). `tool/build_site.sh` builds it all into `apps/website/public`. Checked: speed 0 FAIL on all pages, design gate OPEN 1 (an intentional cut in the drawn app window), both apps start in a browser. Live at https://anindya-kumar-patro.github.io/GetYourServices/ (GitHub Pages, rebuilt on every push to main). Details and what you need to supply: `docs/WEBSITE.md`.

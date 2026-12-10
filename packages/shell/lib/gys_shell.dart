@@ -3,6 +3,9 @@ library;
 
 export 'src/external_links.dart';
 export 'src/locale_controller.dart';
+export 'src/notifications.dart';
+export 'src/orders_ui.dart';
+export 'src/push.dart';
 export 'src/screens.dart';
 export 'src/session.dart';
 export 'src/shell_app.dart';

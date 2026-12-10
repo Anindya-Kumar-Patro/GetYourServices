@@ -7,6 +7,7 @@ import 'package:gys_partner/src/documents.dart';
 import 'package:gys_partner/src/location_sheet.dart';
 import 'package:gys_partner/src/photos.dart';
 import 'package:gys_partner/src/price_list.dart';
+import 'package:gys_partner/src/requests.dart';
 import 'package:gys_partner/src/shop_tab.dart' show HoursLoader;
 import 'package:gys_shell/gys_shell.dart';
 import 'package:material_ui/material_ui.dart';
@@ -46,7 +47,7 @@ class PartnerHome extends ConsumerWidget {
     final canSetUp = shop.role == 'owner' || shop.role == 'manager';
 
     final body = switch (shop.status) {
-      ShopStatus.live => [EmptyState(title: l.partnerHomeTitle, body: l.partnerHomeBody)],
+      ShopStatus.live => [NewRequestsSection(partnerId: shop.partnerId)],
       ShopStatus.submitted || ShopStatus.underReview => [_Notice(title: l.reviewTitle, body: l.reviewBody)],
       ShopStatus.suspended => [_Notice(title: l.suspendedTitle, body: l.suspendedBody, reason: shop.statusReason)],
       ShopStatus.draft ||
@@ -65,7 +66,10 @@ class PartnerHome extends ConsumerWidget {
       onRefresh: () async {
         // The gate keeps this page while the shop list reloads (status may
         // have changed: approved, sent back).
-        ref.invalidate(membershipsProvider);
+        ref
+          ..invalidate(membershipsProvider)
+          ..invalidate(notificationsProvider);
+        if (shop.status == ShopStatus.live) ref.invalidate(shopRequestsProvider(shop.partnerId));
         if (shop.status.settingUp && canSetUp) {
           ref.invalidate(setupChecklistProvider(shop.partnerId));
           await ref.read(setupChecklistProvider(shop.partnerId).future);
@@ -80,7 +84,15 @@ class PartnerHome extends ConsumerWidget {
             physics: const AlwaysScrollableScrollPhysics(),
             padding: EdgeInsets.fromLTRB(side, AppSpacing.screen, side, AppSpacing.s40),
             children: [
-              Semantics(header: true, child: Text(shop.shopName, style: t.h2)),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Semantics(header: true, child: Text(shop.shopName, style: t.h2)),
+                  ),
+                  const NotificationBell(),
+                ],
+              ),
               const SizedBox(height: AppSpacing.s8),
               Align(alignment: AlignmentDirectional.centerStart, child: shopStatusPill(l, shop.status)),
               const SizedBox(height: AppSpacing.s24),

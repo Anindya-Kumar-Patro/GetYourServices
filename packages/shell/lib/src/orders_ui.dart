@@ -102,12 +102,16 @@ class BillSummary extends StatelessWidget {
 
 /// A cancel / decline note in the reader's language: known codes become
 /// sentences, anything else is shown as typed.
-String reasonText(AppLocalizations l, String note) => switch (CancelReason.parse(note)) {
-  CancelReason.changedMind => l.cancelChangedMind,
-  CancelReason.bookedElsewhere => l.cancelBookedElsewhere,
-  CancelReason.wrongDetails => l.cancelWrongDetails,
-  CancelReason.timeDoesNotSuit => l.cancelTimeDoesNotSuit,
-  null => note,
+String reasonText(AppLocalizations l, String note) => switch ((CancelReason.parse(note), DeclineReason.parse(note))) {
+  (CancelReason.changedMind, _) => l.cancelChangedMind,
+  (CancelReason.bookedElsewhere, _) => l.cancelBookedElsewhere,
+  (CancelReason.wrongDetails, _) => l.cancelWrongDetails,
+  (CancelReason.timeDoesNotSuit, _) => l.cancelTimeDoesNotSuit,
+  (_, DeclineReason.tooBusy) => l.declineTooBusy,
+  (_, DeclineReason.notOffered) => l.declineNotOffered,
+  (_, DeclineReason.outsideArea) => l.declineOutsideArea,
+  (_, DeclineReason.timeUnavailable) => l.declineTimeUnavailable,
+  _ => note,
 };
 
 /// "Home", "Office", or the customer's own name.

@@ -15,6 +15,7 @@ export 'src/google_auth.dart';
 export 'src/language_preference.dart';
 export 'src/location.dart';
 export 'src/log.dart';
+export 'src/notifications.dart';
 export 'src/price_list.dart';
 export 'src/remote_app_config.dart';
 export 'src/result.dart';

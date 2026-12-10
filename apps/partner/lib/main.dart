@@ -1,9 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gys_core/gys_core.dart' show AppRole;
+import 'package:gys_core/gys_core.dart' show AppNotification, AppRole;
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_partner/src/home.dart';
 import 'package:gys_partner/src/my_staff.dart';
 import 'package:gys_partner/src/register_shop.dart';
+import 'package:gys_partner/src/requests.dart';
 import 'package:gys_partner/src/shop_tab.dart';
 import 'package:gys_shell/gys_shell.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -21,6 +22,7 @@ void main() {
         tabs: tabs,
         role: AppRole.partner,
         registerShop: (_) => const RegisterShopScreen(),
+        openNotification: openShopNotification,
       ),
     ),
   );
@@ -37,3 +39,9 @@ final tabs = <ShellTab>[
     builder: (_) => const ProfilePlaceholder(top: [CurrentShopGroup(), MyStaffGroup()]),
   ),
 ];
+
+/// A tapped shop notification opens its request (chat arrives in step 4).
+void openShopNotification(BuildContext context, AppNotification n) {
+  final order = n.orderId;
+  if (order != null) openRequest(context, order);
+}

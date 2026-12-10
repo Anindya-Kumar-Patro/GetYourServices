@@ -3,10 +3,11 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:gys_core/gys_core.dart';
-import 'package:gys_customer/src/bill.dart';
+import 'package:gys_customer/src/results_screen.dart';
 import 'package:gys_customer/src/shop_screen.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
+import 'package:gys_shell/gys_shell.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The customer's orders, newest first. Refreshed when a request is sent.
@@ -340,6 +341,18 @@ class _OrderBody extends ConsumerWidget {
             heading(o.bill.isFinal ? l.billTitle : l.estimateTitle),
             BillSummary(bill: o.bill, showPickup: o.handOver == HandOver.pickup),
 
+            // Declined or no reply: similar shops for the same kind of work.
+            if (o.status == OrderStatus.declined || o.status == OrderStatus.expired) ...[
+              const SizedBox(height: AppSpacing.section),
+              AppButton(
+                label: l.findAnotherShop,
+                icon: AppIcons.search,
+                expand: true,
+                onPressed: () =>
+                    Navigator.of(context)
+                        .push(MaterialPageRoute<void>(builder: (_) => ResultsScreen(categoryId: o.categoryId))),
+              ),
+            ],
             // Free to cancel until the shop has the items (spec §11).
             if (o.status == OrderStatus.requested || o.status == OrderStatus.accepted) ...[
               const SizedBox(height: AppSpacing.section),

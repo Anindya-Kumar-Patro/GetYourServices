@@ -1,11 +1,14 @@
-import 'dart:async' show unawaited;
+import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_shell/src/locale_controller.dart';
+import 'package:gys_shell/src/notifications.dart';
+import 'package:gys_shell/src/push.dart';
 import 'package:gys_shell/src/session.dart';
+import 'package:gys_shell/src/shell_app.dart' show shellNavigatorKey;
 import 'package:gys_shell/src/startup.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -202,11 +205,49 @@ class ShellHome extends ConsumerStatefulWidget {
 
 class _ShellHomeState extends ConsumerState<ShellHome> {
   int _index = 0;
+  StreamSubscription<Map<String, String>>? _opened;
+
+  @override
+  void initState() {
+    super.initState();
+    // Register this device for pushes, and open what a tapped push is about.
+    final push = ref.read(pushServiceProvider(ref.read(appRoleProvider)));
+    _opened = push.opened.listen(_openPush);
+    unawaited(push.initialOpen().then((d) => d == null ? null : _openPush(d)));
+  }
+
+  @override
+  void dispose() {
+    unawaited(_opened?.cancel());
+    super.dispose();
+  }
+
+  void _openPush(Map<String, String> data) {
+    final id = data['notification_id'];
+    final kind = data['kind'];
+    final nav = shellNavigatorKey.currentContext;
+    if (id == null || kind == null || nav == null || !mounted) return;
+    ref.invalidate(notificationsProvider);
+    unawaited(ref.read(notificationsRepositoryProvider).markRead([id]));
+    ref
+        .read(notificationOpenerProvider)
+        ?.call(
+          nav,
+          AppNotification(
+            id: id,
+            kind: kind,
+            createdAt: DateTime.now(),
+            orderId: data['order_id'],
+            threadId: data['thread_id'],
+          ),
+        );
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final online = ref.watch(isOnlineProvider).value ?? true;
+    ref.watch(pushRegistrationProvider(ref.watch(appRoleProvider)));
     final tab = widget.tabs[_index];
     // Android: Back on another tab returns to the first tab; Back there
     // leaves the app.

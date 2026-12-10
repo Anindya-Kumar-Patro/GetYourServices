@@ -50,6 +50,8 @@ void main() {
           minimumSplashProvider.overrideWithValue(Duration.zero),
           languagePreferenceProvider.overrideWithValue(_Saved()),
           isOnlineProvider.overrideWith((ref) => Stream.value(true)),
+          notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
+          shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
           authRepositoryProvider.overrideWithValue(auth),
           accountRepositoryProvider.overrideWithValue(account),
         ],
@@ -282,6 +284,8 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
+              notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
+              shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
               authRepositoryProvider.overrideWithValue(FakeAuthRepository(googleAvailable: true)),
               accountRepositoryProvider.overrideWithValue(FakeAccountRepository()),
             ],

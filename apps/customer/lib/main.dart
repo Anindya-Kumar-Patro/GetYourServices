@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gys_core/gys_core.dart' show AppNotification;
 import 'package:gys_customer/src/addresses_screen.dart';
 import 'package:gys_customer/src/favourites.dart';
 import 'package:gys_customer/src/home_screen.dart';
@@ -14,7 +15,12 @@ void main() {
   LucideIcons.forceCompileTimeTreeShaking();
   runApp(
     ProviderScope(
-      child: GysShellApp(title: 'Dwaartak', packageName: 'in.dwaartak.app', tabs: tabs),
+      child: GysShellApp(
+        title: 'Dwaartak',
+        packageName: 'in.dwaartak.app',
+        tabs: tabs,
+        openNotification: openCustomerNotification,
+      ),
     ),
   );
 }
@@ -29,3 +35,11 @@ final tabs = <ShellTab>[
     builder: (_) => const ProfilePlaceholder(top: [SavedShopsGroup(), SavedAddressesGroup()]),
   ),
 ];
+
+/// A tapped notification opens its order (chat arrives in step 4).
+void openCustomerNotification(BuildContext context, AppNotification n) {
+  final order = n.orderId;
+  if (order != null) {
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => OrderScreen(orderId: order)));
+  }
+}

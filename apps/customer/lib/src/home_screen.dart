@@ -56,7 +56,12 @@ class _CustomerHomeState extends ConsumerState<CustomerHome> {
               padding: EdgeInsets.fromLTRB(side, AppSpacing.s8, side, 0),
               sliver: SliverList.list(
                 children: [
-                  const _LocationLine(),
+                  const Row(
+                    children: [
+                      Expanded(child: _LocationLine()),
+                      NotificationBell(),
+                    ],
+                  ),
                   const _DetectNotice(),
                   const SizedBox(height: AppSpacing.s12),
                   _SearchBar(

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
+import 'package:gys_shell/src/push.dart';
 import 'package:gys_shell/src/screens.dart' show BottomActionColumn;
 import 'package:gys_shell/src/shop_code_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
@@ -698,7 +699,7 @@ class _ConfirmPhoneScreenState extends ConsumerState<ConfirmPhoneScreen> {
               label: l.logout,
               variant: AppButtonVariant.ghost,
               expand: true,
-              onPressed: _busy ? null : () => ref.read(authRepositoryProvider).signOut(),
+              onPressed: _busy ? null : () => signOutAndForgetDevice(ref),
             ),
           ],
         ),
@@ -1138,7 +1139,7 @@ class AccountSettingsGroup extends ConsumerWidget {
                 icon: AppIcons.logout,
               ),
             );
-            if (ok) await ref.read(authRepositoryProvider).signOut();
+            if (ok) await signOutAndForgetDevice(ref);
           },
         ),
         if (pending)

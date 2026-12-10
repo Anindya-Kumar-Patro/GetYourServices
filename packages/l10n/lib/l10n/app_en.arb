@@ -4022,5 +4022,226 @@
   "appDiscountError": "Enter 0 to 30.",
   "@appDiscountError": {
     "description": "Shop details: discount out of range"
+  },
+  "newRequestsTitle": "New requests",
+  "@newRequestsTitle": {
+    "description": "Partner home: requests waiting for an answer"
+  },
+  "replyWithinMinutes": "Reply within {minutes} min",
+  "@replyWithinMinutes": {
+    "description": "Request card: time left to answer",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "replyByWhen": "Reply by {time}",
+  "@replyByWhen": {
+    "description": "Request card: deadline; {time} formatted",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "replyClosingNow": "Closing now",
+  "@replyClosingNow": {
+    "description": "Request card: deadline passed, about to expire"
+  },
+  "acceptRequest": "Accept",
+  "@acceptRequest": {
+    "description": "Request: accept"
+  },
+  "declineRequest": "Decline",
+  "@declineRequest": {
+    "description": "Request: decline"
+  },
+  "requestAcceptedToast": "Request accepted. The customer has been told.",
+  "@requestAcceptedToast": {
+    "description": "Toast"
+  },
+  "requestDeclinedToast": "Request declined. The customer has been told.",
+  "@requestDeclinedToast": {
+    "description": "Toast"
+  },
+  "requestActionFailed": "Couldn’t save your answer. Try again.",
+  "@requestActionFailed": {
+    "description": "Toast"
+  },
+  "requestGone": "This request was already answered, or it has closed.",
+  "@requestGone": {
+    "description": "Toast: someone else answered / expired"
+  },
+  "declineWhyTitle": "Why can’t you take it?",
+  "@declineWhyTitle": {
+    "description": "Decline sheet title"
+  },
+  "declineNote": "The customer sees your reason.",
+  "@declineNote": {
+    "description": "Decline sheet note"
+  },
+  "declineTooBusy": "Too busy right now",
+  "@declineTooBusy": {
+    "description": "Decline reason"
+  },
+  "declineNotOffered": "We don’t do this work",
+  "@declineNotOffered": {
+    "description": "Decline reason"
+  },
+  "declineOutsideArea": "Too far for pickup",
+  "@declineOutsideArea": {
+    "description": "Decline reason"
+  },
+  "declineTimeUnavailable": "That time doesn’t work",
+  "@declineTimeUnavailable": {
+    "description": "Decline reason"
+  },
+  "declineOtherHint": "Tell the customer why",
+  "@declineOtherHint": {
+    "description": "Decline: own words hint"
+  },
+  "customerNamed": "Customer: {name}",
+  "@customerNamed": {
+    "description": "Request: who booked",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customerNotesTitle": "Notes from the customer",
+  "@customerNotesTitle": {
+    "description": "Request: notes heading"
+  },
+  "findAnotherShop": "Find another shop",
+  "@findAnotherShop": {
+    "description": "Order declined / expired: search similar shops"
+  },
+  "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "Notifications screen / bell tooltip"
+  },
+  "notificationsUnread": "Notifications, {count} unread",
+  "@notificationsUnread": {
+    "description": "Bell for screen readers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsEmptyTitle": "No notifications yet",
+  "@notificationsEmptyTitle": {
+    "description": "Empty state"
+  },
+  "notificationsEmptyBody": "Updates about your orders show up here.",
+  "@notificationsEmptyBody": {
+    "description": "Empty state"
+  },
+  "notificationsLoadError": "Couldn’t load notifications",
+  "@notificationsLoadError": {
+    "description": "Error"
+  },
+  "markAllRead": "Mark all as read",
+  "@markAllRead": {
+    "description": "Notifications: action"
+  },
+  "notifNewRequest": "New request {code}",
+  "@notifNewRequest": {
+    "description": "Notification",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRequestAccepted": "{shop} accepted your request",
+  "@notifRequestAccepted": {
+    "description": "Notification",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRequestDeclined": "{shop} can’t take your request",
+  "@notifRequestDeclined": {
+    "description": "Notification",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRequestExpired": "No reply from {shop}",
+  "@notifRequestExpired": {
+    "description": "Notification",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRequestMissed": "Request {code} closed without a reply",
+  "@notifRequestMissed": {
+    "description": "Notification (shop)",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRequestCancelled": "The customer cancelled request {code}",
+  "@notifRequestCancelled": {
+    "description": "Notification (shop)",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notifOrderCancelledByShop": "{shop} cancelled order {code}",
+  "@notifOrderCancelledByShop": {
+    "description": "Notification",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notifItemsReceived": "{shop} has your items",
+  "@notifItemsReceived": {
+    "description": "Notification",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "notifOrderReady": "Order {code} is ready",
+  "@notifOrderReady": {
+    "description": "Notification",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notifChatMessage": "New message from {name}",
+  "@notifChatMessage": {
+    "description": "Notification",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifOther": "You have an update",
+  "@notifOther": {
+    "description": "Notification of an unknown kind"
   }
 }

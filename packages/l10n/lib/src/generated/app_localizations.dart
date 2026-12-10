@@ -5126,6 +5126,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter 0 to 30.'**
   String get appDiscountError;
+
+  /// Partner home: requests waiting for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'New requests'**
+  String get newRequestsTitle;
+
+  /// Request card: time left to answer
+  ///
+  /// In en, this message translates to:
+  /// **'Reply within {minutes} min'**
+  String replyWithinMinutes(int minutes);
+
+  /// Request card: deadline; {time} formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Reply by {time}'**
+  String replyByWhen(String time);
+
+  /// Request card: deadline passed, about to expire
+  ///
+  /// In en, this message translates to:
+  /// **'Closing now'**
+  String get replyClosingNow;
+
+  /// Request: accept
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get acceptRequest;
+
+  /// Request: decline
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get declineRequest;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Request accepted. The customer has been told.'**
+  String get requestAcceptedToast;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Request declined. The customer has been told.'**
+  String get requestDeclinedToast;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your answer. Try again.'**
+  String get requestActionFailed;
+
+  /// Toast: someone else answered / expired
+  ///
+  /// In en, this message translates to:
+  /// **'This request was already answered, or it has closed.'**
+  String get requestGone;
+
+  /// Decline sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Why can’t you take it?'**
+  String get declineWhyTitle;
+
+  /// Decline sheet note
+  ///
+  /// In en, this message translates to:
+  /// **'The customer sees your reason.'**
+  String get declineNote;
+
+  /// Decline reason
+  ///
+  /// In en, this message translates to:
+  /// **'Too busy right now'**
+  String get declineTooBusy;
+
+  /// Decline reason
+  ///
+  /// In en, this message translates to:
+  /// **'We don’t do this work'**
+  String get declineNotOffered;
+
+  /// Decline reason
+  ///
+  /// In en, this message translates to:
+  /// **'Too far for pickup'**
+  String get declineOutsideArea;
+
+  /// Decline reason
+  ///
+  /// In en, this message translates to:
+  /// **'That time doesn’t work'**
+  String get declineTimeUnavailable;
+
+  /// Decline: own words hint
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the customer why'**
+  String get declineOtherHint;
+
+  /// Request: who booked
+  ///
+  /// In en, this message translates to:
+  /// **'Customer: {name}'**
+  String customerNamed(String name);
+
+  /// Request: notes heading
+  ///
+  /// In en, this message translates to:
+  /// **'Notes from the customer'**
+  String get customerNotesTitle;
+
+  /// Order declined / expired: search similar shops
+  ///
+  /// In en, this message translates to:
+  /// **'Find another shop'**
+  String get findAnotherShop;
+
+  /// Notifications screen / bell tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// Bell for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications, {count} unread'**
+  String notificationsUnread(int count);
+
+  /// Empty state
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get notificationsEmptyTitle;
+
+  /// Empty state
+  ///
+  /// In en, this message translates to:
+  /// **'Updates about your orders show up here.'**
+  String get notificationsEmptyBody;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load notifications'**
+  String get notificationsLoadError;
+
+  /// Notifications: action
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get markAllRead;
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'New request {code}'**
+  String notifNewRequest(String code);
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'{shop} accepted your request'**
+  String notifRequestAccepted(String shop);
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'{shop} can’t take your request'**
+  String notifRequestDeclined(String shop);
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'No reply from {shop}'**
+  String notifRequestExpired(String shop);
+
+  /// Notification (shop)
+  ///
+  /// In en, this message translates to:
+  /// **'Request {code} closed without a reply'**
+  String notifRequestMissed(String code);
+
+  /// Notification (shop)
+  ///
+  /// In en, this message translates to:
+  /// **'The customer cancelled request {code}'**
+  String notifRequestCancelled(String code);
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'{shop} cancelled order {code}'**
+  String notifOrderCancelledByShop(String shop, String code);
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'{shop} has your items'**
+  String notifItemsReceived(String shop);
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'Order {code} is ready'**
+  String notifOrderReady(String code);
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'New message from {name}'**
+  String notifChatMessage(String name);
+
+  /// Notification of an unknown kind
+  ///
+  /// In en, this message translates to:
+  /// **'You have an update'**
+  String get notifOther;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

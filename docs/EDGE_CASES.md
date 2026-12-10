@@ -181,3 +181,11 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S5-22 | Saved address deleted after booking → the order keeps its copy | handled by design (text copied onto the order) | — |
 | S5-23 | More than 10 saved addresses → refused, "delete one first" | handled | `express_addresses.test.sql` "no more than 10" |
 | S5-24 | Another customer reads or deletes my addresses → nothing | handled | `express_addresses.test.sql` "others cannot read them", "or delete them" |
+| S5-25 | Two staff answer the same request → the second is told it was already answered | handled | transition rules + `requests_test.dart` "answered elsewhere meanwhile" |
+| S5-26 | Shop doesn't answer in time → request expires, customer told + "Find another shop", shop told it missed one | handled | `request_notifications.test.sql` expired |
+| S5-27 | Phone has no token / notifications denied → in-app list still works, push skipped | handled | `send-push` "skips people without one", `report_push` skipped |
+| S5-28 | Uninstalled app / stale token → token removed | handled | `send-push` "forgets tokens Firebase no longer knows" |
+| S5-29 | Firebase down → retried after 1 and 5 minutes, then failed (in-app still shows) | handled | `request_notifications.test.sql` retry |
+| S5-30 | Shared phone: person signs out → device stops getting their pushes | handled | `signOutAndForgetDevice` |
+| S5-31 | Push sender crashes mid-batch → re-claimed after 10 minutes, never sent twice in one run | handled | `claim_push_batch` (skip locked, re-claim) |
+| S5-32 | Someone calls the push function directly → refused without the shared secret | handled | `send-push` "refuses calls without the shared secret" |

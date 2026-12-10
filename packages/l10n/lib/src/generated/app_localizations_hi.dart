@@ -2828,4 +2828,143 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get appDiscountError => '0 से 30 लिखें।';
+
+  @override
+  String get newRequestsTitle => 'नए अनुरोध';
+
+  @override
+  String replyWithinMinutes(int minutes) {
+    return '$minutes मिनट में जवाब दें';
+  }
+
+  @override
+  String replyByWhen(String time) {
+    return '$time तक जवाब दें';
+  }
+
+  @override
+  String get replyClosingNow => 'अभी बंद हो रहा है';
+
+  @override
+  String get acceptRequest => 'स्वीकार करें';
+
+  @override
+  String get declineRequest => 'मना करें';
+
+  @override
+  String get requestAcceptedToast => 'अनुरोध स्वीकार हुआ। ग्राहक को बता दिया।';
+
+  @override
+  String get requestDeclinedToast => 'अनुरोध मना हुआ। ग्राहक को बता दिया।';
+
+  @override
+  String get requestActionFailed => 'जवाब सेव नहीं हुआ। फिर कोशिश करें।';
+
+  @override
+  String get requestGone => 'इस अनुरोध का जवाब दिया जा चुका है, या यह बंद हो गया है।';
+
+  @override
+  String get declineWhyTitle => 'क्यों नहीं ले सकते?';
+
+  @override
+  String get declineNote => 'ग्राहक आपका कारण देखेंगे।';
+
+  @override
+  String get declineTooBusy => 'अभी बहुत व्यस्त हैं';
+
+  @override
+  String get declineNotOffered => 'हम यह काम नहीं करते';
+
+  @override
+  String get declineOutsideArea => 'पिकअप के लिए बहुत दूर';
+
+  @override
+  String get declineTimeUnavailable => 'वह समय ठीक नहीं';
+
+  @override
+  String get declineOtherHint => 'ग्राहक को कारण बताएँ';
+
+  @override
+  String customerNamed(String name) {
+    return 'ग्राहक: $name';
+  }
+
+  @override
+  String get customerNotesTitle => 'ग्राहक के नोट';
+
+  @override
+  String get findAnotherShop => 'दूसरी दुकान खोजें';
+
+  @override
+  String get notificationsTitle => 'सूचनाएँ';
+
+  @override
+  String notificationsUnread(int count) {
+    return 'सूचनाएँ, $count बिना पढ़ी';
+  }
+
+  @override
+  String get notificationsEmptyTitle => 'अभी कोई सूचना नहीं';
+
+  @override
+  String get notificationsEmptyBody => 'आपके ऑर्डर की जानकारी यहाँ दिखेगी।';
+
+  @override
+  String get notificationsLoadError => 'सूचनाएँ नहीं खुल सकीं';
+
+  @override
+  String get markAllRead => 'सब पढ़ा हुआ मानें';
+
+  @override
+  String notifNewRequest(String code) {
+    return 'नया अनुरोध $code';
+  }
+
+  @override
+  String notifRequestAccepted(String shop) {
+    return '$shop ने आपका अनुरोध स्वीकार किया';
+  }
+
+  @override
+  String notifRequestDeclined(String shop) {
+    return '$shop आपका अनुरोध नहीं ले सकती';
+  }
+
+  @override
+  String notifRequestExpired(String shop) {
+    return '$shop से जवाब नहीं';
+  }
+
+  @override
+  String notifRequestMissed(String code) {
+    return 'अनुरोध $code बिना जवाब बंद हुआ';
+  }
+
+  @override
+  String notifRequestCancelled(String code) {
+    return 'ग्राहक ने अनुरोध $code रद्द किया';
+  }
+
+  @override
+  String notifOrderCancelledByShop(String shop, String code) {
+    return '$shop ने ऑर्डर $code रद्द किया';
+  }
+
+  @override
+  String notifItemsReceived(String shop) {
+    return '$shop को आपका सामान मिल गया';
+  }
+
+  @override
+  String notifOrderReady(String code) {
+    return 'ऑर्डर $code तैयार है';
+  }
+
+  @override
+  String notifChatMessage(String name) {
+    return '$name का नया संदेश';
+  }
+
+  @override
+  String get notifOther => 'आपके लिए नई जानकारी';
 }

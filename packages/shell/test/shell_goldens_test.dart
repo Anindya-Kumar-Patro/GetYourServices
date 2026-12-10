@@ -44,6 +44,8 @@ void main() {
                 overrides: [
                   startupProvider.overrideWith((ref) async => const StartupMaintenance()),
                   languagePreferenceProvider.overrideWithValue(_NoopPreference()),
+                  notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
+                  shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
                   authRepositoryProvider.overrideWithValue(FakeAuthRepository(googleAvailable: true)),
                   accountRepositoryProvider.overrideWithValue(FakeAccountRepository()),
                 ],
