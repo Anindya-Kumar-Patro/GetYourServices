@@ -85,7 +85,10 @@ class ShopTab extends ConsumerWidget {
                 icon: AppIcons.stitching,
                 title: l.shopDetailsTitle,
                 subtitle: _detailsSummary(l, s.details),
-                onTap: () => _open(context, ShopDetailsScreen(partnerId: shop.partnerId, initial: s.details)),
+                onTap: () => _open(
+                  context,
+                  ShopDetailsScreen(partnerId: shop.partnerId, initial: s.details, isOwner: shop.isOwner),
+                ),
               ),
               SettingsTile(
                 icon: AppIcons.clock,

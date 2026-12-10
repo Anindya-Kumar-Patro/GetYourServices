@@ -153,3 +153,31 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | D-8 | Re-grabbing a photo while it sprang back made the spring fight the finger | handled — `photo_viewer_catch_mid_spring_follows_finger` |
 | D-9 | A quick short flick didn't close the photo viewer; a tiny jiggle must not either | handled — `photo_viewer_flick_dismisses_without_reaching_threshold`, `photo_viewer_drag_down_dismisses` |
 
+## Section 5 (quick jobs, chat, notifications)
+
+| # | Edge case | Status | Test |
+|---|---|---|---|
+| S5-1 | Shop changes its discount or pickup fee after a booking → booked orders keep the old one | handled (database) | `bookings_chat.test.sql` "a later discount change does not touch booked orders" |
+| S5-2 | Final weight differs from the estimate → bill recomputed on the final amount | handled (database) | `bookings_chat.test.sql` "final bill: 260 - 26 + 30 = Rs 264" |
+| S5-3 | Duplicate notifications from quick replies or retries (spec #56) → one per person and event within 10 min | handled (database) | `bookings_chat.test.sql` "the customer is notified once for two quick replies", "the same one within 10 minutes is not" |
+| S5-4 | Notification for a deleted account (spec #57) → removed with the account | handled by design — `notifications.user_id` cascades on delete | — |
+| S5-5 | Quiet hours (spec #58) → non-urgent pushes wait until 08:00 IST | handled (database); sending is step 3 | `bookings_chat.test.sql` "non-urgent pushes wait for 08:00 IST during quiet hours" |
+| S5-6 | Phone passed to someone else → the old account stops getting its pushes | handled (database) | `bookings_chat.test.sql` "the previous person no longer gets that phone's pushes" |
+| S5-7 | Chat after the order ends → closes after 7 days | handled (database) | `bookings_chat.test.sql` "the order chat closes 7 days after the order ends" |
+| S5-8 | Sending a photo someone else uploaded, or one never uploaded | handled (database) | `bookings_chat.test.sql` "nobody can send someone else's upload" |
+| S5-9 | Harassment in chat → block from either side, report a message | handled (database); screens in step 4 | `bookings_chat.test.sql` blocking + reports |
+| S5-10 | Customer mixes kinds of work in one request → the form keeps one kind; the server refuses mixing | handled | `booking_test.dart` "pickup by weight" (switching kind clears picks) |
+| S5-11 | Chosen time passes before sending → "That time has passed", times refreshed | handled | `booking_test.dart` refusal mapping, `core/booking_test.dart` BookingRefused |
+| S5-12 | Shop's earliest date moves while the form is open → request without a date lets the server decide; a later chosen date that is now too early is cleared | handled | `booking.dart` `_refreshEarliest`, `core/booking_test.dart` |
+| S5-13 | Shop fully booked for 6 months → said on the form and on sending | handled | `booking_test.dart` "a refused booking says why" |
+| S5-14 | Shop closes or pauses while the customer books → "isn't taking requests", shop page reloaded (no Book now) | handled | `booking_test.dart` "a paused shop has no Book now" |
+| S5-15 | Pickup without an address → field error, nothing sent | handled | `booking_test.dart` "pickup by weight" |
+| S5-16 | Estimate with an item priced by the shop → total "Set by the shop" | handled | `core/booking_test.dart` "an item priced by the shop leaves the total open" |
+| S5-17 | Shop has no open times in the next week → said, nothing to pick | handled | `booking_screen.dart` (`noOpenTimes`) |
+| S5-18 | Express or pickup not chosen → nothing added to the bill | handled | `express_addresses.test.sql` "no express chosen: nothing added", `booking_test.dart` express |
+| S5-19 | Shop changes its express surcharge after booking → order keeps the old one | handled | `express_addresses.test.sql` "a later surcharge change does not touch the order" |
+| S5-20 | Express for an item that doesn't allow it → not offered; server refuses | handled | `booking_screen.dart` `_expressOffered`, `core/booking_test.dart` noExpress |
+| S5-21 | Cancel after the shop has the items → no cancel button; server refuses | handled | transition table (`orders.test.sql`), `booking_test.dart` cancel |
+| S5-22 | Saved address deleted after booking → the order keeps its copy | handled by design (text copied onto the order) | — |
+| S5-23 | More than 10 saved addresses → refused, "delete one first" | handled | `express_addresses.test.sql` "no more than 10" |
+| S5-24 | Another customer reads or deletes my addresses → nothing | handled | `express_addresses.test.sql` "others cannot read them", "or delete them" |

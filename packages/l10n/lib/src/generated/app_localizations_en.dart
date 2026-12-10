@@ -2401,4 +2401,434 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refreshAction => 'Refresh';
+
+  @override
+  String bannerDiscount(int pct) {
+    return 'Book in the app, save $pct%';
+  }
+
+  @override
+  String get bannerFreePickup => 'Free pickup when you book in the app';
+
+  @override
+  String get bannerNote => 'Prices include GST. You pay the shop directly.';
+
+  @override
+  String get bookNow => 'Book now';
+
+  @override
+  String get newRequestTitle => 'New request';
+
+  @override
+  String get whatNeedsDoing => 'What needs doing?';
+
+  @override
+  String get oneKindNote => 'One request is for one kind of work. Book other kinds separately.';
+
+  @override
+  String get addToRequest => 'Add';
+
+  @override
+  String removeFromRequest(String item) {
+    return 'Remove $item';
+  }
+
+  @override
+  String get approxWeight => 'Approximate weight';
+
+  @override
+  String get weighedAtShop => 'The shop weighs it when it gets your clothes. You pay for the actual weight.';
+
+  @override
+  String get handOverTitle => 'Drop off or pickup?';
+
+  @override
+  String get dropOffOption => 'I’ll take it to the shop';
+
+  @override
+  String get pickupOption => 'Pick it up from me';
+
+  @override
+  String get pickupFree => 'Free';
+
+  @override
+  String pickupFeeLabel(String fee) {
+    return '$fee pickup fee';
+  }
+
+  @override
+  String get pickupAddressLabel => 'Pickup address';
+
+  @override
+  String get pickupAddressHint => 'House, street, landmark';
+
+  @override
+  String get pickupAddressHelper => 'Only this shop sees it, and only for this order.';
+
+  @override
+  String get pickupAddressError => 'Enter the address (at least 5 letters).';
+
+  @override
+  String get whenDropOff => 'When will you drop it off?';
+
+  @override
+  String get whenPickup => 'When should the shop come?';
+
+  @override
+  String get chooseTimeError => 'Choose a time.';
+
+  @override
+  String get noOpenTimes => 'This shop has no open times in the next week.';
+
+  @override
+  String timeWindow(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get readyTitle => 'Ready by';
+
+  @override
+  String get readyEarliestNote => 'The earliest this shop can do it. You can choose a later date.';
+
+  @override
+  String readyLaterNote(String date) {
+    return 'You chose a later date than the earliest ($date).';
+  }
+
+  @override
+  String get readyPickItems => 'Add items and choose a time to see the date.';
+
+  @override
+  String get changeDate => 'Change date';
+
+  @override
+  String get notesLabel => 'Notes for the shop (optional)';
+
+  @override
+  String get notesHint => 'Stains to look at, starch, how to fold…';
+
+  @override
+  String get estimateTitle => 'Estimate';
+
+  @override
+  String get billTitle => 'What to pay';
+
+  @override
+  String get billItems => 'Items';
+
+  @override
+  String billDiscount(int pct) {
+    return 'App discount ($pct%)';
+  }
+
+  @override
+  String get billPickup => 'Pickup';
+
+  @override
+  String get billTotal => 'To pay the shop';
+
+  @override
+  String get billSetByShop => 'Set by the shop';
+
+  @override
+  String get billNote =>
+      'Prices include GST. The shop confirms the final amount when it gets your items. Pay the shop directly, in cash or by UPI.';
+
+  @override
+  String get sendRequest => 'Send request';
+
+  @override
+  String get addItemsError => 'Add at least one item.';
+
+  @override
+  String get fixToSend => 'Check the highlighted parts and send again.';
+
+  @override
+  String get bookShopUnavailable => 'This shop isn’t taking requests right now.';
+
+  @override
+  String get bookServiceUnavailable => 'Something you picked is no longer offered. Check the list and send again.';
+
+  @override
+  String get bookReadyMoved => 'The shop’s earliest date has changed. Check the new date and send again.';
+
+  @override
+  String get bookTimePassed => 'That time has passed. Choose another.';
+
+  @override
+  String get bookFullyBooked => 'This shop is fully booked. Try another shop.';
+
+  @override
+  String get bookNoPickup => 'This shop no longer picks up. Choose to take it to the shop.';
+
+  @override
+  String get bookFailed => 'Couldn’t send the request. Try again.';
+
+  @override
+  String get requestSent => 'Request sent';
+
+  @override
+  String waitingForShop(String shop) {
+    return 'Waiting for $shop to reply';
+  }
+
+  @override
+  String replyByTime(String time) {
+    return 'They reply by $time.';
+  }
+
+  @override
+  String get replyExpiryNote => 'If they don’t reply by then, the request closes and you can book another shop.';
+
+  @override
+  String shopAccepted(String shop) {
+    return '$shop accepted';
+  }
+
+  @override
+  String shopDeclined(String shop) {
+    return '$shop can’t take this';
+  }
+
+  @override
+  String declineReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get requestExpiredBody => 'The shop didn’t reply in time. Try another shop.';
+
+  @override
+  String orderCode(String code) {
+    return 'Order $code';
+  }
+
+  @override
+  String dropOffAt(String when) {
+    return 'Drop off: $when';
+  }
+
+  @override
+  String pickupAt(String when) {
+    return 'Pickup: $when';
+  }
+
+  @override
+  String get orderItemsTitle => 'Items';
+
+  @override
+  String itemCount(String name, String count) {
+    return '$name × $count';
+  }
+
+  @override
+  String itemAboutKg(String name, String kg) {
+    return '$name · about $kg kg';
+  }
+
+  @override
+  String moreItems(String first, int count) {
+    return '$first + $count more';
+  }
+
+  @override
+  String get ordersActive => 'Active';
+
+  @override
+  String get ordersPast => 'Past';
+
+  @override
+  String get ordersLoadError => 'Couldn’t load your orders';
+
+  @override
+  String get orderLoadError => 'Couldn’t load this order';
+
+  @override
+  String get orderNotFound => 'This order isn’t available.';
+
+  @override
+  String bookedOn(String date) {
+    return 'Booked $date';
+  }
+
+  @override
+  String get statusAccepted => 'Accepted';
+
+  @override
+  String get statusDeclined => 'Declined';
+
+  @override
+  String get statusExpired => 'No reply';
+
+  @override
+  String get statusReceived => 'With the shop';
+
+  @override
+  String get statusInProgress => 'In progress';
+
+  @override
+  String get statusCollected => 'Collected';
+
+  @override
+  String get statusNoShow => 'Not dropped off';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get statusProblem => 'Problem reported';
+
+  @override
+  String get statusResolved => 'Resolved';
+
+  @override
+  String get statusUpdated => 'Updated';
+
+  @override
+  String get expressOption => 'Express';
+
+  @override
+  String expressDetail(int pct) {
+    return 'Ready sooner, $pct% extra';
+  }
+
+  @override
+  String get expressNote => 'Choose an earlier date. The shop confirms it when it accepts.';
+
+  @override
+  String billExpress(int pct) {
+    return 'Express (+$pct%)';
+  }
+
+  @override
+  String get bookNoExpress => 'Express isn’t available for these items any more. Turn it off and send again.';
+
+  @override
+  String get savedAddresses => 'Saved addresses';
+
+  @override
+  String get addressHome => 'Home';
+
+  @override
+  String get addressOffice => 'Office';
+
+  @override
+  String get addressOther => 'Other';
+
+  @override
+  String get addressNameLabel => 'Name this place';
+
+  @override
+  String get addressNameHint => 'Mum’s place, hostel…';
+
+  @override
+  String get addressNameError => 'Give it a name, or choose Home or Office.';
+
+  @override
+  String get addAddress => 'Add address';
+
+  @override
+  String get editAddress => 'Edit address';
+
+  @override
+  String get saveAddress => 'Save address';
+
+  @override
+  String get addressSaved => 'Address saved';
+
+  @override
+  String get addressDeleted => 'Address deleted';
+
+  @override
+  String get addressSaveFailed => 'Couldn’t save the address. Try again.';
+
+  @override
+  String get addressDeleteFailed => 'Couldn’t delete the address. Try again.';
+
+  @override
+  String get addressLimit => 'You can save up to 10 addresses. Delete one first.';
+
+  @override
+  String get deleteAddressTitle => 'Delete this address?';
+
+  @override
+  String get deleteAddressBody => 'Orders you already booked keep their address.';
+
+  @override
+  String get deleteAddressAction => 'Delete';
+
+  @override
+  String deleteAddressNamed(String name) {
+    return 'Delete $name';
+  }
+
+  @override
+  String editAddressNamed(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String get noAddressesTitle => 'No saved addresses';
+
+  @override
+  String get noAddressesBody => 'Save your home or office to book pickups faster.';
+
+  @override
+  String get addressesPrivacy => 'Only you see these. A shop sees an address only on an order you book with pickup.';
+
+  @override
+  String get addressesLoadError => 'Couldn’t load your addresses';
+
+  @override
+  String get saveThisAddress => 'Save this address for next time';
+
+  @override
+  String get newAddress => 'New address';
+
+  @override
+  String get cancelWhyTitle => 'Why are you cancelling?';
+
+  @override
+  String get cancelFreeNote => 'Free to cancel until the shop has your items. The shop sees your reason.';
+
+  @override
+  String get cancelChangedMind => 'I changed my mind';
+
+  @override
+  String get cancelBookedElsewhere => 'I booked another shop';
+
+  @override
+  String get cancelWrongDetails => 'I picked the wrong items';
+
+  @override
+  String get cancelTimeDoesNotSuit => 'The time doesn’t suit me';
+
+  @override
+  String get cancelOther => 'Something else';
+
+  @override
+  String get cancelOtherHint => 'Tell the shop why';
+
+  @override
+  String get cancelReasonError => 'Choose a reason, or write one.';
+
+  @override
+  String get cancelRequest => 'Cancel request';
+
+  @override
+  String get requestCancelled => 'Request cancelled';
+
+  @override
+  String get cancelFailed => 'Couldn’t cancel. Try again.';
+
+  @override
+  String get appDiscountLabel => 'App booking discount';
+
+  @override
+  String get appDiscountHelper =>
+      'Off orders booked in the Dwaartak app, 0–30%. Customers see it on your shop page. Your prices include GST.';
+
+  @override
+  String get appDiscountError => 'Enter 0 to 30.';
 }

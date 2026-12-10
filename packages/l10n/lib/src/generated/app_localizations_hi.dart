@@ -2398,4 +2398,434 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get refreshAction => 'रीफ़्रेश';
+
+  @override
+  String bannerDiscount(int pct) {
+    return 'ऐप में बुक करें, $pct% बचाएँ';
+  }
+
+  @override
+  String get bannerFreePickup => 'ऐप में बुक करने पर मुफ़्त पिकअप';
+
+  @override
+  String get bannerNote => 'कीमतों में GST शामिल है। आप सीधे दुकान को भुगतान करते हैं।';
+
+  @override
+  String get bookNow => 'बुक करें';
+
+  @override
+  String get newRequestTitle => 'नया अनुरोध';
+
+  @override
+  String get whatNeedsDoing => 'क्या करवाना है?';
+
+  @override
+  String get oneKindNote => 'एक अनुरोध में एक ही तरह का काम। दूसरे काम अलग से बुक करें।';
+
+  @override
+  String get addToRequest => 'जोड़ें';
+
+  @override
+  String removeFromRequest(String item) {
+    return '$item हटाएँ';
+  }
+
+  @override
+  String get approxWeight => 'लगभग वज़न';
+
+  @override
+  String get weighedAtShop => 'दुकान कपड़े मिलने पर तौलती है। आप असली वज़न के हिसाब से भुगतान करेंगे।';
+
+  @override
+  String get handOverTitle => 'दुकान पर देंगे या पिकअप?';
+
+  @override
+  String get dropOffOption => 'मैं दुकान पर दे आऊँगा/आऊँगी';
+
+  @override
+  String get pickupOption => 'मुझसे ले जाएँ';
+
+  @override
+  String get pickupFree => 'मुफ़्त';
+
+  @override
+  String pickupFeeLabel(String fee) {
+    return '$fee पिकअप शुल्क';
+  }
+
+  @override
+  String get pickupAddressLabel => 'पिकअप पता';
+
+  @override
+  String get pickupAddressHint => 'मकान, गली, पहचान की जगह';
+
+  @override
+  String get pickupAddressHelper => 'सिर्फ़ यह दुकान, सिर्फ़ इस ऑर्डर के लिए देखती है।';
+
+  @override
+  String get pickupAddressError => 'पता लिखें (कम से कम 5 अक्षर)।';
+
+  @override
+  String get whenDropOff => 'कब देने आएँगे?';
+
+  @override
+  String get whenPickup => 'दुकान कब आए?';
+
+  @override
+  String get chooseTimeError => 'समय चुनें।';
+
+  @override
+  String get noOpenTimes => 'अगले हफ़्ते इस दुकान का कोई खुला समय नहीं है।';
+
+  @override
+  String timeWindow(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get readyTitle => 'कब तक तैयार';
+
+  @override
+  String get readyEarliestNote => 'दुकान सबसे जल्दी इतना कर सकती है। आप बाद की तारीख चुन सकते हैं।';
+
+  @override
+  String readyLaterNote(String date) {
+    return 'आपने सबसे जल्दी वाली तारीख ($date) से बाद की तारीख चुनी है।';
+  }
+
+  @override
+  String get readyPickItems => 'तारीख देखने के लिए चीज़ें जोड़ें और समय चुनें।';
+
+  @override
+  String get changeDate => 'तारीख बदलें';
+
+  @override
+  String get notesLabel => 'दुकान के लिए नोट (वैकल्पिक)';
+
+  @override
+  String get notesHint => 'दाग, कलफ़, कैसे तह करें…';
+
+  @override
+  String get estimateTitle => 'अनुमानित कीमत';
+
+  @override
+  String get billTitle => 'कितना देना है';
+
+  @override
+  String get billItems => 'सामान';
+
+  @override
+  String billDiscount(int pct) {
+    return 'ऐप छूट ($pct%)';
+  }
+
+  @override
+  String get billPickup => 'पिकअप';
+
+  @override
+  String get billTotal => 'दुकान को देना है';
+
+  @override
+  String get billSetByShop => 'दुकान तय करेगी';
+
+  @override
+  String get billNote =>
+      'कीमतों में GST शामिल है। सामान मिलने पर दुकान अंतिम रकम बताएगी। नकद या UPI से सीधे दुकान को भुगतान करें।';
+
+  @override
+  String get sendRequest => 'अनुरोध भेजें';
+
+  @override
+  String get addItemsError => 'कम से कम एक चीज़ जोड़ें।';
+
+  @override
+  String get fixToSend => 'चिह्नित हिस्से देखें और फिर से भेजें।';
+
+  @override
+  String get bookShopUnavailable => 'यह दुकान अभी अनुरोध नहीं ले रही है।';
+
+  @override
+  String get bookServiceUnavailable => 'आपकी चुनी कोई चीज़ अब उपलब्ध नहीं है। सूची देखकर फिर भेजें।';
+
+  @override
+  String get bookReadyMoved => 'दुकान की सबसे जल्दी वाली तारीख बदल गई है। नई तारीख देखकर फिर भेजें।';
+
+  @override
+  String get bookTimePassed => 'वह समय निकल गया। दूसरा समय चुनें।';
+
+  @override
+  String get bookFullyBooked => 'यह दुकान पूरी तरह बुक है। दूसरी दुकान देखें।';
+
+  @override
+  String get bookNoPickup => 'यह दुकान अब पिकअप नहीं करती। दुकान पर देना चुनें।';
+
+  @override
+  String get bookFailed => 'अनुरोध नहीं भेजा जा सका। फिर कोशिश करें।';
+
+  @override
+  String get requestSent => 'अनुरोध भेज दिया';
+
+  @override
+  String waitingForShop(String shop) {
+    return '$shop के जवाब का इंतज़ार';
+  }
+
+  @override
+  String replyByTime(String time) {
+    return '$time तक जवाब देंगे।';
+  }
+
+  @override
+  String get replyExpiryNote => 'तब तक जवाब न मिला तो अनुरोध बंद हो जाएगा और आप दूसरी दुकान बुक कर सकते हैं।';
+
+  @override
+  String shopAccepted(String shop) {
+    return '$shop ने स्वीकार किया';
+  }
+
+  @override
+  String shopDeclined(String shop) {
+    return '$shop यह नहीं ले सकती';
+  }
+
+  @override
+  String declineReason(String reason) {
+    return 'कारण: $reason';
+  }
+
+  @override
+  String get requestExpiredBody => 'दुकान ने समय पर जवाब नहीं दिया। दूसरी दुकान देखें।';
+
+  @override
+  String orderCode(String code) {
+    return 'ऑर्डर $code';
+  }
+
+  @override
+  String dropOffAt(String when) {
+    return 'दुकान पर देंगे: $when';
+  }
+
+  @override
+  String pickupAt(String when) {
+    return 'पिकअप: $when';
+  }
+
+  @override
+  String get orderItemsTitle => 'सामान';
+
+  @override
+  String itemCount(String name, String count) {
+    return '$name × $count';
+  }
+
+  @override
+  String itemAboutKg(String name, String kg) {
+    return '$name · लगभग $kg किलो';
+  }
+
+  @override
+  String moreItems(String first, int count) {
+    return '$first + $count और';
+  }
+
+  @override
+  String get ordersActive => 'चालू';
+
+  @override
+  String get ordersPast => 'पुराने';
+
+  @override
+  String get ordersLoadError => 'आपके ऑर्डर नहीं खुल सके';
+
+  @override
+  String get orderLoadError => 'यह ऑर्डर नहीं खुल सका';
+
+  @override
+  String get orderNotFound => 'यह ऑर्डर उपलब्ध नहीं है।';
+
+  @override
+  String bookedOn(String date) {
+    return 'बुक किया $date';
+  }
+
+  @override
+  String get statusAccepted => 'स्वीकार';
+
+  @override
+  String get statusDeclined => 'मना किया';
+
+  @override
+  String get statusExpired => 'जवाब नहीं';
+
+  @override
+  String get statusReceived => 'दुकान पर है';
+
+  @override
+  String get statusInProgress => 'काम चल रहा है';
+
+  @override
+  String get statusCollected => 'ले लिया';
+
+  @override
+  String get statusNoShow => 'नहीं दिया';
+
+  @override
+  String get statusCancelled => 'रद्द';
+
+  @override
+  String get statusProblem => 'समस्या बताई';
+
+  @override
+  String get statusResolved => 'सुलझ गया';
+
+  @override
+  String get statusUpdated => 'अपडेट हुआ';
+
+  @override
+  String get expressOption => 'एक्सप्रेस';
+
+  @override
+  String expressDetail(int pct) {
+    return 'जल्दी तैयार, $pct% अधिक';
+  }
+
+  @override
+  String get expressNote => 'पहले की तारीख चुनें। दुकान स्वीकार करते समय पक्का करेगी।';
+
+  @override
+  String billExpress(int pct) {
+    return 'एक्सप्रेस (+$pct%)';
+  }
+
+  @override
+  String get bookNoExpress => 'इन चीज़ों के लिए एक्सप्रेस अब उपलब्ध नहीं। बंद करके फिर भेजें।';
+
+  @override
+  String get savedAddresses => 'सेव किए पते';
+
+  @override
+  String get addressHome => 'घर';
+
+  @override
+  String get addressOffice => 'ऑफ़िस';
+
+  @override
+  String get addressOther => 'अन्य';
+
+  @override
+  String get addressNameLabel => 'इस जगह का नाम';
+
+  @override
+  String get addressNameHint => 'माँ का घर, हॉस्टल…';
+
+  @override
+  String get addressNameError => 'नाम दें, या घर या ऑफ़िस चुनें।';
+
+  @override
+  String get addAddress => 'पता जोड़ें';
+
+  @override
+  String get editAddress => 'पता बदलें';
+
+  @override
+  String get saveAddress => 'पता सेव करें';
+
+  @override
+  String get addressSaved => 'पता सेव हो गया';
+
+  @override
+  String get addressDeleted => 'पता हटा दिया';
+
+  @override
+  String get addressSaveFailed => 'पता सेव नहीं हुआ। फिर कोशिश करें।';
+
+  @override
+  String get addressDeleteFailed => 'पता नहीं हटा। फिर कोशिश करें।';
+
+  @override
+  String get addressLimit => 'ज़्यादा से ज़्यादा 10 पते सेव हो सकते हैं। पहले एक हटाएँ।';
+
+  @override
+  String get deleteAddressTitle => 'यह पता हटाएँ?';
+
+  @override
+  String get deleteAddressBody => 'पहले बुक किए ऑर्डर में पता बना रहेगा।';
+
+  @override
+  String get deleteAddressAction => 'हटाएँ';
+
+  @override
+  String deleteAddressNamed(String name) {
+    return '$name हटाएँ';
+  }
+
+  @override
+  String editAddressNamed(String name) {
+    return '$name बदलें';
+  }
+
+  @override
+  String get noAddressesTitle => 'कोई सेव पता नहीं';
+
+  @override
+  String get noAddressesBody => 'जल्दी पिकअप बुक करने के लिए घर या ऑफ़िस सेव करें।';
+
+  @override
+  String get addressesPrivacy => 'ये सिर्फ़ आप देखते हैं। दुकान पता सिर्फ़ पिकअप वाले ऑर्डर पर देखती है।';
+
+  @override
+  String get addressesLoadError => 'आपके पते नहीं खुल सके';
+
+  @override
+  String get saveThisAddress => 'यह पता अगली बार के लिए सेव करें';
+
+  @override
+  String get newAddress => 'नया पता';
+
+  @override
+  String get cancelWhyTitle => 'क्यों रद्द कर रहे हैं?';
+
+  @override
+  String get cancelFreeNote => 'दुकान को सामान मिलने तक मुफ़्त में रद्द कर सकते हैं। दुकान कारण देखेगी।';
+
+  @override
+  String get cancelChangedMind => 'मैंने इरादा बदल दिया';
+
+  @override
+  String get cancelBookedElsewhere => 'मैंने दूसरी दुकान बुक की';
+
+  @override
+  String get cancelWrongDetails => 'मैंने गलत चीज़ें चुनीं';
+
+  @override
+  String get cancelTimeDoesNotSuit => 'समय मेरे लिए ठीक नहीं';
+
+  @override
+  String get cancelOther => 'कुछ और';
+
+  @override
+  String get cancelOtherHint => 'दुकान को कारण बताएँ';
+
+  @override
+  String get cancelReasonError => 'कारण चुनें, या लिखें।';
+
+  @override
+  String get cancelRequest => 'अनुरोध रद्द करें';
+
+  @override
+  String get requestCancelled => 'अनुरोध रद्द हुआ';
+
+  @override
+  String get cancelFailed => 'रद्द नहीं हुआ। फिर कोशिश करें।';
+
+  @override
+  String get appDiscountLabel => 'ऐप बुकिंग छूट';
+
+  @override
+  String get appDiscountHelper =>
+      'Dwaartak ऐप से बुक ऑर्डर पर, 0–30%। ग्राहक आपकी दुकान के पेज पर देखते हैं। आपकी कीमतों में GST शामिल है।';
+
+  @override
+  String get appDiscountError => '0 से 30 लिखें।';
 }

@@ -2392,4 +2392,433 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get refreshAction => 'ରିଫ୍ରେସ୍';
+
+  @override
+  String bannerDiscount(int pct) {
+    return 'ଆପ୍‌ରେ ବୁକ୍ କରନ୍ତୁ, $pct% ସଞ୍ଚୟ କରନ୍ତୁ';
+  }
+
+  @override
+  String get bannerFreePickup => 'ଆପ୍‌ରେ ବୁକ୍ କଲେ ମାଗଣା ପିକଅପ୍';
+
+  @override
+  String get bannerNote => 'ଦରରେ GST ଅଛି। ଆପଣ ସିଧା ଦୋକାନକୁ ପଇସା ଦିଅନ୍ତି।';
+
+  @override
+  String get bookNow => 'ବୁକ୍ କରନ୍ତୁ';
+
+  @override
+  String get newRequestTitle => 'ନୂଆ ଅନୁରୋଧ';
+
+  @override
+  String get whatNeedsDoing => 'କ’ଣ କରିବାକୁ ହେବ?';
+
+  @override
+  String get oneKindNote => 'ଗୋଟିଏ ଅନୁରୋଧରେ ଗୋଟିଏ ପ୍ରକାର କାମ। ଅନ୍ୟ କାମ ପାଇଁ ଅଲଗା ବୁକ୍ କରନ୍ତୁ।';
+
+  @override
+  String get addToRequest => 'ଯୋଡ଼ନ୍ତୁ';
+
+  @override
+  String removeFromRequest(String item) {
+    return '$item ହଟାନ୍ତୁ';
+  }
+
+  @override
+  String get approxWeight => 'ପ୍ରାୟ ଓଜନ';
+
+  @override
+  String get weighedAtShop => 'ଦୋକାନ ଲୁଗା ପାଇଲା ପରେ ଓଜନ କରେ। ପ୍ରକୃତ ଓଜନ ଅନୁସାରେ ପଇସା ଦେବେ।';
+
+  @override
+  String get handOverTitle => 'ଦୋକାନରେ ଦେବେ ନା ପିକଅପ୍?';
+
+  @override
+  String get dropOffOption => 'ମୁଁ ଦୋକାନକୁ ନେଇଯିବି';
+
+  @override
+  String get pickupOption => 'ମୋ ପାଖରୁ ନେଇଯାଆନ୍ତୁ';
+
+  @override
+  String get pickupFree => 'ମାଗଣା';
+
+  @override
+  String pickupFeeLabel(String fee) {
+    return '$fee ପିକଅପ୍ ଶୁଳ୍କ';
+  }
+
+  @override
+  String get pickupAddressLabel => 'ପିକଅପ୍ ଠିକଣା';
+
+  @override
+  String get pickupAddressHint => 'ଘର, ରାସ୍ତା, ଚିହ୍ନ';
+
+  @override
+  String get pickupAddressHelper => 'କେବଳ ଏହି ଦୋକାନ, କେବଳ ଏହି ଅର୍ଡର ପାଇଁ ଦେଖେ।';
+
+  @override
+  String get pickupAddressError => 'ଠିକଣା ଲେଖନ୍ତୁ (ଅତି କମରେ 5ଟି ଅକ୍ଷର)।';
+
+  @override
+  String get whenDropOff => 'କେବେ ଦେବାକୁ ଆସିବେ?';
+
+  @override
+  String get whenPickup => 'ଦୋକାନ କେବେ ଆସିବ?';
+
+  @override
+  String get chooseTimeError => 'ସମୟ ବାଛନ୍ତୁ।';
+
+  @override
+  String get noOpenTimes => 'ଆସନ୍ତା ସପ୍ତାହରେ ଏହି ଦୋକାନର ଖୋଲା ସମୟ ନାହିଁ।';
+
+  @override
+  String timeWindow(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get readyTitle => 'କେବେ ପ୍ରସ୍ତୁତ';
+
+  @override
+  String get readyEarliestNote => 'ଦୋକାନ ସବୁଠୁ ଶୀଘ୍ର ଏତିକି କରିପାରିବ। ଆପଣ ପରର ତାରିଖ ବାଛିପାରିବେ।';
+
+  @override
+  String readyLaterNote(String date) {
+    return 'ଆପଣ ସବୁଠୁ ଶୀଘ୍ର ତାରିଖ ($date)ଠୁ ପରର ତାରିଖ ବାଛିଛନ୍ତି।';
+  }
+
+  @override
+  String get readyPickItems => 'ତାରିଖ ଦେଖିବାକୁ ଜିନିଷ ଯୋଡ଼ି ସମୟ ବାଛନ୍ତୁ।';
+
+  @override
+  String get changeDate => 'ତାରିଖ ବଦଳାନ୍ତୁ';
+
+  @override
+  String get notesLabel => 'ଦୋକାନ ପାଇଁ ନୋଟ୍ (ଇଚ୍ଛାଧୀନ)';
+
+  @override
+  String get notesHint => 'ଦାଗ, ମାଣ୍ଡ, କିପରି ଭାଙ୍ଗିବେ…';
+
+  @override
+  String get estimateTitle => 'ଆନୁମାନିକ ଦର';
+
+  @override
+  String get billTitle => 'କେତେ ଦେବେ';
+
+  @override
+  String get billItems => 'ଜିନିଷ';
+
+  @override
+  String billDiscount(int pct) {
+    return 'ଆପ୍ ରିହାତି ($pct%)';
+  }
+
+  @override
+  String get billPickup => 'ପିକଅପ୍';
+
+  @override
+  String get billTotal => 'ଦୋକାନକୁ ଦେବେ';
+
+  @override
+  String get billSetByShop => 'ଦୋକାନ ସ୍ଥିର କରିବ';
+
+  @override
+  String get billNote => 'ଦରରେ GST ଅଛି। ଜିନିଷ ପାଇଲା ପରେ ଦୋକାନ ଶେଷ ଦର ଜଣାଇବ। ନଗଦ କିମ୍ବା UPIରେ ସିଧା ଦୋକାନକୁ ଦିଅନ୍ତୁ।';
+
+  @override
+  String get sendRequest => 'ଅନୁରୋଧ ପଠାନ୍ତୁ';
+
+  @override
+  String get addItemsError => 'ଅତି କମରେ ଗୋଟିଏ ଜିନିଷ ଯୋଡ଼ନ୍ତୁ।';
+
+  @override
+  String get fixToSend => 'ଚିହ୍ନିତ ଅଂଶ ଦେଖି ପୁଣି ପଠାନ୍ତୁ।';
+
+  @override
+  String get bookShopUnavailable => 'ଏହି ଦୋକାନ ଏବେ ଅନୁରୋଧ ନେଉନାହିଁ।';
+
+  @override
+  String get bookServiceUnavailable => 'ଆପଣ ବାଛିଥିବା କିଛି ଆଉ ମିଳୁନାହିଁ। ତାଲିକା ଦେଖି ପୁଣି ପଠାନ୍ତୁ।';
+
+  @override
+  String get bookReadyMoved => 'ଦୋକାନର ସବୁଠୁ ଶୀଘ୍ର ତାରିଖ ବଦଳିଛି। ନୂଆ ତାରିଖ ଦେଖି ପୁଣି ପଠାନ୍ତୁ।';
+
+  @override
+  String get bookTimePassed => 'ସେ ସମୟ ଚାଲିଗଲାଣି। ଅନ୍ୟ ସମୟ ବାଛନ୍ତୁ।';
+
+  @override
+  String get bookFullyBooked => 'ଏହି ଦୋକାନ ପୂରା ବୁକ୍ ହୋଇସାରିଛି। ଅନ୍ୟ ଦୋକାନ ଦେଖନ୍ତୁ।';
+
+  @override
+  String get bookNoPickup => 'ଏହି ଦୋକାନ ଆଉ ପିକଅପ୍ କରୁନାହିଁ। ଦୋକାନକୁ ନେଇଯିବା ବାଛନ୍ତୁ।';
+
+  @override
+  String get bookFailed => 'ଅନୁରୋଧ ପଠାଇହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get requestSent => 'ଅନୁରୋଧ ପଠାଗଲା';
+
+  @override
+  String waitingForShop(String shop) {
+    return '$shopର ଉତ୍ତର ଅପେକ୍ଷାରେ';
+  }
+
+  @override
+  String replyByTime(String time) {
+    return '$time ସୁଦ୍ଧା ଉତ୍ତର ଦେବେ।';
+  }
+
+  @override
+  String get replyExpiryNote => 'ସେତେବେଳ ସୁଦ୍ଧା ଉତ୍ତର ନ ଦେଲେ ଅନୁରୋଧ ବନ୍ଦ ହେବ, ଆପଣ ଅନ୍ୟ ଦୋକାନରେ ବୁକ୍ କରିପାରିବେ।';
+
+  @override
+  String shopAccepted(String shop) {
+    return '$shop ଗ୍ରହଣ କଲେ';
+  }
+
+  @override
+  String shopDeclined(String shop) {
+    return '$shop ଏହା ନେଇପାରିବେ ନାହିଁ';
+  }
+
+  @override
+  String declineReason(String reason) {
+    return 'କାରଣ: $reason';
+  }
+
+  @override
+  String get requestExpiredBody => 'ଦୋକାନ ସମୟରେ ଉତ୍ତର ଦେଲେ ନାହିଁ। ଅନ୍ୟ ଦୋକାନ ଦେଖନ୍ତୁ।';
+
+  @override
+  String orderCode(String code) {
+    return 'ଅର୍ଡର $code';
+  }
+
+  @override
+  String dropOffAt(String when) {
+    return 'ଦୋକାନରେ ଦେବେ: $when';
+  }
+
+  @override
+  String pickupAt(String when) {
+    return 'ପିକଅପ୍: $when';
+  }
+
+  @override
+  String get orderItemsTitle => 'ଜିନିଷ';
+
+  @override
+  String itemCount(String name, String count) {
+    return '$name × $count';
+  }
+
+  @override
+  String itemAboutKg(String name, String kg) {
+    return '$name · ପ୍ରାୟ $kg କି.ଗ୍ରା.';
+  }
+
+  @override
+  String moreItems(String first, int count) {
+    return '$first + ଆଉ $countଟି';
+  }
+
+  @override
+  String get ordersActive => 'ଚାଲିଛି';
+
+  @override
+  String get ordersPast => 'ପୁରୁଣା';
+
+  @override
+  String get ordersLoadError => 'ଆପଣଙ୍କ ଅର୍ଡର ଖୋଲିହେଲା ନାହିଁ';
+
+  @override
+  String get orderLoadError => 'ଏହି ଅର୍ଡର ଖୋଲିହେଲା ନାହିଁ';
+
+  @override
+  String get orderNotFound => 'ଏହି ଅର୍ଡର ମିଳୁନାହିଁ।';
+
+  @override
+  String bookedOn(String date) {
+    return 'ବୁକ୍ ହେଲା $date';
+  }
+
+  @override
+  String get statusAccepted => 'ଗ୍ରହଣ ହେଲା';
+
+  @override
+  String get statusDeclined => 'ମନା କଲେ';
+
+  @override
+  String get statusExpired => 'ଉତ୍ତର ନାହିଁ';
+
+  @override
+  String get statusReceived => 'ଦୋକାନରେ ଅଛି';
+
+  @override
+  String get statusInProgress => 'କାମ ଚାଲିଛି';
+
+  @override
+  String get statusCollected => 'ନେଇଗଲେ';
+
+  @override
+  String get statusNoShow => 'ଦିଆଗଲା ନାହିଁ';
+
+  @override
+  String get statusCancelled => 'ବାତିଲ୍';
+
+  @override
+  String get statusProblem => 'ସମସ୍ୟା ଜଣାଗଲା';
+
+  @override
+  String get statusResolved => 'ସମାଧାନ ହେଲା';
+
+  @override
+  String get statusUpdated => 'ଅପଡେଟ୍ ହେଲା';
+
+  @override
+  String get expressOption => 'ଏକ୍ସପ୍ରେସ୍';
+
+  @override
+  String expressDetail(int pct) {
+    return 'ଶୀଘ୍ର ପ୍ରସ୍ତୁତ, $pct% ଅଧିକ';
+  }
+
+  @override
+  String get expressNote => 'ଆଗର ତାରିଖ ବାଛନ୍ତୁ। ଦୋକାନ ଗ୍ରହଣ କଲାବେଳେ ନିଶ୍ଚିତ କରିବ।';
+
+  @override
+  String billExpress(int pct) {
+    return 'ଏକ୍ସପ୍ରେସ୍ (+$pct%)';
+  }
+
+  @override
+  String get bookNoExpress => 'ଏହି ଜିନିଷ ପାଇଁ ଏକ୍ସପ୍ରେସ୍ ଆଉ ମିଳୁନାହିଁ। ବନ୍ଦ କରି ପୁଣି ପଠାନ୍ତୁ।';
+
+  @override
+  String get savedAddresses => 'ସେଭ୍ ଠିକଣା';
+
+  @override
+  String get addressHome => 'ଘର';
+
+  @override
+  String get addressOffice => 'ଅଫିସ୍';
+
+  @override
+  String get addressOther => 'ଅନ୍ୟ';
+
+  @override
+  String get addressNameLabel => 'ଏହି ଜାଗାର ନାମ';
+
+  @override
+  String get addressNameHint => 'ମା’ଙ୍କ ଘର, ହଷ୍ଟେଲ୍…';
+
+  @override
+  String get addressNameError => 'ନାମ ଦିଅନ୍ତୁ, କିମ୍ବା ଘର ବା ଅଫିସ୍ ବାଛନ୍ତୁ।';
+
+  @override
+  String get addAddress => 'ଠିକଣା ଯୋଡ଼ନ୍ତୁ';
+
+  @override
+  String get editAddress => 'ଠିକଣା ବଦଳାନ୍ତୁ';
+
+  @override
+  String get saveAddress => 'ଠିକଣା ସେଭ୍ କରନ୍ତୁ';
+
+  @override
+  String get addressSaved => 'ଠିକଣା ସେଭ୍ ହେଲା';
+
+  @override
+  String get addressDeleted => 'ଠିକଣା ହଟାଗଲା';
+
+  @override
+  String get addressSaveFailed => 'ଠିକଣା ସେଭ୍ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get addressDeleteFailed => 'ଠିକଣା ହଟାଇହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get addressLimit => 'ଅଧିକରୁ ଅଧିକ 10ଟି ଠିକଣା ସେଭ୍ ହୋଇପାରିବ। ପ୍ରଥମେ ଗୋଟିଏ ହଟାନ୍ତୁ।';
+
+  @override
+  String get deleteAddressTitle => 'ଏହି ଠିକଣା ହଟାଇବେ?';
+
+  @override
+  String get deleteAddressBody => 'ବୁକ୍ ହୋଇସାରିଥିବା ଅର୍ଡରରେ ଠିକଣା ରହିବ।';
+
+  @override
+  String get deleteAddressAction => 'ହଟାନ୍ତୁ';
+
+  @override
+  String deleteAddressNamed(String name) {
+    return '$name ହଟାନ୍ତୁ';
+  }
+
+  @override
+  String editAddressNamed(String name) {
+    return '$name ବଦଳାନ୍ତୁ';
+  }
+
+  @override
+  String get noAddressesTitle => 'କୌଣସି ସେଭ୍ ଠିକଣା ନାହିଁ';
+
+  @override
+  String get noAddressesBody => 'ଶୀଘ୍ର ପିକଅପ୍ ବୁକ୍ ପାଇଁ ଘର ବା ଅଫିସ୍ ସେଭ୍ କରନ୍ତୁ।';
+
+  @override
+  String get addressesPrivacy => 'ଏହା କେବଳ ଆପଣ ଦେଖନ୍ତି। ପିକଅପ୍ ସହ ବୁକ୍ କରିଥିବା ଅର୍ଡରରେ ହିଁ ଦୋକାନ ଠିକଣା ଦେଖେ।';
+
+  @override
+  String get addressesLoadError => 'ଆପଣଙ୍କ ଠିକଣା ଖୋଲିହେଲା ନାହିଁ';
+
+  @override
+  String get saveThisAddress => 'ଏହି ଠିକଣା ପରେ ପାଇଁ ସେଭ୍ କରନ୍ତୁ';
+
+  @override
+  String get newAddress => 'ନୂଆ ଠିକଣା';
+
+  @override
+  String get cancelWhyTitle => 'କାହିଁକି ବାତିଲ୍ କରୁଛନ୍ତି?';
+
+  @override
+  String get cancelFreeNote => 'ଦୋକାନ ଜିନିଷ ପାଇବା ପର୍ଯ୍ୟନ୍ତ ମାଗଣାରେ ବାତିଲ୍ କରିପାରିବେ। ଦୋକାନ କାରଣ ଦେଖିବ।';
+
+  @override
+  String get cancelChangedMind => 'ମୁଁ ମତ ବଦଳାଇଲି';
+
+  @override
+  String get cancelBookedElsewhere => 'ମୁଁ ଅନ୍ୟ ଦୋକାନ ବୁକ୍ କଲି';
+
+  @override
+  String get cancelWrongDetails => 'ମୁଁ ଭୁଲ୍ ଜିନିଷ ବାଛିଲି';
+
+  @override
+  String get cancelTimeDoesNotSuit => 'ସମୟ ମୋ ପାଇଁ ଠିକ୍ ନୁହେଁ';
+
+  @override
+  String get cancelOther => 'ଅନ୍ୟ କିଛି';
+
+  @override
+  String get cancelOtherHint => 'ଦୋକାନକୁ କାରଣ କୁହନ୍ତୁ';
+
+  @override
+  String get cancelReasonError => 'କାରଣ ବାଛନ୍ତୁ, କିମ୍ବା ଲେଖନ୍ତୁ।';
+
+  @override
+  String get cancelRequest => 'ଅନୁରୋଧ ବାତିଲ୍ କରନ୍ତୁ';
+
+  @override
+  String get requestCancelled => 'ଅନୁରୋଧ ବାତିଲ୍ ହେଲା';
+
+  @override
+  String get cancelFailed => 'ବାତିଲ୍ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get appDiscountLabel => 'ଆପ୍ ବୁକିଂ ରିହାତି';
+
+  @override
+  String get appDiscountHelper =>
+      'ଦ୍ୱାରତକ ଆପ୍‌ରେ ବୁକ୍ ହୋଇଥିବା ଅର୍ଡରରେ, 0–30%। ଗ୍ରାହକ ଆପଣଙ୍କ ଦୋକାନ ପୃଷ୍ଠାରେ ଦେଖନ୍ତି। ଆପଣଙ୍କ ଦରରେ GST ଅଛି।';
+
+  @override
+  String get appDiscountError => '0 ରୁ 30 ଲେଖନ୍ତୁ।';
 }

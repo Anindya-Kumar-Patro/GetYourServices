@@ -2953,5 +2953,517 @@
   "refreshAction": "ରିଫ୍ରେସ୍",
   "@refreshAction": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "bannerDiscount": "ଆପ୍‌ରେ ବୁକ୍ କରନ୍ତୁ, {pct}% ସଞ୍ଚୟ କରନ୍ତୁ",
+  "@bannerDiscount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bannerFreePickup": "ଆପ୍‌ରେ ବୁକ୍ କଲେ ମାଗଣା ପିକଅପ୍",
+  "@bannerFreePickup": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bannerNote": "ଦରରେ GST ଅଛି। ଆପଣ ସିଧା ଦୋକାନକୁ ପଇସା ଦିଅନ୍ତି।",
+  "@bannerNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookNow": "ବୁକ୍ କରନ୍ତୁ",
+  "@bookNow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "newRequestTitle": "ନୂଆ ଅନୁରୋଧ",
+  "@newRequestTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "whatNeedsDoing": "କ’ଣ କରିବାକୁ ହେବ?",
+  "@whatNeedsDoing": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "oneKindNote": "ଗୋଟିଏ ଅନୁରୋଧରେ ଗୋଟିଏ ପ୍ରକାର କାମ। ଅନ୍ୟ କାମ ପାଇଁ ଅଲଗା ବୁକ୍ କରନ୍ତୁ।",
+  "@oneKindNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addToRequest": "ଯୋଡ଼ନ୍ତୁ",
+  "@addToRequest": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeFromRequest": "{item} ହଟାନ୍ତୁ",
+  "@removeFromRequest": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "approxWeight": "ପ୍ରାୟ ଓଜନ",
+  "@approxWeight": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "weighedAtShop": "ଦୋକାନ ଲୁଗା ପାଇଲା ପରେ ଓଜନ କରେ। ପ୍ରକୃତ ଓଜନ ଅନୁସାରେ ପଇସା ଦେବେ।",
+  "@weighedAtShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "handOverTitle": "ଦୋକାନରେ ଦେବେ ନା ପିକଅପ୍?",
+  "@handOverTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dropOffOption": "ମୁଁ ଦୋକାନକୁ ନେଇଯିବି",
+  "@dropOffOption": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pickupOption": "ମୋ ପାଖରୁ ନେଇଯାଆନ୍ତୁ",
+  "@pickupOption": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pickupFree": "ମାଗଣା",
+  "@pickupFree": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pickupFeeLabel": "{fee} ପିକଅପ୍ ଶୁଳ୍କ",
+  "@pickupFeeLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pickupAddressLabel": "ପିକଅପ୍ ଠିକଣା",
+  "@pickupAddressLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pickupAddressHint": "ଘର, ରାସ୍ତା, ଚିହ୍ନ",
+  "@pickupAddressHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pickupAddressHelper": "କେବଳ ଏହି ଦୋକାନ, କେବଳ ଏହି ଅର୍ଡର ପାଇଁ ଦେଖେ।",
+  "@pickupAddressHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pickupAddressError": "ଠିକଣା ଲେଖନ୍ତୁ (ଅତି କମରେ 5ଟି ଅକ୍ଷର)।",
+  "@pickupAddressError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "whenDropOff": "କେବେ ଦେବାକୁ ଆସିବେ?",
+  "@whenDropOff": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "whenPickup": "ଦୋକାନ କେବେ ଆସିବ?",
+  "@whenPickup": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chooseTimeError": "ସମୟ ବାଛନ୍ତୁ।",
+  "@chooseTimeError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noOpenTimes": "ଆସନ୍ତା ସପ୍ତାହରେ ଏହି ଦୋକାନର ଖୋଲା ସମୟ ନାହିଁ।",
+  "@noOpenTimes": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "timeWindow": "{from} – {to}",
+  "@timeWindow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "readyTitle": "କେବେ ପ୍ରସ୍ତୁତ",
+  "@readyTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "readyEarliestNote": "ଦୋକାନ ସବୁଠୁ ଶୀଘ୍ର ଏତିକି କରିପାରିବ। ଆପଣ ପରର ତାରିଖ ବାଛିପାରିବେ।",
+  "@readyEarliestNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "readyLaterNote": "ଆପଣ ସବୁଠୁ ଶୀଘ୍ର ତାରିଖ ({date})ଠୁ ପରର ତାରିଖ ବାଛିଛନ୍ତି।",
+  "@readyLaterNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "readyPickItems": "ତାରିଖ ଦେଖିବାକୁ ଜିନିଷ ଯୋଡ଼ି ସମୟ ବାଛନ୍ତୁ।",
+  "@readyPickItems": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "changeDate": "ତାରିଖ ବଦଳାନ୍ତୁ",
+  "@changeDate": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notesLabel": "ଦୋକାନ ପାଇଁ ନୋଟ୍ (ଇଚ୍ଛାଧୀନ)",
+  "@notesLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notesHint": "ଦାଗ, ମାଣ୍ଡ, କିପରି ଭାଙ୍ଗିବେ…",
+  "@notesHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "estimateTitle": "ଆନୁମାନିକ ଦର",
+  "@estimateTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "billTitle": "କେତେ ଦେବେ",
+  "@billTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "billItems": "ଜିନିଷ",
+  "@billItems": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "billDiscount": "ଆପ୍ ରିହାତି ({pct}%)",
+  "@billDiscount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "billPickup": "ପିକଅପ୍",
+  "@billPickup": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "billTotal": "ଦୋକାନକୁ ଦେବେ",
+  "@billTotal": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "billSetByShop": "ଦୋକାନ ସ୍ଥିର କରିବ",
+  "@billSetByShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "billNote": "ଦରରେ GST ଅଛି। ଜିନିଷ ପାଇଲା ପରେ ଦୋକାନ ଶେଷ ଦର ଜଣାଇବ। ନଗଦ କିମ୍ବା UPIରେ ସିଧା ଦୋକାନକୁ ଦିଅନ୍ତୁ।",
+  "@billNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "sendRequest": "ଅନୁରୋଧ ପଠାନ୍ତୁ",
+  "@sendRequest": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addItemsError": "ଅତି କମରେ ଗୋଟିଏ ଜିନିଷ ଯୋଡ଼ନ୍ତୁ।",
+  "@addItemsError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fixToSend": "ଚିହ୍ନିତ ଅଂଶ ଦେଖି ପୁଣି ପଠାନ୍ତୁ।",
+  "@fixToSend": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookShopUnavailable": "ଏହି ଦୋକାନ ଏବେ ଅନୁରୋଧ ନେଉନାହିଁ।",
+  "@bookShopUnavailable": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookServiceUnavailable": "ଆପଣ ବାଛିଥିବା କିଛି ଆଉ ମିଳୁନାହିଁ। ତାଲିକା ଦେଖି ପୁଣି ପଠାନ୍ତୁ।",
+  "@bookServiceUnavailable": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookReadyMoved": "ଦୋକାନର ସବୁଠୁ ଶୀଘ୍ର ତାରିଖ ବଦଳିଛି। ନୂଆ ତାରିଖ ଦେଖି ପୁଣି ପଠାନ୍ତୁ।",
+  "@bookReadyMoved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookTimePassed": "ସେ ସମୟ ଚାଲିଗଲାଣି। ଅନ୍ୟ ସମୟ ବାଛନ୍ତୁ।",
+  "@bookTimePassed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookFullyBooked": "ଏହି ଦୋକାନ ପୂରା ବୁକ୍ ହୋଇସାରିଛି। ଅନ୍ୟ ଦୋକାନ ଦେଖନ୍ତୁ।",
+  "@bookFullyBooked": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookNoPickup": "ଏହି ଦୋକାନ ଆଉ ପିକଅପ୍ କରୁନାହିଁ। ଦୋକାନକୁ ନେଇଯିବା ବାଛନ୍ତୁ।",
+  "@bookNoPickup": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookFailed": "ଅନୁରୋଧ ପଠାଇହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@bookFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "requestSent": "ଅନୁରୋଧ ପଠାଗଲା",
+  "@requestSent": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "waitingForShop": "{shop}ର ଉତ୍ତର ଅପେକ୍ଷାରେ",
+  "@waitingForShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "replyByTime": "{time} ସୁଦ୍ଧା ଉତ୍ତର ଦେବେ।",
+  "@replyByTime": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "replyExpiryNote": "ସେତେବେଳ ସୁଦ୍ଧା ଉତ୍ତର ନ ଦେଲେ ଅନୁରୋଧ ବନ୍ଦ ହେବ, ଆପଣ ଅନ୍ୟ ଦୋକାନରେ ବୁକ୍ କରିପାରିବେ।",
+  "@replyExpiryNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopAccepted": "{shop} ଗ୍ରହଣ କଲେ",
+  "@shopAccepted": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopDeclined": "{shop} ଏହା ନେଇପାରିବେ ନାହିଁ",
+  "@shopDeclined": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "declineReason": "କାରଣ: {reason}",
+  "@declineReason": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "requestExpiredBody": "ଦୋକାନ ସମୟରେ ଉତ୍ତର ଦେଲେ ନାହିଁ। ଅନ୍ୟ ଦୋକାନ ଦେଖନ୍ତୁ।",
+  "@requestExpiredBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "orderCode": "ଅର୍ଡର {code}",
+  "@orderCode": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dropOffAt": "ଦୋକାନରେ ଦେବେ: {when}",
+  "@dropOffAt": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pickupAt": "ପିକଅପ୍: {when}",
+  "@pickupAt": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "orderItemsTitle": "ଜିନିଷ",
+  "@orderItemsTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "itemCount": "{name} × {count}",
+  "@itemCount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "itemAboutKg": "{name} · ପ୍ରାୟ {kg} କି.ଗ୍ରା.",
+  "@itemAboutKg": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "moreItems": "{first} + ଆଉ {count}ଟି",
+  "@moreItems": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ordersActive": "ଚାଲିଛି",
+  "@ordersActive": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ordersPast": "ପୁରୁଣା",
+  "@ordersPast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ordersLoadError": "ଆପଣଙ୍କ ଅର୍ଡର ଖୋଲିହେଲା ନାହିଁ",
+  "@ordersLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "orderLoadError": "ଏହି ଅର୍ଡର ଖୋଲିହେଲା ନାହିଁ",
+  "@orderLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "orderNotFound": "ଏହି ଅର୍ଡର ମିଳୁନାହିଁ।",
+  "@orderNotFound": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookedOn": "ବୁକ୍ ହେଲା {date}",
+  "@bookedOn": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusAccepted": "ଗ୍ରହଣ ହେଲା",
+  "@statusAccepted": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusDeclined": "ମନା କଲେ",
+  "@statusDeclined": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusExpired": "ଉତ୍ତର ନାହିଁ",
+  "@statusExpired": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusReceived": "ଦୋକାନରେ ଅଛି",
+  "@statusReceived": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusInProgress": "କାମ ଚାଲିଛି",
+  "@statusInProgress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusCollected": "ନେଇଗଲେ",
+  "@statusCollected": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusNoShow": "ଦିଆଗଲା ନାହିଁ",
+  "@statusNoShow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusCancelled": "ବାତିଲ୍",
+  "@statusCancelled": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusProblem": "ସମସ୍ୟା ଜଣାଗଲା",
+  "@statusProblem": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusResolved": "ସମାଧାନ ହେଲା",
+  "@statusResolved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "statusUpdated": "ଅପଡେଟ୍ ହେଲା",
+  "@statusUpdated": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "expressOption": "ଏକ୍ସପ୍ରେସ୍",
+  "@expressOption": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "expressDetail": "ଶୀଘ୍ର ପ୍ରସ୍ତୁତ, {pct}% ଅଧିକ",
+  "@expressDetail": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "expressNote": "ଆଗର ତାରିଖ ବାଛନ୍ତୁ। ଦୋକାନ ଗ୍ରହଣ କଲାବେଳେ ନିଶ୍ଚିତ କରିବ।",
+  "@expressNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "billExpress": "ଏକ୍ସପ୍ରେସ୍ (+{pct}%)",
+  "@billExpress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookNoExpress": "ଏହି ଜିନିଷ ପାଇଁ ଏକ୍ସପ୍ରେସ୍ ଆଉ ମିଳୁନାହିଁ। ବନ୍ଦ କରି ପୁଣି ପଠାନ୍ତୁ।",
+  "@bookNoExpress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "savedAddresses": "ସେଭ୍ ଠିକଣା",
+  "@savedAddresses": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressHome": "ଘର",
+  "@addressHome": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressOffice": "ଅଫିସ୍",
+  "@addressOffice": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressOther": "ଅନ୍ୟ",
+  "@addressOther": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressNameLabel": "ଏହି ଜାଗାର ନାମ",
+  "@addressNameLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressNameHint": "ମା’ଙ୍କ ଘର, ହଷ୍ଟେଲ୍…",
+  "@addressNameHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressNameError": "ନାମ ଦିଅନ୍ତୁ, କିମ୍ବା ଘର ବା ଅଫିସ୍ ବାଛନ୍ତୁ।",
+  "@addressNameError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addAddress": "ଠିକଣା ଯୋଡ଼ନ୍ତୁ",
+  "@addAddress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "editAddress": "ଠିକଣା ବଦଳାନ୍ତୁ",
+  "@editAddress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "saveAddress": "ଠିକଣା ସେଭ୍ କରନ୍ତୁ",
+  "@saveAddress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressSaved": "ଠିକଣା ସେଭ୍ ହେଲା",
+  "@addressSaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressDeleted": "ଠିକଣା ହଟାଗଲା",
+  "@addressDeleted": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressSaveFailed": "ଠିକଣା ସେଭ୍ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@addressSaveFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressDeleteFailed": "ଠିକଣା ହଟାଇହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@addressDeleteFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressLimit": "ଅଧିକରୁ ଅଧିକ 10ଟି ଠିକଣା ସେଭ୍ ହୋଇପାରିବ। ପ୍ରଥମେ ଗୋଟିଏ ହଟାନ୍ତୁ।",
+  "@addressLimit": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "deleteAddressTitle": "ଏହି ଠିକଣା ହଟାଇବେ?",
+  "@deleteAddressTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "deleteAddressBody": "ବୁକ୍ ହୋଇସାରିଥିବା ଅର୍ଡରରେ ଠିକଣା ରହିବ।",
+  "@deleteAddressBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "deleteAddressAction": "ହଟାନ୍ତୁ",
+  "@deleteAddressAction": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "deleteAddressNamed": "{name} ହଟାନ୍ତୁ",
+  "@deleteAddressNamed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "editAddressNamed": "{name} ବଦଳାନ୍ତୁ",
+  "@editAddressNamed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noAddressesTitle": "କୌଣସି ସେଭ୍ ଠିକଣା ନାହିଁ",
+  "@noAddressesTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "noAddressesBody": "ଶୀଘ୍ର ପିକଅପ୍ ବୁକ୍ ପାଇଁ ଘର ବା ଅଫିସ୍ ସେଭ୍ କରନ୍ତୁ।",
+  "@noAddressesBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressesPrivacy": "ଏହା କେବଳ ଆପଣ ଦେଖନ୍ତି। ପିକଅପ୍ ସହ ବୁକ୍ କରିଥିବା ଅର୍ଡରରେ ହିଁ ଦୋକାନ ଠିକଣା ଦେଖେ।",
+  "@addressesPrivacy": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "addressesLoadError": "ଆପଣଙ୍କ ଠିକଣା ଖୋଲିହେଲା ନାହିଁ",
+  "@addressesLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "saveThisAddress": "ଏହି ଠିକଣା ପରେ ପାଇଁ ସେଭ୍ କରନ୍ତୁ",
+  "@saveThisAddress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "newAddress": "ନୂଆ ଠିକଣା",
+  "@newAddress": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancelWhyTitle": "କାହିଁକି ବାତିଲ୍ କରୁଛନ୍ତି?",
+  "@cancelWhyTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancelFreeNote": "ଦୋକାନ ଜିନିଷ ପାଇବା ପର୍ଯ୍ୟନ୍ତ ମାଗଣାରେ ବାତିଲ୍ କରିପାରିବେ। ଦୋକାନ କାରଣ ଦେଖିବ।",
+  "@cancelFreeNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancelChangedMind": "ମୁଁ ମତ ବଦଳାଇଲି",
+  "@cancelChangedMind": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancelBookedElsewhere": "ମୁଁ ଅନ୍ୟ ଦୋକାନ ବୁକ୍ କଲି",
+  "@cancelBookedElsewhere": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancelWrongDetails": "ମୁଁ ଭୁଲ୍ ଜିନିଷ ବାଛିଲି",
+  "@cancelWrongDetails": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancelTimeDoesNotSuit": "ସମୟ ମୋ ପାଇଁ ଠିକ୍ ନୁହେଁ",
+  "@cancelTimeDoesNotSuit": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancelOther": "ଅନ୍ୟ କିଛି",
+  "@cancelOther": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancelOtherHint": "ଦୋକାନକୁ କାରଣ କୁହନ୍ତୁ",
+  "@cancelOtherHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancelReasonError": "କାରଣ ବାଛନ୍ତୁ, କିମ୍ବା ଲେଖନ୍ତୁ।",
+  "@cancelReasonError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancelRequest": "ଅନୁରୋଧ ବାତିଲ୍ କରନ୍ତୁ",
+  "@cancelRequest": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "requestCancelled": "ଅନୁରୋଧ ବାତିଲ୍ ହେଲା",
+  "@requestCancelled": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "cancelFailed": "ବାତିଲ୍ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@cancelFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "appDiscountLabel": "ଆପ୍ ବୁକିଂ ରିହାତି",
+  "@appDiscountLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "appDiscountHelper": "ଦ୍ୱାରତକ ଆପ୍‌ରେ ବୁକ୍ ହୋଇଥିବା ଅର୍ଡରରେ, 0–30%। ଗ୍ରାହକ ଆପଣଙ୍କ ଦୋକାନ ପୃଷ୍ଠାରେ ଦେଖନ୍ତି। ଆପଣଙ୍କ ଦରରେ GST ଅଛି।",
+  "@appDiscountHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "appDiscountError": "0 ରୁ 30 ଲେଖନ୍ତୁ।",
+  "@appDiscountError": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

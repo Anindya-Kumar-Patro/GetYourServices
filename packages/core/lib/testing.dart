@@ -530,6 +530,10 @@ class FakeShopRepository implements ShopRepository {
     homeMeasurementRadiusKm: 5,
     express: true,
     expressSurchargePct: 30,
+    pickup: true,
+    pickupFeePaise: 3000,
+    pickupRadiusKm: 4,
+    appDiscountPct: 10,
     acceptingRequests: true,
     womenTailorsVerified: true,
     ratingAvg: 4.8,
@@ -537,7 +541,7 @@ class FakeShopRepository implements ShopRepository {
     replyRatePct: 92,
     replyMedianMinutes: 20,
     onTimePct: 96,
-    categoryIds: const [1, 2],
+    categoryIds: const [1, 2, 3],
     hours: [for (var d = 1; d <= 6; d++) OpeningHours(weekday: d, opensMinute: 10 * 60, closesMinute: 20 * 60 + 30)],
     holidays: [ShopHoliday(from: DateTime.utc(2026, 12, 24), to: DateTime.utc(2026, 12, 26), note: 'Family wedding')],
     services: [
@@ -567,6 +571,18 @@ class FakeShopRepository implements ShopRepository {
         pricePaise: 6000,
         turnaroundDays: 1,
         earliestReady: DateTime.utc(2026, 12, 8),
+        flowType: 'quick_job',
+      ),
+      ServiceLine(
+        id: 'sv4',
+        categoryId: 3,
+        names: const {'en': 'Wash & iron', 'or': 'ଧୁଆ ଓ ଇସ୍ତ୍ରୀ', 'hi': 'धुलाई और इस्त्री'},
+        mode: PricingMode.perKg,
+        pricePaise: 8000,
+        turnaroundDays: 2,
+        earliestReady: DateTime.utc(2026, 12, 9),
+        flowType: 'quick_job',
+        expressAllowed: true,
       ),
     ],
     ratingBars: const [98, 20, 5, 2, 1],
@@ -728,6 +744,29 @@ class FakeShopSetupRepository implements ShopSetupRepository {
     final failed = _fail<void>();
     if (failed != null) return failed;
     shop = ShopSettings(details: details, hours: shop.hours, leave: shop.leave);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> setAppDiscount(String partnerId, int pct) async {
+    calls.add('setAppDiscount $partnerId $pct');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    final d = shop.details;
+    shop = ShopSettings(
+      details: ShopDetails(
+        description: d.description,
+        languages: d.languages,
+        serves: d.serves,
+        homeMeasurement: d.homeMeasurement,
+        pickup: d.pickup,
+        expressEnabled: d.expressEnabled,
+        expressSurchargePct: d.expressSurchargePct,
+        appDiscountPct: pct,
+      ),
+      hours: shop.hours,
+      leave: shop.leave,
+    );
     return const Ok(null);
   }
 
@@ -1275,5 +1314,180 @@ class FakeStaffRepository implements StaffRepository {
   Future<Result<MyEmployeeId?>> myEmployeeId(String memberId) async {
     calls.add('myEmployeeId');
     return _fail() ?? Ok(mine);
+  }
+}
+
+/// Bookings in memory. [request] makes an order the customer can open;
+/// ready dates are the day items arrive plus the service's turnaround.
+class FakeBookingRepository implements BookingRepository {
+  new({List<CustomerOrder>? orders}) : orders = [...?orders];
+
+  final List<CustomerOrder> orders;
+  final requests = <BookingRequest>[];
+
+  /// Make the next call fail with this.
+  AppFailure? failure;
+
+  /// "Now" for new orders; the shop replies within an hour of it.
+  DateTime Function() now = DateTime.now;
+
+  Err<T>? _fail<T>() {
+    final f = failure;
+    if (f == null) return null;
+    failure = null;
+    return Err(f);
+  }
+
+  int _turnaround(String serviceId) =>
+      FakeShopRepository.sampleProfile.services.where((s) => s.id == serviceId).firstOrNull?.turnaroundDays ?? 1;
+
+  @override
+  Future<Result<DateTime?>> earliestReady(String serviceId, DateTime from, {num qty = 1}) async =>
+      _fail() ?? Ok(DateTime.utc(from.year, from.month, from.day).add(Duration(days: _turnaround(serviceId))));
+
+  @override
+  Future<Result<String>> request(BookingRequest r) async {
+    final f = _fail<String>();
+    if (f != null) return f;
+    requests.add(r);
+    final id = 'o${orders.length + 1}';
+    var ready = r.readyDate;
+    if (ready == null) {
+      final from = istDay(r.window.start);
+      ready = [for (final l in r.lines) from.add(Duration(days: l.service.turnaroundDays))]
+          .reduce((a, b) => a.isAfter(b) ? a : b);
+    }
+    final shop = FakeShopRepository.sampleProfile;
+    final created = now();
+    orders.insert(
+      0,
+      CustomerOrder(
+        id: id,
+        code: 'BBS-2612-${(41 + orders.length).toString().padLeft(4, '0')}',
+        status: OrderStatus.requested,
+        shopId: r.shopId,
+        shopName: shop.name,
+        handOver: r.handOver,
+        createdAt: created,
+        slotStart: r.window.start,
+        slotEnd: r.window.end,
+        respondBy: created.add(const Duration(hours: 1)),
+        readyDate: ready,
+        pickupAddress: r.handOver == HandOver.pickup ? r.pickupAddress?.trim() : null,
+        notes: r.notes,
+        lines: [
+          for (final l in r.lines)
+            OrderLine(
+              names: l.service.names,
+              mode: l.service.mode,
+              qty: l.qty,
+              weightG: l.weightG,
+              unitPricePaise: l.service.pricePaise,
+            ),
+        ],
+        bill: Bill.estimate(
+          r.lines,
+          discountPct: shop.appDiscountPct,
+          pickupFeePaise: r.handOver == HandOver.pickup ? shop.pickupFeePaise ?? 0 : 0,
+          expressPct: r.express ? shop.expressSurchargePct ?? 0 : 0,
+        ),
+      ),
+    );
+    return Ok(id);
+  }
+
+  @override
+  Future<Result<CustomerOrder?>> order(String id) async => _fail() ?? Ok(orders.where((o) => o.id == id).firstOrNull);
+
+  @override
+  Future<Result<List<CustomerOrder>>> myOrders({int limit = 50}) async => _fail() ?? Ok(orders.take(limit).toList());
+
+  final cancels = <({String orderId, String reason})>[];
+
+  @override
+  Future<Result<void>> cancel(String orderId, String reason) async {
+    final f = _fail<void>();
+    if (f != null) return f;
+    final i = orders.indexWhere((o) => o.id == orderId);
+    if (i < 0) return const Err(NotFoundFailure());
+    cancels.add((orderId: orderId, reason: reason));
+    final o = orders[i];
+    orders[i] = CustomerOrder(
+      id: o.id,
+      code: o.code,
+      status: OrderStatus.cancelledByCustomer,
+      shopId: o.shopId,
+      shopName: o.shopName,
+      handOver: o.handOver,
+      createdAt: o.createdAt,
+      lines: o.lines,
+      bill: o.bill,
+      slotStart: o.slotStart,
+      slotEnd: o.slotEnd,
+      readyDate: o.readyDate,
+      pickupAddress: o.pickupAddress,
+      notes: o.notes,
+      statusNote: reason,
+    );
+    return const Ok(null);
+  }
+}
+
+/// Saved addresses in memory, oldest first, at most [maxSavedAddresses].
+class FakeAddressRepository implements AddressRepository {
+  new({List<SavedAddress>? addresses}) : addresses = [...?addresses];
+
+  final List<SavedAddress> addresses;
+  var _next = 1;
+
+  /// Make the next call fail with this.
+  AppFailure? failure;
+
+  Err<T>? _fail<T>() {
+    final f = failure;
+    if (f == null) return null;
+    failure = null;
+    return Err(f);
+  }
+
+  @override
+  Future<Result<List<SavedAddress>>> list() async => _fail() ?? Ok([...addresses]);
+
+  @override
+  Future<Result<SavedAddress>> add({required AddressKind kind, required String address, String? name}) async {
+    final f = _fail<SavedAddress>();
+    if (f != null) return f;
+    if (addresses.length >= maxSavedAddresses) return const Err(ConflictFailure());
+    final a = SavedAddress(
+      id: 'a${_next++}',
+      kind: kind,
+      name: kind == AddressKind.other ? name?.trim() : null,
+      address: address.trim(),
+    );
+    addresses.add(a);
+    return Ok(a);
+  }
+
+  @override
+  Future<Result<void>> update(String id, {required AddressKind kind, required String address, String? name}) async {
+    final f = _fail<void>();
+    if (f != null) return f;
+    final i = addresses.indexWhere((a) => a.id == id);
+    if (i < 0) return const Err(NotFoundFailure());
+    addresses[i] = SavedAddress(
+      id: id,
+      kind: kind,
+      name: kind == AddressKind.other ? name?.trim() : null,
+      address: address.trim(),
+    );
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> delete(String id) async {
+    final f = _fail<void>();
+    if (f != null) return f;
+    addresses.removeWhere((a) => a.id == id);
+    return const Ok(null);
   }
 }

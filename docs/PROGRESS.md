@@ -7,9 +7,28 @@ Do them in this order; 1–3 take about 10 minutes.
 3. **Leaked-password protection:** Supabase → Authentication → Attack Protection (older dashboards: Providers → Email) → "Prevent use of leaked passwords" on (may need the Pro plan; tell me if it's greyed out).
 4. **Phone (or browser) check of Section 4:** shop app (phone, or `/pro/` on the website) with test number …10, …11 or …12 → register a shop → fill the checklist (details, hours, price list, photos, documents, agreement) → Send for approval → approve it in `/admin/` → it shows as live. Also: Shop → Staff → Add employee; and on another device "Sign in with shop code" with the dev staff account (EMP-02, password `DEV_STAFF_PASSWORD` in `supabase/.env`). Try dark mode and the largest font size.
 5. **Say yes** to deploying the 90-day staff ID deletion job (`purge-staff-ids`) together with the storage clean-up you paused.
-6. **Before Section 5:** a payment gateway account (e.g. Razorpay) with business KYC.
+6. ~~**Push notifications (Section 5):** Firebase project~~ — done 2026-12-09: project `dwaartak-dev` (Android apps `in.dwaartak.app.dev` + `in.dwaartak.pro.dev`, web app, Web Push key). `google-services.json` in each app's `android/app/src/dev/` (git-ignored), web config in `.env.dev`, service account in `supabase/firebase-service-account.json` (git-ignored) and the Supabase secret `FCM_SERVICE_ACCOUNT`. Staging/prod get their own Firebase projects later.
 7. **Whenever you're ready (paused):** Google sign-in keys (Google Cloud OAuth clients), WhatsApp setup, Odia/Hindi translation review, area centre check.
-8. **Review Section 4** and say "start Section 5".
+8. ~~Review Section 4 and say "start Section 5"~~ (started 2026-12-09).
+
+## Section 5 — Quick jobs + chat (started 2026-12-09)
+- Plan approved: `docs/sections/SECTION_5.md`. Booking + chat; no payments through Dwaartak yet (customers pay the shop directly, "Pay the shop by UPI" link); shop-chosen app discount; pickup free / paid as the shop decides; push notifications.
+- Step 1 ✅ data (pushed to dev, 2026-12-09): two migrations, `bookings_bill_commission` and `chat_notifications`.
+  - **Discount and pickup:** the shop's app discount (0–30 %, owner only). Orders freeze the discount and the pickup fee, and a pickup needs an address and a time.
+  - **Bill:** `get_order_bill` gives "What to pay": items, discount, pickup fee and total, plus the shop's UPI ID once the shop has the items.
+  - **Commission:** a record is made when an order completes (items after the discount).
+  - **Chat:** "Ask the shop" and one chat per order (closes 7 days after the order ends), photos, read markers, block and report. Admins see a chat only when it's reported.
+  - **Notifications and push:** in-app list plus push queue (quiet hours, no repeats within 10 minutes), and push tokens.
+  - **Clean-up and live updates:** a daily job deletes chat after 1 year and clears pickup addresses after 7 days; Realtime is on.
+  - **Checks:** pgTAP `bookings_chat` 84 tests, 675 in total, all green on dev. Advisors show only the leaked-password note already on your list. No screen changes yet.
+- Step 2 ✅ customer books a quick job (2026-12-10):
+  - **Shop page:** banner "Book in the app, save X%" (or "Free pickup when you book in the app" when the shop gives no discount but picks up free), "Prices include GST. You pay the shop directly.", and a **Book now** bar at the bottom (only for shops taking requests that offer quick jobs).
+  - **Booking:** pick the kind of work and the items (count, or about how many kg for per-kg work), drop off or pickup (free or the shop's fee, with the address), the day and a one-hour time, the ready date (earliest by default, a later one allowed), notes, and the estimate: items, app discount, pickup, total to pay the shop. **Send request**.
+  - **After sending:** "Request sent · Waiting for the shop to reply", when they reply by, what happens if they don't, the time, items and estimate. Refreshes every 30 s for now (push in step 3).
+  - **Orders tab:** active orders with progress and past orders (full version in step 6).
+  - **Database:** migration `shop_profile_booking` (shop page returns the discount and each service's flow); pgTAP 6 new, 681 in total, green on dev.
+  - **Checks:** customer tests 83 (booking flow, pickup, refusals, Orders tab; screenshots in English, Odia, Hindi; 200 % text), all other packages green, `flutter analyze` clean everywhere, customer web build OK.
+  - **After your review (2026-12-10):** express on the bill only when chosen (earlier date, the shop's surcharge, discount covers it); cancel a request with a reason (listed or own words) until the shop has the items; saved addresses in Profile (Home / Office / own name; add, edit, delete; up to 10) and as chips when booking a pickup, with "Save this address for next time"; the owner sets the app discount in Shop details. Migration `express_addresses` (pgTAP 17; 698 total, green on dev). Customer tests 88, shop app 113.
 
 ## Website + web apps (2026-12-08, your request)
 - Front page (English, Odia, Hindi) in `apps/website` with Sign in as customer / partner at the top; customer and shop apps run in the browser at `/app/` and `/pro/` (Flutter web). `tool/build_site.sh` builds it all into `apps/website/public`. Checked: speed 0 FAIL on all pages, design gate OPEN 1 (an intentional cut in the drawn app window), both apps start in a browser. Live at https://anindya-kumar-patro.github.io/GetYourServices/ (GitHub Pages, rebuilt on every push to main). Details and what you need to supply: `docs/WEBSITE.md`.

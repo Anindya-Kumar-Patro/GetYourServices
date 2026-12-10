@@ -48,13 +48,17 @@ class DiscardGuard extends StatelessWidget {
   );
 }
 
-/// About, languages, who the shop makes for, home measurement, pickup and
-/// express. One save for the whole form.
+/// About, languages, who the shop makes for, home measurement, pickup,
+/// express and (owner only) the app-booking discount. One save for the
+/// whole form.
 class ShopDetailsScreen extends ConsumerStatefulWidget {
-  const new({required this.partnerId, required this.initial, super.key});
+  const new({required this.partnerId, required this.initial, this.isOwner = false, super.key});
 
   final String partnerId;
   final ShopDetails initial;
+
+  /// Only the owner sets the app discount (a money setting).
+  final bool isOwner;
 
   @override
   ConsumerState<ShopDetailsScreen> createState() => _ShopDetailsScreenState();
@@ -67,6 +71,7 @@ class _ShopDetailsScreenState extends ConsumerState<ShopDetailsScreen> {
   late final _pickupKm = TextEditingController(text: widget.initial.pickup.radiusKm?.toString() ?? '');
   late final _pickupFee = TextEditingController(text: _rupees(widget.initial.pickup.feePaise));
   late final _expressPct = TextEditingController(text: widget.initial.expressSurchargePct?.toString() ?? '');
+  late final _discount = TextEditingController(text: widget.initial.appDiscountPct.toString());
   late final Set<String> _languages = {...widget.initial.languages};
   late final Set<String> _serving = {...widget.initial.serves};
   late bool _home = widget.initial.homeMeasurement.enabled;
@@ -80,7 +85,7 @@ class _ShopDetailsScreenState extends ConsumerState<ShopDetailsScreen> {
 
   @override
   void dispose() {
-    for (final c in [_about, _homeKm, _homeFee, _pickupKm, _pickupFee, _expressPct]) {
+    for (final c in [_about, _homeKm, _homeFee, _pickupKm, _pickupFee, _expressPct, _discount]) {
       c.dispose();
     }
     super.dispose();
@@ -93,6 +98,7 @@ class _ShopDetailsScreenState extends ConsumerState<ShopDetailsScreen> {
     _pickupKm.text,
     _pickupFee.text,
     _expressPct.text,
+    _discount.text,
     _languages.toList()..sort(),
     _serving.toList()..sort(),
     _home,
@@ -112,6 +118,14 @@ class _ShopDetailsScreenState extends ConsumerState<ShopDetailsScreen> {
     return v != null && v >= 0 && v <= 200 ? v : null;
   }
 
+  /// Empty means no discount.
+  static int? _discountPct(String text) {
+    final t = text.trim();
+    if (t.isEmpty) return 0;
+    final v = int.tryParse(t);
+    return v != null && v >= 0 && v <= 30 ? v : null;
+  }
+
   static int? _feePaise(String text) {
     final v = int.tryParse(text.trim());
     return v == null || v == 0 ? null : v * 100;
@@ -122,7 +136,8 @@ class _ShopDetailsScreenState extends ConsumerState<ShopDetailsScreen> {
     setState(() => _tried = true);
     if ((_home && _km(_homeKm.text) == null) ||
         (_pickup && _km(_pickupKm.text) == null) ||
-        (_express && _pct(_expressPct.text) == null)) {
+        (_express && _pct(_expressPct.text) == null) ||
+        (widget.isOwner && _discountPct(_discount.text) == null)) {
       return;
     }
     setState(() => _busy = true);
@@ -142,8 +157,14 @@ class _ShopDetailsScreenState extends ConsumerState<ShopDetailsScreen> {
       pickup: ShopReach(enabled: _pickup, radiusKm: _km(_pickupKm.text), feePaise: _feePaise(_pickupFee.text)),
       expressEnabled: _express,
       expressSurchargePct: _pct(_expressPct.text),
+      appDiscountPct: widget.initial.appDiscountPct,
     );
-    final result = await ref.read(shopSetupRepositoryProvider).saveDetails(widget.partnerId, details);
+    final repo = ref.read(shopSetupRepositoryProvider);
+    var result = await repo.saveDetails(widget.partnerId, details);
+    final pct = _discountPct(_discount.text);
+    if (result is Ok && widget.isOwner && pct != null && pct != widget.initial.appDiscountPct) {
+      result = await repo.setAppDiscount(widget.partnerId, pct);
+    }
     if (!mounted) return;
     setState(() => _busy = false);
     switch (result) {
@@ -288,6 +309,19 @@ class _ShopDetailsScreenState extends ConsumerState<ShopDetailsScreen> {
                 onChanged: changed,
               ),
             ]),
+          if (widget.isOwner) ...[
+            gap,
+            AppTextField(
+              label: l.appDiscountLabel,
+              helper: l.appDiscountHelper,
+              controller: _discount,
+              suffixText: '%',
+              error: _tried && _discountPct(_discount.text) == null ? l.appDiscountError : null,
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(2)],
+              onChanged: changed,
+            ),
+          ],
         ],
       ),
     );

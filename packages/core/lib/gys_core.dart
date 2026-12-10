@@ -3,9 +3,11 @@
 library;
 
 export 'src/account.dart';
+export 'src/addresses.dart';
 export 'src/app_config.dart';
 export 'src/app_failure.dart';
 export 'src/auth.dart';
+export 'src/booking.dart';
 export 'src/connectivity.dart';
 export 'src/discovery.dart';
 export 'src/favourites.dart';

@@ -4358,6 +4358,774 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refresh'**
   String get refreshAction;
+
+  /// Shop page banner: the shop's app-booking discount
+  ///
+  /// In en, this message translates to:
+  /// **'Book in the app, save {pct}%'**
+  String bannerDiscount(int pct);
+
+  /// Shop page banner when the shop gives no discount but picks up for free
+  ///
+  /// In en, this message translates to:
+  /// **'Free pickup when you book in the app'**
+  String get bannerFreePickup;
+
+  /// Under the shop page banner
+  ///
+  /// In en, this message translates to:
+  /// **'Prices include GST. You pay the shop directly.'**
+  String get bannerNote;
+
+  /// Shop page primary button: start a quick-job request
+  ///
+  /// In en, this message translates to:
+  /// **'Book now'**
+  String get bookNow;
+
+  /// Booking screen title
+  ///
+  /// In en, this message translates to:
+  /// **'New request'**
+  String get newRequestTitle;
+
+  /// Booking: items section heading
+  ///
+  /// In en, this message translates to:
+  /// **'What needs doing?'**
+  String get whatNeedsDoing;
+
+  /// Booking: shown above the kind chips
+  ///
+  /// In en, this message translates to:
+  /// **'One request is for one kind of work. Book other kinds separately.'**
+  String get oneKindNote;
+
+  /// Booking: add a per-kg service to the request
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addToRequest;
+
+  /// Booking: remove a per-kg service (screen reader and tooltip)
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {item}'**
+  String removeFromRequest(String item);
+
+  /// Booking: per-kg weight field label
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate weight'**
+  String get approxWeight;
+
+  /// Booking: per-kg helper
+  ///
+  /// In en, this message translates to:
+  /// **'The shop weighs it when it gets your clothes. You pay for the actual weight.'**
+  String get weighedAtShop;
+
+  /// Booking: hand-over section heading
+  ///
+  /// In en, this message translates to:
+  /// **'Drop off or pickup?'**
+  String get handOverTitle;
+
+  /// Booking: drop-off choice
+  ///
+  /// In en, this message translates to:
+  /// **'I’ll take it to the shop'**
+  String get dropOffOption;
+
+  /// Booking: pickup choice
+  ///
+  /// In en, this message translates to:
+  /// **'Pick it up from me'**
+  String get pickupOption;
+
+  /// Booking: pickup costs nothing
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get pickupFree;
+
+  /// Booking: pickup fee; {fee} is already formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{fee} pickup fee'**
+  String pickupFeeLabel(String fee);
+
+  /// Booking: pickup address field
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup address'**
+  String get pickupAddressLabel;
+
+  /// Booking: pickup address hint
+  ///
+  /// In en, this message translates to:
+  /// **'House, street, landmark'**
+  String get pickupAddressHint;
+
+  /// Booking: pickup address privacy note
+  ///
+  /// In en, this message translates to:
+  /// **'Only this shop sees it, and only for this order.'**
+  String get pickupAddressHelper;
+
+  /// Booking: pickup address too short
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the address (at least 5 letters).'**
+  String get pickupAddressError;
+
+  /// Booking: time section heading for drop-off
+  ///
+  /// In en, this message translates to:
+  /// **'When will you drop it off?'**
+  String get whenDropOff;
+
+  /// Booking: time section heading for pickup
+  ///
+  /// In en, this message translates to:
+  /// **'When should the shop come?'**
+  String get whenPickup;
+
+  /// Booking: no time window chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time.'**
+  String get chooseTimeError;
+
+  /// Booking: no windows
+  ///
+  /// In en, this message translates to:
+  /// **'This shop has no open times in the next week.'**
+  String get noOpenTimes;
+
+  /// Booking: a time window; both already formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String timeWindow(String from, String to);
+
+  /// Booking: ready date section heading
+  ///
+  /// In en, this message translates to:
+  /// **'Ready by'**
+  String get readyTitle;
+
+  /// Booking: under the ready date
+  ///
+  /// In en, this message translates to:
+  /// **'The earliest this shop can do it. You can choose a later date.'**
+  String get readyEarliestNote;
+
+  /// Booking: when the customer picked a later ready date; {date} formatted
+  ///
+  /// In en, this message translates to:
+  /// **'You chose a later date than the earliest ({date}).'**
+  String readyLaterNote(String date);
+
+  /// Booking: ready date before items/time are chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Add items and choose a time to see the date.'**
+  String get readyPickItems;
+
+  /// Booking: open the date picker
+  ///
+  /// In en, this message translates to:
+  /// **'Change date'**
+  String get changeDate;
+
+  /// Booking: notes field
+  ///
+  /// In en, this message translates to:
+  /// **'Notes for the shop (optional)'**
+  String get notesLabel;
+
+  /// Booking: notes hint
+  ///
+  /// In en, this message translates to:
+  /// **'Stains to look at, starch, how to fold…'**
+  String get notesHint;
+
+  /// Booking / order: bill heading before the final amount
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get estimateTitle;
+
+  /// Order: bill heading once the shop set the final amount
+  ///
+  /// In en, this message translates to:
+  /// **'What to pay'**
+  String get billTitle;
+
+  /// Bill line: items subtotal
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get billItems;
+
+  /// Bill line: discount
+  ///
+  /// In en, this message translates to:
+  /// **'App discount ({pct}%)'**
+  String billDiscount(int pct);
+
+  /// Bill line: pickup fee
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get billPickup;
+
+  /// Bill line: total
+  ///
+  /// In en, this message translates to:
+  /// **'To pay the shop'**
+  String get billTotal;
+
+  /// Bill: amount the shop sets on seeing the items
+  ///
+  /// In en, this message translates to:
+  /// **'Set by the shop'**
+  String get billSetByShop;
+
+  /// Bill footnote
+  ///
+  /// In en, this message translates to:
+  /// **'Prices include GST. The shop confirms the final amount when it gets your items. Pay the shop directly, in cash or by UPI.'**
+  String get billNote;
+
+  /// Booking: primary button
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get sendRequest;
+
+  /// Booking: nothing picked
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one item.'**
+  String get addItemsError;
+
+  /// Booking: toast when the form has errors
+  ///
+  /// In en, this message translates to:
+  /// **'Check the highlighted parts and send again.'**
+  String get fixToSend;
+
+  /// Booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This shop isn’t taking requests right now.'**
+  String get bookShopUnavailable;
+
+  /// Booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'Something you picked is no longer offered. Check the list and send again.'**
+  String get bookServiceUnavailable;
+
+  /// Booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'The shop’s earliest date has changed. Check the new date and send again.'**
+  String get bookReadyMoved;
+
+  /// Booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'That time has passed. Choose another.'**
+  String get bookTimePassed;
+
+  /// Booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This shop is fully booked. Try another shop.'**
+  String get bookFullyBooked;
+
+  /// Booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'This shop no longer picks up. Choose to take it to the shop.'**
+  String get bookNoPickup;
+
+  /// Booking: any other failure
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send the request. Try again.'**
+  String get bookFailed;
+
+  /// Order screen right after booking
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get requestSent;
+
+  /// Order: requested
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {shop} to reply'**
+  String waitingForShop(String shop);
+
+  /// Order: requested; {time} formatted like 'Today · 12:30 PM'
+  ///
+  /// In en, this message translates to:
+  /// **'They reply by {time}.'**
+  String replyByTime(String time);
+
+  /// Order: requested
+  ///
+  /// In en, this message translates to:
+  /// **'If they don’t reply by then, the request closes and you can book another shop.'**
+  String get replyExpiryNote;
+
+  /// Order: accepted headline
+  ///
+  /// In en, this message translates to:
+  /// **'{shop} accepted'**
+  String shopAccepted(String shop);
+
+  /// Order: declined headline
+  ///
+  /// In en, this message translates to:
+  /// **'{shop} can’t take this'**
+  String shopDeclined(String shop);
+
+  /// Order: the shop's reason
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String declineReason(String reason);
+
+  /// Order: expired
+  ///
+  /// In en, this message translates to:
+  /// **'The shop didn’t reply in time. Try another shop.'**
+  String get requestExpiredBody;
+
+  /// Order: its code
+  ///
+  /// In en, this message translates to:
+  /// **'Order {code}'**
+  String orderCode(String code);
+
+  /// Order detail; {when} formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Drop off: {when}'**
+  String dropOffAt(String when);
+
+  /// Order detail; {when} formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup: {when}'**
+  String pickupAt(String when);
+
+  /// Order: items heading
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get orderItemsTitle;
+
+  /// Order line: a counted item
+  ///
+  /// In en, this message translates to:
+  /// **'{name} × {count}'**
+  String itemCount(String name, String count);
+
+  /// Order line: per-kg estimate
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · about {kg} kg'**
+  String itemAboutKg(String name, String kg);
+
+  /// Order card title with more items
+  ///
+  /// In en, this message translates to:
+  /// **'{first} + {count} more'**
+  String moreItems(String first, int count);
+
+  /// Orders tab: active heading
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get ordersActive;
+
+  /// Orders tab: past heading
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get ordersPast;
+
+  /// Orders tab error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your orders'**
+  String get ordersLoadError;
+
+  /// Order screen error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this order'**
+  String get orderLoadError;
+
+  /// Order screen: not found
+  ///
+  /// In en, this message translates to:
+  /// **'This order isn’t available.'**
+  String get orderNotFound;
+
+  /// Past order tile; {date} formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Booked {date}'**
+  String bookedOn(String date);
+
+  /// Order status
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get statusAccepted;
+
+  /// Order status
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get statusDeclined;
+
+  /// Order status: the shop did not reply in time
+  ///
+  /// In en, this message translates to:
+  /// **'No reply'**
+  String get statusExpired;
+
+  /// Order status: the shop has the items
+  ///
+  /// In en, this message translates to:
+  /// **'With the shop'**
+  String get statusReceived;
+
+  /// Order status
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get statusInProgress;
+
+  /// Order status: delivered / completed
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get statusCollected;
+
+  /// Order status: no-show
+  ///
+  /// In en, this message translates to:
+  /// **'Not dropped off'**
+  String get statusNoShow;
+
+  /// Order status
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusCancelled;
+
+  /// Order status: disputed
+  ///
+  /// In en, this message translates to:
+  /// **'Problem reported'**
+  String get statusProblem;
+
+  /// Order status
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get statusResolved;
+
+  /// Order status: any other
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get statusUpdated;
+
+  /// Booking: express choice title
+  ///
+  /// In en, this message translates to:
+  /// **'Express'**
+  String get expressOption;
+
+  /// Booking: express choice detail
+  ///
+  /// In en, this message translates to:
+  /// **'Ready sooner, {pct}% extra'**
+  String expressDetail(int pct);
+
+  /// Booking: under the ready date with express
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an earlier date. The shop confirms it when it accepts.'**
+  String get expressNote;
+
+  /// Bill line: express surcharge
+  ///
+  /// In en, this message translates to:
+  /// **'Express (+{pct}%)'**
+  String billExpress(int pct);
+
+  /// Booking refused
+  ///
+  /// In en, this message translates to:
+  /// **'Express isn’t available for these items any more. Turn it off and send again.'**
+  String get bookNoExpress;
+
+  /// Profile: saved addresses
+  ///
+  /// In en, this message translates to:
+  /// **'Saved addresses'**
+  String get savedAddresses;
+
+  /// Address kind
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get addressHome;
+
+  /// Address kind
+  ///
+  /// In en, this message translates to:
+  /// **'Office'**
+  String get addressOffice;
+
+  /// Address kind
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get addressOther;
+
+  /// Address sheet: name for an Other address
+  ///
+  /// In en, this message translates to:
+  /// **'Name this place'**
+  String get addressNameLabel;
+
+  /// Address sheet: name hint
+  ///
+  /// In en, this message translates to:
+  /// **'Mum’s place, hostel…'**
+  String get addressNameHint;
+
+  /// Address sheet: Other without a name
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name, or choose Home or Office.'**
+  String get addressNameError;
+
+  /// Saved addresses: add
+  ///
+  /// In en, this message translates to:
+  /// **'Add address'**
+  String get addAddress;
+
+  /// Saved addresses: edit sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit address'**
+  String get editAddress;
+
+  /// Address sheet: save
+  ///
+  /// In en, this message translates to:
+  /// **'Save address'**
+  String get saveAddress;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Address saved'**
+  String get addressSaved;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Address deleted'**
+  String get addressDeleted;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save the address. Try again.'**
+  String get addressSaveFailed;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t delete the address. Try again.'**
+  String get addressDeleteFailed;
+
+  /// Toast / note
+  ///
+  /// In en, this message translates to:
+  /// **'You can save up to 10 addresses. Delete one first.'**
+  String get addressLimit;
+
+  /// Dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this address?'**
+  String get deleteAddressTitle;
+
+  /// Dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'Orders you already booked keep their address.'**
+  String get deleteAddressBody;
+
+  /// Dialog confirm / delete button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteAddressAction;
+
+  /// Screen reader: delete a saved address
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String deleteAddressNamed(String name);
+
+  /// Screen reader: edit a saved address
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String editAddressNamed(String name);
+
+  /// Empty state
+  ///
+  /// In en, this message translates to:
+  /// **'No saved addresses'**
+  String get noAddressesTitle;
+
+  /// Empty state
+  ///
+  /// In en, this message translates to:
+  /// **'Save your home or office to book pickups faster.'**
+  String get noAddressesBody;
+
+  /// Saved addresses: privacy note
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see these. A shop sees an address only on an order you book with pickup.'**
+  String get addressesPrivacy;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your addresses'**
+  String get addressesLoadError;
+
+  /// Booking: save the typed pickup address
+  ///
+  /// In en, this message translates to:
+  /// **'Save this address for next time'**
+  String get saveThisAddress;
+
+  /// Booking: type a new pickup address
+  ///
+  /// In en, this message translates to:
+  /// **'New address'**
+  String get newAddress;
+
+  /// Cancel sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you cancelling?'**
+  String get cancelWhyTitle;
+
+  /// Cancel sheet note
+  ///
+  /// In en, this message translates to:
+  /// **'Free to cancel until the shop has your items. The shop sees your reason.'**
+  String get cancelFreeNote;
+
+  /// Cancel reason
+  ///
+  /// In en, this message translates to:
+  /// **'I changed my mind'**
+  String get cancelChangedMind;
+
+  /// Cancel reason
+  ///
+  /// In en, this message translates to:
+  /// **'I booked another shop'**
+  String get cancelBookedElsewhere;
+
+  /// Cancel reason
+  ///
+  /// In en, this message translates to:
+  /// **'I picked the wrong items'**
+  String get cancelWrongDetails;
+
+  /// Cancel reason
+  ///
+  /// In en, this message translates to:
+  /// **'The time doesn’t suit me'**
+  String get cancelTimeDoesNotSuit;
+
+  /// Cancel reason: free text
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get cancelOther;
+
+  /// Cancel: free text hint
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the shop why'**
+  String get cancelOtherHint;
+
+  /// Cancel: nothing chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason, or write one.'**
+  String get cancelReasonError;
+
+  /// Order: cancel button and sheet confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get cancelRequest;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Request cancelled'**
+  String get requestCancelled;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t cancel. Try again.'**
+  String get cancelFailed;
+
+  /// Shop details: owner sets the discount
+  ///
+  /// In en, this message translates to:
+  /// **'App booking discount'**
+  String get appDiscountLabel;
+
+  /// Shop details: discount helper
+  ///
+  /// In en, this message translates to:
+  /// **'Off orders booked in the Dwaartak app, 0–30%. Customers see it on your shop page. Your prices include GST.'**
+  String get appDiscountHelper;
+
+  /// Shop details: discount out of range
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0 to 30.'**
+  String get appDiscountError;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

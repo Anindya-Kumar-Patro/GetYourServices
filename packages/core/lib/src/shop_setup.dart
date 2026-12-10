@@ -112,6 +112,7 @@ class ShopDetails {
     this.pickup = const ShopReach(),
     this.expressEnabled = false,
     this.expressSurchargePct,
+    this.appDiscountPct = 0,
   });
 
   /// "About the shop", up to 1000 characters.
@@ -129,6 +130,11 @@ class ShopDetails {
   /// Extra charge for an earlier ready date, 0–200 %. Required when express
   /// is on.
   final int? expressSurchargePct;
+
+  /// Off orders booked in the app, 0–30 %. Only the owner changes it
+  /// ([ShopSetupRepository.setAppDiscount]); [ShopSetupRepository.saveDetails]
+  /// leaves it alone.
+  final int appDiscountPct;
 }
 
 /// A closed day or stretch of leave (calendar dates, IST, both included).
@@ -169,6 +175,9 @@ abstract interface class ShopSetupRepository {
   Future<Result<ShopSettings>> profile(String partnerId);
 
   Future<Result<void>> saveDetails(String partnerId, ShopDetails details);
+
+  /// The app-booking discount, 0–30 %. Owner only ([ForbiddenFailure] else).
+  Future<Result<void>> setAppDiscount(String partnerId, int pct);
 
   /// Replaces the whole week. Empty = no hours set.
   Future<Result<void>> saveHours(String partnerId, List<OpeningHours> hours);
@@ -250,7 +259,7 @@ class SupabaseShopSetupRepository implements ShopSetupRepository {
   static const _detailColumns =
       'description, languages, serves, home_measurement_enabled, home_measurement_radius_km, '
       'home_measurement_fee_paise, pickup_enabled, pickup_radius_km, pickup_fee_paise, express_enabled, '
-      'express_surcharge_pct';
+      'express_surcharge_pct, app_discount_pct';
 
   @override
   Future<Result<ShopSettings>> profile(String partnerId) => _guard(() async {
@@ -292,6 +301,7 @@ class SupabaseShopSetupRepository implements ShopSetupRepository {
         ),
         expressEnabled: row['express_enabled'] as bool,
         expressSurchargePct: n(row['express_surcharge_pct']),
+        appDiscountPct: n(row['app_discount_pct']) ?? 0,
       ),
       hours: hours,
       leave: leave,
@@ -328,6 +338,10 @@ class SupabaseShopSetupRepository implements ShopSetupRepository {
       Err(:final failure) => Err(failure),
     };
   }
+
+  @override
+  Future<Result<void>> setAppDiscount(String partnerId, int pct) =>
+      _guard(() => _client.rpc<void>('set_app_discount', params: {'p_partner': partnerId, 'p_pct': pct}));
 
   @override
   Future<Result<void>> saveHours(String partnerId, List<OpeningHours> hours) => _guard(

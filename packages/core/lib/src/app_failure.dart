@@ -30,7 +30,9 @@ sealed class AppFailure {
       ('401', _) => const UnauthorizedFailure(),
       _ => const ServerFailure(debugMessage: 'auth error'),
     },
-    PostgrestException(:final code) => switch (code) {
+    PostgrestException(:final code, :final message) => switch (code) {
+      // Our own refusals (raise ... using errcode 'P0001') on a booking.
+      'P0001' when BookingRefused.parse(message) != null => BookingRefused(BookingRefused.parse(message)!),
       // Postgres / PostgREST error codes.
       '42501' || 'PGRST301' => const ForbiddenFailure(),
       'PGRST116' => const NotFoundFailure(),
@@ -56,6 +58,7 @@ sealed class AppFailure {
     DeletionBlockedFailure() => 'DeletionBlockedFailure',
     ServerFailure() => 'ServerFailure',
     FileRefused() => 'FileRefused',
+    BookingRefused() => 'BookingRefused',
     UnknownFailure() => 'UnknownFailure',
   };
 
@@ -128,6 +131,43 @@ final class FileRefused extends AppFailure {
   const new(this.problem) : super(debugMessage: 'file refused');
 
   final FileProblem problem;
+}
+
+/// Why the server refused a booking request.
+enum BookingProblem {
+  shopUnavailable,
+  serviceUnavailable,
+  readyDateMoved,
+  timePassed,
+  fullyBooked,
+  noPickup,
+  noExpress,
+}
+
+/// The server refused a booking for a reason the customer can act on.
+final class BookingRefused extends AppFailure {
+  const new(this.problem) : super(debugMessage: 'booking refused');
+
+  final BookingProblem problem;
+
+  /// Maps the fixed English messages of `create_order_request`; null for
+  /// anything else (shown as a general error).
+  static BookingProblem? parse(String message) => switch (message) {
+    'this shop is not available' || 'this shop is not taking requests right now' => BookingProblem.shopUnavailable,
+    'a service is not available' || 'one request is for one kind of service' => BookingProblem.serviceUnavailable,
+    'the visit time has passed' => BookingProblem.timePassed,
+    'this shop does not pick up' => BookingProblem.noPickup,
+    'this shop does not offer express' || 'express is not available for every item' => BookingProblem.noExpress,
+    _ when message.startsWith('the earliest ready date is') => BookingProblem.readyDateMoved,
+    _ when message.startsWith('this shop is fully booked') => BookingProblem.fullyBooked,
+    _ => null,
+  };
+
+  @override
+  bool operator ==(Object other) => other is BookingRefused && other.problem == problem;
+
+  @override
+  int get hashCode => problem.hashCode;
 }
 
 final class ServerFailure extends AppFailure {

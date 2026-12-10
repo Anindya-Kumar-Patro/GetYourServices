@@ -41,3 +41,7 @@ apps/website/shots/
 apps/website/.taste-skill/
 apps/website/public/.nojekyll
 apps/website/public/.taste-skill/
+
+# Firebase service account (FCM sender) - secret
+*firebase-service-account*.json
+*firebase-adminsdk*.json

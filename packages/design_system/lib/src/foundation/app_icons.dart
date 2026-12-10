@@ -91,6 +91,14 @@ abstract final class AppIcons {
   static const IconData staff = LucideIcons300.users;
   static const IconData idCard = LucideIcons300.idCard;
   static const IconData password = LucideIcons300.keyRound;
+
+  // Booking
+  static const IconData discount = LucideIcons300.badgePercent;
+  static const IconData pickup = LucideIcons300.truck;
+  static const IconData shop = LucideIcons300.store;
+  static const IconData notes = LucideIcons300.notebookPen;
+  static const IconData waiting = LucideIcons300.hourglass;
+  static const IconData send = LucideIcons300.send;
 }
 
 /// An icon that sits in a line of text and grows with the text scale

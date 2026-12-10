@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:gys_core/gys_core.dart';
+import 'package:gys_customer/src/booking_screen.dart';
 import 'package:gys_customer/src/discovery.dart';
 import 'package:gys_customer/src/favourites.dart';
 import 'package:gys_customer/src/report_sheet.dart';
@@ -85,7 +86,7 @@ String _itemPrice(AppLocalizations l, CatalogueLine i) {
 }
 
 /// A shop's page: who they are, what they charge, when they're open, where
-/// they are, what customers say. No booking button yet (user, 2026-12-07).
+/// they are, what customers say, and "Book now" for quick jobs (Section 5).
 class ShopScreen extends ConsumerWidget {
   const new({required this.shopId, this.name, super.key});
 
@@ -106,6 +107,14 @@ class ShopScreen extends ConsumerWidget {
           const SizedBox(width: AppSpacing.s4),
         ],
       ),
+      bottomNavigationBar: switch (result) {
+        AsyncData(value: Ok(value: final shop?)) when shop.acceptingRequests && shop.bookable.isNotEmpty => _BookBar(
+          label: l.bookNow,
+          onPressed: () =>
+              Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => BookingScreen(shop: shop))),
+        ),
+        _ => null,
+      },
       body: switch (result) {
         AsyncData(value: Ok(value: final shop?)) => RefreshIndicator(
           onRefresh: () => ref.refresh(shopProfileProvider(shopId).future),
@@ -326,6 +335,14 @@ class _ShopBody extends ConsumerWidget {
                     : l.replyStats(shop.replyRatePct!, shop.replyMedianMinutes!),
               ),
             if (!hasHistory) fact(AppIcons.reply, l.newOnDwaartak),
+            if (shop.bookable.isNotEmpty && (shop.appDiscountPct > 0 || shop.freePickup)) ...[
+              const SizedBox(height: AppSpacing.s16),
+              AppOfferBanner(
+                icon: shop.appDiscountPct > 0 ? AppIcons.discount : AppIcons.pickup,
+                title: shop.appDiscountPct > 0 ? l.bannerDiscount(shop.appDiscountPct) : l.bannerFreePickup,
+                body: l.bannerNote,
+              ),
+            ],
 
             // ---------------------------------------------------------- contact
             const SizedBox(height: AppSpacing.s20),
@@ -600,6 +617,39 @@ class ReviewTile extends ConsumerWidget {
       body: review.body,
       replyTitle: review.reply == null ? null : l.replyFromShop,
       reply: review.reply,
+    );
+  }
+}
+
+/// "Book now", pinned to the bottom of the shop page: the page's one
+/// primary action.
+class _BookBar extends StatelessWidget {
+  const new({required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: c.surface,
+        border: Border(top: BorderSide(color: c.border)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: AppSpacing.contentMaxWidth),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.s12, AppSpacing.screen, AppSpacing.s12),
+              child: AppButton(label: label, icon: AppIcons.calendar, expand: true, onPressed: onPressed),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

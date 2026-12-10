@@ -3388,5 +3388,639 @@
   "refreshAction": "Refresh",
   "@refreshAction": {
     "description": "Button"
+  },
+  "bannerDiscount": "Book in the app, save {pct}%",
+  "@bannerDiscount": {
+    "description": "Shop page banner: the shop's app-booking discount",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "bannerFreePickup": "Free pickup when you book in the app",
+  "@bannerFreePickup": {
+    "description": "Shop page banner when the shop gives no discount but picks up for free"
+  },
+  "bannerNote": "Prices include GST. You pay the shop directly.",
+  "@bannerNote": {
+    "description": "Under the shop page banner"
+  },
+  "bookNow": "Book now",
+  "@bookNow": {
+    "description": "Shop page primary button: start a quick-job request"
+  },
+  "newRequestTitle": "New request",
+  "@newRequestTitle": {
+    "description": "Booking screen title"
+  },
+  "whatNeedsDoing": "What needs doing?",
+  "@whatNeedsDoing": {
+    "description": "Booking: items section heading"
+  },
+  "oneKindNote": "One request is for one kind of work. Book other kinds separately.",
+  "@oneKindNote": {
+    "description": "Booking: shown above the kind chips"
+  },
+  "addToRequest": "Add",
+  "@addToRequest": {
+    "description": "Booking: add a per-kg service to the request"
+  },
+  "removeFromRequest": "Remove {item}",
+  "@removeFromRequest": {
+    "description": "Booking: remove a per-kg service (screen reader and tooltip)",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "approxWeight": "Approximate weight",
+  "@approxWeight": {
+    "description": "Booking: per-kg weight field label"
+  },
+  "weighedAtShop": "The shop weighs it when it gets your clothes. You pay for the actual weight.",
+  "@weighedAtShop": {
+    "description": "Booking: per-kg helper"
+  },
+  "handOverTitle": "Drop off or pickup?",
+  "@handOverTitle": {
+    "description": "Booking: hand-over section heading"
+  },
+  "dropOffOption": "I’ll take it to the shop",
+  "@dropOffOption": {
+    "description": "Booking: drop-off choice"
+  },
+  "pickupOption": "Pick it up from me",
+  "@pickupOption": {
+    "description": "Booking: pickup choice"
+  },
+  "pickupFree": "Free",
+  "@pickupFree": {
+    "description": "Booking: pickup costs nothing"
+  },
+  "pickupFeeLabel": "{fee} pickup fee",
+  "@pickupFeeLabel": {
+    "description": "Booking: pickup fee; {fee} is already formatted",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "pickupAddressLabel": "Pickup address",
+  "@pickupAddressLabel": {
+    "description": "Booking: pickup address field"
+  },
+  "pickupAddressHint": "House, street, landmark",
+  "@pickupAddressHint": {
+    "description": "Booking: pickup address hint"
+  },
+  "pickupAddressHelper": "Only this shop sees it, and only for this order.",
+  "@pickupAddressHelper": {
+    "description": "Booking: pickup address privacy note"
+  },
+  "pickupAddressError": "Enter the address (at least 5 letters).",
+  "@pickupAddressError": {
+    "description": "Booking: pickup address too short"
+  },
+  "whenDropOff": "When will you drop it off?",
+  "@whenDropOff": {
+    "description": "Booking: time section heading for drop-off"
+  },
+  "whenPickup": "When should the shop come?",
+  "@whenPickup": {
+    "description": "Booking: time section heading for pickup"
+  },
+  "chooseTimeError": "Choose a time.",
+  "@chooseTimeError": {
+    "description": "Booking: no time window chosen"
+  },
+  "noOpenTimes": "This shop has no open times in the next week.",
+  "@noOpenTimes": {
+    "description": "Booking: no windows"
+  },
+  "timeWindow": "{from} – {to}",
+  "@timeWindow": {
+    "description": "Booking: a time window; both already formatted",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "readyTitle": "Ready by",
+  "@readyTitle": {
+    "description": "Booking: ready date section heading"
+  },
+  "readyEarliestNote": "The earliest this shop can do it. You can choose a later date.",
+  "@readyEarliestNote": {
+    "description": "Booking: under the ready date"
+  },
+  "readyLaterNote": "You chose a later date than the earliest ({date}).",
+  "@readyLaterNote": {
+    "description": "Booking: when the customer picked a later ready date; {date} formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "readyPickItems": "Add items and choose a time to see the date.",
+  "@readyPickItems": {
+    "description": "Booking: ready date before items/time are chosen"
+  },
+  "changeDate": "Change date",
+  "@changeDate": {
+    "description": "Booking: open the date picker"
+  },
+  "notesLabel": "Notes for the shop (optional)",
+  "@notesLabel": {
+    "description": "Booking: notes field"
+  },
+  "notesHint": "Stains to look at, starch, how to fold…",
+  "@notesHint": {
+    "description": "Booking: notes hint"
+  },
+  "estimateTitle": "Estimate",
+  "@estimateTitle": {
+    "description": "Booking / order: bill heading before the final amount"
+  },
+  "billTitle": "What to pay",
+  "@billTitle": {
+    "description": "Order: bill heading once the shop set the final amount"
+  },
+  "billItems": "Items",
+  "@billItems": {
+    "description": "Bill line: items subtotal"
+  },
+  "billDiscount": "App discount ({pct}%)",
+  "@billDiscount": {
+    "description": "Bill line: discount",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "billPickup": "Pickup",
+  "@billPickup": {
+    "description": "Bill line: pickup fee"
+  },
+  "billTotal": "To pay the shop",
+  "@billTotal": {
+    "description": "Bill line: total"
+  },
+  "billSetByShop": "Set by the shop",
+  "@billSetByShop": {
+    "description": "Bill: amount the shop sets on seeing the items"
+  },
+  "billNote": "Prices include GST. The shop confirms the final amount when it gets your items. Pay the shop directly, in cash or by UPI.",
+  "@billNote": {
+    "description": "Bill footnote"
+  },
+  "sendRequest": "Send request",
+  "@sendRequest": {
+    "description": "Booking: primary button"
+  },
+  "addItemsError": "Add at least one item.",
+  "@addItemsError": {
+    "description": "Booking: nothing picked"
+  },
+  "fixToSend": "Check the highlighted parts and send again.",
+  "@fixToSend": {
+    "description": "Booking: toast when the form has errors"
+  },
+  "bookShopUnavailable": "This shop isn’t taking requests right now.",
+  "@bookShopUnavailable": {
+    "description": "Booking refused"
+  },
+  "bookServiceUnavailable": "Something you picked is no longer offered. Check the list and send again.",
+  "@bookServiceUnavailable": {
+    "description": "Booking refused"
+  },
+  "bookReadyMoved": "The shop’s earliest date has changed. Check the new date and send again.",
+  "@bookReadyMoved": {
+    "description": "Booking refused"
+  },
+  "bookTimePassed": "That time has passed. Choose another.",
+  "@bookTimePassed": {
+    "description": "Booking refused"
+  },
+  "bookFullyBooked": "This shop is fully booked. Try another shop.",
+  "@bookFullyBooked": {
+    "description": "Booking refused"
+  },
+  "bookNoPickup": "This shop no longer picks up. Choose to take it to the shop.",
+  "@bookNoPickup": {
+    "description": "Booking refused"
+  },
+  "bookFailed": "Couldn’t send the request. Try again.",
+  "@bookFailed": {
+    "description": "Booking: any other failure"
+  },
+  "requestSent": "Request sent",
+  "@requestSent": {
+    "description": "Order screen right after booking"
+  },
+  "waitingForShop": "Waiting for {shop} to reply",
+  "@waitingForShop": {
+    "description": "Order: requested",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "replyByTime": "They reply by {time}.",
+  "@replyByTime": {
+    "description": "Order: requested; {time} formatted like 'Today · 12:30 PM'",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "replyExpiryNote": "If they don’t reply by then, the request closes and you can book another shop.",
+  "@replyExpiryNote": {
+    "description": "Order: requested"
+  },
+  "shopAccepted": "{shop} accepted",
+  "@shopAccepted": {
+    "description": "Order: accepted headline",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDeclined": "{shop} can’t take this",
+  "@shopDeclined": {
+    "description": "Order: declined headline",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "declineReason": "Reason: {reason}",
+  "@declineReason": {
+    "description": "Order: the shop's reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "requestExpiredBody": "The shop didn’t reply in time. Try another shop.",
+  "@requestExpiredBody": {
+    "description": "Order: expired"
+  },
+  "orderCode": "Order {code}",
+  "@orderCode": {
+    "description": "Order: its code",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "dropOffAt": "Drop off: {when}",
+  "@dropOffAt": {
+    "description": "Order detail; {when} formatted",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pickupAt": "Pickup: {when}",
+  "@pickupAt": {
+    "description": "Order detail; {when} formatted",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "orderItemsTitle": "Items",
+  "@orderItemsTitle": {
+    "description": "Order: items heading"
+  },
+  "itemCount": "{name} × {count}",
+  "@itemCount": {
+    "description": "Order line: a counted item",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "itemAboutKg": "{name} · about {kg} kg",
+  "@itemAboutKg": {
+    "description": "Order line: per-kg estimate",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "moreItems": "{first} + {count} more",
+  "@moreItems": {
+    "description": "Order card title with more items",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ordersActive": "Active",
+  "@ordersActive": {
+    "description": "Orders tab: active heading"
+  },
+  "ordersPast": "Past",
+  "@ordersPast": {
+    "description": "Orders tab: past heading"
+  },
+  "ordersLoadError": "Couldn’t load your orders",
+  "@ordersLoadError": {
+    "description": "Orders tab error"
+  },
+  "orderLoadError": "Couldn’t load this order",
+  "@orderLoadError": {
+    "description": "Order screen error"
+  },
+  "orderNotFound": "This order isn’t available.",
+  "@orderNotFound": {
+    "description": "Order screen: not found"
+  },
+  "bookedOn": "Booked {date}",
+  "@bookedOn": {
+    "description": "Past order tile; {date} formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "statusAccepted": "Accepted",
+  "@statusAccepted": {
+    "description": "Order status"
+  },
+  "statusDeclined": "Declined",
+  "@statusDeclined": {
+    "description": "Order status"
+  },
+  "statusExpired": "No reply",
+  "@statusExpired": {
+    "description": "Order status: the shop did not reply in time"
+  },
+  "statusReceived": "With the shop",
+  "@statusReceived": {
+    "description": "Order status: the shop has the items"
+  },
+  "statusInProgress": "In progress",
+  "@statusInProgress": {
+    "description": "Order status"
+  },
+  "statusCollected": "Collected",
+  "@statusCollected": {
+    "description": "Order status: delivered / completed"
+  },
+  "statusNoShow": "Not dropped off",
+  "@statusNoShow": {
+    "description": "Order status: no-show"
+  },
+  "statusCancelled": "Cancelled",
+  "@statusCancelled": {
+    "description": "Order status"
+  },
+  "statusProblem": "Problem reported",
+  "@statusProblem": {
+    "description": "Order status: disputed"
+  },
+  "statusResolved": "Resolved",
+  "@statusResolved": {
+    "description": "Order status"
+  },
+  "statusUpdated": "Updated",
+  "@statusUpdated": {
+    "description": "Order status: any other"
+  },
+  "expressOption": "Express",
+  "@expressOption": {
+    "description": "Booking: express choice title"
+  },
+  "expressDetail": "Ready sooner, {pct}% extra",
+  "@expressDetail": {
+    "description": "Booking: express choice detail",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "expressNote": "Choose an earlier date. The shop confirms it when it accepts.",
+  "@expressNote": {
+    "description": "Booking: under the ready date with express"
+  },
+  "billExpress": "Express (+{pct}%)",
+  "@billExpress": {
+    "description": "Bill line: express surcharge",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "bookNoExpress": "Express isn’t available for these items any more. Turn it off and send again.",
+  "@bookNoExpress": {
+    "description": "Booking refused"
+  },
+  "savedAddresses": "Saved addresses",
+  "@savedAddresses": {
+    "description": "Profile: saved addresses"
+  },
+  "addressHome": "Home",
+  "@addressHome": {
+    "description": "Address kind"
+  },
+  "addressOffice": "Office",
+  "@addressOffice": {
+    "description": "Address kind"
+  },
+  "addressOther": "Other",
+  "@addressOther": {
+    "description": "Address kind"
+  },
+  "addressNameLabel": "Name this place",
+  "@addressNameLabel": {
+    "description": "Address sheet: name for an Other address"
+  },
+  "addressNameHint": "Mum’s place, hostel…",
+  "@addressNameHint": {
+    "description": "Address sheet: name hint"
+  },
+  "addressNameError": "Give it a name, or choose Home or Office.",
+  "@addressNameError": {
+    "description": "Address sheet: Other without a name"
+  },
+  "addAddress": "Add address",
+  "@addAddress": {
+    "description": "Saved addresses: add"
+  },
+  "editAddress": "Edit address",
+  "@editAddress": {
+    "description": "Saved addresses: edit sheet title"
+  },
+  "saveAddress": "Save address",
+  "@saveAddress": {
+    "description": "Address sheet: save"
+  },
+  "addressSaved": "Address saved",
+  "@addressSaved": {
+    "description": "Toast"
+  },
+  "addressDeleted": "Address deleted",
+  "@addressDeleted": {
+    "description": "Toast"
+  },
+  "addressSaveFailed": "Couldn’t save the address. Try again.",
+  "@addressSaveFailed": {
+    "description": "Toast"
+  },
+  "addressDeleteFailed": "Couldn’t delete the address. Try again.",
+  "@addressDeleteFailed": {
+    "description": "Toast"
+  },
+  "addressLimit": "You can save up to 10 addresses. Delete one first.",
+  "@addressLimit": {
+    "description": "Toast / note"
+  },
+  "deleteAddressTitle": "Delete this address?",
+  "@deleteAddressTitle": {
+    "description": "Dialog"
+  },
+  "deleteAddressBody": "Orders you already booked keep their address.",
+  "@deleteAddressBody": {
+    "description": "Dialog body"
+  },
+  "deleteAddressAction": "Delete",
+  "@deleteAddressAction": {
+    "description": "Dialog confirm / delete button"
+  },
+  "deleteAddressNamed": "Delete {name}",
+  "@deleteAddressNamed": {
+    "description": "Screen reader: delete a saved address",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editAddressNamed": "Edit {name}",
+  "@editAddressNamed": {
+    "description": "Screen reader: edit a saved address",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noAddressesTitle": "No saved addresses",
+  "@noAddressesTitle": {
+    "description": "Empty state"
+  },
+  "noAddressesBody": "Save your home or office to book pickups faster.",
+  "@noAddressesBody": {
+    "description": "Empty state"
+  },
+  "addressesPrivacy": "Only you see these. A shop sees an address only on an order you book with pickup.",
+  "@addressesPrivacy": {
+    "description": "Saved addresses: privacy note"
+  },
+  "addressesLoadError": "Couldn’t load your addresses",
+  "@addressesLoadError": {
+    "description": "Error"
+  },
+  "saveThisAddress": "Save this address for next time",
+  "@saveThisAddress": {
+    "description": "Booking: save the typed pickup address"
+  },
+  "newAddress": "New address",
+  "@newAddress": {
+    "description": "Booking: type a new pickup address"
+  },
+  "cancelWhyTitle": "Why are you cancelling?",
+  "@cancelWhyTitle": {
+    "description": "Cancel sheet title"
+  },
+  "cancelFreeNote": "Free to cancel until the shop has your items. The shop sees your reason.",
+  "@cancelFreeNote": {
+    "description": "Cancel sheet note"
+  },
+  "cancelChangedMind": "I changed my mind",
+  "@cancelChangedMind": {
+    "description": "Cancel reason"
+  },
+  "cancelBookedElsewhere": "I booked another shop",
+  "@cancelBookedElsewhere": {
+    "description": "Cancel reason"
+  },
+  "cancelWrongDetails": "I picked the wrong items",
+  "@cancelWrongDetails": {
+    "description": "Cancel reason"
+  },
+  "cancelTimeDoesNotSuit": "The time doesn’t suit me",
+  "@cancelTimeDoesNotSuit": {
+    "description": "Cancel reason"
+  },
+  "cancelOther": "Something else",
+  "@cancelOther": {
+    "description": "Cancel reason: free text"
+  },
+  "cancelOtherHint": "Tell the shop why",
+  "@cancelOtherHint": {
+    "description": "Cancel: free text hint"
+  },
+  "cancelReasonError": "Choose a reason, or write one.",
+  "@cancelReasonError": {
+    "description": "Cancel: nothing chosen"
+  },
+  "cancelRequest": "Cancel request",
+  "@cancelRequest": {
+    "description": "Order: cancel button and sheet confirm"
+  },
+  "requestCancelled": "Request cancelled",
+  "@requestCancelled": {
+    "description": "Toast"
+  },
+  "cancelFailed": "Couldn’t cancel. Try again.",
+  "@cancelFailed": {
+    "description": "Toast"
+  },
+  "appDiscountLabel": "App booking discount",
+  "@appDiscountLabel": {
+    "description": "Shop details: owner sets the discount"
+  },
+  "appDiscountHelper": "Off orders booked in the Dwaartak app, 0–30%. Customers see it on your shop page. Your prices include GST.",
+  "@appDiscountHelper": {
+    "description": "Shop details: discount helper"
+  },
+  "appDiscountError": "Enter 0 to 30.",
+  "@appDiscountError": {
+    "description": "Shop details: discount out of range"
   }
 }

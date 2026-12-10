@@ -147,6 +147,7 @@ void main() {
     expect(find.text('Patia, Bhubaneswar'), findsOneWidget);
     expect(find.text('Open now · closes 8:30 PM'), findsOneWidget);
     expect(find.text('Replies to 92% · usually within 20 min'), findsOneWidget);
+    expect(find.text('Book in the app, save 10%'), findsOneWidget);
 
     await scrollTo(tester, find.text('Home measurement'));
     expect(find.text('₹100 · within 5 km'), findsOneWidget);
@@ -167,8 +168,8 @@ void main() {
     await scrollTo(tester, find.text('See all 126 reviews'));
     expect(find.text('Reply from the shop'), findsOneWidget);
     expect(find.text('Thank you, see you for Raja!'), findsOneWidget);
-    // No "from ₹" anywhere outside the price list, and no booking button yet.
-    expect(find.text('Request'), findsNothing);
+    // Quick jobs are booked from the bar at the bottom (Section 5).
+    expect(find.text('Book now'), findsOneWidget);
   });
 
   testWidgets('call, WhatsApp and directions open the right apps', (tester) async {

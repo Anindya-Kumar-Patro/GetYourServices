@@ -187,6 +187,30 @@ void main() {
       expect(setup.shop.details.expressSurchargePct, 50);
     });
 
+    testWidgets('the owner sets the app discount, 0 to 30 %', (tester) async {
+      await pumpApp(tester);
+      await openShopTab(tester);
+      await tapText(tester, 'Shop details');
+      await type(tester, 'App booking discount', '31');
+      await tapText(tester, 'Save');
+      expect(find.text('Enter 0 to 30.'), findsOneWidget);
+      expect(setup.calls.where((c) => c.startsWith('setAppDiscount')), isEmpty);
+      await type(tester, 'App booking discount', '15');
+      await tapText(tester, 'Save');
+      expect(setup.calls, contains('setAppDiscount p1 15'));
+      expect(setup.shop.details.appDiscountPct, 15);
+    });
+
+    testWidgets('a manager does not see the discount', (tester) async {
+      await pumpApp(tester, role: 'manager');
+      await openShopTab(tester);
+      await tapText(tester, 'Shop details');
+      expect(find.widgetWithText(AppTextField, 'App booking discount'), findsNothing);
+      await tapText(tester, 'Women');
+      await tapText(tester, 'Save');
+      expect(setup.calls.where((c) => c.startsWith('setAppDiscount')), isEmpty);
+    });
+
     testWidgets('leaving with unsaved changes asks first', (tester) async {
       await pumpApp(tester);
       await openShopTab(tester);

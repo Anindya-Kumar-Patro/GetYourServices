@@ -12,6 +12,7 @@ export 'src/components/checklist_tile.dart';
 export 'src/components/feedback_states.dart';
 export 'src/components/measurement.dart';
 export 'src/components/navigation.dart';
+export 'src/components/offer_banner.dart';
 export 'src/components/order_card.dart';
 export 'src/components/otp_field.dart';
 export 'src/components/overlays.dart';

@@ -82,10 +82,17 @@ class ServiceLine {
     this.pricePaise,
     this.expressAllowed = false,
     this.earliestReady,
+    this.flowType = 'custom_order',
   });
 
   final String id;
   final int categoryId;
+
+  /// custom_order, quick_job or catalogue: how the service is booked.
+  final String flowType;
+
+  /// Booked in the app in this section: drop off or pickup, priced from the list.
+  bool get isQuickJob => flowType == 'quick_job';
   final Map<String, String> names;
   final PricingMode mode;
 
@@ -187,6 +194,7 @@ class ShopProfile {
     this.replyRatePct,
     this.replyMedianMinutes,
     this.onTimePct,
+    this.appDiscountPct = 0,
     this.categoryIds = const [],
     this.hours = const [],
     this.holidays = const [],
@@ -226,6 +234,7 @@ class ShopProfile {
       replyRatePct: i('reply_rate_pct'),
       replyMedianMinutes: i('reply_p50_minutes'),
       onTimePct: i('on_time_pct'),
+      appDiscountPct: i('app_discount_pct') ?? 0,
       categoryIds: [for (final x in j['category_ids'] as List? ?? const []) (x as num).toInt()],
       hours: [for (final h in j['hours'] as List? ?? const []) OpeningHours.fromJson(h as Map<String, dynamic>)],
       holidays: [
@@ -243,6 +252,7 @@ class ShopProfile {
             turnaroundDays: (s['turnaround_days'] as num).toInt(),
             expressAllowed: s['express_allowed'] as bool? ?? false,
             earliestReady: _date(s['earliest_ready']),
+            flowType: s['flow_type'] as String? ?? 'custom_order',
           ),
       ],
       items: [
@@ -298,6 +308,9 @@ class ShopProfile {
   final int? replyRatePct;
   final int? replyMedianMinutes;
   final int? onTimePct;
+
+  /// Off orders booked in the app, 0-30 %. The shop's prices include GST.
+  final int appDiscountPct;
   final List<int> categoryIds;
   final List<OpeningHours> hours;
 
@@ -311,6 +324,15 @@ class ShopProfile {
 
   /// The newest three.
   final List<ReviewItem> reviews;
+
+  /// Services a customer can book in the app now (quick jobs).
+  List<ServiceLine> get bookable => [
+    for (final s in services)
+      if (s.isQuickJob) s,
+  ];
+
+  /// Pickup is offered and costs nothing.
+  bool get freePickup => pickup && (pickupFeePaise ?? 0) == 0;
 
   int get visibleReviewCount => ratingBars.fold(0, (a, b) => a + b);
 

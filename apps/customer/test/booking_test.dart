@@ -1,0 +1,493 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gys_core/gys_core.dart';
+import 'package:gys_core/testing.dart';
+import 'package:gys_customer/main.dart';
+import 'package:gys_customer/src/bill.dart';
+import 'package:gys_customer/src/booking_screen.dart';
+import 'package:gys_customer/src/orders_screen.dart';
+import 'package:gys_customer/src/shop_screen.dart';
+import 'package:gys_design_system/gys_design_system.dart';
+import 'package:gys_design_system/testing.dart';
+import 'package:gys_l10n/gys_l10n.dart';
+import 'package:gys_shell/gys_shell.dart';
+import 'package:material_ui/material_ui.dart';
+
+class _Saved implements LanguagePreference {
+  new(this.code);
+
+  final String code;
+
+  @override
+  Future<String?> read() async => code;
+
+  @override
+  Future<void> write(String c) async {}
+}
+
+/// Monday 7 Dec 2026, 11:00 IST.
+final _monday11 = DateTime.utc(2026, 12, 7, 5, 30);
+
+ShopProfile _shop({
+  int discount = 10,
+  bool pickup = true,
+  int? pickupFee = 3000,
+  bool accepting = true,
+  bool quick = true,
+}) {
+  final p = FakeShopRepository.sampleProfile;
+  return ShopProfile(
+    id: p.id,
+    name: p.name,
+    areaNames: p.areaNames,
+    cityNames: p.cityNames,
+    address: p.address,
+    lat: p.lat,
+    lng: p.lng,
+    acceptingRequests: accepting,
+    hours: p.hours,
+    holidays: p.holidays,
+    categoryIds: p.categoryIds,
+    pickup: pickup,
+    pickupFeePaise: pickupFee,
+    pickupRadiusKm: 4,
+    express: true,
+    expressSurchargePct: 50,
+    appDiscountPct: discount,
+    services: [
+      for (final s in p.services)
+        if (quick || !s.isQuickJob) s,
+    ],
+  );
+}
+
+void main() {
+  setUpAll(loadAppFonts);
+
+  late FakeBookingRepository bookings;
+  late FakeAddressRepository addresses;
+  setUp(() {
+    bookings = FakeBookingRepository()..now = () => _monday11;
+    addresses = FakeAddressRepository();
+  });
+
+  Future<void> pumpApp(WidgetTester tester, {String lang = 'en', ShopProfile? shop}) async {
+    tester.view
+      ..physicalSize = const Size(390 * 2, 844 * 2)
+      ..devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appConfigResultProvider.overrideWithValue(
+            AppConfig.fromMap(const {
+              'APP_FLAVOR': 'dev',
+              'SUPABASE_URL': 'http://127.0.0.1:54321',
+              'SUPABASE_PUBLISHABLE_KEY': 'sb_publishable_test',
+            }),
+          ),
+          supabaseReadyProvider.overrideWith((ref) async {}),
+          remoteAppConfigProvider.overrideWith(
+            (ref) async => const Ok(RemoteAppConfig(minVersion: '0.1.0', maintenanceMode: false)),
+          ),
+          appVersionProvider.overrideWith((ref) async => '0.1.0'),
+          minimumSplashProvider.overrideWithValue(Duration.zero),
+          languagePreferenceProvider.overrideWithValue(_Saved(lang)),
+          isOnlineProvider.overrideWith((ref) => Stream.value(true)),
+          authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),
+          accountRepositoryProvider.overrideWithValue(FakeAccountRepository(profile: onboardedProfile)),
+          discoveryRepositoryProvider.overrideWithValue(FakeDiscoveryRepository()),
+          favouritesRepositoryProvider.overrideWithValue(FakeFavouritesRepository()),
+          locationServiceProvider.overrideWithValue(FakeLocationService()),
+          locationPromptStoreProvider.overrideWithValue(FakeLocationPromptStore(wasAsked: true)),
+          shopRepositoryProvider.overrideWithValue(FakeShopRepository(profiles: {'s1': shop ?? _shop()})),
+          bookingRepositoryProvider.overrideWithValue(bookings),
+          addressRepositoryProvider.overrideWithValue(addresses),
+          nowProvider.overrideWithValue(() => _monday11),
+        ],
+        child: GysShellApp(title: 'Test', packageName: 'in.dwaartak.app', tabs: tabs),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> openShop(WidgetTester tester, {String lang = 'en', ShopProfile? shop}) async {
+    await pumpApp(tester, lang: lang, shop: shop);
+    await tester.ensureVisible(find.text('Maa Tarini Tailors').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Maa Tarini Tailors').first);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> openBooking(
+    WidgetTester tester, {
+    String lang = 'en',
+    ShopProfile? shop,
+    String book = 'Book now',
+  }) async {
+    await openShop(tester, lang: lang, shop: shop);
+    await tester.tap(find.text(book));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> tapVisible(WidgetTester tester, Finder f) async {
+    await tester.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await tester.tap(f);
+    await tester.pumpAndSettle();
+  }
+
+  // ------------------------------------------------------------------ shop page
+  group('shop page', () {
+    testWidgets('discount banner and Book now', (tester) async {
+      await openShop(tester);
+      expect(find.text('Book in the app, save 10%'), findsOneWidget);
+      expect(find.text('Prices include GST. You pay the shop directly.'), findsOneWidget);
+      expect(find.text('Book now'), findsOneWidget);
+    });
+
+    testWidgets('no discount but free pickup: that is the banner', (tester) async {
+      await openShop(tester, shop: _shop(discount: 0, pickupFee: 0));
+      expect(find.text('Free pickup when you book in the app'), findsOneWidget);
+    });
+
+    testWidgets('no discount and paid pickup: no banner', (tester) async {
+      await openShop(tester, shop: _shop(discount: 0));
+      expect(find.byType(AppOfferBanner), findsNothing);
+      expect(find.text('Book now'), findsOneWidget);
+    });
+
+    testWidgets('a paused shop has no Book now', (tester) async {
+      await openShop(tester, shop: _shop(accepting: false));
+      expect(find.text('Book now'), findsNothing);
+    });
+
+    testWidgets('a shop without quick jobs has no Book now and no banner', (tester) async {
+      await openShop(tester, shop: _shop(quick: false));
+      expect(find.text('Book now'), findsNothing);
+      expect(find.byType(AppOfferBanner), findsNothing);
+    });
+  });
+
+  // ------------------------------------------------------------------ booking
+  testWidgets('drop-off: pick items and a time, see the date and estimate, send', (tester) async {
+    await openBooking(tester);
+    expect(find.byType(BookingScreen), findsOneWidget);
+    expect(find.text('One request is for one kind of work. Book other kinds separately.'), findsOneWidget);
+    expect(find.text('Fall & pico'), findsOneWidget);
+    expect(find.text('Wash & iron'), findsNothing);
+
+    // Nothing picked: sending shows what is missing and sends nothing.
+    await tester.tap(find.text('Send request'));
+    await tester.pumpAndSettle();
+    expect(find.text('Add at least one item.'), findsOneWidget);
+    expect(bookings.requests, isEmpty);
+
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byTooltip('Add one'));
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Add at least one item.'), findsNothing);
+    await tester.scrollUntilVisible(find.text('Choose a time.'), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Choose a time.'), findsOneWidget);
+
+    // Today from 12:00 (the shop has its reply hour first).
+    expect(find.text('Today'), findsOneWidget);
+    expect(find.text('11:00 AM – 12:00 PM'), findsNothing);
+    await tapVisible(tester, find.text('12:00 PM – 1:00 PM'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    // 1-day turnaround from today.
+    expect(find.text('Ready tomorrow'), findsOneWidget);
+    expect(find.text('The earliest this shop can do it. You can choose a later date.'), findsOneWidget);
+
+    // 2 x Rs 60 = 120, less 10 % = 108.
+    await tester.scrollUntilVisible(find.text('App discount (10%)'), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text('₹120'), findsOneWidget);
+    expect(find.text('− ₹12'), findsOneWidget);
+    expect(find.text('₹108'), findsNWidgets(2)); // bill and the bar
+    expect(find.text('Pickup'), findsNothing);
+
+    await tester.tap(find.text('Send request'));
+    await tester.pumpAndSettle();
+    final r = bookings.requests.single;
+    expect(r.handOver, HandOver.dropoff);
+    expect(r.lines.single.toJson(), {'service_id': 'sv3', 'qty': 2});
+    expect(r.window.start, DateTime.utc(2026, 12, 7, 6, 30));
+    expect(r.readyDate, isNull);
+    expect(r.pickupAddress, isNull);
+
+    // The new order: waiting for the shop, with its reply deadline.
+    expect(find.byType(OrderScreen), findsOneWidget);
+    expect(find.text('Request sent'), findsOneWidget);
+    expect(find.text('Waiting for Maa Tarini Tailors to reply'), findsOneWidget);
+    expect(find.text('They reply by Today · 12:00 PM.'), findsOneWidget);
+    expect(find.text('Drop off: Today · 12:00 PM – 1:00 PM'), findsOneWidget);
+    expect(find.text('Fall & pico × 2'), findsOneWidget);
+
+    // Done goes back to the shop page.
+    await tester.ensureVisible(find.text('Done'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ShopScreen), findsOneWidget);
+  });
+
+  testWidgets('pickup by weight: address, fee, kg estimate', (tester) async {
+    await openBooking(tester);
+    await tester.tap(find.text('Laundry'));
+    await tester.pumpAndSettle();
+    expect(find.text('Fall & pico'), findsNothing);
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+    expect(find.text('Approximate weight'), findsOneWidget);
+
+    await tapVisible(tester, find.text('Pick it up from me'));
+    expect(find.text('₹30 pickup fee · within 4 km'), findsOneWidget);
+    expect(find.text('When should the shop come?'), findsOneWidget);
+    await tapVisible(tester, find.text('Tomorrow'));
+    await tapVisible(tester, find.text('10:00 AM – 11:00 AM'));
+
+    await tester.tap(find.text('Send request'));
+    await tester.pumpAndSettle();
+    expect(bookings.requests, isEmpty);
+    await tester.scrollUntilVisible(
+      find.text('Enter the address (at least 5 letters).'),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.enterText(find.byType(TextField).first, 'Flat 4B, Sai Residency, Patia');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+
+    // 2 kg x Rs 80 = 160, less 10 % = 144, + Rs 30 pickup = 174.
+    expect(find.text('₹174'), findsWidgets);
+    await tester.tap(find.text('Send request'));
+    await tester.pumpAndSettle();
+    final r = bookings.requests.single;
+    expect(r.handOver, HandOver.pickup);
+    expect(r.lines.single.toJson(), {'service_id': 'sv4', 'weight_g': 2000});
+    expect(r.pickupAddress, 'Flat 4B, Sai Residency, Patia');
+    expect(find.text('Pickup: Tomorrow · 10:00 AM – 11:00 AM'), findsOneWidget);
+    expect(find.text('Wash & iron · about 2 kg'), findsOneWidget);
+  });
+
+  testWidgets('a refused booking says why and stays on the form', (tester) async {
+    await openBooking(tester);
+    await tester.tap(find.byTooltip('Add one'));
+    await tapVisible(tester, find.text('12:00 PM – 1:00 PM'));
+    bookings.failure = const BookingRefused(BookingProblem.fullyBooked);
+    await tester.tap(find.text('Send request'));
+    await tester.pumpAndSettle();
+    expect(find.text('This shop is fully booked. Try another shop.'), findsOneWidget);
+    expect(find.byType(BookingScreen), findsOneWidget);
+  });
+
+  testWidgets('express only when chosen: earlier date, surcharge on the bill', (tester) async {
+    await openBooking(tester);
+    await tester.tap(find.text('Laundry'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('12:00 PM – 1:00 PM'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    // Normal: ready in 2 days, no express line.
+    expect(find.text('Ready by Wed, 9 Dec'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Express'), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Ready sooner, 50% extra'), findsOneWidget);
+    expect(find.textContaining('Express (+'), findsNothing);
+
+    await tapVisible(tester, find.text('Express'));
+    expect(find.text('Ready tomorrow'), findsOneWidget);
+    expect(find.text('Choose an earlier date. The shop confirms it when it accepts.'), findsOneWidget);
+    // 2 kg x 80 = 160 + 80 express - 24 discount = 216.
+    await tester.scrollUntilVisible(find.text('Express (+50%)'), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text('+ ₹80'), findsOneWidget);
+    expect(find.text('₹216'), findsWidgets);
+
+    await tester.tap(find.text('Send request'));
+    await tester.pumpAndSettle();
+    final r = bookings.requests.single;
+    expect(r.express, isTrue);
+    expect(r.readyDate, DateTime.utc(2026, 12, 8));
+  });
+
+  testWidgets('pickup from a saved address, or save a new one', (tester) async {
+    addresses.addresses.add(
+      const SavedAddress(id: 'h', kind: AddressKind.home, address: 'Flat 4B, Sai Residency, Patia'),
+    );
+    await openBooking(tester);
+    await tester.tap(find.byTooltip('Add one'));
+    await tapVisible(tester, find.text('Pick it up from me'));
+    await tapVisible(tester, find.text('Home'));
+    expect(find.text('Flat 4B, Sai Residency, Patia'), findsOneWidget);
+    // A saved address offers no "save" switch.
+    expect(find.text('Save this address for next time'), findsNothing);
+
+    await tapVisible(tester, find.text('New address'));
+    await tester.enterText(find.byType(TextField).first, 'Room 12, KIIT hostel 5');
+    await tester.pump();
+    await tapVisible(tester, find.text('Save this address for next time'));
+    await tapVisible(tester, find.text('Other'));
+    await tapVisible(tester, find.text('12:00 PM – 1:00 PM'));
+    await tester.tap(find.text('Send request'));
+    await tester.pumpAndSettle();
+    // Other needs a name.
+    expect(bookings.requests, isEmpty);
+    await tester.scrollUntilVisible(
+      find.text('Give it a name, or choose Home or Office.'),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.enterText(
+      find.descendant(of: find.widgetWithText(AppTextField, 'Name this place'), matching: find.byType(TextField)),
+      'Hostel',
+    );
+    await tester.pump();
+    await tester.tap(find.text('Send request'));
+    await tester.pumpAndSettle();
+    expect(bookings.requests.single.pickupAddress, 'Room 12, KIIT hostel 5');
+    expect(addresses.addresses.last.name, 'Hostel');
+    expect(addresses.addresses.last.address, 'Room 12, KIIT hostel 5');
+  });
+
+  testWidgets('cancel a request with a reason', (tester) async {
+    await openBooking(tester);
+    await tester.tap(find.byTooltip('Add one'));
+    await tapVisible(tester, find.text('12:00 PM – 1:00 PM'));
+    await tester.tap(find.text('Send request'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Cancel request'));
+    expect(find.text('Why are you cancelling?'), findsOneWidget);
+    // Nothing chosen: says so.
+    await tester.tap(find.widgetWithText(AppButton, 'Cancel request').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Choose a reason, or write one.'), findsOneWidget);
+    await tester.tap(find.text('I booked another shop'));
+    await tester.pump();
+    await tester.tap(find.widgetWithText(AppButton, 'Cancel request').last);
+    await tester.pumpAndSettle();
+    expect(bookings.cancels.single.reason, 'booked_elsewhere');
+    expect(find.text('Request cancelled'), findsOneWidget);
+    expect(find.text('Reason: I booked another shop'), findsOneWidget);
+    expect(find.widgetWithText(AppButton, 'Cancel request'), findsNothing);
+  });
+
+  testWidgets('cancel in my own words', (tester) async {
+    await openBooking(tester);
+    await tester.tap(find.byTooltip('Add one'));
+    await tapVisible(tester, find.text('12:00 PM – 1:00 PM'));
+    await tester.tap(find.text('Send request'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Cancel request'));
+    await tester.tap(find.text('Something else'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.descendant(of: find.widgetWithText(AppTextField, 'Something else'), matching: find.byType(TextField)),
+      'Going out of town',
+    );
+    await tester.pump();
+    await tester.tap(find.widgetWithText(AppButton, 'Cancel request').last);
+    await tester.pumpAndSettle();
+    expect(bookings.cancels.single.reason, 'Going out of town');
+    expect(find.text('Reason: Going out of town'), findsOneWidget);
+  });
+
+  // ------------------------------------------------------------------ saved addresses
+  testWidgets('saved addresses: add, rename, delete', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.byType(NavigationDestination).at(2));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Saved addresses'));
+    await tester.tap(find.text('Saved addresses'));
+    await tester.pumpAndSettle();
+    expect(find.text('No saved addresses'), findsOneWidget);
+
+    await tester.tap(find.text('Add address'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.descendant(of: find.widgetWithText(AppTextField, 'Pickup address'), matching: find.byType(TextField)),
+      'Flat 4B, Sai Residency, Patia',
+    );
+    await tester.tap(find.text('Save address'));
+    await tester.pumpAndSettle();
+    expect(find.text('Address saved'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Flat 4B, Sai Residency, Patia'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Edit Home'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Office').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save address'));
+    await tester.pumpAndSettle();
+    expect(addresses.addresses.single.kind, AddressKind.office);
+    expect(find.text('Office'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Delete Office'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete').last);
+    await tester.pumpAndSettle();
+    expect(addresses.addresses, isEmpty);
+    expect(find.text('No saved addresses'), findsOneWidget);
+  });
+
+  // ------------------------------------------------------------------ orders tab
+  testWidgets('Orders tab: active orders with progress, then past ones', (tester) async {
+    final shop = _shop();
+    final fall = shop.services.firstWhere((s) => s.id == 'sv3');
+    CustomerOrder order(String id, OrderStatus status, DateTime created) => CustomerOrder(
+      id: id,
+      code: 'BBS-2612-00$id',
+      status: status,
+      shopId: 's1',
+      shopName: 'Maa Tarini Tailors',
+      handOver: HandOver.dropoff,
+      createdAt: created,
+      readyDate: DateTime.utc(2026, 12, 9),
+      lines: [OrderLine(names: fall.names, mode: fall.mode, qty: 3, unitPricePaise: 6000)],
+      bill: const Bill(itemsPaise: 18000, discountPct: 10),
+    );
+    bookings.orders.addAll([
+      order('42', OrderStatus.accepted, _monday11),
+      order('17', OrderStatus.cancelledByCustomer, DateTime.utc(2026, 11, 20)),
+    ]);
+    await pumpApp(tester);
+    await tester.tap(find.byType(NavigationDestination).at(1));
+    await tester.pumpAndSettle();
+    expect(find.text('Active'), findsOneWidget);
+    expect(find.text('Past'), findsOneWidget);
+    expect(find.text('Accepted'), findsOneWidget);
+    expect(find.text('Cancelled'), findsOneWidget);
+    expect(find.text('Maa Tarini Tailors · Booked Fri, 20 Nov'), findsOneWidget);
+
+    await tester.tap(find.text('Accepted'));
+    await tester.pumpAndSettle();
+    expect(find.text('Maa Tarini Tailors accepted'), findsOneWidget);
+    expect(find.text('Fall & pico × 3'), findsOneWidget);
+    expect(find.text('₹162'), findsOneWidget);
+  });
+
+  // ------------------------------------------------------------------ goldens
+  for (final lang in ['en', 'or', 'hi']) {
+    for (final scale in [1.0, 2.0]) {
+      testWidgets('booking $lang ${scale == 1 ? '100' : '200'}', (tester) async {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        final l = await AppLocalizations.delegate.load(Locale(lang));
+        await openBooking(tester, lang: lang, book: l.bookNow);
+        await tester.tap(find.byType(AppChip).at(1)); // Laundry
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l.addToRequest));
+        await tester.pumpAndSettle();
+        if (scale == 1) {
+          await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/booking_$lang.png'));
+        }
+        // The whole form lays out at 200 % (no overflow while scrolling).
+        await tester.scrollUntilVisible(find.byType(BillSummary), 300, scrollable: find.byType(Scrollable).first);
+      });
+    }
+  }
+}
