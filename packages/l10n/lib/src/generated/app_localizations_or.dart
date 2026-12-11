@@ -2960,4 +2960,154 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get notifOther => 'ଆପଣଙ୍କ ପାଇଁ ନୂଆ ଖବର';
+
+  @override
+  String get askTheShop => 'ଦୋକାନକୁ ପଚାରନ୍ତୁ';
+
+  @override
+  String get chatWithShop => 'ଦୋକାନ ସହ ଚାଟ୍';
+
+  @override
+  String get chatWithCustomer => 'ଗ୍ରାହକଙ୍କ ସହ ଚାଟ୍';
+
+  @override
+  String get chatsTitle => 'ଚାଟ୍';
+
+  @override
+  String get chatsEmptyTitle => 'ଏପର୍ଯ୍ୟନ୍ତ ଚାଟ୍ ନାହିଁ';
+
+  @override
+  String get chatsEmptyBodyCustomer => 'ଦୋକାନ ପୃଷ୍ଠାରୁ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ, କିମ୍ବା ଅର୍ଡର ବିଷୟରେ ଚାଟ୍ କରନ୍ତୁ।';
+
+  @override
+  String get chatsEmptyBodyShop => 'ଗ୍ରାହକଙ୍କ ପ୍ରଶ୍ନ ଓ ଅର୍ଡର ଚାଟ୍ ଏଠାରେ ଦେଖାଯିବ।';
+
+  @override
+  String get chatsLoadError => 'ଚାଟ୍ ଖୋଲିହେଲା ନାହିଁ';
+
+  @override
+  String get chatLoadError => 'ଏହି ଚାଟ୍ ଖୋଲିହେଲା ନାହିଁ';
+
+  @override
+  String chatAboutOrder(String code) {
+    return 'ଅର୍ଡର $code';
+  }
+
+  @override
+  String get chatQuestion => 'ବୁକିଂ ପୂର୍ବରୁ ପ୍ରଶ୍ନ';
+
+  @override
+  String get chatPhotoPreview => 'ଫଟୋ';
+
+  @override
+  String chatYouPrefix(String text) {
+    return 'ଆପଣ: $text';
+  }
+
+  @override
+  String get chatUnread => 'ନୂଆ';
+
+  @override
+  String get chatHint => 'ମେସେଜ୍ ଲେଖନ୍ତୁ';
+
+  @override
+  String get chatSend => 'ପଠାନ୍ତୁ';
+
+  @override
+  String get chatAddPhoto => 'ଫଟୋ ଯୋଡ଼ନ୍ତୁ';
+
+  @override
+  String get chatTakePhoto => 'ଫଟୋ ଉଠାନ୍ତୁ';
+
+  @override
+  String get chatChoosePhoto => 'ଗ୍ୟାଲେରୀରୁ ବାଛନ୍ତୁ';
+
+  @override
+  String get chatSendFailed => 'ପଠାଇହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get chatTooFast => 'ବହୁତ ଶୀଘ୍ର ପଠାଉଛନ୍ତି। ଏକ ମିନିଟ୍ ଅପେକ୍ଷା କରନ୍ତୁ।';
+
+  @override
+  String get chatClosed => 'ଅର୍ଡର ଶେଷ ହେବାର 7 ଦିନ ପରେ ଏହି ଚାଟ୍ ବନ୍ଦ ହେଲା।';
+
+  @override
+  String get chatBlockedByMe => 'ଆପଣ ଏହି ଚାଟ୍ ବ୍ଲକ୍ କରିଛନ୍ତି। କେହି ମେସେଜ୍ ପଠାଇପାରିବେ ନାହିଁ।';
+
+  @override
+  String get chatBlockedByOther => 'ଏହି ଚାଟ୍ ବ୍ଲକ୍ ଅଛି। ଆପଣ ମେସେଜ୍ ପଠାଇପାରିବେ ନାହିଁ।';
+
+  @override
+  String get chatBlock => 'ଚାଟ୍ ବ୍ଲକ୍ କରନ୍ତୁ';
+
+  @override
+  String get chatUnblock => 'ଅନବ୍ଲକ୍';
+
+  @override
+  String get chatBlockTitle => 'ଏହି ଚାଟ୍ ବ୍ଲକ୍ କରିବେ?';
+
+  @override
+  String get chatBlockBody =>
+      'ଅନବ୍ଲକ୍ ନ କରିବା ପର୍ଯ୍ୟନ୍ତ କେହି ମେସେଜ୍ ପଠାଇପାରିବେ ନାହିଁ। ଅର୍ଡରରେ କିଛି ପ୍ରଭାବ ପଡ଼ିବ ନାହିଁ।';
+
+  @override
+  String get chatMenu => 'ଚାଟ୍ ବିକଳ୍ପ';
+
+  @override
+  String get chatReport => 'ମେସେଜ୍ ରିପୋର୍ଟ କରନ୍ତୁ';
+
+  @override
+  String get chatReportTitle => 'ଏହି ମେସେଜ୍‌ରେ କ’ଣ ଭୁଲ୍?';
+
+  @override
+  String get chatReportNote => 'ଯାଞ୍ଚ ପାଇଁ ଦ୍ୱାରତକ ଏହି ଚାଟ୍ ପଢ଼ିବ। କିଏ ରିପୋର୍ଟ କଲେ ଅନ୍ୟ ପକ୍ଷକୁ ଜଣାଯିବ ନାହିଁ।';
+
+  @override
+  String get chatReportAbusive => 'ଅଭଦ୍ର ବା ଗାଳି';
+
+  @override
+  String get chatReportSpam => 'ସ୍ପାମ୍ ବା ବିଜ୍ଞାପନ';
+
+  @override
+  String get chatReportUnsafe => 'ମୋତେ ଅସୁରକ୍ଷିତ ଲାଗୁଛି';
+
+  @override
+  String get chatReportOther => 'ଅନ୍ୟ କିଛି';
+
+  @override
+  String get chatReportNoteHint => 'କ’ଣ ହେଲା କୁହନ୍ତୁ';
+
+  @override
+  String get chatReportNoteError => 'କ’ଣ ହେଲା କୁହନ୍ତୁ (ଅତି କମରେ 2ଟି ଅକ୍ଷର)।';
+
+  @override
+  String get chatReportSend => 'ରିପୋର୍ଟ ପଠାନ୍ତୁ';
+
+  @override
+  String get chatReported => 'ଧନ୍ୟବାଦ। ଆମେ ଦେଖିବୁ।';
+
+  @override
+  String get chatReportedAlready => 'ଆପଣ ଏହି ମେସେଜ୍ ଆଗରୁ ରିପୋର୍ଟ କରିଛନ୍ତି।';
+
+  @override
+  String get chatReportFailed => 'ରିପୋର୍ଟ ପଠାଇହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String chatStaffCode(String code) {
+    return '$code';
+  }
+
+  @override
+  String get chatPhotoUnavailable => 'ଫଟୋ ମିଳୁନାହିଁ';
+
+  @override
+  String get chatPrivacy => 'ଫୋନ୍ ନମ୍ବର ଲୁଚି ରହେ। କାମ ବିଷୟରେ ଚାଟ୍ କରନ୍ତୁ।';
+
+  @override
+  String chatsUnread(int count) {
+    return 'ଚାଟ୍, $countଟି ପଢ଼ା ହୋଇନାହିଁ';
+  }
+
+  @override
+  String get chatOpenFailed => 'ଚାଟ୍ ଖୋଲିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
 }

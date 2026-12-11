@@ -10,7 +10,11 @@ import 'package:material_ui/material_ui.dart';
 
 /// The shell screens at phone size: light/dark × en/or/hi × 100/200% text.
 /// A 200% overflow fails the test before the golden compares.
+/// Chats for this file's tests (replaced in setUp where needed).
+FakeChatRepository chatFake = FakeChatRepository();
+
 void main() {
+  setUp(() => chatFake = FakeChatRepository());
   setUpAll(loadAppFonts);
 
   final screens = <String, Widget Function()>{
@@ -44,6 +48,7 @@ void main() {
                 overrides: [
                   startupProvider.overrideWith((ref) async => const StartupMaintenance()),
                   languagePreferenceProvider.overrideWithValue(_NoopPreference()),
+                  chatRepositoryProvider.overrideWithValue(chatFake),
                   notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
                   shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
                   authRepositoryProvider.overrideWithValue(FakeAuthRepository(googleAvailable: true)),

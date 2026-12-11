@@ -33,7 +33,11 @@ ShopMembership _shop({String role = 'owner'}) => ShopMembership(
 final DateTime _today = todayInIndia();
 DateTime _day(int fromToday) => _today.add(Duration(days: fromToday));
 
+/// Chats for this file's tests (replaced in setUp where needed).
+FakeChatRepository chatFake = FakeChatRepository();
+
 void main() {
+  setUp(() => chatFake = FakeChatRepository());
   setUpAll(loadAppFonts);
 
   late FakeShopSetupRepository setup;
@@ -64,6 +68,7 @@ void main() {
           minimumSplashProvider.overrideWithValue(Duration.zero),
           languagePreferenceProvider.overrideWithValue(_Saved(lang)),
           isOnlineProvider.overrideWith((ref) => Stream.value(true)),
+          chatRepositoryProvider.overrideWithValue(chatFake),
           notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
           shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
           authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),

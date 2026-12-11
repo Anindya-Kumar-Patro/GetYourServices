@@ -341,6 +341,14 @@ class _OrderBody extends ConsumerWidget {
             heading(o.bill.isFinal ? l.billTitle : l.estimateTitle),
             BillSummary(bill: o.bill, showPickup: o.handOver == HandOver.pickup),
 
+            const SizedBox(height: AppSpacing.section),
+            AppButton(
+              label: l.chatWithShop,
+              icon: AppIcons.reply,
+              variant: AppButtonVariant.secondary,
+              expand: true,
+              onPressed: () => openChatVia(context, () => ref.read(chatRepositoryProvider).openOrderChat(o.id)),
+            ),
             // Declined or no reply: similar shops for the same kind of work.
             if (o.status == OrderStatus.declined || o.status == OrderStatus.expired) ...[
               const SizedBox(height: AppSpacing.section),

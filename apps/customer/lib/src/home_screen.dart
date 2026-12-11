@@ -59,6 +59,7 @@ class _CustomerHomeState extends ConsumerState<CustomerHome> {
                   const Row(
                     children: [
                       Expanded(child: _LocationLine()),
+                      ChatsButton(),
                       NotificationBell(),
                     ],
                   ),

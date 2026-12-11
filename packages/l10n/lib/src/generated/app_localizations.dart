@@ -5348,6 +5348,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have an update'**
   String get notifOther;
+
+  /// Shop page: open a chat before booking
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the shop'**
+  String get askTheShop;
+
+  /// Order: open the order chat
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with the shop'**
+  String get chatWithShop;
+
+  /// Shop request: open the order chat
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with the customer'**
+  String get chatWithCustomer;
+
+  /// Chats list title
+  ///
+  /// In en, this message translates to:
+  /// **'Chats'**
+  String get chatsTitle;
+
+  /// Empty chats list
+  ///
+  /// In en, this message translates to:
+  /// **'No chats yet'**
+  String get chatsEmptyTitle;
+
+  /// Empty chats list (customer)
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a shop a question from its page, or chat about an order.'**
+  String get chatsEmptyBodyCustomer;
+
+  /// Empty chats list (shop)
+  ///
+  /// In en, this message translates to:
+  /// **'Customers’ questions and order chats show up here.'**
+  String get chatsEmptyBodyShop;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load chats'**
+  String get chatsLoadError;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open this chat'**
+  String get chatLoadError;
+
+  /// Chat subtitle: about an order
+  ///
+  /// In en, this message translates to:
+  /// **'Order {code}'**
+  String chatAboutOrder(String code);
+
+  /// Chat subtitle: Ask the shop
+  ///
+  /// In en, this message translates to:
+  /// **'Question before booking'**
+  String get chatQuestion;
+
+  /// Chat list: last message was a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get chatPhotoPreview;
+
+  /// Chat list: your last message
+  ///
+  /// In en, this message translates to:
+  /// **'You: {text}'**
+  String chatYouPrefix(String text);
+
+  /// Chat list: unread marker (with a dot)
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get chatUnread;
+
+  /// Chat input hint
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message'**
+  String get chatHint;
+
+  /// Chat: send button
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// Chat: photo button
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get chatAddPhoto;
+
+  /// Chat: camera
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get chatTakePhoto;
+
+  /// Chat: gallery
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get chatChoosePhoto;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send. Try again.'**
+  String get chatSendFailed;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'You’re sending too fast. Wait a minute.'**
+  String get chatTooFast;
+
+  /// Chat: closed note
+  ///
+  /// In en, this message translates to:
+  /// **'This chat closed 7 days after the order ended.'**
+  String get chatClosed;
+
+  /// Chat: you blocked
+  ///
+  /// In en, this message translates to:
+  /// **'You blocked this chat. Nobody can send messages.'**
+  String get chatBlockedByMe;
+
+  /// Chat: other side blocked
+  ///
+  /// In en, this message translates to:
+  /// **'This chat is blocked. You can’t send messages.'**
+  String get chatBlockedByOther;
+
+  /// Chat menu
+  ///
+  /// In en, this message translates to:
+  /// **'Block this chat'**
+  String get chatBlock;
+
+  /// Chat menu / banner
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get chatUnblock;
+
+  /// Dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Block this chat?'**
+  String get chatBlockTitle;
+
+  /// Dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'Neither of you can send messages until you unblock it. Orders are not affected.'**
+  String get chatBlockBody;
+
+  /// Chat: overflow menu tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Chat options'**
+  String get chatMenu;
+
+  /// Message action
+  ///
+  /// In en, this message translates to:
+  /// **'Report message'**
+  String get chatReport;
+
+  /// Report sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'What’s wrong with this message?'**
+  String get chatReportTitle;
+
+  /// Report sheet note
+  ///
+  /// In en, this message translates to:
+  /// **'Dwaartak reads this chat to check. The other side isn’t told who reported.'**
+  String get chatReportNote;
+
+  /// Report reason
+  ///
+  /// In en, this message translates to:
+  /// **'Rude or abusive'**
+  String get chatReportAbusive;
+
+  /// Report reason
+  ///
+  /// In en, this message translates to:
+  /// **'Spam or advertising'**
+  String get chatReportSpam;
+
+  /// Report reason
+  ///
+  /// In en, this message translates to:
+  /// **'Makes me feel unsafe'**
+  String get chatReportUnsafe;
+
+  /// Report reason (needs a note)
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get chatReportOther;
+
+  /// Report: note hint
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what happened'**
+  String get chatReportNoteHint;
+
+  /// Report: other without note
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what happened (2 letters at least).'**
+  String get chatReportNoteError;
+
+  /// Report: submit
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get chatReportSend;
+
+  /// Toast after report
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. We’ll look into it.'**
+  String get chatReported;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve already reported this message.'**
+  String get chatReportedAlready;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send the report. Try again.'**
+  String get chatReportFailed;
+
+  /// Chat: the staff member's EMP ID under a shop message
+  ///
+  /// In en, this message translates to:
+  /// **'{code}'**
+  String chatStaffCode(String code);
+
+  /// Chat: photo failed to load
+  ///
+  /// In en, this message translates to:
+  /// **'Photo not available'**
+  String get chatPhotoUnavailable;
+
+  /// Chat: note at the top of a new chat
+  ///
+  /// In en, this message translates to:
+  /// **'Phone numbers stay hidden. Keep chats about the work.'**
+  String get chatPrivacy;
+
+  /// Chats button for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Chats, {count} unread'**
+  String chatsUnread(int count);
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open the chat. Try again.'**
+  String get chatOpenFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

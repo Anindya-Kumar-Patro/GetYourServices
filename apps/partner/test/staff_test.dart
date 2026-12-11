@@ -88,7 +88,11 @@ class _FakePicker implements MediaPicker {
   }
 }
 
+/// Chats for this file's tests (replaced in setUp where needed).
+FakeChatRepository chatFake = FakeChatRepository();
+
 void main() {
+  setUp(() => chatFake = FakeChatRepository());
   setUpAll(loadAppFonts);
 
   late List<ShopMembership> memberships;
@@ -137,6 +141,7 @@ void main() {
           minimumSplashProvider.overrideWithValue(Duration.zero),
           languagePreferenceProvider.overrideWithValue(_Saved(lang)),
           isOnlineProvider.overrideWith((ref) => Stream.value(true)),
+          chatRepositoryProvider.overrideWithValue(chatFake),
           notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
           shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
           authRepositoryProvider.overrideWithValue(auth),

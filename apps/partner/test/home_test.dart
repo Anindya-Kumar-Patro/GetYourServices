@@ -19,7 +19,11 @@ class _Saved implements LanguagePreference {
   Future<void> write(String c) async {}
 }
 
+/// Chats for this file's tests (replaced in setUp where needed).
+FakeChatRepository chatFake = FakeChatRepository();
+
 void main() {
+  setUp(() => chatFake = FakeChatRepository());
   setUpAll(loadAppFonts);
 
   for (final lang in ['en', 'or', 'hi']) {
@@ -49,6 +53,7 @@ void main() {
               minimumSplashProvider.overrideWithValue(Duration.zero),
               languagePreferenceProvider.overrideWithValue(_Saved(lang)),
               isOnlineProvider.overrideWith((ref) => Stream.value(lang != 'hi')),
+              chatRepositoryProvider.overrideWithValue(chatFake),
               notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
               shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
               authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),

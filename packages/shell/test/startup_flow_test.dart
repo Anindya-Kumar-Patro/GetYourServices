@@ -33,7 +33,11 @@ const _tabs = [
 String _home(AppLocalizations l) => l.home;
 String _orders(AppLocalizations l) => l.orders;
 
+/// Chats for this file's tests (replaced in setUp where needed).
+FakeChatRepository chatFake = FakeChatRepository();
+
 void main() {
+  setUp(() => chatFake = FakeChatRepository());
   setUpAll(loadAppFonts);
 
   Future<_MemoryPreference> pumpApp(
@@ -56,6 +60,7 @@ void main() {
           minimumSplashProvider.overrideWithValue(Duration.zero),
           languagePreferenceProvider.overrideWithValue(pref),
           isOnlineProvider.overrideWith((ref) => Stream.value(true)),
+          chatRepositoryProvider.overrideWithValue(chatFake),
           notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
           shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
           authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),

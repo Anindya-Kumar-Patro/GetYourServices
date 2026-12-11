@@ -2970,4 +2970,153 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifOther => 'You have an update';
+
+  @override
+  String get askTheShop => 'Ask the shop';
+
+  @override
+  String get chatWithShop => 'Chat with the shop';
+
+  @override
+  String get chatWithCustomer => 'Chat with the customer';
+
+  @override
+  String get chatsTitle => 'Chats';
+
+  @override
+  String get chatsEmptyTitle => 'No chats yet';
+
+  @override
+  String get chatsEmptyBodyCustomer => 'Ask a shop a question from its page, or chat about an order.';
+
+  @override
+  String get chatsEmptyBodyShop => 'Customers’ questions and order chats show up here.';
+
+  @override
+  String get chatsLoadError => 'Couldn’t load chats';
+
+  @override
+  String get chatLoadError => 'Couldn’t open this chat';
+
+  @override
+  String chatAboutOrder(String code) {
+    return 'Order $code';
+  }
+
+  @override
+  String get chatQuestion => 'Question before booking';
+
+  @override
+  String get chatPhotoPreview => 'Photo';
+
+  @override
+  String chatYouPrefix(String text) {
+    return 'You: $text';
+  }
+
+  @override
+  String get chatUnread => 'New';
+
+  @override
+  String get chatHint => 'Write a message';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatAddPhoto => 'Add a photo';
+
+  @override
+  String get chatTakePhoto => 'Take a photo';
+
+  @override
+  String get chatChoosePhoto => 'Choose from gallery';
+
+  @override
+  String get chatSendFailed => 'Couldn’t send. Try again.';
+
+  @override
+  String get chatTooFast => 'You’re sending too fast. Wait a minute.';
+
+  @override
+  String get chatClosed => 'This chat closed 7 days after the order ended.';
+
+  @override
+  String get chatBlockedByMe => 'You blocked this chat. Nobody can send messages.';
+
+  @override
+  String get chatBlockedByOther => 'This chat is blocked. You can’t send messages.';
+
+  @override
+  String get chatBlock => 'Block this chat';
+
+  @override
+  String get chatUnblock => 'Unblock';
+
+  @override
+  String get chatBlockTitle => 'Block this chat?';
+
+  @override
+  String get chatBlockBody => 'Neither of you can send messages until you unblock it. Orders are not affected.';
+
+  @override
+  String get chatMenu => 'Chat options';
+
+  @override
+  String get chatReport => 'Report message';
+
+  @override
+  String get chatReportTitle => 'What’s wrong with this message?';
+
+  @override
+  String get chatReportNote => 'Dwaartak reads this chat to check. The other side isn’t told who reported.';
+
+  @override
+  String get chatReportAbusive => 'Rude or abusive';
+
+  @override
+  String get chatReportSpam => 'Spam or advertising';
+
+  @override
+  String get chatReportUnsafe => 'Makes me feel unsafe';
+
+  @override
+  String get chatReportOther => 'Something else';
+
+  @override
+  String get chatReportNoteHint => 'Tell us what happened';
+
+  @override
+  String get chatReportNoteError => 'Tell us what happened (2 letters at least).';
+
+  @override
+  String get chatReportSend => 'Send report';
+
+  @override
+  String get chatReported => 'Thanks. We’ll look into it.';
+
+  @override
+  String get chatReportedAlready => 'You’ve already reported this message.';
+
+  @override
+  String get chatReportFailed => 'Couldn’t send the report. Try again.';
+
+  @override
+  String chatStaffCode(String code) {
+    return '$code';
+  }
+
+  @override
+  String get chatPhotoUnavailable => 'Photo not available';
+
+  @override
+  String get chatPrivacy => 'Phone numbers stay hidden. Keep chats about the work.';
+
+  @override
+  String chatsUnread(int count) {
+    return 'Chats, $count unread';
+  }
+
+  @override
+  String get chatOpenFailed => 'Couldn’t open the chat. Try again.';
 }

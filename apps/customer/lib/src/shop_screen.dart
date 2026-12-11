@@ -365,6 +365,12 @@ class _ShopBody extends ConsumerWidget {
                   ),
                 ],
                 AppButton(
+                  label: l.askTheShop,
+                  icon: AppIcons.reply,
+                  variant: AppButtonVariant.secondary,
+                  onPressed: () => openChatVia(context, () => ref.read(chatRepositoryProvider).openShopChat(shop.id)),
+                ),
+                AppButton(
                   label: l.directions,
                   icon: AppIcons.pin,
                   variant: AppButtonVariant.secondary,

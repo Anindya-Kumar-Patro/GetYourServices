@@ -36,6 +36,13 @@ Do them in this order; 1–3 take about 10 minutes.
   - **Database:** migration `request_notifications_push` (who is notified for each order event, the push queue, the every-minute job; Vault holds the function URL and secret). pgTAP 23 new, 721 in total, green on dev. Edge Function tests 21.
   - **Checks:** customer 88, shop app 124, shell 142, core 42, all green; analyze clean; Android debug APK and web build OK.
   - **To check on your phone:** install the new dev APKs, allow notifications, book from the customer app and watch the shop app get the push. Not yet verified end to end with a real device.
+- Step 4 ✅ chat (2026-12-11):
+  - **Customer:** "Ask the shop" on the shop page, "Chat with the shop" on orders, chats list with unread count on Home.
+  - **Shop:** "Chat with the customer" on requests, chats list on Home. Every shop message shows the staff EMP ID.
+  - **Both:** text and photos, live updates, read markers, report a message, block / unblock, closed 7 days after the order ends, phone numbers hidden. Notifications and pushes open the chat.
+  - **Reply rate** now counts questions asked through "Ask the shop" (answered within 24 hours).
+  - **Database:** migration `chat_lists_reply_rate` (pgTAP 16; 737 total, green on dev).
+  - **Checks:** customer 95, shop app 125, all packages green, analyze and format clean.
 
 ## Website + web apps (2026-12-08, your request)
 - Front page (English, Odia, Hindi) in `apps/website` with Sign in as customer / partner at the top; customer and shop apps run in the browser at `/app/` and `/pro/` (Flutter web). `tool/build_site.sh` builds it all into `apps/website/public`. Checked: speed 0 FAIL on all pages, design gate OPEN 1 (an intentional cut in the drawn app window), both apps start in a browser. Live at https://anindya-kumar-patro.github.io/GetYourServices/ (GitHub Pages, rebuilt on every push to main). Details and what you need to supply: `docs/WEBSITE.md`.

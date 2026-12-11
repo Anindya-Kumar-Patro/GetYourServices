@@ -4243,5 +4243,213 @@
   "notifOther": "You have an update",
   "@notifOther": {
     "description": "Notification of an unknown kind"
+  },
+  "askTheShop": "Ask the shop",
+  "@askTheShop": {
+    "description": "Shop page: open a chat before booking"
+  },
+  "chatWithShop": "Chat with the shop",
+  "@chatWithShop": {
+    "description": "Order: open the order chat"
+  },
+  "chatWithCustomer": "Chat with the customer",
+  "@chatWithCustomer": {
+    "description": "Shop request: open the order chat"
+  },
+  "chatsTitle": "Chats",
+  "@chatsTitle": {
+    "description": "Chats list title"
+  },
+  "chatsEmptyTitle": "No chats yet",
+  "@chatsEmptyTitle": {
+    "description": "Empty chats list"
+  },
+  "chatsEmptyBodyCustomer": "Ask a shop a question from its page, or chat about an order.",
+  "@chatsEmptyBodyCustomer": {
+    "description": "Empty chats list (customer)"
+  },
+  "chatsEmptyBodyShop": "Customers’ questions and order chats show up here.",
+  "@chatsEmptyBodyShop": {
+    "description": "Empty chats list (shop)"
+  },
+  "chatsLoadError": "Couldn’t load chats",
+  "@chatsLoadError": {
+    "description": "Error"
+  },
+  "chatLoadError": "Couldn’t open this chat",
+  "@chatLoadError": {
+    "description": "Error"
+  },
+  "chatAboutOrder": "Order {code}",
+  "@chatAboutOrder": {
+    "description": "Chat subtitle: about an order",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "chatQuestion": "Question before booking",
+  "@chatQuestion": {
+    "description": "Chat subtitle: Ask the shop"
+  },
+  "chatPhotoPreview": "Photo",
+  "@chatPhotoPreview": {
+    "description": "Chat list: last message was a photo"
+  },
+  "chatYouPrefix": "You: {text}",
+  "@chatYouPrefix": {
+    "description": "Chat list: your last message",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "chatUnread": "New",
+  "@chatUnread": {
+    "description": "Chat list: unread marker (with a dot)"
+  },
+  "chatHint": "Write a message",
+  "@chatHint": {
+    "description": "Chat input hint"
+  },
+  "chatSend": "Send",
+  "@chatSend": {
+    "description": "Chat: send button"
+  },
+  "chatAddPhoto": "Add a photo",
+  "@chatAddPhoto": {
+    "description": "Chat: photo button"
+  },
+  "chatTakePhoto": "Take a photo",
+  "@chatTakePhoto": {
+    "description": "Chat: camera"
+  },
+  "chatChoosePhoto": "Choose from gallery",
+  "@chatChoosePhoto": {
+    "description": "Chat: gallery"
+  },
+  "chatSendFailed": "Couldn’t send. Try again.",
+  "@chatSendFailed": {
+    "description": "Toast"
+  },
+  "chatTooFast": "You’re sending too fast. Wait a minute.",
+  "@chatTooFast": {
+    "description": "Toast"
+  },
+  "chatClosed": "This chat closed 7 days after the order ended.",
+  "@chatClosed": {
+    "description": "Chat: closed note"
+  },
+  "chatBlockedByMe": "You blocked this chat. Nobody can send messages.",
+  "@chatBlockedByMe": {
+    "description": "Chat: you blocked"
+  },
+  "chatBlockedByOther": "This chat is blocked. You can’t send messages.",
+  "@chatBlockedByOther": {
+    "description": "Chat: other side blocked"
+  },
+  "chatBlock": "Block this chat",
+  "@chatBlock": {
+    "description": "Chat menu"
+  },
+  "chatUnblock": "Unblock",
+  "@chatUnblock": {
+    "description": "Chat menu / banner"
+  },
+  "chatBlockTitle": "Block this chat?",
+  "@chatBlockTitle": {
+    "description": "Dialog"
+  },
+  "chatBlockBody": "Neither of you can send messages until you unblock it. Orders are not affected.",
+  "@chatBlockBody": {
+    "description": "Dialog body"
+  },
+  "chatMenu": "Chat options",
+  "@chatMenu": {
+    "description": "Chat: overflow menu tooltip"
+  },
+  "chatReport": "Report message",
+  "@chatReport": {
+    "description": "Message action"
+  },
+  "chatReportTitle": "What’s wrong with this message?",
+  "@chatReportTitle": {
+    "description": "Report sheet title"
+  },
+  "chatReportNote": "Dwaartak reads this chat to check. The other side isn’t told who reported.",
+  "@chatReportNote": {
+    "description": "Report sheet note"
+  },
+  "chatReportAbusive": "Rude or abusive",
+  "@chatReportAbusive": {
+    "description": "Report reason"
+  },
+  "chatReportSpam": "Spam or advertising",
+  "@chatReportSpam": {
+    "description": "Report reason"
+  },
+  "chatReportUnsafe": "Makes me feel unsafe",
+  "@chatReportUnsafe": {
+    "description": "Report reason"
+  },
+  "chatReportOther": "Something else",
+  "@chatReportOther": {
+    "description": "Report reason (needs a note)"
+  },
+  "chatReportNoteHint": "Tell us what happened",
+  "@chatReportNoteHint": {
+    "description": "Report: note hint"
+  },
+  "chatReportNoteError": "Tell us what happened (2 letters at least).",
+  "@chatReportNoteError": {
+    "description": "Report: other without note"
+  },
+  "chatReportSend": "Send report",
+  "@chatReportSend": {
+    "description": "Report: submit"
+  },
+  "chatReported": "Thanks. We’ll look into it.",
+  "@chatReported": {
+    "description": "Toast after report"
+  },
+  "chatReportedAlready": "You’ve already reported this message.",
+  "@chatReportedAlready": {
+    "description": "Toast"
+  },
+  "chatReportFailed": "Couldn’t send the report. Try again.",
+  "@chatReportFailed": {
+    "description": "Toast"
+  },
+  "chatStaffCode": "{code}",
+  "@chatStaffCode": {
+    "description": "Chat: the staff member's EMP ID under a shop message",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "chatPhotoUnavailable": "Photo not available",
+  "@chatPhotoUnavailable": {
+    "description": "Chat: photo failed to load"
+  },
+  "chatPrivacy": "Phone numbers stay hidden. Keep chats about the work.",
+  "@chatPrivacy": {
+    "description": "Chat: note at the top of a new chat"
+  },
+  "chatsUnread": "Chats, {count} unread",
+  "@chatsUnread": {
+    "description": "Chats button for screen readers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatOpenFailed": "Couldn’t open the chat. Try again.",
+  "@chatOpenFailed": {
+    "description": "Toast"
   }
 }

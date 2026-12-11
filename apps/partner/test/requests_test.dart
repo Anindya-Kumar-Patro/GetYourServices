@@ -27,7 +27,11 @@ final _now = DateTime.utc(2026, 12, 7, 5, 30);
 
 const _live = ShopMembership(partnerId: 'p1', shopName: 'Maa Tarini Tailors', role: 'staff', employeeCode: 'EMP-03');
 
+/// Chats for this file's tests (replaced in setUp where needed).
+FakeChatRepository chatFake = FakeChatRepository();
+
 void main() {
+  setUp(() => chatFake = FakeChatRepository());
   setUpAll(loadAppFonts);
 
   late FakeShopOrdersRepository orders;
@@ -79,6 +83,7 @@ void main() {
           accountRepositoryProvider.overrideWithValue(
             FakeAccountRepository(profile: onboardedProfile, memberships: [_live]),
           ),
+          chatRepositoryProvider.overrideWithValue(chatFake),
           notificationsRepositoryProvider.overrideWithValue(notifications),
           shopOrdersRepositoryProvider.overrideWithValue(orders),
           shopSetupRepositoryProvider.overrideWithValue(FakeShopSetupRepository()),
@@ -185,6 +190,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(RequestScreen), findsOneWidget);
     expect(notifications.items.single.$2.unread, isFalse);
+  });
+
+  testWidgets('chat with the customer from a request: shop side, EMP ID on what I send', (tester) async {
+    chatFake.side = ChatSide.shop;
+    await pumpApp(tester);
+    await tapText(tester, 'Reply within 40 min');
+    await tapText(tester, 'Chat with the customer');
+    expect(find.byType(ChatScreen), findsOneWidget);
+    expect(find.text('Asha'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Coming at 9:40 tomorrow.');
+    await tester.tap(find.byTooltip('Send'));
+    await tester.pumpAndSettle();
+    expect(find.text('Coming at 9:40 tomorrow.'), findsOneWidget);
+    expect(find.textContaining('EMP-03'), findsOneWidget);
+    // The customer's messages can be reported from the shop side too.
+    chatFake.reply('order-r1', 'Thanks!');
+    await tester.pumpAndSettle();
+    await tester.longPress(find.text('Thanks!'));
+    await tester.pumpAndSettle();
+    expect(find.text('Report message'), findsOneWidget);
   });
 
   for (final lang in ['en', 'or', 'hi']) {

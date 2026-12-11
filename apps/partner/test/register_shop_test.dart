@@ -27,7 +27,11 @@ const _atPatia = LocationFound(20.3551, 85.8199);
 /// Nayapalli, about 7 km from Patia's centre.
 const _atNayapalli = LocationFound(20.2961, 85.8106);
 
+/// Chats for this file's tests (replaced in setUp where needed).
+FakeChatRepository chatFake = FakeChatRepository();
+
 void main() {
+  setUp(() => chatFake = FakeChatRepository());
   setUpAll(loadAppFonts);
 
   late FakeShopSetupRepository setup;
@@ -69,6 +73,7 @@ void main() {
           minimumSplashProvider.overrideWithValue(Duration.zero),
           languagePreferenceProvider.overrideWithValue(_Saved(lang)),
           isOnlineProvider.overrideWith((ref) => Stream.value(true)),
+          chatRepositoryProvider.overrideWithValue(chatFake),
           notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
           shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
           authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),

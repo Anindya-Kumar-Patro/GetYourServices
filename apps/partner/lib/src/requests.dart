@@ -348,6 +348,20 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                 if (o.pickupAddress case final a?) fact(AppIcons.pin, a),
                 if (ready != null) fact(AppIcons.calendar, f.readyByDate(ready, now: now)),
                 if (o.bill.expressPct > 0) fact(AppIcons.dateRevised, l.billExpress(o.bill.expressPct)),
+                const SizedBox(height: AppSpacing.s16),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: AppButton(
+                    label: l.chatWithCustomer,
+                    icon: AppIcons.reply,
+                    variant: AppButtonVariant.secondary,
+                    onPressed: () => openChatVia(
+                      context,
+                      () => ref.read(chatRepositoryProvider).openOrderChat(o.id),
+                      partnerId: o.shopId,
+                    ),
+                  ),
+                ),
                 if (o.notes case final n? when n.trim().isNotEmpty) ...[
                   heading(l.customerNotesTitle),
                   Text(n, style: t.bodyLg),

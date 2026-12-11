@@ -2967,4 +2967,153 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notifOther => 'आपके लिए नई जानकारी';
+
+  @override
+  String get askTheShop => 'दुकान से पूछें';
+
+  @override
+  String get chatWithShop => 'दुकान से चैट';
+
+  @override
+  String get chatWithCustomer => 'ग्राहक से चैट';
+
+  @override
+  String get chatsTitle => 'चैट';
+
+  @override
+  String get chatsEmptyTitle => 'अभी कोई चैट नहीं';
+
+  @override
+  String get chatsEmptyBodyCustomer => 'दुकान के पेज से सवाल पूछें, या ऑर्डर के बारे में चैट करें।';
+
+  @override
+  String get chatsEmptyBodyShop => 'ग्राहकों के सवाल और ऑर्डर चैट यहाँ दिखेंगे।';
+
+  @override
+  String get chatsLoadError => 'चैट नहीं खुल सकीं';
+
+  @override
+  String get chatLoadError => 'यह चैट नहीं खुल सकी';
+
+  @override
+  String chatAboutOrder(String code) {
+    return 'ऑर्डर $code';
+  }
+
+  @override
+  String get chatQuestion => 'बुकिंग से पहले सवाल';
+
+  @override
+  String get chatPhotoPreview => 'फ़ोटो';
+
+  @override
+  String chatYouPrefix(String text) {
+    return 'आप: $text';
+  }
+
+  @override
+  String get chatUnread => 'नया';
+
+  @override
+  String get chatHint => 'संदेश लिखें';
+
+  @override
+  String get chatSend => 'भेजें';
+
+  @override
+  String get chatAddPhoto => 'फ़ोटो जोड़ें';
+
+  @override
+  String get chatTakePhoto => 'फ़ोटो लें';
+
+  @override
+  String get chatChoosePhoto => 'गैलरी से चुनें';
+
+  @override
+  String get chatSendFailed => 'नहीं भेजा जा सका। फिर कोशिश करें।';
+
+  @override
+  String get chatTooFast => 'बहुत जल्दी भेज रहे हैं। एक मिनट रुकें।';
+
+  @override
+  String get chatClosed => 'ऑर्डर खत्म होने के 7 दिन बाद यह चैट बंद हो गई।';
+
+  @override
+  String get chatBlockedByMe => 'आपने यह चैट ब्लॉक की है। कोई संदेश नहीं भेज सकता।';
+
+  @override
+  String get chatBlockedByOther => 'यह चैट ब्लॉक है। आप संदेश नहीं भेज सकते।';
+
+  @override
+  String get chatBlock => 'चैट ब्लॉक करें';
+
+  @override
+  String get chatUnblock => 'अनब्लॉक';
+
+  @override
+  String get chatBlockTitle => 'यह चैट ब्लॉक करें?';
+
+  @override
+  String get chatBlockBody => 'अनब्लॉक करने तक कोई संदेश नहीं भेज सकेगा। ऑर्डर पर असर नहीं पड़ेगा।';
+
+  @override
+  String get chatMenu => 'चैट विकल्प';
+
+  @override
+  String get chatReport => 'संदेश की शिकायत करें';
+
+  @override
+  String get chatReportTitle => 'इस संदेश में क्या गलत है?';
+
+  @override
+  String get chatReportNote => 'जाँच के लिए Dwaartak यह चैट पढ़ेगा। दूसरी तरफ़ को नहीं बताया जाएगा कि शिकायत किसने की।';
+
+  @override
+  String get chatReportAbusive => 'अभद्र या गाली';
+
+  @override
+  String get chatReportSpam => 'स्पैम या विज्ञापन';
+
+  @override
+  String get chatReportUnsafe => 'मुझे असुरक्षित लगता है';
+
+  @override
+  String get chatReportOther => 'कुछ और';
+
+  @override
+  String get chatReportNoteHint => 'बताएँ क्या हुआ';
+
+  @override
+  String get chatReportNoteError => 'बताएँ क्या हुआ (कम से कम 2 अक्षर)।';
+
+  @override
+  String get chatReportSend => 'शिकायत भेजें';
+
+  @override
+  String get chatReported => 'धन्यवाद। हम देखेंगे।';
+
+  @override
+  String get chatReportedAlready => 'आप इस संदेश की शिकायत पहले ही कर चुके हैं।';
+
+  @override
+  String get chatReportFailed => 'शिकायत नहीं भेजी जा सकी। फिर कोशिश करें।';
+
+  @override
+  String chatStaffCode(String code) {
+    return '$code';
+  }
+
+  @override
+  String get chatPhotoUnavailable => 'फ़ोटो उपलब्ध नहीं';
+
+  @override
+  String get chatPrivacy => 'फ़ोन नंबर छिपे रहते हैं। काम के बारे में चैट करें।';
+
+  @override
+  String chatsUnread(int count) {
+    return 'चैट, $count बिना पढ़ी';
+  }
+
+  @override
+  String get chatOpenFailed => 'चैट नहीं खुली। फिर कोशिश करें।';
 }

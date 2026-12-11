@@ -36,8 +36,9 @@ final tabs = <ShellTab>[
   ),
 ];
 
-/// A tapped notification opens its order (chat arrives in step 4).
+/// A tapped notification opens its chat or its order.
 void openCustomerNotification(BuildContext context, AppNotification n) {
+  if (n.threadId case final thread?) return openChat(context, thread);
   final order = n.orderId;
   if (order != null) {
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => OrderScreen(orderId: order)));

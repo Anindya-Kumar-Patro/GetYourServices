@@ -1,6 +1,7 @@
 /// The start-up flow shared by the customer and partner apps.
 library;
 
+export 'src/chat.dart';
 export 'src/external_links.dart';
 export 'src/locale_controller.dart';
 export 'src/notifications.dart';

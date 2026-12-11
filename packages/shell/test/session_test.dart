@@ -21,7 +21,11 @@ final _tabs = [
   ShellTab(icon: AppIcons.profile, label: (l) => l.profile, builder: (_) => const ProfilePlaceholder()),
 ];
 
+/// Chats for this file's tests (replaced in setUp where needed).
+FakeChatRepository chatFake = FakeChatRepository();
+
 void main() {
+  setUp(() => chatFake = FakeChatRepository());
   setUpAll(loadAppFonts);
 
   Future<void> pumpApp(
@@ -50,6 +54,7 @@ void main() {
           minimumSplashProvider.overrideWithValue(Duration.zero),
           languagePreferenceProvider.overrideWithValue(_Saved()),
           isOnlineProvider.overrideWith((ref) => Stream.value(true)),
+          chatRepositoryProvider.overrideWithValue(chatFake),
           notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
           shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
           authRepositoryProvider.overrideWithValue(auth),
@@ -284,6 +289,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
+              chatRepositoryProvider.overrideWithValue(chatFake),
               notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
               shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
               authRepositoryProvider.overrideWithValue(FakeAuthRepository(googleAvailable: true)),

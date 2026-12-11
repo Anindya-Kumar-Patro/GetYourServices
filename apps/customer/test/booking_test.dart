@@ -60,7 +60,11 @@ ShopProfile _shop({
   );
 }
 
+/// Chats for this file's tests (replaced in setUp where needed).
+FakeChatRepository chatFake = FakeChatRepository();
+
 void main() {
+  setUp(() => chatFake = FakeChatRepository());
   setUpAll(loadAppFonts);
 
   late FakeBookingRepository bookings;
@@ -93,6 +97,7 @@ void main() {
           minimumSplashProvider.overrideWithValue(Duration.zero),
           languagePreferenceProvider.overrideWithValue(_Saved(lang)),
           isOnlineProvider.overrideWith((ref) => Stream.value(true)),
+          chatRepositoryProvider.overrideWithValue(chatFake),
           notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
           shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
           authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),
@@ -228,7 +233,7 @@ void main() {
     expect(find.text('Fall & pico × 2'), findsOneWidget);
 
     // Done goes back to the shop page.
-    await tester.ensureVisible(find.text('Done'));
+    await tester.scrollUntilVisible(find.text('Done'), 200, scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
@@ -396,6 +401,97 @@ void main() {
     expect(find.text('Reason: Going out of town'), findsOneWidget);
   });
 
+  // ------------------------------------------------------------------ chat
+  testWidgets('Ask the shop: write, get a reply with the EMP ID, report it', (tester) async {
+    await openShop(tester);
+    await tester.tap(find.text('Ask the shop'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ChatScreen), findsOneWidget);
+    expect(find.text('Question before booking'), findsOneWidget);
+    expect(find.text('Phone numbers stay hidden. Keep chats about the work.'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'Do you starch cotton sarees?');
+    await tester.tap(find.byTooltip('Send'));
+    await tester.pumpAndSettle();
+    expect(find.text('Do you starch cotton sarees?'), findsOneWidget);
+
+    chatFake.reply('ask-s1', 'Yes, Rs 20 extra per saree.', employeeCode: 'EMP-03');
+    await tester.pumpAndSettle();
+    expect(find.text('Yes, Rs 20 extra per saree.'), findsOneWidget);
+    expect(find.textContaining('EMP-03'), findsOneWidget);
+
+    await tester.longPress(find.text('Yes, Rs 20 extra per saree.'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Report message'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Spam or advertising'));
+    await tester.pump();
+    await tester.tap(find.text('Send report'));
+    await tester.pumpAndSettle();
+    expect(chatFake.reports.single.reason, ChatReportReason.spam);
+    expect(find.text('Thanks. We’ll look into it.'), findsOneWidget);
+    // My own messages can't be reported.
+    await tester.longPress(find.text('Do you starch cotton sarees?'));
+    await tester.pumpAndSettle();
+    expect(find.text('Report message'), findsNothing);
+  });
+
+  testWidgets('block stops writing until unblocked', (tester) async {
+    await openShop(tester);
+    await tester.tap(find.text('Ask the shop'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Chat options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Block this chat'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Block this chat').last);
+    await tester.pumpAndSettle();
+    expect(find.text('You blocked this chat. Nobody can send messages.'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
+    await tester.tap(find.text('Unblock'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsOneWidget);
+  });
+
+  testWidgets('chats list: unread marked "New", opening reads it', (tester) async {
+    chatFake.threadList.add(
+      ChatThread(
+        id: 't1',
+        partnerId: 's1',
+        shopName: 'Maa Tarini Tailors',
+        customerName: 'Asha',
+        orderId: 'o9',
+        orderCode: 'BBS-2612-0042',
+        lastMessageAt: _monday11,
+        lastBody: 'Your blouse is ready for trial.',
+        lastFromShop: true,
+        unread: true,
+      ),
+    );
+    await pumpApp(tester);
+    await tester.tap(find.byType(ChatsButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Order BBS-2612-0042'), findsOneWidget);
+    expect(find.text('Your blouse is ready for trial.'), findsOneWidget);
+    expect(find.text('New'), findsOneWidget);
+    await tester.tap(find.text('Maa Tarini Tailors'));
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('New'), findsNothing);
+  });
+
+  testWidgets('chat about an order from its page', (tester) async {
+    await openBooking(tester);
+    await tester.tap(find.byTooltip('Add one'));
+    await tapVisible(tester, find.text('12:00 PM – 1:00 PM'));
+    await tester.tap(find.text('Send request'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Chat with the shop'));
+    expect(find.byType(ChatScreen), findsOneWidget);
+    expect(find.text('Order BBS-2612-0042'), findsOneWidget);
+  });
+
   // ------------------------------------------------------------------ saved addresses
   testWidgets('saved addresses: add, rename, delete', (tester) async {
     await pumpApp(tester);
@@ -473,6 +569,20 @@ void main() {
 
   // ------------------------------------------------------------------ goldens
   for (final lang in ['en', 'or', 'hi']) {
+    testWidgets('chat $lang', (tester) async {
+      final l = await AppLocalizations.delegate.load(Locale(lang));
+      await openShop(tester, lang: lang);
+      await tester.ensureVisible(find.text(l.askTheShop));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l.askTheShop));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Do you starch cotton sarees?');
+      await tester.tap(find.byTooltip(l.chatSend));
+      await tester.pumpAndSettle();
+      chatFake.reply('ask-s1', 'Yes, Rs 20 extra per saree. Drop them by 6 PM.', employeeCode: 'EMP-03');
+      await tester.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/chat_$lang.png'));
+    });
     for (final scale in [1.0, 2.0]) {
       testWidgets('booking $lang ${scale == 1 ? '100' : '200'}', (tester) async {
         tester.platformDispatcher.textScaleFactorTestValue = scale;

@@ -90,6 +90,7 @@ class PartnerHome extends ConsumerWidget {
                   Expanded(
                     child: Semantics(header: true, child: Text(shop.shopName, style: t.h2)),
                   ),
+                  if (shop.status == ShopStatus.live) ChatsButton(partnerId: shop.partnerId),
                   const NotificationBell(),
                 ],
               ),

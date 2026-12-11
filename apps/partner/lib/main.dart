@@ -40,8 +40,12 @@ final tabs = <ShellTab>[
   ),
 ];
 
-/// A tapped shop notification opens its request (chat arrives in step 4).
+/// A tapped shop notification opens its chat or its request.
 void openShopNotification(BuildContext context, AppNotification n) {
+  if (n.threadId case final thread?) {
+    final shop = n.partnerId ?? ProviderScope.containerOf(context).read(currentShopProvider)?.partnerId;
+    return openChat(context, thread, partnerId: shop);
+  }
   final order = n.orderId;
   if (order != null) openRequest(context, order);
 }

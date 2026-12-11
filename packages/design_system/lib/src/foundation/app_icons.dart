@@ -99,6 +99,7 @@ abstract final class AppIcons {
   static const IconData notes = LucideIcons300.notebookPen;
   static const IconData waiting = LucideIcons300.hourglass;
   static const IconData send = LucideIcons300.send;
+  static const IconData moreVertical = LucideIcons300.ellipsisVertical;
 }
 
 /// An icon that sits in a line of text and grows with the text scale

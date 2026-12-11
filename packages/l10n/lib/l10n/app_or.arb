@@ -3613,5 +3613,193 @@
   "notifOther": "ଆପଣଙ୍କ ପାଇଁ ନୂଆ ଖବର",
   "@notifOther": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "askTheShop": "ଦୋକାନକୁ ପଚାରନ୍ତୁ",
+  "@askTheShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatWithShop": "ଦୋକାନ ସହ ଚାଟ୍",
+  "@chatWithShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatWithCustomer": "ଗ୍ରାହକଙ୍କ ସହ ଚାଟ୍",
+  "@chatWithCustomer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatsTitle": "ଚାଟ୍",
+  "@chatsTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatsEmptyTitle": "ଏପର୍ଯ୍ୟନ୍ତ ଚାଟ୍ ନାହିଁ",
+  "@chatsEmptyTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatsEmptyBodyCustomer": "ଦୋକାନ ପୃଷ୍ଠାରୁ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ, କିମ୍ବା ଅର୍ଡର ବିଷୟରେ ଚାଟ୍ କରନ୍ତୁ।",
+  "@chatsEmptyBodyCustomer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatsEmptyBodyShop": "ଗ୍ରାହକଙ୍କ ପ୍ରଶ୍ନ ଓ ଅର୍ଡର ଚାଟ୍ ଏଠାରେ ଦେଖାଯିବ।",
+  "@chatsEmptyBodyShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatsLoadError": "ଚାଟ୍ ଖୋଲିହେଲା ନାହିଁ",
+  "@chatsLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatLoadError": "ଏହି ଚାଟ୍ ଖୋଲିହେଲା ନାହିଁ",
+  "@chatLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatAboutOrder": "ଅର୍ଡର {code}",
+  "@chatAboutOrder": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatQuestion": "ବୁକିଂ ପୂର୍ବରୁ ପ୍ରଶ୍ନ",
+  "@chatQuestion": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatPhotoPreview": "ଫଟୋ",
+  "@chatPhotoPreview": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatYouPrefix": "ଆପଣ: {text}",
+  "@chatYouPrefix": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatUnread": "ନୂଆ",
+  "@chatUnread": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatHint": "ମେସେଜ୍ ଲେଖନ୍ତୁ",
+  "@chatHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatSend": "ପଠାନ୍ତୁ",
+  "@chatSend": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatAddPhoto": "ଫଟୋ ଯୋଡ଼ନ୍ତୁ",
+  "@chatAddPhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatTakePhoto": "ଫଟୋ ଉଠାନ୍ତୁ",
+  "@chatTakePhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatChoosePhoto": "ଗ୍ୟାଲେରୀରୁ ବାଛନ୍ତୁ",
+  "@chatChoosePhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatSendFailed": "ପଠାଇହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@chatSendFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatTooFast": "ବହୁତ ଶୀଘ୍ର ପଠାଉଛନ୍ତି। ଏକ ମିନିଟ୍ ଅପେକ୍ଷା କରନ୍ତୁ।",
+  "@chatTooFast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatClosed": "ଅର୍ଡର ଶେଷ ହେବାର 7 ଦିନ ପରେ ଏହି ଚାଟ୍ ବନ୍ଦ ହେଲା।",
+  "@chatClosed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatBlockedByMe": "ଆପଣ ଏହି ଚାଟ୍ ବ୍ଲକ୍ କରିଛନ୍ତି। କେହି ମେସେଜ୍ ପଠାଇପାରିବେ ନାହିଁ।",
+  "@chatBlockedByMe": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatBlockedByOther": "ଏହି ଚାଟ୍ ବ୍ଲକ୍ ଅଛି। ଆପଣ ମେସେଜ୍ ପଠାଇପାରିବେ ନାହିଁ।",
+  "@chatBlockedByOther": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatBlock": "ଚାଟ୍ ବ୍ଲକ୍ କରନ୍ତୁ",
+  "@chatBlock": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatUnblock": "ଅନବ୍ଲକ୍",
+  "@chatUnblock": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatBlockTitle": "ଏହି ଚାଟ୍ ବ୍ଲକ୍ କରିବେ?",
+  "@chatBlockTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatBlockBody": "ଅନବ୍ଲକ୍ ନ କରିବା ପର୍ଯ୍ୟନ୍ତ କେହି ମେସେଜ୍ ପଠାଇପାରିବେ ନାହିଁ। ଅର୍ଡରରେ କିଛି ପ୍ରଭାବ ପଡ଼ିବ ନାହିଁ।",
+  "@chatBlockBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatMenu": "ଚାଟ୍ ବିକଳ୍ପ",
+  "@chatMenu": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatReport": "ମେସେଜ୍ ରିପୋର୍ଟ କରନ୍ତୁ",
+  "@chatReport": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatReportTitle": "ଏହି ମେସେଜ୍‌ରେ କ’ଣ ଭୁଲ୍?",
+  "@chatReportTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatReportNote": "ଯାଞ୍ଚ ପାଇଁ ଦ୍ୱାରତକ ଏହି ଚାଟ୍ ପଢ଼ିବ। କିଏ ରିପୋର୍ଟ କଲେ ଅନ୍ୟ ପକ୍ଷକୁ ଜଣାଯିବ ନାହିଁ।",
+  "@chatReportNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatReportAbusive": "ଅଭଦ୍ର ବା ଗାଳି",
+  "@chatReportAbusive": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatReportSpam": "ସ୍ପାମ୍ ବା ବିଜ୍ଞାପନ",
+  "@chatReportSpam": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatReportUnsafe": "ମୋତେ ଅସୁରକ୍ଷିତ ଲାଗୁଛି",
+  "@chatReportUnsafe": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatReportOther": "ଅନ୍ୟ କିଛି",
+  "@chatReportOther": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatReportNoteHint": "କ’ଣ ହେଲା କୁହନ୍ତୁ",
+  "@chatReportNoteHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatReportNoteError": "କ’ଣ ହେଲା କୁହନ୍ତୁ (ଅତି କମରେ 2ଟି ଅକ୍ଷର)।",
+  "@chatReportNoteError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatReportSend": "ରିପୋର୍ଟ ପଠାନ୍ତୁ",
+  "@chatReportSend": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatReported": "ଧନ୍ୟବାଦ। ଆମେ ଦେଖିବୁ।",
+  "@chatReported": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatReportedAlready": "ଆପଣ ଏହି ମେସେଜ୍ ଆଗରୁ ରିପୋର୍ଟ କରିଛନ୍ତି।",
+  "@chatReportedAlready": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatReportFailed": "ରିପୋର୍ଟ ପଠାଇହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@chatReportFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatStaffCode": "{code}",
+  "@chatStaffCode": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatPhotoUnavailable": "ଫଟୋ ମିଳୁନାହିଁ",
+  "@chatPhotoUnavailable": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatPrivacy": "ଫୋନ୍ ନମ୍ବର ଲୁଚି ରହେ। କାମ ବିଷୟରେ ଚାଟ୍ କରନ୍ତୁ।",
+  "@chatPrivacy": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatsUnread": "ଚାଟ୍, {count}ଟି ପଢ଼ା ହୋଇନାହିଁ",
+  "@chatsUnread": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatOpenFailed": "ଚାଟ୍ ଖୋଲିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@chatOpenFailed": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

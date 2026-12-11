@@ -189,3 +189,9 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S5-30 | Shared phone: person signs out → device stops getting their pushes | handled | `signOutAndForgetDevice` |
 | S5-31 | Push sender crashes mid-batch → re-claimed after 10 minutes, never sent twice in one run | handled | `claim_push_batch` (skip locked, re-claim) |
 | S5-32 | Someone calls the push function directly → refused without the shared secret | handled | `send-push` "refuses calls without the shared secret" |
+| S5-33 | Customer sends several messages in a row → one question for the reply rate | handled | `chat_lists.test.sql` reply rate |
+| S5-34 | Another shop or a signed-out visitor lists a shop's chats → refused | handled | `chat_lists.test.sql` |
+| S5-35 | Reporting your own message → not offered (server refuses too) | handled | `booking_test.dart` "Ask the shop…" |
+| S5-36 | Same message reported twice → "already reported" | handled | `report_chat_message` + `ChatRepository.report` ConflictFailure |
+| S5-37 | Chat photo link expires / fails → "Photo not available", no crash | handled | `_ChatPhoto` errorBuilder |
+| S5-38 | Sending too fast (20 a minute) → "wait a minute" | handled | `send_chat_message` rate limit + `ChatProblem.tooFast` |

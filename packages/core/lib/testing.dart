@@ -1668,3 +1668,193 @@ class FakeShopOrdersRepository implements ShopOrdersRepository {
     return const Ok(null);
   }
 }
+
+/// Chats in memory. [reply] adds a message from the other side, as Realtime
+/// would deliver it.
+class FakeChatRepository implements ChatRepository {
+  new({List<ChatThread>? threads}) : threadList = [...?threads];
+
+  final List<ChatThread> threadList;
+  final messagesByThread = <String, List<ChatMessage>>{};
+  final reports = <({String messageId, ChatReportReason reason, String? note})>[];
+  final sentPhotos = <Uint8List>[];
+  final _changes = StreamController<void>.broadcast();
+  var _next = 1;
+
+  /// Make the next call fail with this.
+  AppFailure? failure;
+
+  /// The person's side, for "mine" and unread.
+  ChatSide side = ChatSide.customer;
+
+  Err<T>? _fail<T>() {
+    final f = failure;
+    if (f == null) return null;
+    failure = null;
+    return Err(f);
+  }
+
+  ChatThread _copy(
+    ChatThread t, {
+    bool? unread,
+    bool? blockedByMe,
+    String? lastBody,
+    bool? lastHasPhoto,
+    bool? lastFromShop,
+    DateTime? lastMessageAt,
+  }) => ChatThread(
+    id: t.id,
+    partnerId: t.partnerId,
+    shopName: t.shopName,
+    customerName: t.customerName,
+    orderId: t.orderId,
+    orderCode: t.orderCode,
+    lastMessageAt: lastMessageAt ?? t.lastMessageAt,
+    lastBody: lastBody ?? t.lastBody,
+    lastHasPhoto: lastHasPhoto ?? t.lastHasPhoto,
+    lastFromShop: lastFromShop ?? t.lastFromShop,
+    unread: unread ?? t.unread,
+    blockedByMe: blockedByMe ?? t.blockedByMe,
+    blockedByOther: t.blockedByOther,
+    isOpen: t.isOpen,
+  );
+
+  void _update(String id, ChatThread Function(ChatThread) f) {
+    final i = threadList.indexWhere((t) => t.id == id);
+    if (i >= 0) threadList[i] = f(threadList[i]);
+  }
+
+  /// A message from the other side arrives.
+  void reply(String threadId, String body, {String? employeeCode, DateTime? at}) {
+    final fromShop = side == ChatSide.customer;
+    final when = at ?? DateTime.utc(2026, 12, 7, 6);
+    messagesByThread
+        .putIfAbsent(threadId, () => [])
+        .add(
+          ChatMessage(id: 'm${_next++}', fromShop: fromShop, body: body, employeeCode: employeeCode, createdAt: when),
+        );
+    _update(
+      threadId,
+      (t) => _copy(t, unread: true, lastBody: body, lastFromShop: fromShop, lastMessageAt: when, lastHasPhoto: false),
+    );
+    _changes.add(null);
+  }
+
+  @override
+  Future<Result<List<ChatThread>>> threads({String? partnerId}) async =>
+      _fail() ??
+      Ok([
+        for (final t in threadList)
+          if (t.lastMessageAt != null && (partnerId == null || t.partnerId == partnerId)) t,
+      ]);
+
+  @override
+  Future<Result<ChatThread?>> thread(String threadId, {String? partnerId}) async =>
+      _fail() ?? Ok(threadList.where((t) => t.id == threadId).firstOrNull);
+
+  ChatThread _newThread(String id, String partnerId, {String? orderId, String? orderCode}) => ChatThread(
+    id: id,
+    partnerId: partnerId,
+    shopName: FakeShopRepository.sampleProfile.name,
+    customerName: 'Asha',
+    orderId: orderId,
+    orderCode: orderCode,
+  );
+
+  @override
+  Future<Result<String>> openShopChat(String partnerId) async {
+    final f = _fail<String>();
+    if (f != null) return f;
+    final existing = threadList.where((t) => t.partnerId == partnerId && t.orderId == null).firstOrNull;
+    if (existing != null) return Ok(existing.id);
+    final t = _newThread('ask-$partnerId', partnerId);
+    threadList.add(t);
+    return Ok(t.id);
+  }
+
+  @override
+  Future<Result<String>> openOrderChat(String orderId) async {
+    final f = _fail<String>();
+    if (f != null) return f;
+    final existing = threadList.where((t) => t.orderId == orderId).firstOrNull;
+    if (existing != null) return Ok(existing.id);
+    final t = _newThread('order-$orderId', 's1', orderId: orderId, orderCode: 'BBS-2612-0042');
+    threadList.add(t);
+    return Ok(t.id);
+  }
+
+  @override
+  Future<Result<List<ChatMessage>>> messages(String threadId, {int limit = 200}) async =>
+      _fail() ?? Ok([...?messagesByThread[threadId]]);
+
+  @override
+  Stream<void> messageChanges(String threadId) => _changes.stream;
+
+  @override
+  Stream<void> threadChanges() => _changes.stream;
+
+  @override
+  Future<Result<void>> send(String threadId, {String? body, Uint8List? photo}) async {
+    final f = _fail<void>();
+    if (f != null) return f;
+    final t = threadList.firstWhere((t) => t.id == threadId);
+    if (!t.canWrite) {
+      return Err(ValidationFailure(field: t.isOpen ? 'chat:blocked' : 'chat:closed'));
+    }
+    if (photo != null) sentPhotos.add(photo);
+    final fromShop = side == ChatSide.shop;
+    final when = DateTime.utc(2026, 12, 7, 5, 31);
+    messagesByThread
+        .putIfAbsent(threadId, () => [])
+        .add(
+          ChatMessage(
+            id: 'm${_next++}',
+            fromShop: fromShop,
+            body: body?.trim().isEmpty ?? true ? null : body!.trim(),
+            photoPath: photo == null ? null : '$threadId/p${_next++}.jpg',
+            employeeCode: fromShop ? 'EMP-03' : null,
+            createdAt: when,
+            mine: true,
+          ),
+        );
+    _update(
+      threadId,
+      (t) => _copy(
+        t,
+        lastBody: body,
+        lastHasPhoto: photo != null,
+        lastFromShop: fromShop,
+        lastMessageAt: when,
+        unread: false,
+      ),
+    );
+    _changes.add(null);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> markRead(String threadId) async {
+    _update(threadId, (t) => _copy(t, unread: false));
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> setBlocked(String threadId, {required bool blocked}) async {
+    final f = _fail<void>();
+    if (f != null) return f;
+    _update(threadId, (t) => _copy(t, blockedByMe: blocked));
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> report(String messageId, ChatReportReason reason, {String? note}) async {
+    final f = _fail<void>();
+    if (f != null) return f;
+    if (reports.any((r) => r.messageId == messageId)) return const Err(ConflictFailure());
+    reports.add((messageId: messageId, reason: reason, note: note));
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<String>> photoUrl(String path) async => const Err(NetworkFailure());
+}
