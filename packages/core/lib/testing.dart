@@ -1317,6 +1317,43 @@ class FakeStaffRepository implements StaffRepository {
   }
 }
 
+/// A copy of [o] with some fields changed (fakes only).
+CustomerOrder copyOrder(
+  CustomerOrder o, {
+  OrderStatus? status,
+  String? statusNote,
+  List<OrderLine>? lines,
+  Bill? bill,
+  DateTime? finalApprovalRequestedAt,
+  DateTime? finalApprovedAt,
+  String? finalAmountNote,
+  DateTime? revisedReadyDate,
+}) => CustomerOrder(
+  id: o.id,
+  code: o.code,
+  status: status ?? o.status,
+  shopId: o.shopId,
+  shopName: o.shopName,
+  customerName: o.customerName,
+  handOver: o.handOver,
+  createdAt: o.createdAt,
+  respondBy: o.respondBy,
+  slotStart: o.slotStart,
+  slotEnd: o.slotEnd,
+  readyDate: o.readyDate,
+  revisedReadyDate: revisedReadyDate ?? o.revisedReadyDate,
+  pickupAddress: o.pickupAddress,
+  notes: o.notes,
+  categoryId: o.categoryId,
+  estimatePaise: o.estimatePaise,
+  lines: lines ?? o.lines,
+  bill: bill ?? o.bill,
+  statusNote: statusNote ?? o.statusNote,
+  finalApprovalRequestedAt: finalApprovalRequestedAt ?? o.finalApprovalRequestedAt,
+  finalApprovedAt: finalApprovedAt ?? o.finalApprovedAt,
+  finalAmountNote: finalAmountNote ?? o.finalAmountNote,
+);
+
 /// Bookings in memory. [request] makes an order the customer can open;
 /// ready dates are the day items arrive plus the service's turnaround.
 class FakeBookingRepository implements BookingRepository {
@@ -1403,6 +1440,16 @@ class FakeBookingRepository implements BookingRepository {
   Future<Result<List<CustomerOrder>>> myOrders({int limit = 50}) async => _fail() ?? Ok(orders.take(limit).toList());
 
   final cancels = <({String orderId, String reason})>[];
+
+  @override
+  Future<Result<void>> approveFinalAmount(String orderId) async {
+    final f = _fail<void>();
+    if (f != null) return f;
+    final i = orders.indexWhere((o) => o.id == orderId);
+    if (i < 0 || !orders[i].approvalPending) return const Err(ServerFailure());
+    orders[i] = copyOrder(orders[i], status: OrderStatus.received, finalApprovedAt: DateTime.utc(2026, 12, 7, 6));
+    return const Ok(null);
+  }
 
   @override
   Future<Result<void>> cancel(String orderId, String reason) async {
@@ -1591,12 +1638,13 @@ class FakeShopOrdersRepository implements ShopOrdersRepository {
     String id = 'r1',
     String code = 'BBS-2612-0042',
     HandOver handOver = HandOver.pickup,
+    OrderStatus status = OrderStatus.requested,
   }) {
     final wash = FakeShopRepository.sampleProfile.services.firstWhere((s) => s.id == 'sv4');
     return CustomerOrder(
       id: id,
       code: code,
-      status: OrderStatus.requested,
+      status: status,
       shopId: 's1',
       shopName: 'Maa Tarini Tailors',
       customerName: 'Asha',
@@ -1609,31 +1657,157 @@ class FakeShopOrdersRepository implements ShopOrdersRepository {
       pickupAddress: handOver == HandOver.pickup ? 'Flat 4B, Sai Residency, Patia' : null,
       notes: 'Starch the cotton sarees',
       categoryId: 3,
-      lines: [OrderLine(names: wash.names, mode: wash.mode, qty: 1, weightG: 2000, unitPricePaise: 8000)],
+      lines: [OrderLine(id: '$id-l1', names: wash.names, mode: wash.mode, qty: 1, weightG: 2000, unitPricePaise: 8000)],
+      estimatePaise: 16000,
       bill: Bill(itemsPaise: 16000, discountPct: 10, pickupFeePaise: handOver == HandOver.pickup ? 3000 : 0),
     );
   }
 
-  CustomerOrder _with(CustomerOrder o, OrderStatus status, [String? note]) => CustomerOrder(
-    id: o.id,
-    code: o.code,
-    status: status,
-    shopId: o.shopId,
-    shopName: o.shopName,
-    customerName: o.customerName,
-    handOver: o.handOver,
-    createdAt: o.createdAt,
-    respondBy: o.respondBy,
-    slotStart: o.slotStart,
-    slotEnd: o.slotEnd,
-    readyDate: o.readyDate,
-    pickupAddress: o.pickupAddress,
-    notes: o.notes,
-    categoryId: o.categoryId,
-    lines: o.lines,
-    bill: o.bill,
-    statusNote: note ?? o.statusNote,
-  );
+  CustomerOrder _with(CustomerOrder o, OrderStatus status, [String? note]) =>
+      copyOrder(o, status: status, statusNote: note);
+
+  final eventLog = <String, List<OrderEvent>>{};
+  final photoList = <String, List<OrderPhoto>>{};
+  var _photoNo = 1;
+
+  void _event(String id, String kind, OrderStatus? from, OrderStatus? to, [String? note]) => eventLog
+      .putIfAbsent(id, () => <OrderEvent>[])
+      .add(
+        OrderEvent(
+          kind: kind,
+          fromStatus: from,
+          toStatus: to,
+          actorRole: 'shop',
+          employeeCode: 'EMP-03',
+          note: note,
+          createdAt: DateTime.utc(2026, 12, 7, 5, 30),
+        ),
+      );
+
+  Result<void> _moveTo(String id, OrderStatus from, OrderStatus to, String call) {
+    calls.add('$call $id');
+    final f = _fail<void>();
+    if (f != null) return f;
+    final i = orders.indexWhere((o) => o.id == id);
+    if (i < 0 || orders[i].status != from) return const Err(ServerFailure());
+    orders[i] = _with(orders[i], to);
+    _event(id, 'status', from, to);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<List<CustomerOrder>>> active(String partnerId) async =>
+      _fail() ??
+      Ok([
+        for (final o in orders)
+          if (const {
+            OrderStatus.accepted,
+            OrderStatus.received,
+            OrderStatus.inProgress,
+            OrderStatus.ready,
+          }.contains(o.status))
+            o,
+      ]);
+
+  @override
+  Future<Result<ReceiveOutcome>> receive(String orderId, List<ReceiveLine> lines, {String? note}) async {
+    calls.add('receive $orderId');
+    final f = _fail<ReceiveOutcome>();
+    if (f != null) return f;
+    final i = orders.indexWhere((o) => o.id == orderId);
+    final o = orders[i];
+    final updated = [
+      for (final l in o.lines)
+        switch (lines.where((r) => r.id == l.id).firstOrNull) {
+          null => l,
+          final r => OrderLine(
+            id: l.id,
+            names: l.names,
+            mode: l.mode,
+            qty: r.qty ?? l.qty,
+            weightG: r.weightG ?? l.weightG,
+            unitPricePaise: r.unitPricePaise ?? l.unitPricePaise,
+            tagNo: r.tagNo ?? l.tagNo,
+          ),
+        },
+    ];
+    if (updated.any((l) => l.amountPaise == null)) return const Err(ServerFailure(debugMessage: 'price missing'));
+    final total = updated.fold<int>(0, (a, l) => a + l.amountPaise!);
+    final bill = Bill(
+      itemsPaise: total,
+      discountPct: o.bill.discountPct,
+      pickupFeePaise: o.bill.pickupFeePaise,
+      expressPct: o.bill.expressPct,
+      isFinal: true,
+    );
+    final estimate = o.estimatePaise;
+    if (estimate != null && total * 100 > estimate * 115) {
+      if ((note?.trim().length ?? 0) < 2) return const Err(ServerFailure(debugMessage: 'reason needed'));
+      orders[i] = copyOrder(
+        o,
+        lines: updated,
+        bill: bill,
+        finalApprovalRequestedAt: DateTime.utc(2026, 12, 7, 6),
+        finalAmountNote: note!.trim(),
+      );
+      return const Ok(ReceiveOutcome.approvalNeeded);
+    }
+    orders[i] = copyOrder(o, status: OrderStatus.received, lines: updated, bill: bill);
+    _event(orderId, 'status', OrderStatus.accepted, OrderStatus.received);
+    return const Ok(ReceiveOutcome.received);
+  }
+
+  @override
+  Future<Result<void>> startWork(String orderId) async =>
+      _moveTo(orderId, OrderStatus.received, OrderStatus.inProgress, 'startWork');
+
+  @override
+  Future<Result<void>> markReady(String orderId) async {
+    final o = orders.where((o) => o.id == orderId).firstOrNull;
+    return _moveTo(orderId, o?.status ?? OrderStatus.inProgress, OrderStatus.ready, 'markReady');
+  }
+
+  @override
+  Future<Result<void>> reviseReadyDate(String orderId, DateTime date, String reason) async {
+    calls.add('revise $orderId ${date.toIso8601String().substring(0, 10)} $reason');
+    final f = _fail<void>();
+    if (f != null) return f;
+    final i = orders.indexWhere((o) => o.id == orderId);
+    orders[i] = copyOrder(orders[i], revisedReadyDate: date);
+    _event(orderId, 'date_revised', orders[i].status, orders[i].status, reason);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> undoLastChange(String orderId, String reason) async {
+    calls.add('undo $orderId $reason');
+    final f = _fail<void>();
+    if (f != null) return f;
+    final last = eventLog[orderId]?.where((e) => e.kind == 'status').lastOrNull;
+    if (last == null || last.fromStatus == null) return const Err(ServerFailure());
+    final i = orders.indexWhere((o) => o.id == orderId);
+    orders[i] = _with(orders[i], last.fromStatus!);
+    _event(orderId, 'revert', last.toStatus, last.fromStatus, reason);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<List<OrderEvent>>> events(String orderId) async => _fail() ?? Ok([...?eventLog[orderId]]);
+
+  @override
+  Future<Result<List<OrderPhoto>>> photos(String orderId) async => _fail() ?? Ok([...?photoList[orderId]]);
+
+  @override
+  Future<Result<void>> addPhoto(String orderId, OrderPhotoStage stage, Uint8List bytes) async {
+    final f = _fail<void>();
+    if (f != null) return f;
+    final n = _photoNo++;
+    photoList.putIfAbsent(orderId, () => []).add(OrderPhoto(id: 'ph$n', stage: stage.wire, path: '$orderId/$n.jpg'));
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<String>> photoUrl(String path) async => const Err(NetworkFailure());
 
   @override
   Future<Result<List<CustomerOrder>>> requests(String partnerId) async =>

@@ -3116,4 +3116,209 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chatOpenFailed => 'चैट नहीं खुली। फिर कोशिश करें।';
+
+  @override
+  String get toReceiveTitle => 'सामान का इंतज़ार';
+
+  @override
+  String get inProgressTitle => 'काम चल रहा है';
+
+  @override
+  String get readyToCollectTitle => 'ले जाने के लिए तैयार';
+
+  @override
+  String get receiveItems => 'सामान लें';
+
+  @override
+  String get receiveIntro => 'जो आया उसे गिनें या तौलें। बिल इन्हीं से बनेगा।';
+
+  @override
+  String get actualWeight => 'वज़न';
+
+  @override
+  String get piecesLabel => 'नग';
+
+  @override
+  String get tagNoLabel => 'टैग नंबर';
+
+  @override
+  String get priceEachLabel => 'हर एक की कीमत';
+
+  @override
+  String get priceMissing => 'हर चीज़ की कीमत लिखें।';
+
+  @override
+  String estimateWas(String amount) {
+    return 'अनुमान $amount';
+  }
+
+  @override
+  String get finalAmountLabel => 'अंतिम रकम';
+
+  @override
+  String get overEstimateWarning =>
+      'यह अनुमान से 15% से ज़्यादा है। काम शुरू करने से पहले ग्राहक ऐप में मंज़ूरी देंगे।';
+
+  @override
+  String get overReasonLabel => 'ज़्यादा क्यों? (ग्राहक पढ़ेंगे)';
+
+  @override
+  String get overReasonHint => 'उम्मीद से भारी, ज़्यादा नग…';
+
+  @override
+  String get reasonRequiredError => 'कारण लिखें (कम से कम 2 अक्षर)।';
+
+  @override
+  String get itemPhotos => 'सामान की फ़ोटो';
+
+  @override
+  String get damagePhoto => 'नुकसान की फ़ोटो';
+
+  @override
+  String get photosNote => 'फ़ोटो आपकी और ग्राहक की सुरक्षा करती हैं: काम शुरू करने से पहले लें।';
+
+  @override
+  String photosCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count फ़ोटो', one: '1 फ़ोटो');
+    return '$_temp0';
+  }
+
+  @override
+  String get photoAddFailed => 'फ़ोटो नहीं जुड़ी। फिर कोशिश करें।';
+
+  @override
+  String get saveAndReceive => 'सेव करें और लें';
+
+  @override
+  String get receivedToast => 'सामान ले लिया। ग्राहक को बता दिया।';
+
+  @override
+  String get approvalSentToast => 'मंज़ूरी के लिए ग्राहक को भेजा।';
+
+  @override
+  String awaitingApproval(String amount) {
+    return 'ग्राहक के $amount मंज़ूर करने का इंतज़ार';
+  }
+
+  @override
+  String get startWork => 'काम शुरू करें';
+
+  @override
+  String get markReady => 'तैयार करें';
+
+  @override
+  String get startedToast => 'काम चालू के रूप में दर्ज।';
+
+  @override
+  String get readyToast => 'तैयार दर्ज हुआ। ग्राहक को बता दिया।';
+
+  @override
+  String get changeReadyDate => 'तैयार तारीख बदलें';
+
+  @override
+  String get newReadyDateTitle => 'नई तैयार तारीख';
+
+  @override
+  String get reviseReasonLabel => 'कारण (ग्राहक देखेंगे)';
+
+  @override
+  String get reviseReasonHint => 'उम्मीद से ज़्यादा काम, मशीन की मरम्मत…';
+
+  @override
+  String get reviseNote => 'तारीख बदलने से आपका समय पर काम वाला स्कोर घटता है।';
+
+  @override
+  String get saveNewDate => 'नई तारीख सेव करें';
+
+  @override
+  String get revisedToast => 'तैयार तारीख बदली। ग्राहक को बता दिया।';
+
+  @override
+  String get undoLastChange => 'आखिरी बदलाव वापस लें';
+
+  @override
+  String get undoTitle => 'आखिरी बदलाव वापस लें?';
+
+  @override
+  String undoBody(String status) {
+    return 'ऑर्डर “$status” पर लौट जाएगा। कर्मचारी का बदलाव 30 मिनट तक वापस लिया जा सकता है।';
+  }
+
+  @override
+  String get undoReasonLabel => 'क्यों?';
+
+  @override
+  String get undoneToast => 'बदलाव वापस लिया।';
+
+  @override
+  String get historyTitle => 'इतिहास';
+
+  @override
+  String get eventCreated => 'अनुरोध भेजा';
+
+  @override
+  String eventDateRevised(String note) {
+    return 'तैयार तारीख बदली: $note';
+  }
+
+  @override
+  String get eventAmount => 'अंतिम रकम तय हुई';
+
+  @override
+  String eventRevert(String note) {
+    return 'बदलाव वापस लिया: $note';
+  }
+
+  @override
+  String eventBy(String what, String who) {
+    return '$what · $who';
+  }
+
+  @override
+  String tagShort(String tag) {
+    return 'टैग $tag';
+  }
+
+  @override
+  String get approveAmountTitle => 'अंतिम रकम मंज़ूर करें';
+
+  @override
+  String approveAmountBody(String finalAmount, String estimate) {
+    return 'दुकान की अंतिम रकम $finalAmount है। अनुमान $estimate था।';
+  }
+
+  @override
+  String approveReason(String reason) {
+    return 'दुकान का कारण: $reason';
+  }
+
+  @override
+  String get approveAmountNote =>
+      'आपकी मंज़ूरी के बाद दुकान काम शुरू करेगी। सहमत नहीं हैं तो मुफ़्त में रद्द कर सकते हैं।';
+
+  @override
+  String approveAction(String amount) {
+    return '$amount मंज़ूर करें';
+  }
+
+  @override
+  String get approvedToast => 'मंज़ूर। दुकान काम शुरू कर सकती है।';
+
+  @override
+  String get approveFailed => 'मंज़ूरी नहीं हुई। फिर कोशिश करें।';
+
+  @override
+  String notifApproveAmount(String code) {
+    return '$code की अंतिम रकम मंज़ूर करें';
+  }
+
+  @override
+  String notifAmountApproved(String code) {
+    return 'ग्राहक ने $code की रकम मंज़ूर की';
+  }
+
+  @override
+  String notifReadyDateRevised(String shop, String code) {
+    return '$shop ने $code की तैयार तारीख बदली';
+  }
 }

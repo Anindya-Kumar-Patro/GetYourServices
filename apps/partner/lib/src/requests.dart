@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
+import 'package:gys_partner/src/counter.dart';
 import 'package:gys_shell/gys_shell.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -186,8 +187,9 @@ class _RequestCard extends StatelessWidget {
   }
 }
 
-/// One request: what, when, where (pickup address), notes, the estimate,
-/// then Accept (the one maroon action) or Decline with a reason.
+/// One order on the shop side. Its one maroon action follows the status:
+/// Accept (or Decline), Receive items, Start work, Mark ready. Also: chat,
+/// change the ready date, photos, history and the owner's undo.
 class RequestScreen extends ConsumerStatefulWidget {
   const new({required this.orderId, super.key});
 
@@ -200,12 +202,23 @@ class RequestScreen extends ConsumerStatefulWidget {
 class _RequestScreenState extends ConsumerState<RequestScreen> {
   bool _busy = false;
 
-  void _done(String message) {
-    final shop = ref.read(currentShopProvider);
-    if (shop != null) ref.invalidate(shopRequestsProvider(shop.partnerId));
-    ref.invalidate(shopOrderProvider(widget.orderId));
+  void _done(String message, {bool close = true}) {
+    refreshOrder(ref, widget.orderId);
     AppToast.show(context, message: message, tone: AppToastTone.success);
-    Navigator.of(context).maybePop();
+    if (close) Navigator.of(context).maybePop();
+  }
+
+  Future<void> _act(Future<Result<void>> Function() run, String message) async {
+    setState(() => _busy = true);
+    final r = await run();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    switch (r) {
+      case Ok():
+        _done(message, close: false);
+      case Err(:final failure):
+        _failed(failure);
+    }
   }
 
   void _failed(AppFailure f) {
@@ -251,6 +264,20 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
     }
   }
 
+  /// The owner may undo a staff member's last status change (30 minutes).
+  OrderEvent? _undoable(CustomerOrder o, DateTime now) {
+    if (!(ref.watch(currentShopProvider)?.isOwner ?? false)) return null;
+    return switch (ref.watch(orderEventsProvider(o.id))) {
+      AsyncData(value: Ok(:final value)) => undoableChange(value, o, now),
+      _ => null,
+    };
+  }
+
+  int _photoCount(String id) => switch (ref.watch(orderPhotosProvider(id))) {
+    AsyncData(value: Ok(:final value)) => value.length,
+    _ => 0,
+  };
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -284,47 +311,64 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(order == null ? '' : l.orderCode(order.code))),
-      bottomNavigationBar: !open
-          ? null
-          : DecoratedBox(
-              decoration: BoxDecoration(
-                color: c.surface,
-                border: Border(top: BorderSide(color: c.border)),
-              ),
-              child: SafeArea(
-                top: false,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.screen,
-                    AppSpacing.s12,
-                    AppSpacing.screen,
-                    AppSpacing.s12,
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: AppButton(
-                          label: l.declineRequest,
-                          variant: AppButtonVariant.secondary,
-                          expand: true,
-                          onPressed: _busy ? null : _decline,
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.s12),
-                      Expanded(
-                        child: AppButton(
-                          label: l.acceptRequest,
-                          icon: AppIcons.check,
-                          expand: true,
-                          loading: _busy,
-                          onPressed: _busy ? null : _accept,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+      bottomNavigationBar: switch (order) {
+        null => null,
+        CustomerOrder(status: OrderStatus.requested) => _ActionBar(
+          secondary: AppButton(
+            label: l.declineRequest,
+            variant: AppButtonVariant.secondary,
+            expand: true,
+            onPressed: _busy ? null : _decline,
+          ),
+          primary: AppButton(
+            label: l.acceptRequest,
+            icon: AppIcons.check,
+            expand: true,
+            loading: _busy,
+            onPressed: _busy ? null : _accept,
+          ),
+        ),
+        CustomerOrder(status: OrderStatus.accepted) => _ActionBar(
+          primary: AppButton(
+            label: l.receiveItems,
+            icon: AppIcons.weight,
+            expand: true,
+            variant: order.approvalPending ? AppButtonVariant.secondary : AppButtonVariant.primary,
+            onPressed: () =>
+                Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ReceiveScreen(order: order))),
+          ),
+        ),
+        CustomerOrder(status: OrderStatus.received) => _ActionBar(
+          secondary: AppButton(
+            label: l.markReady,
+            variant: AppButtonVariant.secondary,
+            expand: true,
+            onPressed: _busy
+                ? null
+                : () => _act(() => ref.read(shopOrdersRepositoryProvider).markReady(order.id), l.readyToast),
+          ),
+          primary: AppButton(
+            label: l.startWork,
+            expand: true,
+            loading: _busy,
+            onPressed: _busy
+                ? null
+                : () => _act(() => ref.read(shopOrdersRepositoryProvider).startWork(order.id), l.startedToast),
+          ),
+        ),
+        CustomerOrder(status: OrderStatus.inProgress) => _ActionBar(
+          primary: AppButton(
+            label: l.markReady,
+            icon: AppIcons.check,
+            expand: true,
+            loading: _busy,
+            onPressed: _busy
+                ? null
+                : () => _act(() => ref.read(shopOrdersRepositoryProvider).markReady(order.id), l.readyToast),
+          ),
+        ),
+        _ => null,
+      },
       body: switch (result) {
         AsyncData(value: Ok(value: final o?)) => LayoutBuilder(
           builder: (context, box) {
@@ -342,6 +386,14 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                 ),
                 const SizedBox(height: AppSpacing.s12),
                 Text(_items(l, o, lang), style: t.h2),
+                if (o.approvalPending) ...[
+                  const SizedBox(height: AppSpacing.s12),
+                  AppOfferBanner(
+                    icon: AppIcons.waiting,
+                    title: l.awaitingApproval(GysFormat.rupees(o.bill.totalPaise ?? 0)),
+                    body: o.finalAmountNote,
+                  ),
+                ],
                 if (o.customerName case final n?) fact(AppIcons.user, l.customerNamed(n)),
                 if (_slot(l, o, now) case final slot?)
                   fact(o.handOver == HandOver.pickup ? AppIcons.pickup : AppIcons.shop, slot),
@@ -370,12 +422,41 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                 for (final line in o.lines)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: AppSpacing.s4),
-                    child: Text(orderLineText(l, line, lang), style: t.bodyLg),
+                    child: Text(
+                      [orderLineText(l, line, lang), if (line.tagNo case final tag?) l.tagShort(tag)].join(' · '),
+                      style: t.bodyLg,
+                    ),
                   ),
                 heading(o.bill.isFinal ? l.billTitle : l.estimateTitle),
                 BillSummary(bill: o.bill, showPickup: o.handOver == HandOver.pickup),
                 if (o.statusNote case final r? when r.trim().isNotEmpty)
                   fact(AppIcons.info, l.declineReason(reasonText(l, r))),
+                if (!open) ...[
+                  const SizedBox(height: AppSpacing.s16),
+                  Wrap(
+                    spacing: AppSpacing.s8,
+                    runSpacing: AppSpacing.s8,
+                    children: [
+                      if (const {OrderStatus.accepted, OrderStatus.received, OrderStatus.inProgress}.contains(o.status))
+                        AppButton(
+                          label: l.changeReadyDate,
+                          icon: AppIcons.dateRevised,
+                          variant: AppButtonVariant.secondary,
+                          onPressed: () => showReviseDateSheet(context, ref, o),
+                        ),
+                      if (_undoable(o, now) case final last?)
+                        AppButton(
+                          label: l.undoLastChange,
+                          icon: AppIcons.retry,
+                          variant: AppButtonVariant.ghost,
+                          onPressed: () => showUndoSheet(context, ref, o, last),
+                        ),
+                    ],
+                  ),
+                  if (_photoCount(o.id) case final n when n > 0) fact(AppIcons.image, l.photosCount(n)),
+                  heading(l.historyTitle),
+                  OrderHistory(orderId: o.id),
+                ],
               ],
             );
           },
@@ -489,6 +570,37 @@ class _DeclineSheetState extends State<_DeclineSheet> {
             ],
             if (_tried && _note == null) ...[const SizedBox(height: AppSpacing.s8), AppFieldError(l.cancelReasonError)],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The bottom bar: an optional secondary action and the one primary.
+class _ActionBar extends StatelessWidget {
+  const new({required this.primary, this.secondary});
+
+  final Widget primary;
+  final Widget? secondary;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: c.surface,
+        border: Border(top: BorderSide(color: c.border)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.s12, AppSpacing.screen, AppSpacing.s12),
+          child: Row(
+            children: [
+              if (secondary != null) ...[Expanded(child: secondary!), const SizedBox(width: AppSpacing.s12)],
+              Expanded(child: primary),
+            ],
+          ),
         ),
       ),
     );

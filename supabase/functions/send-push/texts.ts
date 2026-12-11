@@ -56,6 +56,21 @@ const templates: Record<string, Template> = {
     or: { title: `ଅର୍ଡର ${s(p.order_code)} ପ୍ରସ୍ତୁତ`, body: `${s(p.shop_name)}ରୁ ନିଅନ୍ତୁ।` },
     hi: { title: `ऑर्डर ${s(p.order_code)} तैयार है`, body: `${s(p.shop_name)} से ले लें।` },
   }),
+  approve_amount: (p) => ({
+    en: { title: `Approve the final amount for ${s(p.order_code)}`, body: `${s(p.shop_name)} needs your OK before starting.` },
+    or: { title: `${s(p.order_code)}ର ଶେଷ ଦର ଅନୁମୋଦନ କରନ୍ତୁ`, body: `କାମ ଆରମ୍ଭ ପୂର୍ବରୁ ${s(p.shop_name)} ଆପଣଙ୍କ ସମ୍ମତି ଚାହାନ୍ତି।` },
+    hi: { title: `${s(p.order_code)} की अंतिम रकम मंज़ूर करें`, body: `काम शुरू करने से पहले ${s(p.shop_name)} को आपकी मंज़ूरी चाहिए।` },
+  }),
+  amount_approved: (p) => ({
+    en: { title: `Amount approved for ${s(p.order_code)}`, body: "The customer approved. You can start." },
+    or: { title: `${s(p.order_code)}ର ଦର ଅନୁମୋଦିତ`, body: "ଗ୍ରାହକ ସମ୍ମତି ଦେଲେ। କାମ ଆରମ୍ଭ କରନ୍ତୁ।" },
+    hi: { title: `${s(p.order_code)} की रकम मंज़ूर`, body: "ग्राहक ने मंज़ूरी दी। काम शुरू करें।" },
+  }),
+  ready_date_revised: (p) => ({
+    en: { title: `New ready date for ${s(p.order_code)}`, body: `${s(p.shop_name)} changed the date. Open the app to see why.` },
+    or: { title: `${s(p.order_code)}ର ନୂଆ ପ୍ରସ୍ତୁତ ତାରିଖ`, body: `${s(p.shop_name)} ତାରିଖ ବଦଳାଇଲେ। କାରଣ ଦେଖିବାକୁ ଆପ୍ ଖୋଲନ୍ତୁ।` },
+    hi: { title: `${s(p.order_code)} की नई तैयार तारीख`, body: `${s(p.shop_name)} ने तारीख बदली। कारण देखने के लिए ऐप खोलें।` },
+  }),
   chat_message: (p) => {
     const from = s(p.shop_name) || s(p.customer_name);
     return {

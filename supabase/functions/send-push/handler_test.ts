@@ -123,7 +123,8 @@ Deno.test("the message: text in the person's language, ids as data, no personal 
 
 Deno.test("every kind has text in all three languages; unknown kinds fall back", () => {
   for (const kind of ["new_request", "request_accepted", "request_declined", "request_expired", "request_missed",
-    "request_cancelled", "order_cancelled_by_shop", "items_received", "order_ready", "chat_message"]) {
+    "request_cancelled", "order_cancelled_by_shop", "items_received", "order_ready", "chat_message",
+    "approve_amount", "amount_approved", "ready_date_revised"]) {
     for (const lang of ["en", "or", "hi"]) {
       const t = textFor(kind, { order_code: "X", shop_name: "S" }, lang);
       assert(t.title.length > 0 && t.body.length > 0, `${kind} ${lang}`);

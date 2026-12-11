@@ -1,8 +1,12 @@
+import 'dart:math' show Random;
+import 'dart:typed_data' show Uint8List;
+
 import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/src/app_failure.dart';
 import 'package:gys_core/src/price_list.dart' show PricingModeDb;
 import 'package:gys_core/src/result.dart';
+import 'package:gys_core/src/shop_media.dart' show maxPhotoBytes, sniffMime;
 import 'package:gys_core/src/shop_page.dart';
 import 'package:gys_core/src/supabase.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -248,7 +252,29 @@ enum OrderStatus {
 
 @immutable
 class OrderLine {
-  const new({required this.names, required this.mode, required this.qty, this.weightG, this.unitPricePaise});
+  const new({
+    required this.names,
+    required this.mode,
+    required this.qty,
+    this.id = '',
+    this.weightG,
+    this.unitPricePaise,
+    this.tagNo,
+  });
+
+  /// `order_items.id` (the counter updates lines by it).
+  final String id;
+
+  /// The shop's tag on the item (A12), set at the counter.
+  final String? tagNo;
+
+  /// Line amount at its unit price; null when the shop hasn't priced it.
+  int? get amountPaise {
+    final p = unitPricePaise;
+    if (p == null) return null;
+    if (mode == PricingMode.perKg) return (p * (weightG ?? 1000) + 500) ~/ 1000;
+    return (p * qty).round();
+  }
 
   /// The job's name per language (English only for a shop's own name).
   final Map<String, String> names;
@@ -283,6 +309,10 @@ class CustomerOrder {
     this.statusNote,
     this.customerName,
     this.categoryId,
+    this.estimatePaise,
+    this.finalApprovalRequestedAt,
+    this.finalApprovedAt,
+    this.finalAmountNote,
   });
 
   factory fromJson(Map<String, dynamic> j) {
@@ -305,6 +335,10 @@ class CustomerOrder {
       statusNote: j['status_note'] as String?,
       customerName: j['customer_name'] as String?,
       categoryId: (j['category_id'] as num?)?.toInt(),
+      estimatePaise: (j['amount_estimated_paise'] as num?)?.toInt(),
+      finalApprovalRequestedAt: _instant(j['final_approval_requested_at']),
+      finalApprovedAt: _instant(j['final_approved_at']),
+      finalAmountNote: j['final_amount_note'] as String?,
       bill: Bill(
         itemsPaise: amountFinal ?? (j['amount_estimated_paise'] as num?)?.toInt(),
         discountPct: (j['discount_pct'] as num?)?.toInt() ?? 0,
@@ -315,6 +349,8 @@ class CustomerOrder {
       lines: [
         for (final i in (j['order_items'] as List? ?? const []).cast<Map<String, dynamic>>())
           OrderLine(
+            id: i['id'] as String? ?? '',
+            tagNo: i['tag_no'] as String?,
             names: _lineNames(i),
             mode: PricingModeDb.parse(i['pricing_mode'] as String? ?? ''),
             qty: i['qty'] as num? ?? 1,
@@ -353,6 +389,19 @@ class CustomerOrder {
 
   /// The kind of work: used to find similar shops.
   final int? categoryId;
+
+  /// The estimate when booked (the bill shows the final amount once set).
+  final int? estimatePaise;
+  final DateTime? finalApprovalRequestedAt;
+  final DateTime? finalApprovedAt;
+
+  /// Why the final amount is above the estimate (approval needed).
+  final String? finalAmountNote;
+
+  /// The shop set a final amount more than 15 % above the estimate and the
+  /// customer hasn't approved it yet.
+  bool get approvalPending =>
+      status == OrderStatus.accepted && finalApprovalRequestedAt != null && finalApprovedAt == null;
   final List<OrderLine> lines;
   final Bill bill;
 }
@@ -383,6 +432,9 @@ abstract interface class BookingRepository {
   /// Cancels a request before the shop has the items, with a reason the
   /// shop sees: a [CancelReason] code or the customer's own words.
   Future<Result<void>> cancel(String orderId, String reason);
+
+  /// OKs a final amount more than 15 % above the estimate.
+  Future<Result<void>> approveFinalAmount(String orderId);
 }
 
 /// Why a customer cancels. Stored as the wire code in `status_note`; both
@@ -410,7 +462,8 @@ class SupabaseBookingRepository implements BookingRepository {
       'id, code, status, mode, partner_id, created_at, slot_start, slot_end, respond_by, promised_ready_date, '
       'revised_ready_date, amount_estimated_paise, amount_final_paise, discount_pct, pickup_fee_paise, express_pct, '
       'pickup_address, notes, status_note, customer_name, category_id, partners(shop_name), '
-      'order_items(label, qty, weight_g, unit_price_paise, pricing_mode, garment_types(name))';
+      'final_approval_requested_at, final_approved_at, final_amount_note, '
+      'order_items(id, label, qty, weight_g, unit_price_paise, pricing_mode, tag_no, garment_types(name))';
 
   Future<Result<T>> _guard<T>(Future<T> Function() run) async {
     try {
@@ -475,6 +528,10 @@ class SupabaseBookingRepository implements BookingRepository {
   }
 
   @override
+  Future<Result<void>> approveFinalAmount(String orderId) =>
+      _guard(() => _client.rpc<void>('approve_final_amount', params: {'p_order': orderId}));
+
+  @override
   Future<Result<void>> cancel(String orderId, String reason) => _guard(
     () => _client.rpc<void>(
       'transition_order',
@@ -510,6 +567,112 @@ abstract interface class ShopOrdersRepository {
 
   /// [reason]: a [DeclineReason] code or the shop's own words (2+ letters).
   Future<Result<void>> decline(String orderId, String reason);
+
+  /// Accepted, with the items, in progress or ready: soonest ready first.
+  Future<Result<List<CustomerOrder>>> active(String partnerId);
+
+  /// Records what came in. [note] is required when the final amount is more
+  /// than 15 % above the estimate (the customer reads it).
+  Future<Result<ReceiveOutcome>> receive(String orderId, List<ReceiveLine> lines, {String? note});
+
+  Future<Result<void>> startWork(String orderId);
+
+  Future<Result<void>> markReady(String orderId);
+
+  Future<Result<void>> reviseReadyDate(String orderId, DateTime date, String reason);
+
+  /// Owner only: undo a staff member's last status change (30 minutes).
+  Future<Result<void>> undoLastChange(String orderId, String reason);
+
+  /// The order's history, oldest first.
+  Future<Result<List<OrderEvent>>> events(String orderId);
+
+  Future<Result<List<OrderPhoto>>> photos(String orderId);
+
+  Future<Result<void>> addPhoto(String orderId, OrderPhotoStage stage, Uint8List bytes);
+
+  /// A link to an order photo, valid for an hour.
+  Future<Result<String>> photoUrl(String path);
+}
+
+/// What the counter records for one line.
+@immutable
+class ReceiveLine {
+  const new({required this.id, this.qty, this.weightG, this.tagNo, this.unitPricePaise});
+
+  final String id;
+  final num? qty;
+  final int? weightG;
+  final String? tagNo;
+
+  /// Only for lines the shop prices on seeing them.
+  final int? unitPricePaise;
+
+  Map<String, Object> toJson() => {
+    'id': id,
+    'qty': ?qty,
+    'weight_g': ?weightG,
+    'tag_no': ?tagNo,
+    'unit_price_paise': ?unitPricePaise,
+  };
+}
+
+enum ReceiveOutcome { received, approvalNeeded }
+
+/// One line of an order's history (`order_events`).
+@immutable
+class OrderEvent {
+  const new({
+    required this.kind,
+    required this.createdAt,
+    this.fromStatus,
+    this.toStatus,
+    this.actorRole,
+    this.employeeCode,
+    this.note,
+  });
+
+  factory fromJson(Map<String, dynamic> j) => OrderEvent(
+    kind: j['kind'] as String,
+    fromStatus: j['from_status'] == null ? null : OrderStatus.parse(j['from_status']),
+    toStatus: j['to_status'] == null ? null : OrderStatus.parse(j['to_status']),
+    actorRole: j['actor_role'] as String?,
+    employeeCode: j['employee_code'] as String?,
+    note: j['note'] as String?,
+    createdAt: DateTime.parse(j['created_at'] as String),
+  );
+
+  /// created, status, date_revised, amount, revert.
+  final String kind;
+  final OrderStatus? fromStatus;
+  final OrderStatus? toStatus;
+
+  /// customer, shop, system, admin.
+  final String? actorRole;
+  final String? employeeCode;
+  final String? note;
+  final DateTime createdAt;
+}
+
+/// `public.media_stage` values the counter uses.
+enum OrderPhotoStage {
+  received('received'),
+  damage('damage');
+
+  new(this.wire);
+
+  final String wire;
+}
+
+@immutable
+class OrderPhoto {
+  const new({required this.id, required this.stage, required this.path});
+
+  final String id;
+
+  /// received, damage, in_progress, ready, delivery, reference.
+  final String stage;
+  final String path;
 }
 
 class SupabaseShopOrdersRepository implements ShopOrdersRepository {
@@ -553,6 +716,101 @@ class SupabaseShopOrdersRepository implements ShopOrdersRepository {
 
   @override
   Future<Result<void>> decline(String orderId, String reason) => _move(orderId, OrderStatus.declined, reason);
+
+  @override
+  Future<Result<List<CustomerOrder>>> active(String partnerId) => _guard(() async {
+    final rows = await _client
+        .from('orders')
+        .select(SupabaseBookingRepository._orderColumns)
+        .eq('partner_id', partnerId)
+        .inFilter('status', [
+          OrderStatus.accepted.wire,
+          OrderStatus.received.wire,
+          OrderStatus.inProgress.wire,
+          OrderStatus.ready.wire,
+        ])
+        .order('promised_ready_date', ascending: true)
+        .limit(200);
+    return [for (final r in rows) CustomerOrder.fromJson(r)];
+  });
+
+  @override
+  Future<Result<ReceiveOutcome>> receive(String orderId, List<ReceiveLine> lines, {String? note}) => _guard(() async {
+    final n = note?.trim();
+    final r = await _client.rpc<String>(
+      'receive_items',
+      params: {
+        'p_order': orderId,
+        'p_items': [for (final l in lines) l.toJson()],
+        if (n != null && n.isNotEmpty) 'p_note': n,
+      },
+    );
+    return r == 'approval_needed' ? ReceiveOutcome.approvalNeeded : ReceiveOutcome.received;
+  });
+
+  @override
+  Future<Result<void>> startWork(String orderId) => _move(orderId, OrderStatus.inProgress);
+
+  @override
+  Future<Result<void>> markReady(String orderId) => _move(orderId, OrderStatus.ready);
+
+  @override
+  Future<Result<void>> reviseReadyDate(String orderId, DateTime date, String reason) => _guard(
+    () => _client.rpc<void>(
+      'revise_ready_date',
+      params: {'p_order': orderId, 'p_new_date': _isoDate(date), 'p_reason': reason.trim()},
+    ),
+  );
+
+  @override
+  Future<Result<void>> undoLastChange(String orderId, String reason) =>
+      _guard(() => _client.rpc<void>('revert_last_status', params: {'p_order': orderId, 'p_reason': reason.trim()}));
+
+  @override
+  Future<Result<List<OrderEvent>>> events(String orderId) => _guard(() async {
+    final rows = await _client
+        .from('order_events')
+        .select('kind, from_status, to_status, actor_role, employee_code, note, created_at')
+        .eq('order_id', orderId)
+        .order('id', ascending: true);
+    return [for (final r in rows) OrderEvent.fromJson(r)];
+  });
+
+  @override
+  Future<Result<List<OrderPhoto>>> photos(String orderId) => _guard(() async {
+    final rows = await _client
+        .from('order_media')
+        .select('id, stage, storage_path')
+        .eq('order_id', orderId)
+        .order('created_at', ascending: true);
+    return [
+      for (final r in rows)
+        OrderPhoto(id: r['id'] as String, stage: r['stage'] as String, path: r['storage_path'] as String),
+    ];
+  });
+
+  @override
+  Future<Result<void>> addPhoto(String orderId, OrderPhotoStage stage, Uint8List bytes) async {
+    final mime = sniffMime(bytes);
+    if (mime == null || mime == 'application/pdf') return const Err(FileRefused(FileProblem.wrongType));
+    if (bytes.length > maxPhotoBytes) return const Err(FileRefused(FileProblem.tooBig));
+    final r = Random.secure();
+    final name = List.generate(16, (_) => r.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
+    final ext = switch (mime) {
+      'image/png' => 'png',
+      'image/webp' => 'webp',
+      _ => 'jpg',
+    };
+    final path = '$orderId/${stage.wire}-$name.$ext';
+    return await _guard(() async {
+      await _client.storage.from('order-media').uploadBinary(path, bytes, fileOptions: FileOptions(contentType: mime));
+      await _client.from('order_media').insert({'order_id': orderId, 'stage': stage.wire, 'storage_path': path});
+    });
+  }
+
+  @override
+  Future<Result<String>> photoUrl(String path) =>
+      _guard(() => _client.storage.from('order-media').createSignedUrl(path, 3600));
 }
 
 final shopOrdersRepositoryProvider = Provider<ShopOrdersRepository>(

@@ -43,6 +43,12 @@ Do them in this order; 1–3 take about 10 minutes.
   - **Reply rate** now counts questions asked through "Ask the shop" (answered within 24 hours).
   - **Database:** migration `chat_lists_reply_rate` (pgTAP 16; 737 total, green on dev).
   - **Checks:** customer 95, shop app 125, all packages green, analyze and format clean.
+- Step 5 ✅ shop counter (2026-12-11):
+  - **Shop:** Home shows Waiting for items, In progress, Ready to collect. Receive items: weigh or count each line, tag numbers, price items priced at the shop, photos of the items and of damage; the final amount comes from the lines. More than 15 % over the estimate needs a reason and the customer's approval. Start work, Mark ready, change the ready date with a reason, order history with EMP IDs, owner's undo within 30 minutes.
+  - **Customer:** "Approve the final amount" card on the order (new total, estimate, the shop's reason; approve or cancel).
+  - **Database:** migration `shop_counter` (pgTAP 20; 757 total, green on dev). Push texts for the new notifications.
+  - **Checks:** customer 96, shop app 135, all packages green, analyze and format clean.
+  - **CI:** the website and APK builds after the last push failed because of my step 3 workflow change (empty Firebase variables); fixed in the workflows, goes out with the next push.
 
 ## Website + web apps (2026-12-08, your request)
 - Front page (English, Odia, Hindi) in `apps/website` with Sign in as customer / partner at the top; customer and shop apps run in the browser at `/app/` and `/pro/` (Flutter web). `tool/build_site.sh` builds it all into `apps/website/public`. Checked: speed 0 FAIL on all pages, design gate OPEN 1 (an intentional cut in the drawn app window), both apps start in a browser. Live at https://anindya-kumar-patro.github.io/GetYourServices/ (GitHub Pages, rebuilt on every push to main). Details and what you need to supply: `docs/WEBSITE.md`.

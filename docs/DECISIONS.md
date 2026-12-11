@@ -273,6 +273,15 @@ Model:
 - **Blank test numbers** +91 90000 00010–12 (no seed data) to see first-time setup and try linking.
 - **Advisor note:** the one remaining advisor warning is "leaked password protection" (an Auth password setting). Dwaartak has no passwords; left as is.
 
+## 2026-12-11 · Section 5 step 5 (shop counter)
+- **Receive line by line** (`receive_items`): actual count or weight, tag number, and a price for items the shop prices on seeing them (quote only, and "from" prices, which are a starting price). Fixed and per-kg prices stay as booked: the counter can't change them. The final amount is worked out on the server from the lines (same rounding as the bill), never typed as a total, so the customer's bill always matches what was weighed and counted.
+- **More than 15 % over the estimate** (Section 2 rule, `app_config.over_estimate_pct`): the shop must say why (`orders.final_amount_note`, ≤ 500 characters); the order stays "accepted" and the customer gets "Approve the final amount" with the new total, the estimate and the shop's reason, and can approve (the shop is told) or cancel for free. The comparison is items to items (before discount and pickup); the customer sees totals to pay.
+- **Notifications added:** approve_amount (customer), amount_approved (shop), ready_date_revised (customer, with the new date). A customer isn't notified about their own approval.
+- **Photos at the counter:** "Photos of the items" and "Photo of damage" (camera), stored in the private `order-media` bucket with their stage; the customer sees them in step 6.
+- **Shop order page:** one maroon action following the status (Accept → Receive items → Start work → Mark ready; "received" also offers Mark ready directly, allowed by the transition table). Change ready date (later date + a reason the customer reads; counts against on-time). History with who did what (EMP ID). Owner sees "Undo last change" for a staff status change within 30 minutes (`revert_last_status`, Section 2).
+- **Shop Home:** new requests, then Waiting for items, In progress, Ready to collect.
+- **CI fix:** the Firebase-variables loop added in step 3 made the CI and website builds fail when no Firebase variables are set (the last `[ -n ] &&` returned false under `bash -e`); now an `if`.
+
 ## 2026-12-11 · Section 5 step 4 (chat)
 - **Where chat opens:** customer: "Ask the shop" on the shop page (one chat per customer and shop), "Chat with the shop" on every order, a chats button with the unread count on Home. Shop: "Chat with the customer" on each request, a chats button on Home (live shops). A tapped chat notification or push opens the chat.
 - **List:** `my_chat_threads(p_partner, p_thread)` (security definer, staff need `respond_requests`) gives the other side's name, what it's about (order code or "Question before booking"), the last message ("You: …", or "Photo"), unread (marked with the word "New" and an icon, never colour alone), who blocked, and whether it's open. Empty chats (opened but never written in) stay out of the list.

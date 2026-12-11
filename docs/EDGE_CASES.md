@@ -195,3 +195,10 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S5-36 | Same message reported twice → "already reported" | handled | `report_chat_message` + `ChatRepository.report` ConflictFailure |
 | S5-37 | Chat photo link expires / fails → "Photo not available", no crash | handled | `_ChatPhoto` errorBuilder |
 | S5-38 | Sending too fast (20 a minute) → "wait a minute" | handled | `send_chat_message` rate limit + `ChatProblem.tooFast` |
+| S5-39 | Weight or count differs from the estimate (spec) → final from the counter; up to 15 % straight through | handled | `shop_counter.test.sql` "up to 15 %" |
+| S5-40 | More than 15 % over → reason + customer approval before work starts | handled | `shop_counter.test.sql` approval, `counter_test.dart`, `booking_test.dart` approve |
+| S5-41 | Item priced at the shop has no price at the counter → can't receive | handled | `shop_counter.test.sql` "needs its price", `counter_test.dart` |
+| S5-42 | Counter tries to change a fixed price → refused | handled | `shop_counter.test.sql` "fixed price" |
+| S5-43 | Damage found on receipt → damage photo kept with the order | handled | `counter_test.dart` damage photo |
+| S5-44 | Staff marks ready by mistake → owner undoes within 30 minutes; staff can't | handled | `shop_counter.test.sql`, `counter_test.dart` undo |
+| S5-45 | Ready date slips → shop gives a reason, customer is told, counts against on-time | handled | `shop_counter.test.sql` ready date |

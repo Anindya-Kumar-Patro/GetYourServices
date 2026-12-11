@@ -318,6 +318,8 @@ class _OrderBody extends ConsumerWidget {
               Text(b, style: t.bodyLg.copyWith(color: c.ink2)),
             ],
 
+            if (o.approvalPending) ...[const SizedBox(height: AppSpacing.s16), _ApproveCard(order: o)],
+
             // ---------------------------------------------------------- when
             const SizedBox(height: AppSpacing.s16),
             if (slotText != null)
@@ -500,6 +502,80 @@ class _CancelSheetState extends ConsumerState<_CancelSheet> {
               ),
             ],
             if (_tried && _note == null) ...[const SizedBox(height: AppSpacing.s8), AppFieldError(l.cancelReasonError)],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The shop's final amount is more than 15 % above the estimate: approve it
+/// (the shop starts), or cancel for free.
+class _ApproveCard extends ConsumerStatefulWidget {
+  const new({required this.order});
+
+  final CustomerOrder order;
+
+  @override
+  ConsumerState<_ApproveCard> createState() => _ApproveCardState();
+}
+
+class _ApproveCardState extends ConsumerState<_ApproveCard> {
+  bool _busy = false;
+
+  Future<void> _approve() async {
+    final l = context.l10n;
+    setState(() => _busy = true);
+    final r = await ref.read(bookingRepositoryProvider).approveFinalAmount(widget.order.id);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    ref
+      ..invalidate(customerOrderProvider(widget.order.id))
+      ..invalidate(myOrdersProvider);
+    AppToast.show(
+      context,
+      message: r is Ok ? l.approvedToast : l.approveFailed,
+      tone: r is Ok ? AppToastTone.success : AppToastTone.error,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final c = AppColors.of(context);
+    final t = AppTypography.of(context);
+    final o = widget.order;
+    final total = GysFormat.rupees(o.bill.totalPaise ?? 0);
+    final estimate = Bill(
+      itemsPaise: o.estimatePaise,
+      discountPct: o.bill.discountPct,
+      pickupFeePaise: o.bill.pickupFeePaise,
+      expressPct: o.bill.expressPct,
+    ).totalPaise;
+    return DecoratedBox(
+      decoration: BoxDecoration(color: c.warningSoft, borderRadius: AppRadius.mdAll),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.card),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(AppIcons.alert, size: 20, color: c.warning),
+                const SizedBox(width: AppSpacing.s8),
+                Expanded(child: Text(l.approveAmountTitle, style: t.title)),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.s8),
+            Text(l.approveAmountBody(total, estimate == null ? '' : GysFormat.rupees(estimate)), style: t.body),
+            if (o.finalAmountNote case final n? when n.trim().isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.s4),
+              Text(l.approveReason(n), style: t.body),
+            ],
+            const SizedBox(height: AppSpacing.s8),
+            Text(l.approveAmountNote, style: t.bodySm.copyWith(color: c.ink2)),
+            const SizedBox(height: AppSpacing.s12),
+            AppButton(label: l.approveAction(total), expand: true, loading: _busy, onPressed: _busy ? null : _approve),
           ],
         ),
       ),

@@ -5630,6 +5630,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t open the chat. Try again.'**
   String get chatOpenFailed;
+
+  /// Partner home: accepted orders, items not yet at the shop
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for items'**
+  String get toReceiveTitle;
+
+  /// Partner home section
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get inProgressTitle;
+
+  /// Partner home section
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to collect'**
+  String get readyToCollectTitle;
+
+  /// Order action / counter title
+  ///
+  /// In en, this message translates to:
+  /// **'Receive items'**
+  String get receiveItems;
+
+  /// Counter intro
+  ///
+  /// In en, this message translates to:
+  /// **'Count or weigh what came in. The bill uses these numbers.'**
+  String get receiveIntro;
+
+  /// Counter: weighed amount
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get actualWeight;
+
+  /// Counter: counted pieces
+  ///
+  /// In en, this message translates to:
+  /// **'Pieces'**
+  String get piecesLabel;
+
+  /// Counter: tag on the item
+  ///
+  /// In en, this message translates to:
+  /// **'Tag number'**
+  String get tagNoLabel;
+
+  /// Counter: price for an item priced at the shop
+  ///
+  /// In en, this message translates to:
+  /// **'Price each'**
+  String get priceEachLabel;
+
+  /// Counter error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price for every item.'**
+  String get priceMissing;
+
+  /// Counter: the estimate; {amount} formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate {amount}'**
+  String estimateWas(String amount);
+
+  /// Counter: total of the items
+  ///
+  /// In en, this message translates to:
+  /// **'Final amount'**
+  String get finalAmountLabel;
+
+  /// Counter warning
+  ///
+  /// In en, this message translates to:
+  /// **'This is more than 15% above the estimate. The customer approves it in the app before you start.'**
+  String get overEstimateWarning;
+
+  /// Counter: reason field
+  ///
+  /// In en, this message translates to:
+  /// **'Why is it higher? (the customer reads this)'**
+  String get overReasonLabel;
+
+  /// Counter: reason hint
+  ///
+  /// In en, this message translates to:
+  /// **'Heavier than expected, extra pieces…'**
+  String get overReasonHint;
+
+  /// Reason missing
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reason (2 letters at least).'**
+  String get reasonRequiredError;
+
+  /// Counter: add received photos
+  ///
+  /// In en, this message translates to:
+  /// **'Photos of the items'**
+  String get itemPhotos;
+
+  /// Counter: add a damage photo
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of damage'**
+  String get damagePhoto;
+
+  /// Counter: photo note
+  ///
+  /// In en, this message translates to:
+  /// **'Photos protect you and the customer: take them before you start.'**
+  String get photosNote;
+
+  /// Counter: photos added
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}}'**
+  String photosCount(int count);
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t add the photo. Try again.'**
+  String get photoAddFailed;
+
+  /// Counter: submit
+  ///
+  /// In en, this message translates to:
+  /// **'Save and receive'**
+  String get saveAndReceive;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Items received. The customer has been told.'**
+  String get receivedToast;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the customer to approve.'**
+  String get approvalSentToast;
+
+  /// Shop order: approval pending; {amount} formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the customer to approve {amount}'**
+  String awaitingApproval(String amount);
+
+  /// Order action
+  ///
+  /// In en, this message translates to:
+  /// **'Start work'**
+  String get startWork;
+
+  /// Order action
+  ///
+  /// In en, this message translates to:
+  /// **'Mark ready'**
+  String get markReady;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Marked in progress.'**
+  String get startedToast;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Marked ready. The customer has been told.'**
+  String get readyToast;
+
+  /// Order action
+  ///
+  /// In en, this message translates to:
+  /// **'Change ready date'**
+  String get changeReadyDate;
+
+  /// Revise sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'New ready date'**
+  String get newReadyDateTitle;
+
+  /// Revise sheet: reason
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (the customer sees it)'**
+  String get reviseReasonLabel;
+
+  /// Revise sheet: hint
+  ///
+  /// In en, this message translates to:
+  /// **'More work than expected, machine repair…'**
+  String get reviseReasonHint;
+
+  /// Revise sheet note
+  ///
+  /// In en, this message translates to:
+  /// **'Changing the date counts against your on-time score.'**
+  String get reviseNote;
+
+  /// Revise sheet submit
+  ///
+  /// In en, this message translates to:
+  /// **'Save new date'**
+  String get saveNewDate;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Ready date changed. The customer has been told.'**
+  String get revisedToast;
+
+  /// Owner action
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last change'**
+  String get undoLastChange;
+
+  /// Undo sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the last change?'**
+  String get undoTitle;
+
+  /// Undo sheet body
+  ///
+  /// In en, this message translates to:
+  /// **'The order goes back to “{status}”. Staff changes can be undone for 30 minutes.'**
+  String undoBody(String status);
+
+  /// Undo: reason field
+  ///
+  /// In en, this message translates to:
+  /// **'Why?'**
+  String get undoReasonLabel;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Change undone.'**
+  String get undoneToast;
+
+  /// Order history heading
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// History line
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get eventCreated;
+
+  /// History line
+  ///
+  /// In en, this message translates to:
+  /// **'Ready date changed: {note}'**
+  String eventDateRevised(String note);
+
+  /// History line
+  ///
+  /// In en, this message translates to:
+  /// **'Final amount set'**
+  String get eventAmount;
+
+  /// History line
+  ///
+  /// In en, this message translates to:
+  /// **'Change undone: {note}'**
+  String eventRevert(String note);
+
+  /// History line with who did it (EMP ID)
+  ///
+  /// In en, this message translates to:
+  /// **'{what} · {who}'**
+  String eventBy(String what, String who);
+
+  /// Order line: the item's tag
+  ///
+  /// In en, this message translates to:
+  /// **'Tag {tag}'**
+  String tagShort(String tag);
+
+  /// Customer order: approval card title
+  ///
+  /// In en, this message translates to:
+  /// **'Approve the final amount'**
+  String get approveAmountTitle;
+
+  /// Customer approval card
+  ///
+  /// In en, this message translates to:
+  /// **'The shop’s final amount is {finalAmount}. The estimate was {estimate}.'**
+  String approveAmountBody(String finalAmount, String estimate);
+
+  /// Customer approval card
+  ///
+  /// In en, this message translates to:
+  /// **'Shop’s reason: {reason}'**
+  String approveReason(String reason);
+
+  /// Customer approval card note
+  ///
+  /// In en, this message translates to:
+  /// **'The shop starts once you approve. If you don’t agree, you can cancel for free.'**
+  String get approveAmountNote;
+
+  /// Customer approve button
+  ///
+  /// In en, this message translates to:
+  /// **'Approve {amount}'**
+  String approveAction(String amount);
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Approved. The shop can start.'**
+  String get approvedToast;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t approve. Try again.'**
+  String get approveFailed;
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'Approve the final amount for {code}'**
+  String notifApproveAmount(String code);
+
+  /// Notification (shop)
+  ///
+  /// In en, this message translates to:
+  /// **'The customer approved the amount for {code}'**
+  String notifAmountApproved(String code);
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'{shop} changed the ready date for {code}'**
+  String notifReadyDateRevised(String shop, String code);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

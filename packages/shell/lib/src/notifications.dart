@@ -51,6 +51,9 @@ String notificationText(AppLocalizations l, AppNotification n) => switch (n.kind
   'order_cancelled_by_shop' => l.notifOrderCancelledByShop(n.param('shop_name'), n.param('order_code')),
   'items_received' => l.notifItemsReceived(n.param('shop_name')),
   'order_ready' => l.notifOrderReady(n.param('order_code')),
+  'approve_amount' => l.notifApproveAmount(n.param('order_code')),
+  'amount_approved' => l.notifAmountApproved(n.param('order_code')),
+  'ready_date_revised' => l.notifReadyDateRevised(n.param('shop_name'), n.param('order_code')),
   'chat_message' => l.notifChatMessage(
     n.param('shop_name').isNotEmpty ? n.param('shop_name') : n.param('customer_name'),
   ),
@@ -63,6 +66,9 @@ IconData _icon(String kind) => switch (kind) {
   'request_declined' || 'order_cancelled_by_shop' || 'request_cancelled' => AppIcons.close,
   'request_expired' || 'request_missed' => AppIcons.clock,
   'items_received' => AppIcons.shop,
+  'approve_amount' => AppIcons.alert,
+  'amount_approved' => AppIcons.checkCircle,
+  'ready_date_revised' => AppIcons.dateRevised,
   'chat_message' => AppIcons.reply,
   _ => AppIcons.info,
 };

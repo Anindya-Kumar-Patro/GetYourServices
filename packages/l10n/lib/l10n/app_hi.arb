@@ -3801,5 +3801,237 @@
   "chatOpenFailed": "चैट नहीं खुली। फिर कोशिश करें।",
   "@chatOpenFailed": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "toReceiveTitle": "सामान का इंतज़ार",
+  "@toReceiveTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "inProgressTitle": "काम चल रहा है",
+  "@inProgressTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "readyToCollectTitle": "ले जाने के लिए तैयार",
+  "@readyToCollectTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "receiveItems": "सामान लें",
+  "@receiveItems": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "receiveIntro": "जो आया उसे गिनें या तौलें। बिल इन्हीं से बनेगा।",
+  "@receiveIntro": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "actualWeight": "वज़न",
+  "@actualWeight": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "piecesLabel": "नग",
+  "@piecesLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "tagNoLabel": "टैग नंबर",
+  "@tagNoLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceEachLabel": "हर एक की कीमत",
+  "@priceEachLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "priceMissing": "हर चीज़ की कीमत लिखें।",
+  "@priceMissing": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "estimateWas": "अनुमान {amount}",
+  "@estimateWas": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "finalAmountLabel": "अंतिम रकम",
+  "@finalAmountLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "overEstimateWarning": "यह अनुमान से 15% से ज़्यादा है। काम शुरू करने से पहले ग्राहक ऐप में मंज़ूरी देंगे।",
+  "@overEstimateWarning": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "overReasonLabel": "ज़्यादा क्यों? (ग्राहक पढ़ेंगे)",
+  "@overReasonLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "overReasonHint": "उम्मीद से भारी, ज़्यादा नग…",
+  "@overReasonHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reasonRequiredError": "कारण लिखें (कम से कम 2 अक्षर)।",
+  "@reasonRequiredError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "itemPhotos": "सामान की फ़ोटो",
+  "@itemPhotos": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "damagePhoto": "नुकसान की फ़ोटो",
+  "@damagePhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "photosNote": "फ़ोटो आपकी और ग्राहक की सुरक्षा करती हैं: काम शुरू करने से पहले लें।",
+  "@photosNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "photosCount": "{count, plural, =1{1 फ़ोटो} other{{count} फ़ोटो}}",
+  "@photosCount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "photoAddFailed": "फ़ोटो नहीं जुड़ी। फिर कोशिश करें।",
+  "@photoAddFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "saveAndReceive": "सेव करें और लें",
+  "@saveAndReceive": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "receivedToast": "सामान ले लिया। ग्राहक को बता दिया।",
+  "@receivedToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "approvalSentToast": "मंज़ूरी के लिए ग्राहक को भेजा।",
+  "@approvalSentToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "awaitingApproval": "ग्राहक के {amount} मंज़ूर करने का इंतज़ार",
+  "@awaitingApproval": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "startWork": "काम शुरू करें",
+  "@startWork": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "markReady": "तैयार करें",
+  "@markReady": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "startedToast": "काम चालू के रूप में दर्ज।",
+  "@startedToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "readyToast": "तैयार दर्ज हुआ। ग्राहक को बता दिया।",
+  "@readyToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "changeReadyDate": "तैयार तारीख बदलें",
+  "@changeReadyDate": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "newReadyDateTitle": "नई तैयार तारीख",
+  "@newReadyDateTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reviseReasonLabel": "कारण (ग्राहक देखेंगे)",
+  "@reviseReasonLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reviseReasonHint": "उम्मीद से ज़्यादा काम, मशीन की मरम्मत…",
+  "@reviseReasonHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reviseNote": "तारीख बदलने से आपका समय पर काम वाला स्कोर घटता है।",
+  "@reviseNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "saveNewDate": "नई तारीख सेव करें",
+  "@saveNewDate": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "revisedToast": "तैयार तारीख बदली। ग्राहक को बता दिया।",
+  "@revisedToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "undoLastChange": "आखिरी बदलाव वापस लें",
+  "@undoLastChange": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "undoTitle": "आखिरी बदलाव वापस लें?",
+  "@undoTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "undoBody": "ऑर्डर “{status}” पर लौट जाएगा। कर्मचारी का बदलाव 30 मिनट तक वापस लिया जा सकता है।",
+  "@undoBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "undoReasonLabel": "क्यों?",
+  "@undoReasonLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "undoneToast": "बदलाव वापस लिया।",
+  "@undoneToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "historyTitle": "इतिहास",
+  "@historyTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "eventCreated": "अनुरोध भेजा",
+  "@eventCreated": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "eventDateRevised": "तैयार तारीख बदली: {note}",
+  "@eventDateRevised": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "eventAmount": "अंतिम रकम तय हुई",
+  "@eventAmount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "eventRevert": "बदलाव वापस लिया: {note}",
+  "@eventRevert": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "eventBy": "{what} · {who}",
+  "@eventBy": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "tagShort": "टैग {tag}",
+  "@tagShort": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "approveAmountTitle": "अंतिम रकम मंज़ूर करें",
+  "@approveAmountTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "approveAmountBody": "दुकान की अंतिम रकम {finalAmount} है। अनुमान {estimate} था।",
+  "@approveAmountBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "approveReason": "दुकान का कारण: {reason}",
+  "@approveReason": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "approveAmountNote": "आपकी मंज़ूरी के बाद दुकान काम शुरू करेगी। सहमत नहीं हैं तो मुफ़्त में रद्द कर सकते हैं।",
+  "@approveAmountNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "approveAction": "{amount} मंज़ूर करें",
+  "@approveAction": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "approvedToast": "मंज़ूर। दुकान काम शुरू कर सकती है।",
+  "@approvedToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "approveFailed": "मंज़ूरी नहीं हुई। फिर कोशिश करें।",
+  "@approveFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifApproveAmount": "{code} की अंतिम रकम मंज़ूर करें",
+  "@notifApproveAmount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifAmountApproved": "ग्राहक ने {code} की रकम मंज़ूर की",
+  "@notifAmountApproved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "notifReadyDateRevised": "{shop} ने {code} की तैयार तारीख बदली",
+  "@notifReadyDateRevised": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

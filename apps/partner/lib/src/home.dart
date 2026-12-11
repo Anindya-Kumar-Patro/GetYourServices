@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
+import 'package:gys_partner/src/counter.dart';
 import 'package:gys_partner/src/documents.dart';
 import 'package:gys_partner/src/location_sheet.dart';
 import 'package:gys_partner/src/photos.dart';
@@ -47,7 +48,10 @@ class PartnerHome extends ConsumerWidget {
     final canSetUp = shop.role == 'owner' || shop.role == 'manager';
 
     final body = switch (shop.status) {
-      ShopStatus.live => [NewRequestsSection(partnerId: shop.partnerId)],
+      ShopStatus.live => [
+        NewRequestsSection(partnerId: shop.partnerId),
+        ActiveOrdersSection(partnerId: shop.partnerId),
+      ],
       ShopStatus.submitted || ShopStatus.underReview => [_Notice(title: l.reviewTitle, body: l.reviewBody)],
       ShopStatus.suspended => [_Notice(title: l.suspendedTitle, body: l.suspendedBody, reason: shop.statusReason)],
       ShopStatus.draft ||
@@ -69,7 +73,11 @@ class PartnerHome extends ConsumerWidget {
         ref
           ..invalidate(membershipsProvider)
           ..invalidate(notificationsProvider);
-        if (shop.status == ShopStatus.live) ref.invalidate(shopRequestsProvider(shop.partnerId));
+        if (shop.status == ShopStatus.live) {
+          ref
+            ..invalidate(shopRequestsProvider(shop.partnerId))
+            ..invalidate(shopActiveOrdersProvider(shop.partnerId));
+        }
         if (shop.status.settingUp && canSetUp) {
           ref.invalidate(setupChecklistProvider(shop.partnerId));
           await ref.read(setupChecklistProvider(shop.partnerId).future);

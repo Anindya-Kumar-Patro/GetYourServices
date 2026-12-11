@@ -3110,4 +3110,207 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get chatOpenFailed => 'ଚାଟ୍ ଖୋଲିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get toReceiveTitle => 'ଜିନିଷ ଅପେକ୍ଷାରେ';
+
+  @override
+  String get inProgressTitle => 'କାମ ଚାଲିଛି';
+
+  @override
+  String get readyToCollectTitle => 'ନେବାକୁ ପ୍ରସ୍ତୁତ';
+
+  @override
+  String get receiveItems => 'ଜିନିଷ ଗ୍ରହଣ କରନ୍ତୁ';
+
+  @override
+  String get receiveIntro => 'ଯାହା ଆସିଲା ଗଣନ୍ତୁ ବା ଓଜନ କରନ୍ତୁ। ବିଲ୍ ଏହି ସଂଖ୍ୟା ନେବ।';
+
+  @override
+  String get actualWeight => 'ଓଜନ';
+
+  @override
+  String get piecesLabel => 'ଖଣ୍ଡ';
+
+  @override
+  String get tagNoLabel => 'ଟ୍ୟାଗ୍ ନମ୍ବର';
+
+  @override
+  String get priceEachLabel => 'ପ୍ରତିଟିର ଦର';
+
+  @override
+  String get priceMissing => 'ପ୍ରତି ଜିନିଷର ଦର ଲେଖନ୍ତୁ।';
+
+  @override
+  String estimateWas(String amount) {
+    return 'ଆନୁମାନିକ $amount';
+  }
+
+  @override
+  String get finalAmountLabel => 'ଶେଷ ଦର';
+
+  @override
+  String get overEstimateWarning => 'ଏହା ଆନୁମାନିକରୁ 15%ରୁ ଅଧିକ। କାମ ଆରମ୍ଭ ପୂର୍ବରୁ ଗ୍ରାହକ ଆପ୍‌ରେ ଅନୁମୋଦନ କରିବେ।';
+
+  @override
+  String get overReasonLabel => 'କାହିଁକି ଅଧିକ? (ଗ୍ରାହକ ପଢ଼ିବେ)';
+
+  @override
+  String get overReasonHint => 'ଆଶାଠୁ ଅଧିକ ଓଜନ, ଅଧିକ ଖଣ୍ଡ…';
+
+  @override
+  String get reasonRequiredError => 'କାରଣ ଲେଖନ୍ତୁ (ଅତି କମରେ 2ଟି ଅକ୍ଷର)।';
+
+  @override
+  String get itemPhotos => 'ଜିନିଷର ଫଟୋ';
+
+  @override
+  String get damagePhoto => 'କ୍ଷତିର ଫଟୋ';
+
+  @override
+  String get photosNote => 'ଫଟୋ ଆପଣ ଓ ଗ୍ରାହକଙ୍କୁ ସୁରକ୍ଷା ଦିଏ: କାମ ଆରମ୍ଭ ପୂର୍ବରୁ ଉଠାନ୍ତୁ।';
+
+  @override
+  String photosCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$countଟି ଫଟୋ', one: '1ଟି ଫଟୋ');
+    return '$_temp0';
+  }
+
+  @override
+  String get photoAddFailed => 'ଫଟୋ ଯୋଡ଼ିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get saveAndReceive => 'ସେଭ୍ କରି ଗ୍ରହଣ କରନ୍ତୁ';
+
+  @override
+  String get receivedToast => 'ଜିନିଷ ଗ୍ରହଣ ହେଲା। ଗ୍ରାହକଙ୍କୁ ଜଣାଗଲା।';
+
+  @override
+  String get approvalSentToast => 'ଅନୁମୋଦନ ପାଇଁ ଗ୍ରାହକଙ୍କୁ ପଠାଗଲା।';
+
+  @override
+  String awaitingApproval(String amount) {
+    return 'ଗ୍ରାହକ $amount ଅନୁମୋଦନ କରିବା ଅପେକ୍ଷାରେ';
+  }
+
+  @override
+  String get startWork => 'କାମ ଆରମ୍ଭ କରନ୍ତୁ';
+
+  @override
+  String get markReady => 'ପ୍ରସ୍ତୁତ ବୋଲି ଚିହ୍ନିତ କରନ୍ତୁ';
+
+  @override
+  String get startedToast => 'କାମ ଚାଲିଛି ବୋଲି ଚିହ୍ନିତ ହେଲା।';
+
+  @override
+  String get readyToast => 'ପ୍ରସ୍ତୁତ ବୋଲି ଚିହ୍ନିତ ହେଲା। ଗ୍ରାହକଙ୍କୁ ଜଣାଗଲା।';
+
+  @override
+  String get changeReadyDate => 'ପ୍ରସ୍ତୁତ ତାରିଖ ବଦଳାନ୍ତୁ';
+
+  @override
+  String get newReadyDateTitle => 'ନୂଆ ପ୍ରସ୍ତୁତ ତାରିଖ';
+
+  @override
+  String get reviseReasonLabel => 'କାରଣ (ଗ୍ରାହକ ଦେଖିବେ)';
+
+  @override
+  String get reviseReasonHint => 'ଆଶାଠୁ ଅଧିକ କାମ, ମେସିନ୍ ମରାମତି…';
+
+  @override
+  String get reviseNote => 'ତାରିଖ ବଦଳାଇଲେ ଆପଣଙ୍କ ସମୟାନୁବର୍ତ୍ତିତା ସ୍କୋର କମେ।';
+
+  @override
+  String get saveNewDate => 'ନୂଆ ତାରିଖ ସେଭ୍ କରନ୍ତୁ';
+
+  @override
+  String get revisedToast => 'ପ୍ରସ୍ତୁତ ତାରିଖ ବଦଳିଲା। ଗ୍ରାହକଙ୍କୁ ଜଣାଗଲା।';
+
+  @override
+  String get undoLastChange => 'ଶେଷ ପରିବର୍ତ୍ତନ ଫେରାନ୍ତୁ';
+
+  @override
+  String get undoTitle => 'ଶେଷ ପରିବର୍ତ୍ତନ ଫେରାଇବେ?';
+
+  @override
+  String undoBody(String status) {
+    return 'ଅର୍ଡର “$status”କୁ ଫେରିବ। କର୍ମଚାରୀଙ୍କ ପରିବର୍ତ୍ତନ 30 ମିନିଟ୍ ଭିତରେ ଫେରାଯାଇପାରେ।';
+  }
+
+  @override
+  String get undoReasonLabel => 'କାହିଁକି?';
+
+  @override
+  String get undoneToast => 'ପରିବର୍ତ୍ତନ ଫେରାଗଲା।';
+
+  @override
+  String get historyTitle => 'ଇତିହାସ';
+
+  @override
+  String get eventCreated => 'ଅନୁରୋଧ ପଠାଗଲା';
+
+  @override
+  String eventDateRevised(String note) {
+    return 'ପ୍ରସ୍ତୁତ ତାରିଖ ବଦଳିଲା: $note';
+  }
+
+  @override
+  String get eventAmount => 'ଶେଷ ଦର ସ୍ଥିର ହେଲା';
+
+  @override
+  String eventRevert(String note) {
+    return 'ପରିବର୍ତ୍ତନ ଫେରାଗଲା: $note';
+  }
+
+  @override
+  String eventBy(String what, String who) {
+    return '$what · $who';
+  }
+
+  @override
+  String tagShort(String tag) {
+    return 'ଟ୍ୟାଗ୍ $tag';
+  }
+
+  @override
+  String get approveAmountTitle => 'ଶେଷ ଦର ଅନୁମୋଦନ କରନ୍ତୁ';
+
+  @override
+  String approveAmountBody(String finalAmount, String estimate) {
+    return 'ଦୋକାନର ଶେଷ ଦର $finalAmount। ଆନୁମାନିକ ଥିଲା $estimate।';
+  }
+
+  @override
+  String approveReason(String reason) {
+    return 'ଦୋକାନର କାରଣ: $reason';
+  }
+
+  @override
+  String get approveAmountNote => 'ଆପଣ ଅନୁମୋଦନ କଲେ ଦୋକାନ ଆରମ୍ଭ କରିବ। ରାଜି ନ ହେଲେ ମାଗଣାରେ ବାତିଲ୍ କରିପାରିବେ।';
+
+  @override
+  String approveAction(String amount) {
+    return '$amount ଅନୁମୋଦନ କରନ୍ତୁ';
+  }
+
+  @override
+  String get approvedToast => 'ଅନୁମୋଦିତ। ଦୋକାନ ଆରମ୍ଭ କରିପାରିବ।';
+
+  @override
+  String get approveFailed => 'ଅନୁମୋଦନ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String notifApproveAmount(String code) {
+    return '$codeର ଶେଷ ଦର ଅନୁମୋଦନ କରନ୍ତୁ';
+  }
+
+  @override
+  String notifAmountApproved(String code) {
+    return 'ଗ୍ରାହକ $codeର ଦର ଅନୁମୋଦନ କଲେ';
+  }
+
+  @override
+  String notifReadyDateRevised(String shop, String code) {
+    return '$shop $codeର ପ୍ରସ୍ତୁତ ତାରିଖ ବଦଳାଇଲେ';
+  }
 }

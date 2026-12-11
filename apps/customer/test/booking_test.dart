@@ -492,6 +492,37 @@ void main() {
     expect(find.text('Order BBS-2612-0042'), findsOneWidget);
   });
 
+  testWidgets('a higher final amount: the customer sees why and approves', (tester) async {
+    final o = FakeShopOrdersRepository.sampleRequest(
+      id: 'o7',
+      createdAt: _monday11,
+      respondBy: _monday11,
+      status: OrderStatus.accepted,
+    );
+    bookings.orders.add(
+      copyOrder(
+        o,
+        bill: const Bill(itemsPaise: 24000, discountPct: 10, pickupFeePaise: 3000, isFinal: true),
+        finalApprovalRequestedAt: _monday11,
+        finalAmountNote: 'Two heavy blankets inside',
+      ),
+    );
+    await pumpApp(tester);
+    await tester.tap(find.byType(NavigationDestination).at(1));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Wash & iron'));
+    await tester.pumpAndSettle();
+    expect(find.text('Approve the final amount'), findsOneWidget);
+    // 240 - 24 + 30 = 246 now; the estimate was 160 - 16 + 30 = 174.
+    expect(find.text('The shop’s final amount is ₹246. The estimate was ₹174.'), findsOneWidget);
+    expect(find.text('Shop’s reason: Two heavy blankets inside'), findsOneWidget);
+    await tester.tap(find.text('Approve ₹246'));
+    await tester.pumpAndSettle();
+    expect(find.text('Approved. The shop can start.'), findsOneWidget);
+    expect(bookings.orders.single.status, OrderStatus.received);
+    expect(find.text('Approve the final amount'), findsNothing);
+  });
+
   // ------------------------------------------------------------------ saved addresses
   testWidgets('saved addresses: add, rename, delete', (tester) async {
     await pumpApp(tester);

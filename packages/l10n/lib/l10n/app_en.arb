@@ -4451,5 +4451,316 @@
   "chatOpenFailed": "Couldn’t open the chat. Try again.",
   "@chatOpenFailed": {
     "description": "Toast"
+  },
+  "toReceiveTitle": "Waiting for items",
+  "@toReceiveTitle": {
+    "description": "Partner home: accepted orders, items not yet at the shop"
+  },
+  "inProgressTitle": "In progress",
+  "@inProgressTitle": {
+    "description": "Partner home section"
+  },
+  "readyToCollectTitle": "Ready to collect",
+  "@readyToCollectTitle": {
+    "description": "Partner home section"
+  },
+  "receiveItems": "Receive items",
+  "@receiveItems": {
+    "description": "Order action / counter title"
+  },
+  "receiveIntro": "Count or weigh what came in. The bill uses these numbers.",
+  "@receiveIntro": {
+    "description": "Counter intro"
+  },
+  "actualWeight": "Weight",
+  "@actualWeight": {
+    "description": "Counter: weighed amount"
+  },
+  "piecesLabel": "Pieces",
+  "@piecesLabel": {
+    "description": "Counter: counted pieces"
+  },
+  "tagNoLabel": "Tag number",
+  "@tagNoLabel": {
+    "description": "Counter: tag on the item"
+  },
+  "priceEachLabel": "Price each",
+  "@priceEachLabel": {
+    "description": "Counter: price for an item priced at the shop"
+  },
+  "priceMissing": "Enter a price for every item.",
+  "@priceMissing": {
+    "description": "Counter error"
+  },
+  "estimateWas": "Estimate {amount}",
+  "@estimateWas": {
+    "description": "Counter: the estimate; {amount} formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finalAmountLabel": "Final amount",
+  "@finalAmountLabel": {
+    "description": "Counter: total of the items"
+  },
+  "overEstimateWarning": "This is more than 15% above the estimate. The customer approves it in the app before you start.",
+  "@overEstimateWarning": {
+    "description": "Counter warning"
+  },
+  "overReasonLabel": "Why is it higher? (the customer reads this)",
+  "@overReasonLabel": {
+    "description": "Counter: reason field"
+  },
+  "overReasonHint": "Heavier than expected, extra pieces…",
+  "@overReasonHint": {
+    "description": "Counter: reason hint"
+  },
+  "reasonRequiredError": "Write a reason (2 letters at least).",
+  "@reasonRequiredError": {
+    "description": "Reason missing"
+  },
+  "itemPhotos": "Photos of the items",
+  "@itemPhotos": {
+    "description": "Counter: add received photos"
+  },
+  "damagePhoto": "Photo of damage",
+  "@damagePhoto": {
+    "description": "Counter: add a damage photo"
+  },
+  "photosNote": "Photos protect you and the customer: take them before you start.",
+  "@photosNote": {
+    "description": "Counter: photo note"
+  },
+  "photosCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@photosCount": {
+    "description": "Counter: photos added",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoAddFailed": "Couldn’t add the photo. Try again.",
+  "@photoAddFailed": {
+    "description": "Toast"
+  },
+  "saveAndReceive": "Save and receive",
+  "@saveAndReceive": {
+    "description": "Counter: submit"
+  },
+  "receivedToast": "Items received. The customer has been told.",
+  "@receivedToast": {
+    "description": "Toast"
+  },
+  "approvalSentToast": "Sent to the customer to approve.",
+  "@approvalSentToast": {
+    "description": "Toast"
+  },
+  "awaitingApproval": "Waiting for the customer to approve {amount}",
+  "@awaitingApproval": {
+    "description": "Shop order: approval pending; {amount} formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "startWork": "Start work",
+  "@startWork": {
+    "description": "Order action"
+  },
+  "markReady": "Mark ready",
+  "@markReady": {
+    "description": "Order action"
+  },
+  "startedToast": "Marked in progress.",
+  "@startedToast": {
+    "description": "Toast"
+  },
+  "readyToast": "Marked ready. The customer has been told.",
+  "@readyToast": {
+    "description": "Toast"
+  },
+  "changeReadyDate": "Change ready date",
+  "@changeReadyDate": {
+    "description": "Order action"
+  },
+  "newReadyDateTitle": "New ready date",
+  "@newReadyDateTitle": {
+    "description": "Revise sheet title"
+  },
+  "reviseReasonLabel": "Reason (the customer sees it)",
+  "@reviseReasonLabel": {
+    "description": "Revise sheet: reason"
+  },
+  "reviseReasonHint": "More work than expected, machine repair…",
+  "@reviseReasonHint": {
+    "description": "Revise sheet: hint"
+  },
+  "reviseNote": "Changing the date counts against your on-time score.",
+  "@reviseNote": {
+    "description": "Revise sheet note"
+  },
+  "saveNewDate": "Save new date",
+  "@saveNewDate": {
+    "description": "Revise sheet submit"
+  },
+  "revisedToast": "Ready date changed. The customer has been told.",
+  "@revisedToast": {
+    "description": "Toast"
+  },
+  "undoLastChange": "Undo last change",
+  "@undoLastChange": {
+    "description": "Owner action"
+  },
+  "undoTitle": "Undo the last change?",
+  "@undoTitle": {
+    "description": "Undo sheet title"
+  },
+  "undoBody": "The order goes back to “{status}”. Staff changes can be undone for 30 minutes.",
+  "@undoBody": {
+    "description": "Undo sheet body",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "undoReasonLabel": "Why?",
+  "@undoReasonLabel": {
+    "description": "Undo: reason field"
+  },
+  "undoneToast": "Change undone.",
+  "@undoneToast": {
+    "description": "Toast"
+  },
+  "historyTitle": "History",
+  "@historyTitle": {
+    "description": "Order history heading"
+  },
+  "eventCreated": "Request sent",
+  "@eventCreated": {
+    "description": "History line"
+  },
+  "eventDateRevised": "Ready date changed: {note}",
+  "@eventDateRevised": {
+    "description": "History line",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "eventAmount": "Final amount set",
+  "@eventAmount": {
+    "description": "History line"
+  },
+  "eventRevert": "Change undone: {note}",
+  "@eventRevert": {
+    "description": "History line",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "eventBy": "{what} · {who}",
+  "@eventBy": {
+    "description": "History line with who did it (EMP ID)",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "tagShort": "Tag {tag}",
+  "@tagShort": {
+    "description": "Order line: the item's tag",
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "approveAmountTitle": "Approve the final amount",
+  "@approveAmountTitle": {
+    "description": "Customer order: approval card title"
+  },
+  "approveAmountBody": "The shop’s final amount is {finalAmount}. The estimate was {estimate}.",
+  "@approveAmountBody": {
+    "description": "Customer approval card",
+    "placeholders": {
+      "finalAmount": {
+        "type": "String"
+      },
+      "estimate": {
+        "type": "String"
+      }
+    }
+  },
+  "approveReason": "Shop’s reason: {reason}",
+  "@approveReason": {
+    "description": "Customer approval card",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "approveAmountNote": "The shop starts once you approve. If you don’t agree, you can cancel for free.",
+  "@approveAmountNote": {
+    "description": "Customer approval card note"
+  },
+  "approveAction": "Approve {amount}",
+  "@approveAction": {
+    "description": "Customer approve button",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "approvedToast": "Approved. The shop can start.",
+  "@approvedToast": {
+    "description": "Toast"
+  },
+  "approveFailed": "Couldn’t approve. Try again.",
+  "@approveFailed": {
+    "description": "Toast"
+  },
+  "notifApproveAmount": "Approve the final amount for {code}",
+  "@notifApproveAmount": {
+    "description": "Notification",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAmountApproved": "The customer approved the amount for {code}",
+  "@notifAmountApproved": {
+    "description": "Notification (shop)",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notifReadyDateRevised": "{shop} changed the ready date for {code}",
+  "@notifReadyDateRevised": {
+    "description": "Notification",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
   }
 }

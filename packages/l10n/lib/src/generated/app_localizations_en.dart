@@ -3119,4 +3119,208 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatOpenFailed => 'Couldn’t open the chat. Try again.';
+
+  @override
+  String get toReceiveTitle => 'Waiting for items';
+
+  @override
+  String get inProgressTitle => 'In progress';
+
+  @override
+  String get readyToCollectTitle => 'Ready to collect';
+
+  @override
+  String get receiveItems => 'Receive items';
+
+  @override
+  String get receiveIntro => 'Count or weigh what came in. The bill uses these numbers.';
+
+  @override
+  String get actualWeight => 'Weight';
+
+  @override
+  String get piecesLabel => 'Pieces';
+
+  @override
+  String get tagNoLabel => 'Tag number';
+
+  @override
+  String get priceEachLabel => 'Price each';
+
+  @override
+  String get priceMissing => 'Enter a price for every item.';
+
+  @override
+  String estimateWas(String amount) {
+    return 'Estimate $amount';
+  }
+
+  @override
+  String get finalAmountLabel => 'Final amount';
+
+  @override
+  String get overEstimateWarning =>
+      'This is more than 15% above the estimate. The customer approves it in the app before you start.';
+
+  @override
+  String get overReasonLabel => 'Why is it higher? (the customer reads this)';
+
+  @override
+  String get overReasonHint => 'Heavier than expected, extra pieces…';
+
+  @override
+  String get reasonRequiredError => 'Write a reason (2 letters at least).';
+
+  @override
+  String get itemPhotos => 'Photos of the items';
+
+  @override
+  String get damagePhoto => 'Photo of damage';
+
+  @override
+  String get photosNote => 'Photos protect you and the customer: take them before you start.';
+
+  @override
+  String photosCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count photos', one: '1 photo');
+    return '$_temp0';
+  }
+
+  @override
+  String get photoAddFailed => 'Couldn’t add the photo. Try again.';
+
+  @override
+  String get saveAndReceive => 'Save and receive';
+
+  @override
+  String get receivedToast => 'Items received. The customer has been told.';
+
+  @override
+  String get approvalSentToast => 'Sent to the customer to approve.';
+
+  @override
+  String awaitingApproval(String amount) {
+    return 'Waiting for the customer to approve $amount';
+  }
+
+  @override
+  String get startWork => 'Start work';
+
+  @override
+  String get markReady => 'Mark ready';
+
+  @override
+  String get startedToast => 'Marked in progress.';
+
+  @override
+  String get readyToast => 'Marked ready. The customer has been told.';
+
+  @override
+  String get changeReadyDate => 'Change ready date';
+
+  @override
+  String get newReadyDateTitle => 'New ready date';
+
+  @override
+  String get reviseReasonLabel => 'Reason (the customer sees it)';
+
+  @override
+  String get reviseReasonHint => 'More work than expected, machine repair…';
+
+  @override
+  String get reviseNote => 'Changing the date counts against your on-time score.';
+
+  @override
+  String get saveNewDate => 'Save new date';
+
+  @override
+  String get revisedToast => 'Ready date changed. The customer has been told.';
+
+  @override
+  String get undoLastChange => 'Undo last change';
+
+  @override
+  String get undoTitle => 'Undo the last change?';
+
+  @override
+  String undoBody(String status) {
+    return 'The order goes back to “$status”. Staff changes can be undone for 30 minutes.';
+  }
+
+  @override
+  String get undoReasonLabel => 'Why?';
+
+  @override
+  String get undoneToast => 'Change undone.';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get eventCreated => 'Request sent';
+
+  @override
+  String eventDateRevised(String note) {
+    return 'Ready date changed: $note';
+  }
+
+  @override
+  String get eventAmount => 'Final amount set';
+
+  @override
+  String eventRevert(String note) {
+    return 'Change undone: $note';
+  }
+
+  @override
+  String eventBy(String what, String who) {
+    return '$what · $who';
+  }
+
+  @override
+  String tagShort(String tag) {
+    return 'Tag $tag';
+  }
+
+  @override
+  String get approveAmountTitle => 'Approve the final amount';
+
+  @override
+  String approveAmountBody(String finalAmount, String estimate) {
+    return 'The shop’s final amount is $finalAmount. The estimate was $estimate.';
+  }
+
+  @override
+  String approveReason(String reason) {
+    return 'Shop’s reason: $reason';
+  }
+
+  @override
+  String get approveAmountNote => 'The shop starts once you approve. If you don’t agree, you can cancel for free.';
+
+  @override
+  String approveAction(String amount) {
+    return 'Approve $amount';
+  }
+
+  @override
+  String get approvedToast => 'Approved. The shop can start.';
+
+  @override
+  String get approveFailed => 'Couldn’t approve. Try again.';
+
+  @override
+  String notifApproveAmount(String code) {
+    return 'Approve the final amount for $code';
+  }
+
+  @override
+  String notifAmountApproved(String code) {
+    return 'The customer approved the amount for $code';
+  }
+
+  @override
+  String notifReadyDateRevised(String shop, String code) {
+    return '$shop changed the ready date for $code';
+  }
 }
