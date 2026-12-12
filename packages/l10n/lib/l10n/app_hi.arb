@@ -4033,5 +4033,141 @@
   "notifReadyDateRevised": "{shop} ने {code} की तैयार तारीख बदली",
   "@notifReadyDateRevised": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "yourOrdersTitle": "आपके ऑर्डर",
+  "@yourOrdersTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "progressTitle": "प्रगति",
+  "@progressTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "orderPhotosTitle": "फ़ोटो",
+  "@orderPhotosTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "photoCounter": "{current} / {total}",
+  "@photoCounter": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "photoOfItems": "आपके सामान की फ़ोटो",
+  "@photoOfItems": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "photoOfDamage": "दुकान ने जो नुकसान देखा उसकी फ़ोटो",
+  "@photoOfDamage": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "damageNoted": "सामान लेते समय दुकान ने नुकसान देखा। फ़ोटो देखें।",
+  "@damageNoted": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "readyMoved": "{date} तक बढ़ा: {reason}",
+  "@readyMoved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "helpTitle": "हम कैसे मदद करें?",
+  "@helpTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "helpReport": "Dwaartak को समस्या बताएँ",
+  "@helpReport": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "helpReportBody": "Dwaartak सहायता इसे देखेगी। दुकान को आपकी शिकायत नहीं दिखेगी।",
+  "@helpReportBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "helpChatBody": "समय, सामान या बिल के बारे में पूछें।",
+  "@helpChatBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueTitle": "क्या गड़बड़ हुई?",
+  "@issueTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueLate": "देर हो रही है",
+  "@issueLate": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issuePoorWork": "काम या फ़िटिंग खराब",
+  "@issuePoorWork": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueDamaged": "कुछ खराब हो गया",
+  "@issueDamaged": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueOvercharged": "मुझसे ज़्यादा पैसे लिए गए",
+  "@issueOvercharged": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueLostItem": "कुछ गुम है",
+  "@issueLostItem": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueNoShow": "दुकान नहीं आई या बंद थी",
+  "@issueNoShow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueOther": "कुछ और",
+  "@issueOther": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueNoteLabel": "और बताएँ",
+  "@issueNoteLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueNoteHint": "क्या हुआ, कब?",
+  "@issueNoteHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueAddPhoto": "फ़ोटो जोड़ें",
+  "@issueAddPhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issuePhotosNote": "ज़्यादा से ज़्यादा 3 फ़ोटो।",
+  "@issuePhotosNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueSend": "शिकायत भेजें",
+  "@issueSend": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueSent": "धन्यवाद। Dwaartak सहायता इसे देखेगी।",
+  "@issueSent": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueAlreadyOpen": "इस ऑर्डर के लिए आपकी शिकायत पहले से खुली है।",
+  "@issueAlreadyOpen": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueFailed": "शिकायत नहीं भेजी जा सकी। फिर कोशिश करें।",
+  "@issueFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueReasonError": "क्या गड़बड़ हुई चुनें।",
+  "@issueReasonError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "yourReportTitle": "आपकी शिकायत",
+  "@yourReportTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueOpen": "भेजी गई",
+  "@issueOpen": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueInReview": "देखी जा रही है",
+  "@issueInReview": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueResolved": "सुलझ गई",
+  "@issueResolved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueAnswer": "Dwaartak: {answer}",
+  "@issueAnswer": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

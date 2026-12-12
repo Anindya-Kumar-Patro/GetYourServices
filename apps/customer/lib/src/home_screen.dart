@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_customer/src/discovery.dart';
+import 'package:gys_customer/src/orders_screen.dart';
 import 'package:gys_customer/src/results_screen.dart';
 import 'package:gys_customer/src/shop_list.dart';
 import 'package:gys_design_system/gys_design_system.dart';
@@ -64,6 +65,7 @@ class _CustomerHomeState extends ConsumerState<CustomerHome> {
                     ],
                   ),
                   const _DetectNotice(),
+                  const ActiveOrdersOnHome(),
                   const SizedBox(height: AppSpacing.s12),
                   _SearchBar(
                     hint: l.homeSearchHint,

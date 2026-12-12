@@ -31,11 +31,15 @@ class BillSummary extends StatelessWidget {
             child: Text(label, style: (style ?? t.body).copyWith(color: color ?? c.ink2)),
           ),
           const SizedBox(width: AppSpacing.s12),
+          // Amounts line up on the card's end edge.
           Flexible(
-            child: Text(
-              value,
-              textAlign: TextAlign.end,
-              style: AppTypography.tabular(style ?? t.body).copyWith(color: color ?? c.ink),
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: Text(
+                value,
+                textAlign: TextAlign.end,
+                style: AppTypography.tabular(style ?? t.body).copyWith(color: color ?? c.ink),
+              ),
             ),
           ),
         ],

@@ -4033,5 +4033,141 @@
   "notifReadyDateRevised": "{shop} {code}ର ପ୍ରସ୍ତୁତ ତାରିଖ ବଦଳାଇଲେ",
   "@notifReadyDateRevised": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "yourOrdersTitle": "ଆପଣଙ୍କ ଅର୍ଡର",
+  "@yourOrdersTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "progressTitle": "ଅଗ୍ରଗତି",
+  "@progressTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "orderPhotosTitle": "ଫଟୋ",
+  "@orderPhotosTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "photoCounter": "{current} / {total}",
+  "@photoCounter": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "photoOfItems": "ଆପଣଙ୍କ ଜିନିଷର ଫଟୋ",
+  "@photoOfItems": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "photoOfDamage": "ଦୋକାନ ଲକ୍ଷ୍ୟ କରିଥିବା କ୍ଷତିର ଫଟୋ",
+  "@photoOfDamage": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "damageNoted": "ଜିନିଷ ଗ୍ରହଣ କଲାବେଳେ ଦୋକାନ କ୍ଷତି ଲକ୍ଷ୍ୟ କଲା। ଫଟୋ ଦେଖନ୍ତୁ।",
+  "@damageNoted": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "readyMoved": "{date}କୁ ଘୁଞ୍ଚିଲା: {reason}",
+  "@readyMoved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "helpTitle": "ଆମେ କିପରି ସାହାଯ୍ୟ କରିପାରିବା?",
+  "@helpTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "helpReport": "ଦ୍ୱାରତକକୁ ସମସ୍ୟା ଜଣାନ୍ତୁ",
+  "@helpReport": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "helpReportBody": "ଦ୍ୱାରତକ ସହାୟତା ଦେଖିବ। ଦୋକାନକୁ ଆପଣଙ୍କ ରିପୋର୍ଟ ଦେଖାଯିବ ନାହିଁ।",
+  "@helpReportBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "helpChatBody": "ସମୟ, ଜିନିଷ ବା ବିଲ୍ ବିଷୟରେ ପଚାରନ୍ତୁ।",
+  "@helpChatBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueTitle": "କ’ଣ ଭୁଲ୍ ହେଲା?",
+  "@issueTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueLate": "ଡେରି ହେଉଛି",
+  "@issueLate": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issuePoorWork": "କାମ ବା ମାପ ଖରାପ",
+  "@issuePoorWork": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueDamaged": "କିଛି ନଷ୍ଟ ହେଲା",
+  "@issueDamaged": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueOvercharged": "ମୋଠୁ ଅଧିକ ପଇସା ନିଆଗଲା",
+  "@issueOvercharged": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueLostItem": "କିଛି ହଜିଛି",
+  "@issueLostItem": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueNoShow": "ଦୋକାନ ଆସିଲା ନାହିଁ ବା ବନ୍ଦ ଥିଲା",
+  "@issueNoShow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueOther": "ଅନ୍ୟ କିଛି",
+  "@issueOther": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueNoteLabel": "ଅଧିକ କୁହନ୍ତୁ",
+  "@issueNoteLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueNoteHint": "କ’ଣ ହେଲା, କେବେ?",
+  "@issueNoteHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueAddPhoto": "ଫଟୋ ଯୋଡ଼ନ୍ତୁ",
+  "@issueAddPhoto": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issuePhotosNote": "ଅଧିକରୁ ଅଧିକ 3ଟି ଫଟୋ।",
+  "@issuePhotosNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueSend": "ରିପୋର୍ଟ ପଠାନ୍ତୁ",
+  "@issueSend": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueSent": "ଧନ୍ୟବାଦ। ଦ୍ୱାରତକ ସହାୟତା ଦେଖିବ।",
+  "@issueSent": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueAlreadyOpen": "ଏହି ଅର୍ଡର ପାଇଁ ଆପଣଙ୍କ ରିପୋର୍ଟ ଆଗରୁ ଖୋଲା ଅଛି।",
+  "@issueAlreadyOpen": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueFailed": "ରିପୋର୍ଟ ପଠାଇହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@issueFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueReasonError": "କ’ଣ ଭୁଲ୍ ହେଲା ବାଛନ୍ତୁ।",
+  "@issueReasonError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "yourReportTitle": "ଆପଣଙ୍କ ରିପୋର୍ଟ",
+  "@yourReportTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueOpen": "ପଠାଗଲା",
+  "@issueOpen": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueInReview": "ଦେଖାଯାଉଛି",
+  "@issueInReview": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueResolved": "ସମାଧାନ ହେଲା",
+  "@issueResolved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueAnswer": "ଦ୍ୱାରତକ: {answer}",
+  "@issueAnswer": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

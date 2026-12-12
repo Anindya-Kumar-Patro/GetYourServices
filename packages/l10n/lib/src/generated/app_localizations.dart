@@ -5978,6 +5978,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{shop} changed the ready date for {code}'**
   String notifReadyDateRevised(String shop, String code);
+
+  /// Customer home: active orders
+  ///
+  /// In en, this message translates to:
+  /// **'Your orders'**
+  String get yourOrdersTitle;
+
+  /// Order page: timeline heading
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressTitle;
+
+  /// Order page: photos heading
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get orderPhotosTitle;
+
+  /// Photo viewer counter
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {total}'**
+  String photoCounter(int current, int total);
+
+  /// Screen reader: an order photo
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of your items'**
+  String get photoOfItems;
+
+  /// Screen reader: a damage photo
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of damage the shop noted'**
+  String get photoOfDamage;
+
+  /// Order page: damage notice
+  ///
+  /// In en, this message translates to:
+  /// **'The shop noted damage when it received your items. See the photos.'**
+  String get damageNoted;
+
+  /// Timeline note when the ready date changed
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {date}: {reason}'**
+  String readyMoved(String date, String reason);
+
+  /// Help sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'How can we help?'**
+  String get helpTitle;
+
+  /// Help sheet option
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem to Dwaartak'**
+  String get helpReport;
+
+  /// Help sheet option detail
+  ///
+  /// In en, this message translates to:
+  /// **'Dwaartak support looks into it. The shop isn’t shown your report.'**
+  String get helpReportBody;
+
+  /// Help sheet: chat option detail
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about the time, the items or the bill.'**
+  String get helpChatBody;
+
+  /// Report form title
+  ///
+  /// In en, this message translates to:
+  /// **'What went wrong?'**
+  String get issueTitle;
+
+  /// Issue reason
+  ///
+  /// In en, this message translates to:
+  /// **'It’s late'**
+  String get issueLate;
+
+  /// Issue reason
+  ///
+  /// In en, this message translates to:
+  /// **'Poor work or fit'**
+  String get issuePoorWork;
+
+  /// Issue reason
+  ///
+  /// In en, this message translates to:
+  /// **'Something was damaged'**
+  String get issueDamaged;
+
+  /// Issue reason
+  ///
+  /// In en, this message translates to:
+  /// **'I was charged too much'**
+  String get issueOvercharged;
+
+  /// Issue reason
+  ///
+  /// In en, this message translates to:
+  /// **'Something is missing'**
+  String get issueLostItem;
+
+  /// Issue reason
+  ///
+  /// In en, this message translates to:
+  /// **'The shop didn’t come or was closed'**
+  String get issueNoShow;
+
+  /// Issue reason
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get issueOther;
+
+  /// Report form: note
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us more'**
+  String get issueNoteLabel;
+
+  /// Report form: note hint
+  ///
+  /// In en, this message translates to:
+  /// **'What happened, and when?'**
+  String get issueNoteHint;
+
+  /// Report form: add photo
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get issueAddPhoto;
+
+  /// Report form: photo limit
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 3 photos.'**
+  String get issuePhotosNote;
+
+  /// Report form: submit
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get issueSend;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. Dwaartak support will look into it.'**
+  String get issueSent;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'You already have an open report for this order.'**
+  String get issueAlreadyOpen;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send the report. Try again.'**
+  String get issueFailed;
+
+  /// Report form: no reason
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what went wrong.'**
+  String get issueReasonError;
+
+  /// Order page: the customer's report
+  ///
+  /// In en, this message translates to:
+  /// **'Your report'**
+  String get yourReportTitle;
+
+  /// Report status
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get issueOpen;
+
+  /// Report status
+  ///
+  /// In en, this message translates to:
+  /// **'Being looked at'**
+  String get issueInReview;
+
+  /// Report status
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get issueResolved;
+
+  /// Report: support's answer
+  ///
+  /// In en, this message translates to:
+  /// **'Dwaartak: {answer}'**
+  String issueAnswer(String answer);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

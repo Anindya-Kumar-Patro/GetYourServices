@@ -3323,4 +3323,112 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifReadyDateRevised(String shop, String code) {
     return '$shop changed the ready date for $code';
   }
+
+  @override
+  String get yourOrdersTitle => 'Your orders';
+
+  @override
+  String get progressTitle => 'Progress';
+
+  @override
+  String get orderPhotosTitle => 'Photos';
+
+  @override
+  String photoCounter(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get photoOfItems => 'Photo of your items';
+
+  @override
+  String get photoOfDamage => 'Photo of damage the shop noted';
+
+  @override
+  String get damageNoted => 'The shop noted damage when it received your items. See the photos.';
+
+  @override
+  String readyMoved(String date, String reason) {
+    return 'Moved to $date: $reason';
+  }
+
+  @override
+  String get helpTitle => 'How can we help?';
+
+  @override
+  String get helpReport => 'Report a problem to Dwaartak';
+
+  @override
+  String get helpReportBody => 'Dwaartak support looks into it. The shop isn’t shown your report.';
+
+  @override
+  String get helpChatBody => 'Ask about the time, the items or the bill.';
+
+  @override
+  String get issueTitle => 'What went wrong?';
+
+  @override
+  String get issueLate => 'It’s late';
+
+  @override
+  String get issuePoorWork => 'Poor work or fit';
+
+  @override
+  String get issueDamaged => 'Something was damaged';
+
+  @override
+  String get issueOvercharged => 'I was charged too much';
+
+  @override
+  String get issueLostItem => 'Something is missing';
+
+  @override
+  String get issueNoShow => 'The shop didn’t come or was closed';
+
+  @override
+  String get issueOther => 'Something else';
+
+  @override
+  String get issueNoteLabel => 'Tell us more';
+
+  @override
+  String get issueNoteHint => 'What happened, and when?';
+
+  @override
+  String get issueAddPhoto => 'Add a photo';
+
+  @override
+  String get issuePhotosNote => 'Up to 3 photos.';
+
+  @override
+  String get issueSend => 'Send report';
+
+  @override
+  String get issueSent => 'Thanks. Dwaartak support will look into it.';
+
+  @override
+  String get issueAlreadyOpen => 'You already have an open report for this order.';
+
+  @override
+  String get issueFailed => 'Couldn’t send the report. Try again.';
+
+  @override
+  String get issueReasonError => 'Choose what went wrong.';
+
+  @override
+  String get yourReportTitle => 'Your report';
+
+  @override
+  String get issueOpen => 'Sent';
+
+  @override
+  String get issueInReview => 'Being looked at';
+
+  @override
+  String get issueResolved => 'Resolved';
+
+  @override
+  String issueAnswer(String answer) {
+    return 'Dwaartak: $answer';
+  }
 }

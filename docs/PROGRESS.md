@@ -49,6 +49,12 @@ Do them in this order; 1–3 take about 10 minutes.
   - **Database:** migration `shop_counter` (pgTAP 20; 757 total, green on dev). Push texts for the new notifications.
   - **Checks:** customer 96, shop app 135, all packages green, analyze and format clean.
   - **CI:** the website and APK builds after the last push failed because of my step 3 workflow change (empty Firebase variables); fixed in the workflows, goes out with the next push.
+- Step 6 ✅ customer Orders (2026-12-11):
+  - **Order page:** progress with the time of each step, the ready date and any change with the shop's reason, items with tags, the shop's photos (full screen; damage noted on receipt is called out), bill, approve a higher amount, chat, cancel while free, Get help.
+  - **Get help:** chat with the shop, or report a problem to Dwaartak (reason, note, up to 3 photos) with its status on the order. Only the customer and Dwaartak see reports.
+  - **Home:** "Your orders" with active orders.
+  - **Database:** migrations `order_issues` (pgTAP 13) and `pg_net_schema` (advisor fix); 770 total, green on dev; advisors: only the leaked-password note.
+  - **Checks:** customer 102, shop app 135, all packages green, analyze and format clean.
 
 ## Website + web apps (2026-12-08, your request)
 - Front page (English, Odia, Hindi) in `apps/website` with Sign in as customer / partner at the top; customer and shop apps run in the browser at `/app/` and `/pro/` (Flutter web). `tool/build_site.sh` builds it all into `apps/website/public`. Checked: speed 0 FAIL on all pages, design gate OPEN 1 (an intentional cut in the drawn app window), both apps start in a browser. Live at https://anindya-kumar-patro.github.io/GetYourServices/ (GitHub Pages, rebuilt on every push to main). Details and what you need to supply: `docs/WEBSITE.md`.

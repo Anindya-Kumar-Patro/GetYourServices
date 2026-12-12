@@ -435,6 +435,75 @@ abstract interface class BookingRepository {
 
   /// OKs a final amount more than 15 % above the estimate.
   Future<Result<void>> approveFinalAmount(String orderId);
+
+  /// The order's history, oldest first (timeline, ready-date changes).
+  Future<Result<List<OrderEvent>>> events(String orderId);
+
+  /// Photos the shop took (received, damage, …) and the customer's own.
+  Future<Result<List<OrderPhoto>>> photos(String orderId);
+
+  /// A link to an order photo, valid for an hour.
+  Future<Result<String>> photoUrl(String path);
+
+  /// Reports a problem to Dwaartak with up to 3 photos (uploaded first).
+  /// [ConflictFailure] when a report is already open for the order.
+  Future<Result<void>> reportProblem(String orderId, IssueReason reason, {String? note, List<Uint8List> photos});
+
+  /// The customer's reports on this order, newest first.
+  Future<Result<List<OrderIssue>>> issues(String orderId);
+}
+
+/// Why a customer reports a problem (spec §6 help).
+enum IssueReason {
+  late('late'),
+  poorWork('poor_work'),
+  damaged('damaged'),
+  overcharged('overcharged'),
+  lostItem('lost_item'),
+  noShow('no_show'),
+  other('other');
+
+  new(this.wire);
+
+  final String wire;
+
+  static IssueReason parse(Object? v) => values.firstWhere((r) => r.wire == v, orElse: () => other);
+}
+
+enum IssueStatus { open, inReview, resolved }
+
+@immutable
+class OrderIssue {
+  const new({
+    required this.id,
+    required this.reason,
+    required this.status,
+    required this.createdAt,
+    this.note,
+    this.resolutionNote,
+  });
+
+  factory fromJson(Map<String, dynamic> j) => OrderIssue(
+    id: j['id'] as String,
+    reason: IssueReason.parse(j['reason']),
+    status: switch (j['status']) {
+      'in_review' => IssueStatus.inReview,
+      'resolved' => IssueStatus.resolved,
+      _ => IssueStatus.open,
+    },
+    note: j['note'] as String?,
+    resolutionNote: j['resolution_note'] as String?,
+    createdAt: DateTime.parse(j['created_at'] as String),
+  );
+
+  final String id;
+  final IssueReason reason;
+  final IssueStatus status;
+  final String? note;
+
+  /// Dwaartak's answer once resolved.
+  final String? resolutionNote;
+  final DateTime createdAt;
 }
 
 /// Why a customer cancels. Stored as the wire code in `status_note`; both
@@ -451,6 +520,49 @@ enum CancelReason {
   final String wire;
 
   static CancelReason? parse(String? v) => values.where((r) => r.wire == v).firstOrNull;
+}
+
+Future<List<OrderEvent>> _eventsOf(SupabaseClient client, String orderId) async {
+  final rows = await client
+      .from('order_events')
+      .select('kind, from_status, to_status, actor_role, employee_code, note, created_at')
+      .eq('order_id', orderId)
+      .order('id', ascending: true);
+  return [for (final r in rows) OrderEvent.fromJson(r)];
+}
+
+Future<List<OrderPhoto>> _photosOf(SupabaseClient client, String orderId) async {
+  final rows = await client
+      .from('order_media')
+      .select('id, stage, storage_path')
+      .eq('order_id', orderId)
+      .order('created_at', ascending: true);
+  return [
+    for (final r in rows)
+      OrderPhoto(id: r['id'] as String, stage: r['stage'] as String, path: r['storage_path'] as String),
+  ];
+}
+
+/// Uploads [bytes] to `order-media/<order>/<prefix>-<random>.<ext>`; returns
+/// the path, or the failure for a refused file.
+Future<Result<String>> _uploadOrderPhoto(SupabaseClient client, String orderId, String prefix, Uint8List bytes) async {
+  final mime = sniffMime(bytes);
+  if (mime == null || mime == 'application/pdf') return const Err(FileRefused(FileProblem.wrongType));
+  if (bytes.length > maxPhotoBytes) return const Err(FileRefused(FileProblem.tooBig));
+  final r = Random.secure();
+  final name = List.generate(16, (_) => r.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
+  final ext = switch (mime) {
+    'image/png' => 'png',
+    'image/webp' => 'webp',
+    _ => 'jpg',
+  };
+  final path = '$orderId/$prefix-$name.$ext';
+  try {
+    await client.storage.from('order-media').uploadBinary(path, bytes, fileOptions: FileOptions(contentType: mime));
+    return Ok(path);
+  } on Object catch (e) {
+    return Err(AppFailure.from(e));
+  }
 }
 
 class SupabaseBookingRepository implements BookingRepository {
@@ -526,6 +638,67 @@ class SupabaseBookingRepository implements BookingRepository {
       return [for (final r in rows) CustomerOrder.fromJson(r)];
     });
   }
+
+  @override
+  Future<Result<List<OrderEvent>>> events(String orderId) => _guard(() => _eventsOf(_client, orderId));
+
+  @override
+  Future<Result<List<OrderPhoto>>> photos(String orderId) => _guard(() => _photosOf(_client, orderId));
+
+  @override
+  Future<Result<String>> photoUrl(String path) =>
+      _guard(() => _client.storage.from('order-media').createSignedUrl(path, 3600));
+
+  @override
+  Future<Result<void>> reportProblem(
+    String orderId,
+    IssueReason reason, {
+    String? note,
+    List<Uint8List> photos = const [],
+  }) async {
+    final paths = <String>[];
+    for (final p in photos.take(3)) {
+      final up = await _uploadOrderPhoto(_client, orderId, 'issue', p);
+      switch (up) {
+        case Ok(:final value):
+          paths.add(value);
+        case Err(:final failure):
+          return Err(failure);
+      }
+    }
+    final n = note?.trim();
+    try {
+      await _client
+          .rpc<String>(
+            'raise_order_issue',
+            params: {
+              'p_order': orderId,
+              'p_reason': reason.wire,
+              if (n != null && n.isNotEmpty) 'p_note': n,
+              'p_photo_paths': paths,
+            },
+          )
+          .timeout(_timeout);
+      return const Ok(null);
+    } on PostgrestException catch (e) {
+      if (e.message == 'a problem is already open for this order') {
+        return const Err(ConflictFailure(debugMessage: 'issue open'));
+      }
+      return Err(AppFailure.from(e));
+    } on Object catch (e) {
+      return Err(AppFailure.from(e));
+    }
+  }
+
+  @override
+  Future<Result<List<OrderIssue>>> issues(String orderId) => _guard(() async {
+    final rows = await _client
+        .from('order_issues')
+        .select('id, reason, status, note, resolution_note, created_at')
+        .eq('order_id', orderId)
+        .order('created_at', ascending: false);
+    return [for (final r in rows) OrderIssue.fromJson(r)];
+  });
 
   @override
   Future<Result<void>> approveFinalAmount(String orderId) =>
@@ -767,27 +940,10 @@ class SupabaseShopOrdersRepository implements ShopOrdersRepository {
       _guard(() => _client.rpc<void>('revert_last_status', params: {'p_order': orderId, 'p_reason': reason.trim()}));
 
   @override
-  Future<Result<List<OrderEvent>>> events(String orderId) => _guard(() async {
-    final rows = await _client
-        .from('order_events')
-        .select('kind, from_status, to_status, actor_role, employee_code, note, created_at')
-        .eq('order_id', orderId)
-        .order('id', ascending: true);
-    return [for (final r in rows) OrderEvent.fromJson(r)];
-  });
+  Future<Result<List<OrderEvent>>> events(String orderId) => _guard(() => _eventsOf(_client, orderId));
 
   @override
-  Future<Result<List<OrderPhoto>>> photos(String orderId) => _guard(() async {
-    final rows = await _client
-        .from('order_media')
-        .select('id, stage, storage_path')
-        .eq('order_id', orderId)
-        .order('created_at', ascending: true);
-    return [
-      for (final r in rows)
-        OrderPhoto(id: r['id'] as String, stage: r['stage'] as String, path: r['storage_path'] as String),
-    ];
-  });
+  Future<Result<List<OrderPhoto>>> photos(String orderId) => _guard(() => _photosOf(_client, orderId));
 
   @override
   Future<Result<void>> addPhoto(String orderId, OrderPhotoStage stage, Uint8List bytes) async {

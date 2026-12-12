@@ -202,3 +202,8 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S5-43 | Damage found on receipt → damage photo kept with the order | handled | `counter_test.dart` damage photo |
 | S5-44 | Staff marks ready by mistake → owner undoes within 30 minutes; staff can't | handled | `shop_counter.test.sql`, `counter_test.dart` undo |
 | S5-45 | Ready date slips → shop gives a reason, customer is told, counts against on-time | handled | `shop_counter.test.sql` ready date |
+| S5-46 | Something goes wrong with an order (late, damaged, lost, overcharged, no-show) → report to Dwaartak with photos, status shown | handled | `order_issues.test.sql`, `booking_test.dart` "help: report a problem" |
+| S5-47 | A second report while one is open → "already open" | handled | `order_issues.test.sql` |
+| S5-48 | Attaching someone else's photo to a report → refused | handled | `order_issues.test.sql` "own uploads" |
+| S5-49 | Shop reads the customer's report → no | handled | `order_issues.test.sql` "the shop isn't shown the report" |
+| S5-50 | Damage noted at receipt → customer sees it on the order | handled | `booking_test.dart` order page |

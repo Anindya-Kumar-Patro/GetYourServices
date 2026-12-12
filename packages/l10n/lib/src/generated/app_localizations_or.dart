@@ -3313,4 +3313,112 @@ class AppLocalizationsOr extends AppLocalizations {
   String notifReadyDateRevised(String shop, String code) {
     return '$shop $codeର ପ୍ରସ୍ତୁତ ତାରିଖ ବଦଳାଇଲେ';
   }
+
+  @override
+  String get yourOrdersTitle => 'ଆପଣଙ୍କ ଅର୍ଡର';
+
+  @override
+  String get progressTitle => 'ଅଗ୍ରଗତି';
+
+  @override
+  String get orderPhotosTitle => 'ଫଟୋ';
+
+  @override
+  String photoCounter(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get photoOfItems => 'ଆପଣଙ୍କ ଜିନିଷର ଫଟୋ';
+
+  @override
+  String get photoOfDamage => 'ଦୋକାନ ଲକ୍ଷ୍ୟ କରିଥିବା କ୍ଷତିର ଫଟୋ';
+
+  @override
+  String get damageNoted => 'ଜିନିଷ ଗ୍ରହଣ କଲାବେଳେ ଦୋକାନ କ୍ଷତି ଲକ୍ଷ୍ୟ କଲା। ଫଟୋ ଦେଖନ୍ତୁ।';
+
+  @override
+  String readyMoved(String date, String reason) {
+    return '$dateକୁ ଘୁଞ୍ଚିଲା: $reason';
+  }
+
+  @override
+  String get helpTitle => 'ଆମେ କିପରି ସାହାଯ୍ୟ କରିପାରିବା?';
+
+  @override
+  String get helpReport => 'ଦ୍ୱାରତକକୁ ସମସ୍ୟା ଜଣାନ୍ତୁ';
+
+  @override
+  String get helpReportBody => 'ଦ୍ୱାରତକ ସହାୟତା ଦେଖିବ। ଦୋକାନକୁ ଆପଣଙ୍କ ରିପୋର୍ଟ ଦେଖାଯିବ ନାହିଁ।';
+
+  @override
+  String get helpChatBody => 'ସମୟ, ଜିନିଷ ବା ବିଲ୍ ବିଷୟରେ ପଚାରନ୍ତୁ।';
+
+  @override
+  String get issueTitle => 'କ’ଣ ଭୁଲ୍ ହେଲା?';
+
+  @override
+  String get issueLate => 'ଡେରି ହେଉଛି';
+
+  @override
+  String get issuePoorWork => 'କାମ ବା ମାପ ଖରାପ';
+
+  @override
+  String get issueDamaged => 'କିଛି ନଷ୍ଟ ହେଲା';
+
+  @override
+  String get issueOvercharged => 'ମୋଠୁ ଅଧିକ ପଇସା ନିଆଗଲା';
+
+  @override
+  String get issueLostItem => 'କିଛି ହଜିଛି';
+
+  @override
+  String get issueNoShow => 'ଦୋକାନ ଆସିଲା ନାହିଁ ବା ବନ୍ଦ ଥିଲା';
+
+  @override
+  String get issueOther => 'ଅନ୍ୟ କିଛି';
+
+  @override
+  String get issueNoteLabel => 'ଅଧିକ କୁହନ୍ତୁ';
+
+  @override
+  String get issueNoteHint => 'କ’ଣ ହେଲା, କେବେ?';
+
+  @override
+  String get issueAddPhoto => 'ଫଟୋ ଯୋଡ଼ନ୍ତୁ';
+
+  @override
+  String get issuePhotosNote => 'ଅଧିକରୁ ଅଧିକ 3ଟି ଫଟୋ।';
+
+  @override
+  String get issueSend => 'ରିପୋର୍ଟ ପଠାନ୍ତୁ';
+
+  @override
+  String get issueSent => 'ଧନ୍ୟବାଦ। ଦ୍ୱାରତକ ସହାୟତା ଦେଖିବ।';
+
+  @override
+  String get issueAlreadyOpen => 'ଏହି ଅର୍ଡର ପାଇଁ ଆପଣଙ୍କ ରିପୋର୍ଟ ଆଗରୁ ଖୋଲା ଅଛି।';
+
+  @override
+  String get issueFailed => 'ରିପୋର୍ଟ ପଠାଇହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get issueReasonError => 'କ’ଣ ଭୁଲ୍ ହେଲା ବାଛନ୍ତୁ।';
+
+  @override
+  String get yourReportTitle => 'ଆପଣଙ୍କ ରିପୋର୍ଟ';
+
+  @override
+  String get issueOpen => 'ପଠାଗଲା';
+
+  @override
+  String get issueInReview => 'ଦେଖାଯାଉଛି';
+
+  @override
+  String get issueResolved => 'ସମାଧାନ ହେଲା';
+
+  @override
+  String issueAnswer(String answer) {
+    return 'ଦ୍ୱାରତକ: $answer';
+  }
 }

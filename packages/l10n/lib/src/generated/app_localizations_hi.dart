@@ -3321,4 +3321,112 @@ class AppLocalizationsHi extends AppLocalizations {
   String notifReadyDateRevised(String shop, String code) {
     return '$shop ने $code की तैयार तारीख बदली';
   }
+
+  @override
+  String get yourOrdersTitle => 'आपके ऑर्डर';
+
+  @override
+  String get progressTitle => 'प्रगति';
+
+  @override
+  String get orderPhotosTitle => 'फ़ोटो';
+
+  @override
+  String photoCounter(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get photoOfItems => 'आपके सामान की फ़ोटो';
+
+  @override
+  String get photoOfDamage => 'दुकान ने जो नुकसान देखा उसकी फ़ोटो';
+
+  @override
+  String get damageNoted => 'सामान लेते समय दुकान ने नुकसान देखा। फ़ोटो देखें।';
+
+  @override
+  String readyMoved(String date, String reason) {
+    return '$date तक बढ़ा: $reason';
+  }
+
+  @override
+  String get helpTitle => 'हम कैसे मदद करें?';
+
+  @override
+  String get helpReport => 'Dwaartak को समस्या बताएँ';
+
+  @override
+  String get helpReportBody => 'Dwaartak सहायता इसे देखेगी। दुकान को आपकी शिकायत नहीं दिखेगी।';
+
+  @override
+  String get helpChatBody => 'समय, सामान या बिल के बारे में पूछें।';
+
+  @override
+  String get issueTitle => 'क्या गड़बड़ हुई?';
+
+  @override
+  String get issueLate => 'देर हो रही है';
+
+  @override
+  String get issuePoorWork => 'काम या फ़िटिंग खराब';
+
+  @override
+  String get issueDamaged => 'कुछ खराब हो गया';
+
+  @override
+  String get issueOvercharged => 'मुझसे ज़्यादा पैसे लिए गए';
+
+  @override
+  String get issueLostItem => 'कुछ गुम है';
+
+  @override
+  String get issueNoShow => 'दुकान नहीं आई या बंद थी';
+
+  @override
+  String get issueOther => 'कुछ और';
+
+  @override
+  String get issueNoteLabel => 'और बताएँ';
+
+  @override
+  String get issueNoteHint => 'क्या हुआ, कब?';
+
+  @override
+  String get issueAddPhoto => 'फ़ोटो जोड़ें';
+
+  @override
+  String get issuePhotosNote => 'ज़्यादा से ज़्यादा 3 फ़ोटो।';
+
+  @override
+  String get issueSend => 'शिकायत भेजें';
+
+  @override
+  String get issueSent => 'धन्यवाद। Dwaartak सहायता इसे देखेगी।';
+
+  @override
+  String get issueAlreadyOpen => 'इस ऑर्डर के लिए आपकी शिकायत पहले से खुली है।';
+
+  @override
+  String get issueFailed => 'शिकायत नहीं भेजी जा सकी। फिर कोशिश करें।';
+
+  @override
+  String get issueReasonError => 'क्या गड़बड़ हुई चुनें।';
+
+  @override
+  String get yourReportTitle => 'आपकी शिकायत';
+
+  @override
+  String get issueOpen => 'भेजी गई';
+
+  @override
+  String get issueInReview => 'देखी जा रही है';
+
+  @override
+  String get issueResolved => 'सुलझ गई';
+
+  @override
+  String issueAnswer(String answer) {
+    return 'Dwaartak: $answer';
+  }
 }

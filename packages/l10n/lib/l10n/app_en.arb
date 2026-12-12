@@ -4762,5 +4762,162 @@
         "type": "String"
       }
     }
+  },
+  "yourOrdersTitle": "Your orders",
+  "@yourOrdersTitle": {
+    "description": "Customer home: active orders"
+  },
+  "progressTitle": "Progress",
+  "@progressTitle": {
+    "description": "Order page: timeline heading"
+  },
+  "orderPhotosTitle": "Photos",
+  "@orderPhotosTitle": {
+    "description": "Order page: photos heading"
+  },
+  "photoCounter": "{current} / {total}",
+  "@photoCounter": {
+    "description": "Photo viewer counter",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "photoOfItems": "Photo of your items",
+  "@photoOfItems": {
+    "description": "Screen reader: an order photo"
+  },
+  "photoOfDamage": "Photo of damage the shop noted",
+  "@photoOfDamage": {
+    "description": "Screen reader: a damage photo"
+  },
+  "damageNoted": "The shop noted damage when it received your items. See the photos.",
+  "@damageNoted": {
+    "description": "Order page: damage notice"
+  },
+  "readyMoved": "Moved to {date}: {reason}",
+  "@readyMoved": {
+    "description": "Timeline note when the ready date changed",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "helpTitle": "How can we help?",
+  "@helpTitle": {
+    "description": "Help sheet title"
+  },
+  "helpReport": "Report a problem to Dwaartak",
+  "@helpReport": {
+    "description": "Help sheet option"
+  },
+  "helpReportBody": "Dwaartak support looks into it. The shop isn’t shown your report.",
+  "@helpReportBody": {
+    "description": "Help sheet option detail"
+  },
+  "helpChatBody": "Ask about the time, the items or the bill.",
+  "@helpChatBody": {
+    "description": "Help sheet: chat option detail"
+  },
+  "issueTitle": "What went wrong?",
+  "@issueTitle": {
+    "description": "Report form title"
+  },
+  "issueLate": "It’s late",
+  "@issueLate": {
+    "description": "Issue reason"
+  },
+  "issuePoorWork": "Poor work or fit",
+  "@issuePoorWork": {
+    "description": "Issue reason"
+  },
+  "issueDamaged": "Something was damaged",
+  "@issueDamaged": {
+    "description": "Issue reason"
+  },
+  "issueOvercharged": "I was charged too much",
+  "@issueOvercharged": {
+    "description": "Issue reason"
+  },
+  "issueLostItem": "Something is missing",
+  "@issueLostItem": {
+    "description": "Issue reason"
+  },
+  "issueNoShow": "The shop didn’t come or was closed",
+  "@issueNoShow": {
+    "description": "Issue reason"
+  },
+  "issueOther": "Something else",
+  "@issueOther": {
+    "description": "Issue reason"
+  },
+  "issueNoteLabel": "Tell us more",
+  "@issueNoteLabel": {
+    "description": "Report form: note"
+  },
+  "issueNoteHint": "What happened, and when?",
+  "@issueNoteHint": {
+    "description": "Report form: note hint"
+  },
+  "issueAddPhoto": "Add a photo",
+  "@issueAddPhoto": {
+    "description": "Report form: add photo"
+  },
+  "issuePhotosNote": "Up to 3 photos.",
+  "@issuePhotosNote": {
+    "description": "Report form: photo limit"
+  },
+  "issueSend": "Send report",
+  "@issueSend": {
+    "description": "Report form: submit"
+  },
+  "issueSent": "Thanks. Dwaartak support will look into it.",
+  "@issueSent": {
+    "description": "Toast"
+  },
+  "issueAlreadyOpen": "You already have an open report for this order.",
+  "@issueAlreadyOpen": {
+    "description": "Toast"
+  },
+  "issueFailed": "Couldn’t send the report. Try again.",
+  "@issueFailed": {
+    "description": "Toast"
+  },
+  "issueReasonError": "Choose what went wrong.",
+  "@issueReasonError": {
+    "description": "Report form: no reason"
+  },
+  "yourReportTitle": "Your report",
+  "@yourReportTitle": {
+    "description": "Order page: the customer's report"
+  },
+  "issueOpen": "Sent",
+  "@issueOpen": {
+    "description": "Report status"
+  },
+  "issueInReview": "Being looked at",
+  "@issueInReview": {
+    "description": "Report status"
+  },
+  "issueResolved": "Resolved",
+  "@issueResolved": {
+    "description": "Report status"
+  },
+  "issueAnswer": "Dwaartak: {answer}",
+  "@issueAnswer": {
+    "description": "Report: support's answer",
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
   }
 }

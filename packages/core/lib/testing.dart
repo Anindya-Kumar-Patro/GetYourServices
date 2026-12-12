@@ -1441,6 +1441,49 @@ class FakeBookingRepository implements BookingRepository {
 
   final cancels = <({String orderId, String reason})>[];
 
+  /// History and photos per order, for the order page.
+  final eventLog = <String, List<OrderEvent>>{};
+  final photoList = <String, List<OrderPhoto>>{};
+  final issueList = <String, List<OrderIssue>>{};
+  final reportedPhotos = <Uint8List>[];
+
+  @override
+  Future<Result<List<OrderEvent>>> events(String orderId) async => _fail() ?? Ok([...?eventLog[orderId]]);
+
+  @override
+  Future<Result<List<OrderPhoto>>> photos(String orderId) async => _fail() ?? Ok([...?photoList[orderId]]);
+
+  @override
+  Future<Result<String>> photoUrl(String path) async => const Err(NetworkFailure());
+
+  @override
+  Future<Result<void>> reportProblem(
+    String orderId,
+    IssueReason reason, {
+    String? note,
+    List<Uint8List> photos = const [],
+  }) async {
+    final f = _fail<void>();
+    if (f != null) return f;
+    final list = issueList.putIfAbsent(orderId, () => []);
+    if (list.any((i) => i.status != IssueStatus.resolved)) return const Err(ConflictFailure());
+    reportedPhotos.addAll(photos);
+    list.insert(
+      0,
+      OrderIssue(
+        id: 'i${list.length + 1}',
+        reason: reason,
+        status: IssueStatus.open,
+        note: note?.trim().isEmpty ?? true ? null : note!.trim(),
+        createdAt: now(),
+      ),
+    );
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<List<OrderIssue>>> issues(String orderId) async => _fail() ?? Ok([...?issueList[orderId]]);
+
   @override
   Future<Result<void>> approveFinalAmount(String orderId) async {
     final f = _fail<void>();

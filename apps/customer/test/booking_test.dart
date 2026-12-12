@@ -1,3 +1,5 @@
+import 'dart:typed_data' show Uint8List;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gys_core/gys_core.dart';
@@ -109,6 +111,9 @@ void main() {
           shopRepositoryProvider.overrideWithValue(FakeShopRepository(profiles: {'s1': shop ?? _shop()})),
           bookingRepositoryProvider.overrideWithValue(bookings),
           addressRepositoryProvider.overrideWithValue(addresses),
+          chatPhotoPickerProvider.overrideWithValue(
+            ({required camera}) async => Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xE0, 0, 0, 0, 0]),
+          ),
           nowProvider.overrideWithValue(() => _monday11),
         ],
         child: GysShellApp(title: 'Test', packageName: 'in.dwaartak.app', tabs: tabs),
@@ -377,7 +382,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(bookings.cancels.single.reason, 'booked_elsewhere');
     expect(find.text('Request cancelled'), findsOneWidget);
-    expect(find.text('Reason: I booked another shop'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Reason: I booked another shop'),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.widgetWithText(AppButton, 'Cancel request'), findsNothing);
   });
 
@@ -398,7 +407,11 @@ void main() {
     await tester.tap(find.widgetWithText(AppButton, 'Cancel request').last);
     await tester.pumpAndSettle();
     expect(bookings.cancels.single.reason, 'Going out of town');
-    expect(find.text('Reason: Going out of town'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Reason: Going out of town'),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
   });
 
   // ------------------------------------------------------------------ chat
@@ -522,6 +535,118 @@ void main() {
     expect(bookings.orders.single.status, OrderStatus.received);
     expect(find.text('Approve the final amount'), findsNothing);
   });
+
+  // ------------------------------------------------------------------ order page
+  CustomerOrder inProgressOrder() {
+    final o = FakeShopOrdersRepository.sampleRequest(
+      id: 'o8',
+      code: 'BBS-2612-0051',
+      createdAt: _monday11.subtract(const Duration(days: 1)),
+      respondBy: _monday11,
+      status: OrderStatus.inProgress,
+    );
+    bookings.eventLog['o8'] = [
+      OrderEvent(kind: 'created', toStatus: OrderStatus.requested, createdAt: DateTime.utc(2026, 12, 6, 4, 30)),
+      OrderEvent(
+        kind: 'status',
+        fromStatus: OrderStatus.requested,
+        toStatus: OrderStatus.accepted,
+        employeeCode: 'EMP-03',
+        createdAt: DateTime.utc(2026, 12, 6, 4, 45),
+      ),
+      OrderEvent(
+        kind: 'status',
+        fromStatus: OrderStatus.accepted,
+        toStatus: OrderStatus.received,
+        createdAt: DateTime.utc(2026, 12, 6, 9),
+      ),
+      OrderEvent(
+        kind: 'status',
+        fromStatus: OrderStatus.received,
+        toStatus: OrderStatus.inProgress,
+        createdAt: DateTime.utc(2026, 12, 7, 4),
+      ),
+      OrderEvent(
+        kind: 'date_revised',
+        note: '2026-12-12: Dryer is being repaired',
+        createdAt: DateTime.utc(2026, 12, 7, 5),
+      ),
+    ];
+    bookings.photoList['o8'] = const [
+      OrderPhoto(id: 'p1', stage: 'received', path: 'o8/received-1.jpg'),
+      OrderPhoto(id: 'p2', stage: 'damage', path: 'o8/damage-1.jpg'),
+    ];
+    return copyOrder(o, revisedReadyDate: DateTime.utc(2026, 12, 12));
+  }
+
+  Future<void> openOrder(WidgetTester tester, {String lang = 'en'}) async {
+    await pumpApp(tester, lang: lang);
+    await tester.tap(find.byType(NavigationDestination).at(1));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(OrderCard).first);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('order page: progress with times, the moved ready date and why, damage photos', (tester) async {
+    bookings.orders.add(inProgressOrder());
+    await openOrder(tester);
+    await tester.scrollUntilVisible(find.text('Progress'), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Sun, 6 Dec · 10:00 AM'), findsOneWidget); // requested
+    expect(find.text('Sun, 6 Dec · 10:15 AM'), findsOneWidget); // accepted
+    await tester.scrollUntilVisible(
+      find.text('Moved to Sat, 12 Dec: Dryer is being repaired'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.scrollUntilVisible(
+      find.text('The shop noted damage when it received your items. See the photos.'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.byType(PhotoGrid), findsOneWidget);
+  });
+
+  testWidgets('help: report a problem with a photo; then its status shows', (tester) async {
+    bookings.orders.add(inProgressOrder());
+    await openOrder(tester);
+    await tapVisible(tester, find.text('Get help with this order'));
+    expect(find.text('How can we help?'), findsOneWidget);
+    await tester.tap(find.text('Report a problem to Dwaartak'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Send report'));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose what went wrong.'), findsOneWidget);
+    await tester.tap(find.text('It’s late'));
+    await tester.pump();
+    await tapVisible(tester, find.text('Add a photo'));
+    await tester.tap(find.text('Send report'));
+    await tester.pumpAndSettle();
+    expect(find.text('Thanks. Dwaartak support will look into it.'), findsOneWidget);
+    expect(bookings.issueList['o8']!.single.reason, IssueReason.late);
+    expect(bookings.reportedPhotos, hasLength(1));
+    await tester.scrollUntilVisible(find.text('Your report'), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Sent'), findsOneWidget);
+  });
+
+  testWidgets('Home shows active orders', (tester) async {
+    bookings.orders.add(inProgressOrder());
+    await pumpApp(tester);
+    expect(find.text('Your orders'), findsOneWidget);
+    expect(find.text('In progress'), findsOneWidget);
+    await tester.tap(find.byType(OrderCard));
+    await tester.pumpAndSettle();
+    expect(find.text('Order BBS-2612-0051'), findsOneWidget);
+  });
+
+  for (final lang in ['en', 'or', 'hi']) {
+    testWidgets('order page $lang', (tester) async {
+      bookings.orders.add(inProgressOrder());
+      await openOrder(tester, lang: lang);
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -500));
+      await tester.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/order_$lang.png'));
+    });
+  }
 
   // ------------------------------------------------------------------ saved addresses
   testWidgets('saved addresses: add, rename, delete', (tester) async {

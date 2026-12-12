@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:gys_core/gys_core.dart';
+import 'package:gys_customer/src/order_extras.dart';
 import 'package:gys_customer/src/results_screen.dart';
 import 'package:gys_customer/src/shop_screen.dart';
 import 'package:gys_design_system/gys_design_system.dart';
@@ -210,7 +211,13 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
       ),
       body: switch (result) {
         AsyncData(value: Ok(value: final o?)) => RefreshIndicator(
-          onRefresh: () => ref.refresh(customerOrderProvider(widget.orderId).future),
+          onRefresh: () {
+            ref
+              ..invalidate(customerOrderEventsProvider(widget.orderId))
+              ..invalidate(customerOrderPhotosProvider(widget.orderId))
+              ..invalidate(orderIssuesProvider(widget.orderId));
+            return ref.refresh(customerOrderProvider(widget.orderId).future);
+          },
           child: _OrderBody(order: o, justSent: widget.justSent),
         ),
         AsyncData(value: Ok(value: null)) => centered(EmptyState(title: l.orderLoadError, body: l.orderNotFound)),
@@ -330,6 +337,10 @@ class _OrderBody extends ConsumerWidget {
             if (o.pickupAddress case final a?) fact(AppIcons.pin, a),
             if (ready != null) fact(AppIcons.calendar, f.readyByDate(ready, now: now)),
 
+            // ---------------------------------------------------------- progress
+            heading(l.progressTitle),
+            OrderProgress(order: o),
+
             // ---------------------------------------------------------- items
             heading(l.orderItemsTitle),
             for (final line in o.lines)
@@ -338,11 +349,13 @@ class _OrderBody extends ConsumerWidget {
                 child: Text(orderLineText(l, line, lang), style: t.bodyLg),
               ),
             if (o.notes case final n? when n.trim().isNotEmpty) fact(AppIcons.notes, n),
+            OrderPhotosSection(orderId: o.id),
 
             // ---------------------------------------------------------- bill
             heading(o.bill.isFinal ? l.billTitle : l.estimateTitle),
             BillSummary(bill: o.bill, showPickup: o.handOver == HandOver.pickup),
 
+            OrderIssueCard(orderId: o.id),
             const SizedBox(height: AppSpacing.section),
             AppButton(
               label: l.chatWithShop,
@@ -350,6 +363,14 @@ class _OrderBody extends ConsumerWidget {
               variant: AppButtonVariant.secondary,
               expand: true,
               onPressed: () => openChatVia(context, () => ref.read(chatRepositoryProvider).openOrderChat(o.id)),
+            ),
+            const SizedBox(height: AppSpacing.s8),
+            AppButton(
+              label: l.getHelp,
+              icon: AppIcons.info,
+              variant: AppButtonVariant.ghost,
+              expand: true,
+              onPressed: () => unawaited(showHelpSheet(context, ref, o)),
             ),
             // Declined or no reply: similar shops for the same kind of work.
             if (o.status == OrderStatus.declined || o.status == OrderStatus.expired) ...[
@@ -578,6 +599,76 @@ class _ApproveCardState extends ConsumerState<_ApproveCard> {
             AppButton(label: l.approveAction(total), expand: true, loading: _busy, onPressed: _busy ? null : _approve),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Home: the customer's active orders, newest first (up to 3), each opening
+/// its page; "See all" opens the Orders tab's list.
+class ActiveOrdersOnHome extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final t = AppTypography.of(context);
+    final f = GysFormat(l);
+    final lang = Localizations.localeOf(context).languageCode;
+    final now = ref.watch(nowProvider)();
+    final active = switch (ref.watch(myOrdersProvider)) {
+      AsyncData(value: Ok(:final value)) => [
+        for (final o in value)
+          if (o.status.isActive) o,
+      ],
+      _ => const <CustomerOrder>[],
+    };
+    if (active.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.s24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(header: true, child: Text(l.yourOrdersTitle, style: t.h3)),
+          const SizedBox(height: AppSpacing.s12),
+          for (final o in active.take(3)) ...[
+            Builder(
+              builder: (context) {
+                final s = orderStatusView(l, o.status);
+                final ready = o.revisedReadyDate ?? o.readyDate;
+                return OrderCard(
+                  title: _title(l, o, lang),
+                  shopName: o.shopName,
+                  statusLabel: s.label,
+                  statusTone: s.tone,
+                  readyLabel: ready == null ? l.orderCode(o.code) : f.readyByDate(ready, now: now),
+                  revised: o.revisedReadyDate != null,
+                  stepsDone: o.status.step ?? 0,
+                  stepsTotal: OrderStatus.steps,
+                  progressLabel: l.stepOfTotal(o.status.step ?? 0, OrderStatus.steps),
+                  onTap: () => _open(context, o.id),
+                );
+              },
+            ),
+            const SizedBox(height: AppSpacing.s12),
+          ],
+          if (active.length > 3)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: AppButton(
+                label: l.seeAll,
+                variant: AppButtonVariant.ghost,
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => Scaffold(
+                      appBar: AppBar(title: Text(l.orders)),
+                      body: const OrdersTab(),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
