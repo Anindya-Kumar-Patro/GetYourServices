@@ -630,3 +630,118 @@ class OrderHistory extends ConsumerWidget {
     );
   }
 }
+
+/// The items leave the shop: the amount collected (the bill's total to
+/// start with) and cash / UPI / other.
+Future<void> showHandOverSheet(BuildContext context, WidgetRef ref, CustomerOrder o) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  builder: (_) => _HandOverSheet(order: o),
+);
+
+class _HandOverSheet extends ConsumerStatefulWidget {
+  const new({required this.order});
+
+  final CustomerOrder order;
+
+  @override
+  ConsumerState<_HandOverSheet> createState() => _HandOverSheetState();
+}
+
+class _HandOverSheetState extends ConsumerState<_HandOverSheet> {
+  late final _amount = TextEditingController(text: _rupees(widget.order.bill.totalPaise));
+  PaymentMode _mode = PaymentMode.cash;
+  bool _tried = false;
+  bool _busy = false;
+
+  static String _rupees(int? paise) {
+    if (paise == null) return '';
+    return paise % 100 == 0 ? '${paise ~/ 100}' : (paise / 100).toStringAsFixed(2);
+  }
+
+  /// "246" or "246.50" → paise; null when not a valid amount.
+  int? get _paise {
+    final v = double.tryParse(_amount.text.trim());
+    if (v == null || v < 0 || v > 1000000) return null;
+    return (v * 100).round();
+  }
+
+  @override
+  void dispose() {
+    _amount.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final l = context.l10n;
+    setState(() => _tried = true);
+    final paise = _paise;
+    if (paise == null) return;
+    setState(() => _busy = true);
+    final r = await ref.read(shopOrdersRepositoryProvider).handOver(widget.order.id, paise, _mode);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    refreshOrder(ref, widget.order.id);
+    Navigator.of(context).pop();
+    AppToast.show(
+      context,
+      message: r is Ok ? l.handedOverToast : l.requestActionFailed,
+      tone: r is Ok ? AppToastTone.success : AppToastTone.error,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final c = AppColors.of(context);
+    final t = AppTypography.of(context);
+    final bill = widget.order.bill.totalPaise;
+    final paise = _paise;
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: AppBottomSheet(
+        title: l.handOverSheetTitle,
+        closeLabel: l.cancel,
+        scrollable: true,
+        action: AppButton(label: l.handOverSave, expand: true, loading: _busy, onPressed: _busy ? null : _save),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppTextField(
+              label: l.amountCollected,
+              controller: _amount,
+              prefixText: '₹ ',
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp('[0-9.]')),
+                LengthLimitingTextInputFormatter(9),
+              ],
+              error: _tried && paise == null ? l.amountError : null,
+              helper: bill != null && paise != null && paise != bill ? l.amountDiffers(GysFormat.rupees(bill)) : null,
+              onChanged: (_) => setState(() {}),
+            ),
+            const SizedBox(height: AppSpacing.s16),
+            Text(l.paidBy, style: t.label),
+            const SizedBox(height: AppSpacing.s8),
+            Wrap(
+              spacing: AppSpacing.s8,
+              runSpacing: AppSpacing.s8,
+              children: [
+                for (final m in PaymentMode.values)
+                  AppChip(
+                    label: paymentModeText(l, m),
+                    selected: _mode == m,
+                    onSelected: (_) => setState(() => _mode = m),
+                  ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.s12),
+            Text(l.handOverNote, style: t.bodySm.copyWith(color: c.ink2)),
+          ],
+        ),
+      ),
+    );
+  }
+}

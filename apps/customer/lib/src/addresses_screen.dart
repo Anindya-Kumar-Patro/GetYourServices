@@ -218,6 +218,8 @@ class _AddressSheetState extends ConsumerState<_AddressSheet> {
   late AddressKind _kind = widget.existing?.kind ?? AddressKind.home;
   late final _name = TextEditingController(text: widget.existing?.name ?? '');
   late final _address = TextEditingController(text: widget.existing?.address ?? '');
+  late double? _lat = widget.existing?.lat;
+  late double? _lng = widget.existing?.lng;
   bool _tried = false;
   bool _busy = false;
 
@@ -239,8 +241,8 @@ class _AddressSheetState extends ConsumerState<_AddressSheet> {
     final repo = ref.read(addressRepositoryProvider);
     final existing = widget.existing;
     final r = existing == null
-        ? await repo.add(kind: _kind, address: _address.text, name: _name.text)
-        : await repo.update(existing.id, kind: _kind, address: _address.text, name: _name.text);
+        ? await repo.add(kind: _kind, address: _address.text, name: _name.text, lat: _lat, lng: _lng)
+        : await repo.update(existing.id, kind: _kind, address: _address.text, name: _name.text, lat: _lat, lng: _lng);
     if (!mounted) return;
     setState(() => _busy = false);
     ref.invalidate(savedAddressesProvider);
@@ -292,9 +294,115 @@ class _AddressSheetState extends ConsumerState<_AddressSheet> {
               error: _tried && !_addressOk ? l.pickupAddressError : null,
               onChanged: (_) => setState(() {}),
             ),
+            const SizedBox(height: AppSpacing.s8),
+            SpotPicker(
+              lat: _lat,
+              lng: _lng,
+              onChanged: (lat, lng) => setState(() {
+                _lat = lat;
+                _lng = lng;
+              }),
+            ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// "Use my current location": takes the phone's precise position once and
+/// keeps it with the address, so the shop can open the exact spot in Google
+/// Maps. No map in the app (spec: no Google Maps in v1).
+class SpotPicker extends ConsumerStatefulWidget {
+  const new({required this.lat, required this.lng, required this.onChanged, super.key});
+
+  final double? lat;
+  final double? lng;
+
+  /// Both null when removed.
+  final void Function(double? lat, double? lng) onChanged;
+
+  @override
+  ConsumerState<SpotPicker> createState() => _SpotPickerState();
+}
+
+class _SpotPickerState extends ConsumerState<SpotPicker> {
+  bool _busy = false;
+  LocationProblem? _problem;
+
+  Future<void> _locate() async {
+    setState(() {
+      _busy = true;
+      _problem = null;
+    });
+    final r = await ref.read(locationServiceProvider).precisePosition();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    switch (r) {
+      case LocationFound(:final lat, :final lng):
+        widget.onChanged(lat, lng);
+      case LocationMissing(:final problem):
+        setState(() => _problem = problem);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final c = AppColors.of(context);
+    final t = AppTypography.of(context);
+    final has = widget.lat != null && widget.lng != null;
+    final problem = _problem;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (has)
+          Row(
+            children: [
+              Icon(AppIcons.checkCircle, size: 20, color: c.success),
+              const SizedBox(width: AppSpacing.s8),
+              Expanded(child: Text(l.locationAdded, style: t.body)),
+              AppButton(
+                label: l.removeLocation,
+                variant: AppButtonVariant.ghost,
+                onPressed: () => widget.onChanged(null, null),
+              ),
+            ],
+          )
+        else
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: AppButton(
+              label: l.useCurrentLocation,
+              icon: AppIcons.locate,
+              variant: AppButtonVariant.secondary,
+              loading: _busy,
+              onPressed: _busy ? null : _locate,
+            ),
+          ),
+        const SizedBox(height: AppSpacing.s4),
+        Text(l.locationHelp, style: t.bodySm.copyWith(color: c.ink2)),
+        if (problem != null) ...[
+          const SizedBox(height: AppSpacing.s8),
+          AppFieldError(switch (problem) {
+            LocationProblem.denied || LocationProblem.deniedForever => l.locationAllowExact,
+            LocationProblem.serviceOff => l.locationServiceOff,
+            LocationProblem.imprecise => l.locationNeedPrecise,
+            LocationProblem.unavailable => l.locationTryAgain,
+          }),
+          if (problem == LocationProblem.deniedForever ||
+              problem == LocationProblem.serviceOff ||
+              problem == LocationProblem.imprecise)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: AppButton(
+                label: l.openSettings,
+                variant: AppButtonVariant.ghost,
+                onPressed: () => ref.read(locationServiceProvider).openSettings(problem),
+              ),
+            ),
+        ],
+      ],
     );
   }
 }

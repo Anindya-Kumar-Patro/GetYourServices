@@ -62,6 +62,27 @@ void main() {
     });
   });
 
+  group('PayInfo.upiLink', () {
+    test('the shop, the amount in rupees with paise, INR and the order code', () {
+      const p = PayInfo(totalPaise: 24650, payeeName: 'Olga Laundry', upiId: 'olgalaundry@okaxis');
+      final u = p.upiLink('BBS-2612-0042')!;
+      expect(u.scheme, 'upi');
+      expect(u.host, 'pay');
+      expect(u.queryParameters, {
+        'pa': 'olgalaundry@okaxis',
+        'pn': 'Olga Laundry',
+        'am': '246.50',
+        'cu': 'INR',
+        'tn': 'Dwaartak BBS-2612-0042',
+      });
+    });
+
+    test('no link without a UPI ID or an amount', () {
+      expect(const PayInfo(totalPaise: 100, payeeName: 'X').upiLink('C'), isNull);
+      expect(const PayInfo(totalPaise: null, payeeName: 'X', upiId: 'a@b').upiLink('C'), isNull);
+    });
+  });
+
   group('bookingDays', () {
     final shop = FakeShopRepository.sampleProfile; // Mon-Sat 10:00-20:30, leave 24-26 Dec
 

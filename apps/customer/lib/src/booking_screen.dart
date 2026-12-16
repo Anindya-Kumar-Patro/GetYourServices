@@ -60,6 +60,10 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
   AddressKind _saveKind = AddressKind.home;
   final _addressName = TextEditingController();
 
+  /// The exact pickup spot (from a saved address or "Use my current location").
+  double? _lat;
+  double? _lng;
+
   bool _sending = false;
   bool _showErrors = false;
 
@@ -229,6 +233,8 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
             express: _expressOn,
             notes: _notes.text,
             pickupAddress: _handOver == HandOver.pickup ? _address.text : null,
+            pickupLat: _handOver == HandOver.pickup ? _lat : null,
+            pickupLng: _handOver == HandOver.pickup ? _lng : null,
           ),
         );
     // Keep a new pickup address if asked; the request is what matters, so a
@@ -236,7 +242,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
     if (result is Ok && _savingNewAddress) {
       final saved = await ref
           .read(addressRepositoryProvider)
-          .add(kind: _saveKind, address: _address.text, name: _addressName.text);
+          .add(kind: _saveKind, address: _address.text, name: _addressName.text, lat: _lat, lng: _lng);
       ref.invalidate(savedAddressesProvider);
       if (saved is Err && mounted) {
         AppToast.show(context, message: l.addressSaveFailed, tone: AppToastTone.error);
@@ -424,6 +430,8 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                             onSelected: (_) => setState(() {
                               _addressId = a.id;
                               _address.text = a.address;
+                              _lat = a.lat;
+                              _lng = a.lng;
                             }),
                           ),
                         AppChip(
@@ -431,7 +439,11 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                           icon: AppIcons.plus,
                           selected: _addressId == null,
                           onSelected: (_) => setState(() {
-                            if (_addressId != null) _address.clear();
+                            if (_addressId != null) {
+                              _address.clear();
+                              _lat = null;
+                              _lng = null;
+                            }
                             _addressId = null;
                           }),
                         ),
@@ -451,6 +463,16 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                     // Editing a saved address makes it a one-off for this order.
                     onChanged: (_) => setState(() => _addressId = null),
                   ),
+                  const SizedBox(height: AppSpacing.s8),
+                  SpotPicker(
+                    lat: _lat,
+                    lng: _lng,
+                    onChanged: (lat, lng) => setState(() {
+                      _lat = lat;
+                      _lng = lng;
+                    }),
+                  ),
+                  const SizedBox(height: AppSpacing.s8),
                   if (_addressId == null && saved.length < maxSavedAddresses) ...[
                     SettingsGroup(
                       children: [

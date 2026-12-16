@@ -4763,10 +4763,6 @@
       }
     }
   },
-  "yourOrdersTitle": "Your orders",
-  "@yourOrdersTitle": {
-    "description": "Customer home: active orders"
-  },
   "progressTitle": "Progress",
   "@progressTitle": {
     "description": "Order page: timeline heading"
@@ -4919,5 +4915,158 @@
         "type": "String"
       }
     }
+  },
+  "payDirectNote": "The money goes straight to the shop, not through Dwaartak.",
+  "@payDirectNote": {
+    "description": "What to pay: note"
+  },
+  "payByUpi": "Pay the shop by UPI",
+  "@payByUpi": {
+    "description": "What to pay: open the UPI app"
+  },
+  "upiIdLabel": "Shop’s UPI ID",
+  "@upiIdLabel": {
+    "description": "What to pay: UPI ID label"
+  },
+  "copyUpi": "Copy UPI ID",
+  "@copyUpi": {
+    "description": "What to pay: copy"
+  },
+  "upiCopied": "UPI ID copied",
+  "@upiCopied": {
+    "description": "Toast"
+  },
+  "upiNotSet": "This shop hasn’t added a UPI ID. Pay in cash at the shop.",
+  "@upiNotSet": {
+    "description": "What to pay: no UPI"
+  },
+  "upiOpenFailed": "No UPI app found. Copy the UPI ID and pay from your UPI app.",
+  "@upiOpenFailed": {
+    "description": "Toast"
+  },
+  "payAfterReceive": "You pay once the shop has your items and confirms the amount.",
+  "@payAfterReceive": {
+    "description": "What to pay: before receipt"
+  },
+  "paidLine": "Paid {amount} · {mode}",
+  "@paidLine": {
+    "description": "Order: what was paid",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "modeCash": "Cash",
+  "@modeCash": {
+    "description": "Payment mode"
+  },
+  "modeUpi": "UPI",
+  "@modeUpi": {
+    "description": "Payment mode"
+  },
+  "modeOther": "Other",
+  "@modeOther": {
+    "description": "Payment mode"
+  },
+  "collectedTitle": "Did you get everything?",
+  "@collectedTitle": {
+    "description": "Customer: collected order card"
+  },
+  "collectedBody": "Confirm, or tell us if something’s wrong. The order closes by itself 3 days after collection.",
+  "@collectedBody": {
+    "description": "Customer: collected order card body"
+  },
+  "confirmCollected": "Yes, I got everything",
+  "@confirmCollected": {
+    "description": "Customer: confirm"
+  },
+  "collectedProblem": "Something’s wrong",
+  "@collectedProblem": {
+    "description": "Customer: report after collection"
+  },
+  "confirmedToast": "Thanks! The order is complete.",
+  "@confirmedToast": {
+    "description": "Toast"
+  },
+  "disputedBody": "You reported a problem. Dwaartak is looking into it.",
+  "@disputedBody": {
+    "description": "Customer: disputed order"
+  },
+  "handOver": "Hand over",
+  "@handOver": {
+    "description": "Shop: ready order action"
+  },
+  "handOverSheetTitle": "Hand over the items",
+  "@handOverSheetTitle": {
+    "description": "Shop: hand-over sheet title"
+  },
+  "amountCollected": "Amount collected",
+  "@amountCollected": {
+    "description": "Shop: hand-over amount"
+  },
+  "paidBy": "Paid by",
+  "@paidBy": {
+    "description": "Shop: hand-over payment mode"
+  },
+  "handOverNote": "The customer pays you directly. Dwaartak records the amount for your monthly statement.",
+  "@handOverNote": {
+    "description": "Shop: hand-over note"
+  },
+  "handOverSave": "Save and hand over",
+  "@handOverSave": {
+    "description": "Shop: hand-over submit"
+  },
+  "handedOverToast": "Handed over. The customer can confirm in the app.",
+  "@handedOverToast": {
+    "description": "Toast"
+  },
+  "amountError": "Enter the amount collected.",
+  "@amountError": {
+    "description": "Shop: hand-over amount missing"
+  },
+  "amountDiffers": "This is different from the bill ({bill}).",
+  "@amountDiffers": {
+    "description": "Shop: hand-over amount differs",
+    "placeholders": {
+      "bill": {
+        "type": "String"
+      }
+    }
+  },
+  "useCurrentLocation": "Use my current location",
+  "@useCurrentLocation": {
+    "description": "Address: take the phone's exact spot"
+  },
+  "locationAdded": "Exact location added",
+  "@locationAdded": {
+    "description": "Address: spot saved"
+  },
+  "removeLocation": "Remove location",
+  "@removeLocation": {
+    "description": "Address: drop the spot"
+  },
+  "locationHelp": "Stand at the address, then tap. The shop gets a Google Maps link to this spot. Still type the flat number and a landmark.",
+  "@locationHelp": {
+    "description": "Address: explains the spot"
+  },
+  "locationAllowExact": "Allow location for Dwaartak to add your exact spot.",
+  "@locationAllowExact": {
+    "description": "Address: permission denied"
+  },
+  "locationNeedPrecise": "Turn on Precise location for Dwaartak to add your exact spot.",
+  "@locationNeedPrecise": {
+    "description": "Address: only approximate"
+  },
+  "locationTryAgain": "Couldn’t get your location. Try again near a window, or just type the address.",
+  "@locationTryAgain": {
+    "description": "Address: no fix"
+  },
+  "pickupSpot": "Exact pickup spot",
+  "@pickupSpot": {
+    "description": "Shop: the order has a pin"
   }
 }

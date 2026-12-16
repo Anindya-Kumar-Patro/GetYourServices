@@ -1328,6 +1328,10 @@ CustomerOrder copyOrder(
   DateTime? finalApprovedAt,
   String? finalAmountNote,
   DateTime? revisedReadyDate,
+  int? amountPaidPaise,
+  PaymentMode? paymentMode,
+  double? pickupLat,
+  double? pickupLng,
 }) => CustomerOrder(
   id: o.id,
   code: o.code,
@@ -1343,6 +1347,8 @@ CustomerOrder copyOrder(
   readyDate: o.readyDate,
   revisedReadyDate: revisedReadyDate ?? o.revisedReadyDate,
   pickupAddress: o.pickupAddress,
+  pickupLat: pickupLat ?? o.pickupLat,
+  pickupLng: pickupLng ?? o.pickupLng,
   notes: o.notes,
   categoryId: o.categoryId,
   estimatePaise: o.estimatePaise,
@@ -1352,6 +1358,9 @@ CustomerOrder copyOrder(
   finalApprovalRequestedAt: finalApprovalRequestedAt ?? o.finalApprovalRequestedAt,
   finalApprovedAt: finalApprovedAt ?? o.finalApprovedAt,
   finalAmountNote: finalAmountNote ?? o.finalAmountNote,
+  amountPaidPaise: amountPaidPaise ?? o.amountPaidPaise,
+  paymentMode: paymentMode ?? o.paymentMode,
+  deliveredAt: o.deliveredAt,
 );
 
 /// Bookings in memory. [request] makes an order the customer can open;
@@ -1411,6 +1420,8 @@ class FakeBookingRepository implements BookingRepository {
         respondBy: created.add(const Duration(hours: 1)),
         readyDate: ready,
         pickupAddress: r.handOver == HandOver.pickup ? r.pickupAddress?.trim() : null,
+        pickupLat: r.handOver == HandOver.pickup ? r.pickupLat : null,
+        pickupLng: r.handOver == HandOver.pickup ? r.pickupLng : null,
         notes: r.notes,
         lines: [
           for (final l in r.lines)
@@ -1468,6 +1479,10 @@ class FakeBookingRepository implements BookingRepository {
     final list = issueList.putIfAbsent(orderId, () => []);
     if (list.any((i) => i.status != IssueStatus.resolved)) return const Err(ConflictFailure());
     reportedPhotos.addAll(photos);
+    final oi = orders.indexWhere((o) => o.id == orderId);
+    if (oi >= 0 && orders[oi].status == OrderStatus.delivered) {
+      orders[oi] = copyOrder(orders[oi], status: OrderStatus.disputed, statusNote: reason.wire);
+    }
     list.insert(
       0,
       OrderIssue(
@@ -1483,6 +1498,33 @@ class FakeBookingRepository implements BookingRepository {
 
   @override
   Future<Result<List<OrderIssue>>> issues(String orderId) async => _fail() ?? Ok([...?issueList[orderId]]);
+
+  /// The shop's UPI ID for "What to pay" (null = none set).
+  String? upiId = 'maatarini@okaxis';
+
+  @override
+  Future<Result<PayInfo>> payInfo(String orderId) async {
+    final f = _fail<PayInfo>();
+    if (f != null) return f;
+    final o = orders.firstWhere((o) => o.id == orderId);
+    final shows = const {
+      OrderStatus.received,
+      OrderStatus.inProgress,
+      OrderStatus.ready,
+      OrderStatus.delivered,
+    }.contains(o.status);
+    return Ok(PayInfo(totalPaise: o.bill.totalPaise, payeeName: o.shopName, upiId: shows ? upiId : null));
+  }
+
+  @override
+  Future<Result<void>> confirmCollected(String orderId) async {
+    final f = _fail<void>();
+    if (f != null) return f;
+    final i = orders.indexWhere((o) => o.id == orderId);
+    if (i < 0 || orders[i].status != OrderStatus.delivered) return const Err(ServerFailure());
+    orders[i] = copyOrder(orders[i], status: OrderStatus.completed);
+    return const Ok(null);
+  }
 
   @override
   Future<Result<void>> approveFinalAmount(String orderId) async {
@@ -1544,7 +1586,13 @@ class FakeAddressRepository implements AddressRepository {
   Future<Result<List<SavedAddress>>> list() async => _fail() ?? Ok([...addresses]);
 
   @override
-  Future<Result<SavedAddress>> add({required AddressKind kind, required String address, String? name}) async {
+  Future<Result<SavedAddress>> add({
+    required AddressKind kind,
+    required String address,
+    String? name,
+    double? lat,
+    double? lng,
+  }) async {
     final f = _fail<SavedAddress>();
     if (f != null) return f;
     if (addresses.length >= maxSavedAddresses) return const Err(ConflictFailure());
@@ -1553,13 +1601,22 @@ class FakeAddressRepository implements AddressRepository {
       kind: kind,
       name: kind == AddressKind.other ? name?.trim() : null,
       address: address.trim(),
+      lat: lat,
+      lng: lng,
     );
     addresses.add(a);
     return Ok(a);
   }
 
   @override
-  Future<Result<void>> update(String id, {required AddressKind kind, required String address, String? name}) async {
+  Future<Result<void>> update(
+    String id, {
+    required AddressKind kind,
+    required String address,
+    String? name,
+    double? lat,
+    double? lng,
+  }) async {
     final f = _fail<void>();
     if (f != null) return f;
     final i = addresses.indexWhere((a) => a.id == id);
@@ -1569,6 +1626,8 @@ class FakeAddressRepository implements AddressRepository {
       kind: kind,
       name: kind == AddressKind.other ? name?.trim() : null,
       address: address.trim(),
+      lat: lat,
+      lng: lng,
     );
     return const Ok(null);
   }
@@ -1808,6 +1867,17 @@ class FakeShopOrdersRepository implements ShopOrdersRepository {
   Future<Result<void>> markReady(String orderId) async {
     final o = orders.where((o) => o.id == orderId).firstOrNull;
     return _moveTo(orderId, o?.status ?? OrderStatus.inProgress, OrderStatus.ready, 'markReady');
+  }
+
+  @override
+  Future<Result<void>> handOver(String orderId, int amountPaise, PaymentMode mode) async {
+    calls.add('handOver $orderId $amountPaise ${mode.wire}');
+    final r = _moveTo(orderId, OrderStatus.ready, OrderStatus.delivered, 'deliver');
+    if (r is Ok) {
+      final i = orders.indexWhere((o) => o.id == orderId);
+      orders[i] = copyOrder(orders[i], amountPaidPaise: amountPaise, paymentMode: mode);
+    }
+    return r;
   }
 
   @override

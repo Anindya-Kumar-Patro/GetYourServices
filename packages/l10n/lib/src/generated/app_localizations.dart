@@ -5979,12 +5979,6 @@ abstract class AppLocalizations {
   /// **'{shop} changed the ready date for {code}'**
   String notifReadyDateRevised(String shop, String code);
 
-  /// Customer home: active orders
-  ///
-  /// In en, this message translates to:
-  /// **'Your orders'**
-  String get yourOrdersTitle;
-
   /// Order page: timeline heading
   ///
   /// In en, this message translates to:
@@ -6182,6 +6176,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dwaartak: {answer}'**
   String issueAnswer(String answer);
+
+  /// What to pay: note
+  ///
+  /// In en, this message translates to:
+  /// **'The money goes straight to the shop, not through Dwaartak.'**
+  String get payDirectNote;
+
+  /// What to pay: open the UPI app
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the shop by UPI'**
+  String get payByUpi;
+
+  /// What to pay: UPI ID label
+  ///
+  /// In en, this message translates to:
+  /// **'Shop’s UPI ID'**
+  String get upiIdLabel;
+
+  /// What to pay: copy
+  ///
+  /// In en, this message translates to:
+  /// **'Copy UPI ID'**
+  String get copyUpi;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID copied'**
+  String get upiCopied;
+
+  /// What to pay: no UPI
+  ///
+  /// In en, this message translates to:
+  /// **'This shop hasn’t added a UPI ID. Pay in cash at the shop.'**
+  String get upiNotSet;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'No UPI app found. Copy the UPI ID and pay from your UPI app.'**
+  String get upiOpenFailed;
+
+  /// What to pay: before receipt
+  ///
+  /// In en, this message translates to:
+  /// **'You pay once the shop has your items and confirms the amount.'**
+  String get payAfterReceive;
+
+  /// Order: what was paid
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {amount} · {mode}'**
+  String paidLine(String amount, String mode);
+
+  /// Payment mode
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get modeCash;
+
+  /// Payment mode
+  ///
+  /// In en, this message translates to:
+  /// **'UPI'**
+  String get modeUpi;
+
+  /// Payment mode
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get modeOther;
+
+  /// Customer: collected order card
+  ///
+  /// In en, this message translates to:
+  /// **'Did you get everything?'**
+  String get collectedTitle;
+
+  /// Customer: collected order card body
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm, or tell us if something’s wrong. The order closes by itself 3 days after collection.'**
+  String get collectedBody;
+
+  /// Customer: confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I got everything'**
+  String get confirmCollected;
+
+  /// Customer: report after collection
+  ///
+  /// In en, this message translates to:
+  /// **'Something’s wrong'**
+  String get collectedProblem;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! The order is complete.'**
+  String get confirmedToast;
+
+  /// Customer: disputed order
+  ///
+  /// In en, this message translates to:
+  /// **'You reported a problem. Dwaartak is looking into it.'**
+  String get disputedBody;
+
+  /// Shop: ready order action
+  ///
+  /// In en, this message translates to:
+  /// **'Hand over'**
+  String get handOver;
+
+  /// Shop: hand-over sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Hand over the items'**
+  String get handOverSheetTitle;
+
+  /// Shop: hand-over amount
+  ///
+  /// In en, this message translates to:
+  /// **'Amount collected'**
+  String get amountCollected;
+
+  /// Shop: hand-over payment mode
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get paidBy;
+
+  /// Shop: hand-over note
+  ///
+  /// In en, this message translates to:
+  /// **'The customer pays you directly. Dwaartak records the amount for your monthly statement.'**
+  String get handOverNote;
+
+  /// Shop: hand-over submit
+  ///
+  /// In en, this message translates to:
+  /// **'Save and hand over'**
+  String get handOverSave;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over. The customer can confirm in the app.'**
+  String get handedOverToast;
+
+  /// Shop: hand-over amount missing
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount collected.'**
+  String get amountError;
+
+  /// Shop: hand-over amount differs
+  ///
+  /// In en, this message translates to:
+  /// **'This is different from the bill ({bill}).'**
+  String amountDiffers(String bill);
+
+  /// Address: take the phone's exact spot
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get useCurrentLocation;
+
+  /// Address: spot saved
+  ///
+  /// In en, this message translates to:
+  /// **'Exact location added'**
+  String get locationAdded;
+
+  /// Address: drop the spot
+  ///
+  /// In en, this message translates to:
+  /// **'Remove location'**
+  String get removeLocation;
+
+  /// Address: explains the spot
+  ///
+  /// In en, this message translates to:
+  /// **'Stand at the address, then tap. The shop gets a Google Maps link to this spot. Still type the flat number and a landmark.'**
+  String get locationHelp;
+
+  /// Address: permission denied
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location for Dwaartak to add your exact spot.'**
+  String get locationAllowExact;
+
+  /// Address: only approximate
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Precise location for Dwaartak to add your exact spot.'**
+  String get locationNeedPrecise;
+
+  /// Address: no fix
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t get your location. Try again near a window, or just type the address.'**
+  String get locationTryAgain;
+
+  /// Shop: the order has a pin
+  ///
+  /// In en, this message translates to:
+  /// **'Exact pickup spot'**
+  String get pickupSpot;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -21,13 +21,15 @@ enum AddressKind {
 /// A place the customer saved for pickups. PII: only the customer reads it.
 @immutable
 class SavedAddress {
-  const new({required this.id, required this.kind, required this.address, this.name});
+  const new({required this.id, required this.kind, required this.address, this.name, this.lat, this.lng});
 
   factory fromJson(Map<String, dynamic> j) => SavedAddress(
     id: j['id'] as String,
     kind: AddressKind.parse(j['kind']),
     name: j['name'] as String?,
     address: j['address'] as String,
+    lat: (j['lat'] as num?)?.toDouble(),
+    lng: (j['lng'] as num?)?.toDouble(),
   );
 
   final String id;
@@ -36,6 +38,12 @@ class SavedAddress {
   /// The customer's own name for an [AddressKind.other] place.
   final String? name;
   final String address;
+
+  /// The exact spot from "Use my current location" (PII: never logged).
+  final double? lat;
+  final double? lng;
+
+  bool get hasSpot => lat != null && lng != null;
 }
 
 /// At most this many saved addresses (the database refuses more).
@@ -46,9 +54,23 @@ abstract interface class AddressRepository {
   Future<Result<List<SavedAddress>>> list();
 
   /// [ConflictFailure] when the customer already has [maxSavedAddresses].
-  Future<Result<SavedAddress>> add({required AddressKind kind, required String address, String? name});
+  /// [lat] / [lng]: the exact spot, both or neither.
+  Future<Result<SavedAddress>> add({
+    required AddressKind kind,
+    required String address,
+    String? name,
+    double? lat,
+    double? lng,
+  });
 
-  Future<Result<void>> update(String id, {required AddressKind kind, required String address, String? name});
+  Future<Result<void>> update(
+    String id, {
+    required AddressKind kind,
+    required String address,
+    String? name,
+    double? lat,
+    double? lng,
+  });
 
   Future<Result<void>> delete(String id);
 }
@@ -58,7 +80,7 @@ class SupabaseAddressRepository implements AddressRepository {
 
   final SupabaseClient _client;
   static const _timeout = Duration(seconds: 15);
-  static const _columns = 'id, kind, name, address';
+  static const _columns = 'id, kind, name, address, lat, lng';
 
   Future<Result<T>> _guard<T>(Future<T> Function() run) async {
     try {
@@ -73,12 +95,15 @@ class SupabaseAddressRepository implements AddressRepository {
     }
   }
 
-  static Map<String, Object?> _row(AddressKind kind, String address, String? name) {
+  static Map<String, Object?> _row(AddressKind kind, String address, String? name, double? lat, double? lng) {
     final n = name?.trim();
+    final spot = lat != null && lng != null;
     return {
       'kind': kind.wire,
       'name': kind == AddressKind.other && n != null && n.isNotEmpty ? n : null,
       'address': address.trim(),
+      'lat': spot ? lat : null,
+      'lng': spot ? lng : null,
     };
   }
 
@@ -89,16 +114,29 @@ class SupabaseAddressRepository implements AddressRepository {
   });
 
   @override
-  Future<Result<SavedAddress>> add({required AddressKind kind, required String address, String? name}) => _guard(
+  Future<Result<SavedAddress>> add({
+    required AddressKind kind,
+    required String address,
+    String? name,
+    double? lat,
+    double? lng,
+  }) => _guard(
     () async => SavedAddress.fromJson(
-      await _client.from('customer_addresses').insert(_row(kind, address, name)).select(_columns).single(),
+      await _client.from('customer_addresses').insert(_row(kind, address, name, lat, lng)).select(_columns).single(),
     ),
   );
 
   @override
-  Future<Result<void>> update(String id, {required AddressKind kind, required String address, String? name}) async {
+  Future<Result<void>> update(
+    String id, {
+    required AddressKind kind,
+    required String address,
+    String? name,
+    double? lat,
+    double? lng,
+  }) async {
     final r = await _guard(
-      () => _client.from('customer_addresses').update(_row(kind, address, name)).eq('id', id).select('id'),
+      () => _client.from('customer_addresses').update(_row(kind, address, name, lat, lng)).eq('id', id).select('id'),
     );
     return switch (r) {
       Ok(value: final rows) when rows.isEmpty => const Err(NotFoundFailure()),

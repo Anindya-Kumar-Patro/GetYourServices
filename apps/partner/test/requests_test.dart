@@ -36,6 +36,7 @@ void main() {
 
   late FakeShopOrdersRepository orders;
   late FakeNotificationsRepository notifications;
+  final launched = <Uri>[];
 
   setUp(() {
     orders = FakeShopOrdersRepository(
@@ -91,6 +92,10 @@ void main() {
           staffRepositoryProvider.overrideWithValue(FakeStaffRepository()),
           priceListRepositoryProvider.overrideWithValue(FakePriceListRepository()),
           partnerNowProvider.overrideWithValue(() => _now),
+          externalLauncherProvider.overrideWithValue((uri) async {
+            launched.add(uri);
+            return true;
+          }),
         ],
         child: GysShellApp(
           title: 'Test',
@@ -139,6 +144,14 @@ void main() {
     expect(find.byType(RequestScreen), findsNothing);
     expect(find.text('Reply within 40 min'), findsNothing);
     expect(find.text('Reply within 10 min'), findsOneWidget);
+  });
+
+  testWidgets('a pickup with an exact spot opens in Google Maps', (tester) async {
+    orders.orders[0] = copyOrder(orders.orders[0], pickupLat: 20.3533, pickupLng: 85.8195);
+    await pumpApp(tester);
+    await tapText(tester, 'Reply within 40 min');
+    await tapText(tester, 'Open in Google Maps');
+    expect(launched.last.queryParameters['query'], '20.3533,85.8195');
   });
 
   testWidgets('decline needs a reason; the code is sent', (tester) async {

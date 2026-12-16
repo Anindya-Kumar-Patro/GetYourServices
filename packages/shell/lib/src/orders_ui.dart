@@ -118,6 +118,13 @@ String reasonText(AppLocalizations l, String note) => switch ((CancelReason.pars
   _ => note,
 };
 
+/// Cash, UPI or other.
+String paymentModeText(AppLocalizations l, PaymentMode? m) => switch (m) {
+  PaymentMode.cash => l.modeCash,
+  PaymentMode.upi => l.modeUpi,
+  _ => l.modeOther,
+};
+
 /// "Home", "Office", or the customer's own name.
 String addressTitle(AppLocalizations l, SavedAddress a) => switch (a.kind) {
   AddressKind.home => l.addressHome,

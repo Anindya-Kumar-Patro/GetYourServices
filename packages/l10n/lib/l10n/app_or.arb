@@ -4034,10 +4034,6 @@
   "@notifReadyDateRevised": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "yourOrdersTitle": "ଆପଣଙ୍କ ଅର୍ଡର",
-  "@yourOrdersTitle": {
-    "description": "TODO(l10n-review): machine draft"
-  },
   "progressTitle": "ଅଗ୍ରଗତି",
   "@progressTitle": {
     "description": "TODO(l10n-review): machine draft"
@@ -4168,6 +4164,146 @@
   },
   "issueAnswer": "ଦ୍ୱାରତକ: {answer}",
   "@issueAnswer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "payDirectNote": "ପଇସା ସିଧା ଦୋକାନକୁ ଯାଏ, ଦ୍ୱାରତକ ଦେଇ ନୁହେଁ।",
+  "@payDirectNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "payByUpi": "UPIରେ ଦୋକାନକୁ ଦିଅନ୍ତୁ",
+  "@payByUpi": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "upiIdLabel": "ଦୋକାନର UPI ID",
+  "@upiIdLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "copyUpi": "UPI ID କପି କରନ୍ତୁ",
+  "@copyUpi": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "upiCopied": "UPI ID କପି ହେଲା",
+  "@upiCopied": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "upiNotSet": "ଏହି ଦୋକାନ UPI ID ଦେଇନାହିଁ। ଦୋକାନରେ ନଗଦ ଦିଅନ୍ତୁ।",
+  "@upiNotSet": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "upiOpenFailed": "UPI ଆପ୍ ମିଳିଲା ନାହିଁ। UPI ID କପି କରି ଆପଣଙ୍କ UPI ଆପ୍‌ରୁ ଦିଅନ୍ତୁ।",
+  "@upiOpenFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "payAfterReceive": "ଦୋକାନ ଜିନିଷ ପାଇ ଦର ନିଶ୍ଚିତ କଲା ପରେ ଦେବେ।",
+  "@payAfterReceive": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "paidLine": "{amount} ଦିଆଗଲା · {mode}",
+  "@paidLine": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeCash": "ନଗଦ",
+  "@modeCash": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeUpi": "UPI",
+  "@modeUpi": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeOther": "ଅନ୍ୟ",
+  "@modeOther": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "collectedTitle": "ସବୁ ପାଇଲେ କି?",
+  "@collectedTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "collectedBody": "ନିଶ୍ଚିତ କରନ୍ତୁ, ବା କିଛି ଭୁଲ୍ ଥିଲେ ଜଣାନ୍ତୁ। ନେବାର 3 ଦିନ ପରେ ଅର୍ଡର ନିଜେ ବନ୍ଦ ହେବ।",
+  "@collectedBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "confirmCollected": "ହଁ, ସବୁ ପାଇଲି",
+  "@confirmCollected": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "collectedProblem": "କିଛି ଭୁଲ୍ ଅଛି",
+  "@collectedProblem": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "confirmedToast": "ଧନ୍ୟବାଦ! ଅର୍ଡର ସମ୍ପୂର୍ଣ୍ଣ।",
+  "@confirmedToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "disputedBody": "ଆପଣ ସମସ୍ୟା ଜଣାଇଛନ୍ତି। ଦ୍ୱାରତକ ଦେଖୁଛି।",
+  "@disputedBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "handOver": "ହସ୍ତାନ୍ତର କରନ୍ତୁ",
+  "@handOver": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "handOverSheetTitle": "ଜିନିଷ ହସ୍ତାନ୍ତର କରନ୍ତୁ",
+  "@handOverSheetTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "amountCollected": "ମିଳିଥିବା ପଇସା",
+  "@amountCollected": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "paidBy": "କିପରି ଦେଲେ",
+  "@paidBy": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "handOverNote": "ଗ୍ରାହକ ଆପଣଙ୍କୁ ସିଧା ଦିଅନ୍ତି। ମାସିକ ହିସାବ ପାଇଁ ଦ୍ୱାରତକ ପଇସା ଲେଖି ରଖେ।",
+  "@handOverNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "handOverSave": "ସେଭ୍ କରି ହସ୍ତାନ୍ତର କରନ୍ତୁ",
+  "@handOverSave": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "handedOverToast": "ହସ୍ତାନ୍ତର ହେଲା। ଗ୍ରାହକ ଆପ୍‌ରେ ନିଶ୍ଚିତ କରିପାରିବେ।",
+  "@handedOverToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "amountError": "ମିଳିଥିବା ପଇସା ଲେଖନ୍ତୁ।",
+  "@amountError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "amountDiffers": "ଏହା ବିଲ୍ ({bill})ଠାରୁ ଅଲଗା।",
+  "@amountDiffers": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "useCurrentLocation": "ମୋ ବର୍ତ୍ତମାନ ସ୍ଥାନ ବ୍ୟବହାର କରନ୍ତୁ",
+  "@useCurrentLocation": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationAdded": "ସଠିକ୍ ସ୍ଥାନ ଯୋଡ଼ାଗଲା",
+  "@locationAdded": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeLocation": "ସ୍ଥାନ ହଟାନ୍ତୁ",
+  "@removeLocation": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationHelp": "ଠିକଣାରେ ଠିଆ ହୋଇ ଟ୍ୟାପ୍ କରନ୍ତୁ। ଦୋକାନ ଏହି ସ୍ଥାନର Google Maps ଲିଙ୍କ ପାଏ। ଫ୍ଲାଟ୍ ନମ୍ବର ଓ ଚିହ୍ନ ଲେଖନ୍ତୁ।",
+  "@locationHelp": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationAllowExact": "ସଠିକ୍ ସ୍ଥାନ ଯୋଡ଼ିବାକୁ ଦ୍ୱାରତକକୁ ଲୋକେସନ୍ ଅନୁମତି ଦିଅନ୍ତୁ।",
+  "@locationAllowExact": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationNeedPrecise": "ସଠିକ୍ ସ୍ଥାନ ପାଇଁ ଦ୍ୱାରତକ ପାଇଁ Precise location ଅନ କରନ୍ତୁ।",
+  "@locationNeedPrecise": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationTryAgain": "ସ୍ଥାନ ମିଳିଲା ନାହିଁ। ଝରକା ପାଖରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା ଠିକଣା ଲେଖନ୍ତୁ।",
+  "@locationTryAgain": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pickupSpot": "ପିକଅପ୍‌ର ସଠିକ୍ ସ୍ଥାନ",
+  "@pickupSpot": {
     "description": "TODO(l10n-review): machine draft"
   }
 }

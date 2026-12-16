@@ -233,6 +233,28 @@ void main() {
     expect(find.text('Change undone.'), findsOneWidget);
   });
 
+  testWidgets('hand over: the bill total to start with, paid by UPI', (tester) async {
+    orders.orders[0] = copyOrder(
+      orders.orders[0],
+      status: OrderStatus.ready,
+      bill: const Bill(itemsPaise: 16000, discountPct: 10, isFinal: true),
+    );
+    await pumpApp(tester);
+    await tapText(tester, 'Wash & iron · about 2 kg');
+    await tester.tap(find.text('Hand over'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hand over the items'), findsOneWidget);
+    expect(find.text('144'), findsOneWidget);
+    await tester.tap(find.text('UPI'));
+    await tester.pump();
+    await tester.tap(find.text('Save and hand over'));
+    await tester.pumpAndSettle();
+    expect(orders.calls, contains('handOver a1 14400 upi'));
+    expect(orders.orders.single.status, OrderStatus.delivered);
+    expect(find.text('Handed over. The customer can confirm in the app.'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Paid ₹144 · UPI'), 200, scrollable: find.byType(Scrollable).first);
+  });
+
   for (final lang in ['en', 'or', 'hi']) {
     for (final scale in [1.0, 2.0]) {
       testWidgets('counter $lang ${scale == 1 ? '100' : '200'}', (tester) async {

@@ -3325,9 +3325,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get yourOrdersTitle => 'Your orders';
-
-  @override
   String get progressTitle => 'Progress';
 
   @override
@@ -3431,4 +3428,115 @@ class AppLocalizationsEn extends AppLocalizations {
   String issueAnswer(String answer) {
     return 'Dwaartak: $answer';
   }
+
+  @override
+  String get payDirectNote => 'The money goes straight to the shop, not through Dwaartak.';
+
+  @override
+  String get payByUpi => 'Pay the shop by UPI';
+
+  @override
+  String get upiIdLabel => 'Shop’s UPI ID';
+
+  @override
+  String get copyUpi => 'Copy UPI ID';
+
+  @override
+  String get upiCopied => 'UPI ID copied';
+
+  @override
+  String get upiNotSet => 'This shop hasn’t added a UPI ID. Pay in cash at the shop.';
+
+  @override
+  String get upiOpenFailed => 'No UPI app found. Copy the UPI ID and pay from your UPI app.';
+
+  @override
+  String get payAfterReceive => 'You pay once the shop has your items and confirms the amount.';
+
+  @override
+  String paidLine(String amount, String mode) {
+    return 'Paid $amount · $mode';
+  }
+
+  @override
+  String get modeCash => 'Cash';
+
+  @override
+  String get modeUpi => 'UPI';
+
+  @override
+  String get modeOther => 'Other';
+
+  @override
+  String get collectedTitle => 'Did you get everything?';
+
+  @override
+  String get collectedBody =>
+      'Confirm, or tell us if something’s wrong. The order closes by itself 3 days after collection.';
+
+  @override
+  String get confirmCollected => 'Yes, I got everything';
+
+  @override
+  String get collectedProblem => 'Something’s wrong';
+
+  @override
+  String get confirmedToast => 'Thanks! The order is complete.';
+
+  @override
+  String get disputedBody => 'You reported a problem. Dwaartak is looking into it.';
+
+  @override
+  String get handOver => 'Hand over';
+
+  @override
+  String get handOverSheetTitle => 'Hand over the items';
+
+  @override
+  String get amountCollected => 'Amount collected';
+
+  @override
+  String get paidBy => 'Paid by';
+
+  @override
+  String get handOverNote => 'The customer pays you directly. Dwaartak records the amount for your monthly statement.';
+
+  @override
+  String get handOverSave => 'Save and hand over';
+
+  @override
+  String get handedOverToast => 'Handed over. The customer can confirm in the app.';
+
+  @override
+  String get amountError => 'Enter the amount collected.';
+
+  @override
+  String amountDiffers(String bill) {
+    return 'This is different from the bill ($bill).';
+  }
+
+  @override
+  String get useCurrentLocation => 'Use my current location';
+
+  @override
+  String get locationAdded => 'Exact location added';
+
+  @override
+  String get removeLocation => 'Remove location';
+
+  @override
+  String get locationHelp =>
+      'Stand at the address, then tap. The shop gets a Google Maps link to this spot. Still type the flat number and a landmark.';
+
+  @override
+  String get locationAllowExact => 'Allow location for Dwaartak to add your exact spot.';
+
+  @override
+  String get locationNeedPrecise => 'Turn on Precise location for Dwaartak to add your exact spot.';
+
+  @override
+  String get locationTryAgain => 'Couldn’t get your location. Try again near a window, or just type the address.';
+
+  @override
+  String get pickupSpot => 'Exact pickup spot';
 }

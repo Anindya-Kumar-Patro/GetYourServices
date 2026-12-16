@@ -3315,9 +3315,6 @@ class AppLocalizationsOr extends AppLocalizations {
   }
 
   @override
-  String get yourOrdersTitle => 'ଆପଣଙ୍କ ଅର୍ଡର';
-
-  @override
   String get progressTitle => 'ଅଗ୍ରଗତି';
 
   @override
@@ -3421,4 +3418,114 @@ class AppLocalizationsOr extends AppLocalizations {
   String issueAnswer(String answer) {
     return 'ଦ୍ୱାରତକ: $answer';
   }
+
+  @override
+  String get payDirectNote => 'ପଇସା ସିଧା ଦୋକାନକୁ ଯାଏ, ଦ୍ୱାରତକ ଦେଇ ନୁହେଁ।';
+
+  @override
+  String get payByUpi => 'UPIରେ ଦୋକାନକୁ ଦିଅନ୍ତୁ';
+
+  @override
+  String get upiIdLabel => 'ଦୋକାନର UPI ID';
+
+  @override
+  String get copyUpi => 'UPI ID କପି କରନ୍ତୁ';
+
+  @override
+  String get upiCopied => 'UPI ID କପି ହେଲା';
+
+  @override
+  String get upiNotSet => 'ଏହି ଦୋକାନ UPI ID ଦେଇନାହିଁ। ଦୋକାନରେ ନଗଦ ଦିଅନ୍ତୁ।';
+
+  @override
+  String get upiOpenFailed => 'UPI ଆପ୍ ମିଳିଲା ନାହିଁ। UPI ID କପି କରି ଆପଣଙ୍କ UPI ଆପ୍‌ରୁ ଦିଅନ୍ତୁ।';
+
+  @override
+  String get payAfterReceive => 'ଦୋକାନ ଜିନିଷ ପାଇ ଦର ନିଶ୍ଚିତ କଲା ପରେ ଦେବେ।';
+
+  @override
+  String paidLine(String amount, String mode) {
+    return '$amount ଦିଆଗଲା · $mode';
+  }
+
+  @override
+  String get modeCash => 'ନଗଦ';
+
+  @override
+  String get modeUpi => 'UPI';
+
+  @override
+  String get modeOther => 'ଅନ୍ୟ';
+
+  @override
+  String get collectedTitle => 'ସବୁ ପାଇଲେ କି?';
+
+  @override
+  String get collectedBody => 'ନିଶ୍ଚିତ କରନ୍ତୁ, ବା କିଛି ଭୁଲ୍ ଥିଲେ ଜଣାନ୍ତୁ। ନେବାର 3 ଦିନ ପରେ ଅର୍ଡର ନିଜେ ବନ୍ଦ ହେବ।';
+
+  @override
+  String get confirmCollected => 'ହଁ, ସବୁ ପାଇଲି';
+
+  @override
+  String get collectedProblem => 'କିଛି ଭୁଲ୍ ଅଛି';
+
+  @override
+  String get confirmedToast => 'ଧନ୍ୟବାଦ! ଅର୍ଡର ସମ୍ପୂର୍ଣ୍ଣ।';
+
+  @override
+  String get disputedBody => 'ଆପଣ ସମସ୍ୟା ଜଣାଇଛନ୍ତି। ଦ୍ୱାରତକ ଦେଖୁଛି।';
+
+  @override
+  String get handOver => 'ହସ୍ତାନ୍ତର କରନ୍ତୁ';
+
+  @override
+  String get handOverSheetTitle => 'ଜିନିଷ ହସ୍ତାନ୍ତର କରନ୍ତୁ';
+
+  @override
+  String get amountCollected => 'ମିଳିଥିବା ପଇସା';
+
+  @override
+  String get paidBy => 'କିପରି ଦେଲେ';
+
+  @override
+  String get handOverNote => 'ଗ୍ରାହକ ଆପଣଙ୍କୁ ସିଧା ଦିଅନ୍ତି। ମାସିକ ହିସାବ ପାଇଁ ଦ୍ୱାରତକ ପଇସା ଲେଖି ରଖେ।';
+
+  @override
+  String get handOverSave => 'ସେଭ୍ କରି ହସ୍ତାନ୍ତର କରନ୍ତୁ';
+
+  @override
+  String get handedOverToast => 'ହସ୍ତାନ୍ତର ହେଲା। ଗ୍ରାହକ ଆପ୍‌ରେ ନିଶ୍ଚିତ କରିପାରିବେ।';
+
+  @override
+  String get amountError => 'ମିଳିଥିବା ପଇସା ଲେଖନ୍ତୁ।';
+
+  @override
+  String amountDiffers(String bill) {
+    return 'ଏହା ବିଲ୍ ($bill)ଠାରୁ ଅଲଗା।';
+  }
+
+  @override
+  String get useCurrentLocation => 'ମୋ ବର୍ତ୍ତମାନ ସ୍ଥାନ ବ୍ୟବହାର କରନ୍ତୁ';
+
+  @override
+  String get locationAdded => 'ସଠିକ୍ ସ୍ଥାନ ଯୋଡ଼ାଗଲା';
+
+  @override
+  String get removeLocation => 'ସ୍ଥାନ ହଟାନ୍ତୁ';
+
+  @override
+  String get locationHelp =>
+      'ଠିକଣାରେ ଠିଆ ହୋଇ ଟ୍ୟାପ୍ କରନ୍ତୁ। ଦୋକାନ ଏହି ସ୍ଥାନର Google Maps ଲିଙ୍କ ପାଏ। ଫ୍ଲାଟ୍ ନମ୍ବର ଓ ଚିହ୍ନ ଲେଖନ୍ତୁ।';
+
+  @override
+  String get locationAllowExact => 'ସଠିକ୍ ସ୍ଥାନ ଯୋଡ଼ିବାକୁ ଦ୍ୱାରତକକୁ ଲୋକେସନ୍ ଅନୁମତି ଦିଅନ୍ତୁ।';
+
+  @override
+  String get locationNeedPrecise => 'ସଠିକ୍ ସ୍ଥାନ ପାଇଁ ଦ୍ୱାରତକ ପାଇଁ Precise location ଅନ କରନ୍ତୁ।';
+
+  @override
+  String get locationTryAgain => 'ସ୍ଥାନ ମିଳିଲା ନାହିଁ। ଝରକା ପାଖରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା ଠିକଣା ଲେଖନ୍ତୁ।';
+
+  @override
+  String get pickupSpot => 'ପିକଅପ୍‌ର ସଠିକ୍ ସ୍ଥାନ';
 }

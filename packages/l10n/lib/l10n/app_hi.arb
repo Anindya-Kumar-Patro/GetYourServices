@@ -4034,10 +4034,6 @@
   "@notifReadyDateRevised": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "yourOrdersTitle": "आपके ऑर्डर",
-  "@yourOrdersTitle": {
-    "description": "TODO(l10n-review): machine draft"
-  },
   "progressTitle": "प्रगति",
   "@progressTitle": {
     "description": "TODO(l10n-review): machine draft"
@@ -4168,6 +4164,146 @@
   },
   "issueAnswer": "Dwaartak: {answer}",
   "@issueAnswer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "payDirectNote": "पैसा सीधे दुकान को जाता है, Dwaartak से होकर नहीं।",
+  "@payDirectNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "payByUpi": "UPI से दुकान को भुगतान करें",
+  "@payByUpi": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "upiIdLabel": "दुकान की UPI ID",
+  "@upiIdLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "copyUpi": "UPI ID कॉपी करें",
+  "@copyUpi": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "upiCopied": "UPI ID कॉपी हो गई",
+  "@upiCopied": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "upiNotSet": "इस दुकान ने UPI ID नहीं दी है। दुकान पर नकद दें।",
+  "@upiNotSet": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "upiOpenFailed": "कोई UPI ऐप नहीं मिला। UPI ID कॉपी करके अपने UPI ऐप से भुगतान करें।",
+  "@upiOpenFailed": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "payAfterReceive": "दुकान को सामान मिलने और रकम पक्की होने के बाद भुगतान करें।",
+  "@payAfterReceive": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "paidLine": "{amount} दिया · {mode}",
+  "@paidLine": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeCash": "नकद",
+  "@modeCash": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeUpi": "UPI",
+  "@modeUpi": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeOther": "अन्य",
+  "@modeOther": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "collectedTitle": "सब मिल गया?",
+  "@collectedTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "collectedBody": "पक्का करें, या कुछ गड़बड़ हो तो बताएँ। लेने के 3 दिन बाद ऑर्डर अपने आप बंद हो जाएगा।",
+  "@collectedBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "confirmCollected": "हाँ, सब मिल गया",
+  "@confirmCollected": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "collectedProblem": "कुछ गड़बड़ है",
+  "@collectedProblem": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "confirmedToast": "धन्यवाद! ऑर्डर पूरा हुआ।",
+  "@confirmedToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "disputedBody": "आपने समस्या बताई है। Dwaartak इसे देख रहा है।",
+  "@disputedBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "handOver": "सौंपें",
+  "@handOver": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "handOverSheetTitle": "सामान सौंपें",
+  "@handOverSheetTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "amountCollected": "मिली रकम",
+  "@amountCollected": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "paidBy": "कैसे दिया",
+  "@paidBy": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "handOverNote": "ग्राहक आपको सीधे भुगतान करते हैं। मासिक हिसाब के लिए Dwaartak रकम दर्ज करता है।",
+  "@handOverNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "handOverSave": "सेव करें और सौंपें",
+  "@handOverSave": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "handedOverToast": "सौंप दिया। ग्राहक ऐप में पक्का कर सकते हैं।",
+  "@handedOverToast": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "amountError": "मिली रकम लिखें।",
+  "@amountError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "amountDiffers": "यह बिल ({bill}) से अलग है।",
+  "@amountDiffers": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "useCurrentLocation": "मेरी अभी की जगह इस्तेमाल करें",
+  "@useCurrentLocation": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationAdded": "सही जगह जुड़ गई",
+  "@locationAdded": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "removeLocation": "जगह हटाएँ",
+  "@removeLocation": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationHelp": "पते पर खड़े होकर टैप करें। दुकान को इस जगह का Google Maps लिंक मिलेगा। फ़्लैट नंबर और पहचान की जगह फिर भी लिखें।",
+  "@locationHelp": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationAllowExact": "सही जगह जोड़ने के लिए Dwaartak को लोकेशन की अनुमति दें।",
+  "@locationAllowExact": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationNeedPrecise": "सही जगह के लिए Dwaartak के लिए Precise location चालू करें।",
+  "@locationNeedPrecise": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "locationTryAgain": "जगह नहीं मिली। खिड़की के पास फिर कोशिश करें, या पता लिख दें।",
+  "@locationTryAgain": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "pickupSpot": "पिकअप की सही जगह",
+  "@pickupSpot": {
     "description": "TODO(l10n-review): machine draft"
   }
 }

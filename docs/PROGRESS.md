@@ -55,6 +55,13 @@ Do them in this order; 1–3 take about 10 minutes.
   - **Home:** "Your orders" with active orders.
   - **Database:** migrations `order_issues` (pgTAP 13) and `pg_net_schema` (advisor fix); 770 total, green on dev; advisors: only the leaked-password note.
   - **Checks:** customer 102, shop app 135, all packages green, analyze and format clean.
+- Step 7 ✅ collection and "What to pay" (2026-12-12):
+  - **Customer:** "What to pay" (same bill as the shop), "Pay the shop by UPI" opens the UPI app with the shop's UPI ID and the amount, Copy UPI ID, or cash. After collection: "Yes, I got everything" (order complete) or "Something's wrong" (report; the order waits for Dwaartak).
+  - **Shop:** "Hand over" on ready orders: amount (the bill's total to start with) and cash / UPI / other; the payment shows on the order.
+  - **Commission:** recorded when the order completes (confirmed, or after 72 hours), on the work after the discount; not while a problem is open.
+  - **Database:** migration `collection_dispute` (pgTAP 14; 784 total, green on dev).
+  - **Checks:** customer 109, shop app 136, all packages green, analyze and format clean.
+- Phone review (2026-12-12): "Your orders" removed from Home. "Use my current location" adds the exact spot to saved addresses and pickups; the shop opens it in Google Maps (no map inside the app). Migration `pickup_location` (pgTAP 10; 794 total, green on dev). Customer 111, shop app 137. Dev apps installed on your phone.
 
 ## Website + web apps (2026-12-08, your request)
 - Front page (English, Odia, Hindi) in `apps/website` with Sign in as customer / partner at the top; customer and shop apps run in the browser at `/app/` and `/pro/` (Flutter web). `tool/build_site.sh` builds it all into `apps/website/public`. Checked: speed 0 FAIL on all pages, design gate OPEN 1 (an intentional cut in the drawn app window), both apps start in a browser. Live at https://anindya-kumar-patro.github.io/GetYourServices/ (GitHub Pages, rebuilt on every push to main). Details and what you need to supply: `docs/WEBSITE.md`.

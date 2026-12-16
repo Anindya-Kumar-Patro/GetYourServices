@@ -207,3 +207,10 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S5-48 | Attaching someone else's photo to a report → refused | handled | `order_issues.test.sql` "own uploads" |
 | S5-49 | Shop reads the customer's report → no | handled | `order_issues.test.sql` "the shop isn't shown the report" |
 | S5-50 | Damage noted at receipt → customer sees it on the order | handled | `booking_test.dart` order page |
+| S5-51 | No UPI app on the phone / on a computer → copy the UPI ID | handled | `pay_screen.dart` copy + "No UPI app found" toast |
+| S5-52 | Shop has no UPI ID → "pay in cash at the shop" | handled | `booking_test.dart` "no UPI ID" |
+| S5-53 | Shop collects a different amount than the bill (rounding) → allowed, shown as a hint | handled | `_HandOverSheet` amountDiffers |
+| S5-54 | Customer never confirms collection → completes after 72 hours | handled | `timers_metrics.test.sql` |
+| S5-55 | Problem after collection → order on hold, no auto-complete, no commission | handled | `collection.test.sql` "something's wrong" |
+| S5-56 | Only approximate location allowed → can't add an exact spot; says to turn on Precise location | handled | `booking_test.dart` "location not allowed" |
+| S5-57 | Exact spot is personal data → only the order's shop sees it; cleared after 7 days | handled | `pickup_location.test.sql` |

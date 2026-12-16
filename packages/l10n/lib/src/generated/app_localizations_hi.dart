@@ -3323,9 +3323,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get yourOrdersTitle => 'आपके ऑर्डर';
-
-  @override
   String get progressTitle => 'प्रगति';
 
   @override
@@ -3429,4 +3426,114 @@ class AppLocalizationsHi extends AppLocalizations {
   String issueAnswer(String answer) {
     return 'Dwaartak: $answer';
   }
+
+  @override
+  String get payDirectNote => 'पैसा सीधे दुकान को जाता है, Dwaartak से होकर नहीं।';
+
+  @override
+  String get payByUpi => 'UPI से दुकान को भुगतान करें';
+
+  @override
+  String get upiIdLabel => 'दुकान की UPI ID';
+
+  @override
+  String get copyUpi => 'UPI ID कॉपी करें';
+
+  @override
+  String get upiCopied => 'UPI ID कॉपी हो गई';
+
+  @override
+  String get upiNotSet => 'इस दुकान ने UPI ID नहीं दी है। दुकान पर नकद दें।';
+
+  @override
+  String get upiOpenFailed => 'कोई UPI ऐप नहीं मिला। UPI ID कॉपी करके अपने UPI ऐप से भुगतान करें।';
+
+  @override
+  String get payAfterReceive => 'दुकान को सामान मिलने और रकम पक्की होने के बाद भुगतान करें।';
+
+  @override
+  String paidLine(String amount, String mode) {
+    return '$amount दिया · $mode';
+  }
+
+  @override
+  String get modeCash => 'नकद';
+
+  @override
+  String get modeUpi => 'UPI';
+
+  @override
+  String get modeOther => 'अन्य';
+
+  @override
+  String get collectedTitle => 'सब मिल गया?';
+
+  @override
+  String get collectedBody => 'पक्का करें, या कुछ गड़बड़ हो तो बताएँ। लेने के 3 दिन बाद ऑर्डर अपने आप बंद हो जाएगा।';
+
+  @override
+  String get confirmCollected => 'हाँ, सब मिल गया';
+
+  @override
+  String get collectedProblem => 'कुछ गड़बड़ है';
+
+  @override
+  String get confirmedToast => 'धन्यवाद! ऑर्डर पूरा हुआ।';
+
+  @override
+  String get disputedBody => 'आपने समस्या बताई है। Dwaartak इसे देख रहा है।';
+
+  @override
+  String get handOver => 'सौंपें';
+
+  @override
+  String get handOverSheetTitle => 'सामान सौंपें';
+
+  @override
+  String get amountCollected => 'मिली रकम';
+
+  @override
+  String get paidBy => 'कैसे दिया';
+
+  @override
+  String get handOverNote => 'ग्राहक आपको सीधे भुगतान करते हैं। मासिक हिसाब के लिए Dwaartak रकम दर्ज करता है।';
+
+  @override
+  String get handOverSave => 'सेव करें और सौंपें';
+
+  @override
+  String get handedOverToast => 'सौंप दिया। ग्राहक ऐप में पक्का कर सकते हैं।';
+
+  @override
+  String get amountError => 'मिली रकम लिखें।';
+
+  @override
+  String amountDiffers(String bill) {
+    return 'यह बिल ($bill) से अलग है।';
+  }
+
+  @override
+  String get useCurrentLocation => 'मेरी अभी की जगह इस्तेमाल करें';
+
+  @override
+  String get locationAdded => 'सही जगह जुड़ गई';
+
+  @override
+  String get removeLocation => 'जगह हटाएँ';
+
+  @override
+  String get locationHelp =>
+      'पते पर खड़े होकर टैप करें। दुकान को इस जगह का Google Maps लिंक मिलेगा। फ़्लैट नंबर और पहचान की जगह फिर भी लिखें।';
+
+  @override
+  String get locationAllowExact => 'सही जगह जोड़ने के लिए Dwaartak को लोकेशन की अनुमति दें।';
+
+  @override
+  String get locationNeedPrecise => 'सही जगह के लिए Dwaartak के लिए Precise location चालू करें।';
+
+  @override
+  String get locationTryAgain => 'जगह नहीं मिली। खिड़की के पास फिर कोशिश करें, या पता लिख दें।';
+
+  @override
+  String get pickupSpot => 'पिकअप की सही जगह';
 }

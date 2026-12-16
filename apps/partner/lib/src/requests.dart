@@ -367,6 +367,14 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                 : () => _act(() => ref.read(shopOrdersRepositoryProvider).markReady(order.id), l.readyToast),
           ),
         ),
+        CustomerOrder(status: OrderStatus.ready) => _ActionBar(
+          primary: AppButton(
+            label: l.handOver,
+            icon: AppIcons.check,
+            expand: true,
+            onPressed: () => showHandOverSheet(context, ref, order),
+          ),
+        ),
         _ => null,
       },
       body: switch (result) {
@@ -398,6 +406,19 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                 if (_slot(l, o, now) case final slot?)
                   fact(o.handOver == HandOver.pickup ? AppIcons.pickup : AppIcons.shop, slot),
                 if (o.pickupAddress case final a?) fact(AppIcons.pin, a),
+                if ((o.pickupLat, o.pickupLng) case (final lat?, final lng?))
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: AppButton(
+                      label: l.openInMaps,
+                      icon: AppIcons.pin,
+                      variant: AppButtonVariant.ghost,
+                      onPressed: () async {
+                        final ok = await ref.read(externalLauncherProvider)(mapsUri(lat, lng));
+                        if (!ok && context.mounted) AppToast.show(context, message: l.couldNotOpen);
+                      },
+                    ),
+                  ),
                 if (ready != null) fact(AppIcons.calendar, f.readyByDate(ready, now: now)),
                 if (o.bill.expressPct > 0) fact(AppIcons.dateRevised, l.billExpress(o.bill.expressPct)),
                 const SizedBox(height: AppSpacing.s16),
@@ -429,6 +450,8 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                   ),
                 heading(o.bill.isFinal ? l.billTitle : l.estimateTitle),
                 BillSummary(bill: o.bill, showPickup: o.handOver == HandOver.pickup),
+                if (o.amountPaidPaise case final paid?)
+                  fact(AppIcons.checkCircle, l.paidLine(GysFormat.rupees(paid), paymentModeText(l, o.paymentMode))),
                 if (o.statusNote case final r? when r.trim().isNotEmpty)
                   fact(AppIcons.info, l.declineReason(reasonText(l, r))),
                 if (!open) ...[

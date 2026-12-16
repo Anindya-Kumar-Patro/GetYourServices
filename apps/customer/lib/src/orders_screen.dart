@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_customer/src/order_extras.dart';
+import 'package:gys_customer/src/pay_screen.dart';
 import 'package:gys_customer/src/results_screen.dart';
 import 'package:gys_customer/src/shop_screen.dart';
 import 'package:gys_design_system/gys_design_system.dart';
@@ -273,6 +274,7 @@ class _OrderBody extends ConsumerWidget {
         [if (o.statusNote case final r? when r.trim().isNotEmpty) l.declineReason(reasonText(l, r))],
       ),
       OrderStatus.expired => (s.label, [l.requestExpiredBody]),
+      OrderStatus.disputed => (s.label, [l.disputedBody]),
       _ => (s.label, [if (o.statusNote case final r? when r.trim().isNotEmpty) l.declineReason(reasonText(l, r))]),
     };
 
@@ -326,6 +328,10 @@ class _OrderBody extends ConsumerWidget {
             ],
 
             if (o.approvalPending) ...[const SizedBox(height: AppSpacing.s16), _ApproveCard(order: o)],
+            if (o.status == OrderStatus.delivered) ...[
+              const SizedBox(height: AppSpacing.s16),
+              _CollectedCard(order: o),
+            ],
 
             // ---------------------------------------------------------- when
             const SizedBox(height: AppSpacing.s16),
@@ -354,6 +360,24 @@ class _OrderBody extends ConsumerWidget {
             // ---------------------------------------------------------- bill
             heading(o.bill.isFinal ? l.billTitle : l.estimateTitle),
             BillSummary(bill: o.bill, showPickup: o.handOver == HandOver.pickup),
+            if (o.amountPaidPaise case final paid?)
+              fact(AppIcons.checkCircle, l.paidLine(GysFormat.rupees(paid), paymentModeText(l, o.paymentMode))),
+            if (const {
+              OrderStatus.received,
+              OrderStatus.inProgress,
+              OrderStatus.ready,
+              OrderStatus.delivered,
+            }.contains(o.status)) ...[
+              const SizedBox(height: AppSpacing.s12),
+              AppButton(
+                label: l.billTitle,
+                icon: AppIcons.orders,
+                variant: o.status == OrderStatus.ready ? AppButtonVariant.primary : AppButtonVariant.secondary,
+                expand: true,
+                onPressed: () =>
+                    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => WhatToPayScreen(order: o))),
+              ),
+            ],
 
             OrderIssueCard(orderId: o.id),
             const SizedBox(height: AppSpacing.section),
@@ -604,71 +628,74 @@ class _ApproveCardState extends ConsumerState<_ApproveCard> {
   }
 }
 
-/// Home: the customer's active orders, newest first (up to 3), each opening
-/// its page; "See all" opens the Orders tab's list.
-class ActiveOrdersOnHome extends ConsumerWidget {
-  const new({super.key});
+/// Collected: confirm (the order completes) or say something's wrong (the
+/// order waits for Dwaartak). Closes by itself 3 days after collection.
+class _CollectedCard extends ConsumerStatefulWidget {
+  const new({required this.order});
+
+  final CustomerOrder order;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_CollectedCard> createState() => _CollectedCardState();
+}
+
+class _CollectedCardState extends ConsumerState<_CollectedCard> {
+  bool _busy = false;
+
+  Future<void> _confirm() async {
     final l = context.l10n;
+    setState(() => _busy = true);
+    final r = await ref.read(bookingRepositoryProvider).confirmCollected(widget.order.id);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    ref
+      ..invalidate(customerOrderProvider(widget.order.id))
+      ..invalidate(myOrdersProvider);
+    AppToast.show(
+      context,
+      message: r is Ok ? l.confirmedToast : l.requestActionFailed,
+      tone: r is Ok ? AppToastTone.success : AppToastTone.error,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final c = AppColors.of(context);
     final t = AppTypography.of(context);
-    final f = GysFormat(l);
-    final lang = Localizations.localeOf(context).languageCode;
-    final now = ref.watch(nowProvider)();
-    final active = switch (ref.watch(myOrdersProvider)) {
-      AsyncData(value: Ok(:final value)) => [
-        for (final o in value)
-          if (o.status.isActive) o,
-      ],
-      _ => const <CustomerOrder>[],
-    };
-    if (active.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.s24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(header: true, child: Text(l.yourOrdersTitle, style: t.h3)),
-          const SizedBox(height: AppSpacing.s12),
-          for (final o in active.take(3)) ...[
-            Builder(
-              builder: (context) {
-                final s = orderStatusView(l, o.status);
-                final ready = o.revisedReadyDate ?? o.readyDate;
-                return OrderCard(
-                  title: _title(l, o, lang),
-                  shopName: o.shopName,
-                  statusLabel: s.label,
-                  statusTone: s.tone,
-                  readyLabel: ready == null ? l.orderCode(o.code) : f.readyByDate(ready, now: now),
-                  revised: o.revisedReadyDate != null,
-                  stepsDone: o.status.step ?? 0,
-                  stepsTotal: OrderStatus.steps,
-                  progressLabel: l.stepOfTotal(o.status.step ?? 0, OrderStatus.steps),
-                  onTap: () => _open(context, o.id),
-                );
+    return DecoratedBox(
+      decoration: BoxDecoration(color: c.successSoft, borderRadius: AppRadius.mdAll),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.card),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l.collectedTitle, style: t.title),
+            const SizedBox(height: AppSpacing.s4),
+            Text(l.collectedBody, style: t.body.copyWith(color: c.ink2)),
+            const SizedBox(height: AppSpacing.s12),
+            AppButton(
+              label: l.confirmCollected,
+              icon: AppIcons.check,
+              expand: true,
+              loading: _busy,
+              onPressed: _busy ? null : _confirm,
+            ),
+            const SizedBox(height: AppSpacing.s8),
+            AppButton(
+              label: l.collectedProblem,
+              variant: AppButtonVariant.secondary,
+              expand: true,
+              onPressed: () async {
+                await Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => ReportProblemScreen(orderId: widget.order.id)));
+                ref
+                  ..invalidate(customerOrderProvider(widget.order.id))
+                  ..invalidate(myOrdersProvider);
               },
             ),
-            const SizedBox(height: AppSpacing.s12),
           ],
-          if (active.length > 3)
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: AppButton(
-                label: l.seeAll,
-                variant: AppButtonVariant.ghost,
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => Scaffold(
-                      appBar: AppBar(title: Text(l.orders)),
-                      body: const OrdersTab(),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
+        ),
       ),
     );
   }

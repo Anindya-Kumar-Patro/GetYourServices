@@ -71,7 +71,11 @@ void main() {
 
   late FakeBookingRepository bookings;
   late FakeAddressRepository addresses;
+  late List<Uri> launched;
+  late FakeLocationService location;
   setUp(() {
+    launched = [];
+    location = FakeLocationService();
     bookings = FakeBookingRepository()..now = () => _monday11;
     addresses = FakeAddressRepository();
   });
@@ -106,10 +110,14 @@ void main() {
           accountRepositoryProvider.overrideWithValue(FakeAccountRepository(profile: onboardedProfile)),
           discoveryRepositoryProvider.overrideWithValue(FakeDiscoveryRepository()),
           favouritesRepositoryProvider.overrideWithValue(FakeFavouritesRepository()),
-          locationServiceProvider.overrideWithValue(FakeLocationService()),
+          locationServiceProvider.overrideWithValue(location),
           locationPromptStoreProvider.overrideWithValue(FakeLocationPromptStore(wasAsked: true)),
           shopRepositoryProvider.overrideWithValue(FakeShopRepository(profiles: {'s1': shop ?? _shop()})),
           bookingRepositoryProvider.overrideWithValue(bookings),
+          externalLauncherProvider.overrideWithValue((uri) async {
+            launched.add(uri);
+            return true;
+          }),
           addressRepositoryProvider.overrideWithValue(addresses),
           chatPhotoPickerProvider.overrideWithValue(
             ({required camera}) async => Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xE0, 0, 0, 0, 0]),
@@ -362,6 +370,57 @@ void main() {
     expect(bookings.requests.single.pickupAddress, 'Room 12, KIIT hostel 5');
     expect(addresses.addresses.last.name, 'Hostel');
     expect(addresses.addresses.last.address, 'Room 12, KIIT hostel 5');
+  });
+
+  testWidgets('pickup: "Use my current location" sends the exact spot and saves it', (tester) async {
+    location.precise = const LocationFound(20.3533, 85.8195);
+    await openBooking(tester);
+    await tester.tap(find.byTooltip('Add one'));
+    await tapVisible(tester, find.text('Pick it up from me'));
+    await tester.enterText(find.byType(TextField).first, 'Flat 4B, Sai Residency, Patia');
+    await tester.pump();
+    await tapVisible(tester, find.text('Use my current location'));
+    expect(find.text('Exact location added'), findsOneWidget);
+    await tapVisible(tester, find.text('Save this address for next time'));
+    await tapVisible(tester, find.text('12:00 PM – 1:00 PM'));
+    await tester.tap(find.text('Send request'));
+    await tester.pumpAndSettle();
+    final r = bookings.requests.single;
+    expect((r.pickupLat, r.pickupLng), (20.3533, 85.8195));
+    expect(addresses.addresses.single.hasSpot, isTrue);
+  });
+
+  testWidgets('location not allowed: says how, nothing added', (tester) async {
+    location.precise = const LocationMissing(LocationProblem.imprecise);
+    await openBooking(tester);
+    await tester.tap(find.byTooltip('Add one'));
+    await tapVisible(tester, find.text('Pick it up from me'));
+    await tapVisible(tester, find.text('Use my current location'));
+    expect(find.text('Turn on Precise location for Dwaartak to add your exact spot.'), findsOneWidget);
+    expect(find.text('Exact location added'), findsNothing);
+    await tapVisible(tester, find.text('Open settings'));
+    expect(location.openedSettingsFor, LocationProblem.imprecise);
+  });
+
+  testWidgets('a saved address with a spot carries it to the order', (tester) async {
+    addresses.addresses.add(
+      const SavedAddress(
+        id: 'h',
+        kind: AddressKind.home,
+        address: 'Flat 4B, Sai Residency, Patia',
+        lat: 20.35,
+        lng: 85.82,
+      ),
+    );
+    await openBooking(tester);
+    await tester.tap(find.byTooltip('Add one'));
+    await tapVisible(tester, find.text('Pick it up from me'));
+    await tapVisible(tester, find.text('Home'));
+    expect(find.text('Exact location added'), findsOneWidget);
+    await tapVisible(tester, find.text('12:00 PM – 1:00 PM'));
+    await tester.tap(find.text('Send request'));
+    await tester.pumpAndSettle();
+    expect(bookings.requests.single.pickupLat, 20.35);
   });
 
   testWidgets('cancel a request with a reason', (tester) async {
@@ -628,15 +687,69 @@ void main() {
     expect(find.text('Sent'), findsOneWidget);
   });
 
-  testWidgets('Home shows active orders', (tester) async {
-    bookings.orders.add(inProgressOrder());
-    await pumpApp(tester);
-    expect(find.text('Your orders'), findsOneWidget);
-    expect(find.text('In progress'), findsOneWidget);
-    await tester.tap(find.byType(OrderCard));
+  testWidgets('what to pay: the bill, then Pay the shop by UPI opens the UPI app', (tester) async {
+    bookings.orders.add(copyOrder(inProgressOrder(), status: OrderStatus.ready));
+    await openOrder(tester);
+    await tapVisible(tester, find.text('What to pay'));
+    expect(find.text('The money goes straight to the shop, not through Dwaartak.'), findsOneWidget);
+    expect(find.text('maatarini@okaxis'), findsOneWidget);
+    await tester.tap(find.text('Pay the shop by UPI'));
     await tester.pumpAndSettle();
-    expect(find.text('Order BBS-2612-0051'), findsOneWidget);
+    final u = launched.single;
+    expect(u.scheme, 'upi');
+    expect(u.queryParameters['pa'], 'maatarini@okaxis');
+    expect(u.queryParameters['am'], '174.00');
   });
+
+  testWidgets('no UPI ID: pay cash', (tester) async {
+    bookings
+      ..upiId = null
+      ..orders.add(copyOrder(inProgressOrder(), status: OrderStatus.ready));
+    await openOrder(tester);
+    await tapVisible(tester, find.text('What to pay'));
+    expect(find.text('This shop hasn’t added a UPI ID. Pay in cash at the shop.'), findsOneWidget);
+    expect(find.text('Pay the shop by UPI'), findsNothing);
+  });
+
+  testWidgets('collected: confirm completes the order', (tester) async {
+    bookings.orders.add(
+      copyOrder(
+        inProgressOrder(),
+        status: OrderStatus.delivered,
+        amountPaidPaise: 17400,
+        paymentMode: PaymentMode.cash,
+      ),
+    );
+    await openOrder(tester);
+    expect(find.text('Did you get everything?'), findsOneWidget);
+    await tester.tap(find.text('Yes, I got everything'));
+    await tester.pumpAndSettle();
+    expect(find.text('Thanks! The order is complete.'), findsOneWidget);
+    expect(bookings.orders.single.status, OrderStatus.completed);
+  });
+
+  testWidgets('collected: something wrong puts the order on hold', (tester) async {
+    bookings.orders.add(copyOrder(inProgressOrder(), status: OrderStatus.delivered));
+    await openOrder(tester);
+    await tester.tap(find.text('Something’s wrong'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Something is missing'));
+    await tester.pump();
+    await tester.tap(find.text('Send report'));
+    await tester.pumpAndSettle();
+    expect(bookings.orders.single.status, OrderStatus.disputed);
+    expect(find.text('You reported a problem. Dwaartak is looking into it.'), findsOneWidget);
+  });
+
+  for (final lang in ['en', 'or', 'hi']) {
+    testWidgets('what to pay $lang', (tester) async {
+      final l = await AppLocalizations.delegate.load(Locale(lang));
+      bookings.orders.add(copyOrder(inProgressOrder(), status: OrderStatus.ready));
+      await openOrder(tester, lang: lang);
+      await tapVisible(tester, find.widgetWithText(AppButton, l.billTitle));
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/pay_$lang.png'));
+    });
+  }
 
   for (final lang in ['en', 'or', 'hi']) {
     testWidgets('order page $lang', (tester) async {

@@ -188,7 +188,13 @@ class BookingRequest {
     this.notes,
     this.pickupAddress,
     this.express = false,
+    this.pickupLat,
+    this.pickupLng,
   });
+
+  /// The exact pickup spot (both or neither).
+  final double? pickupLat;
+  final double? pickupLng;
 
   final String shopId;
 
@@ -313,6 +319,11 @@ class CustomerOrder {
     this.finalApprovalRequestedAt,
     this.finalApprovedAt,
     this.finalAmountNote,
+    this.amountPaidPaise,
+    this.paymentMode,
+    this.deliveredAt,
+    this.pickupLat,
+    this.pickupLng,
   });
 
   factory fromJson(Map<String, dynamic> j) {
@@ -339,6 +350,11 @@ class CustomerOrder {
       finalApprovalRequestedAt: _instant(j['final_approval_requested_at']),
       finalApprovedAt: _instant(j['final_approved_at']),
       finalAmountNote: j['final_amount_note'] as String?,
+      amountPaidPaise: (j['amount_paid_paise'] as num?)?.toInt(),
+      paymentMode: PaymentMode.parse(j['payment_mode']),
+      deliveredAt: _instant(j['delivered_at']),
+      pickupLat: (j['pickup_lat'] as num?)?.toDouble(),
+      pickupLng: (j['pickup_lng'] as num?)?.toDouble(),
       bill: Bill(
         itemsPaise: amountFinal ?? (j['amount_estimated_paise'] as num?)?.toInt(),
         discountPct: (j['discount_pct'] as num?)?.toInt() ?? 0,
@@ -398,6 +414,15 @@ class CustomerOrder {
   /// Why the final amount is above the estimate (approval needed).
   final String? finalAmountNote;
 
+  /// What the shop recorded at hand-over.
+  final int? amountPaidPaise;
+  final PaymentMode? paymentMode;
+  final DateTime? deliveredAt;
+
+  /// The exact pickup spot, if the customer added it (PII).
+  final double? pickupLat;
+  final double? pickupLng;
+
   /// The shop set a final amount more than 15 % above the estimate and the
   /// customer hasn't approved it yet.
   bool get approvalPending =>
@@ -436,6 +461,12 @@ abstract interface class BookingRepository {
   /// OKs a final amount more than 15 % above the estimate.
   Future<Result<void>> approveFinalAmount(String orderId);
 
+  /// "What to pay": the total and, once the shop has the items, its UPI ID.
+  Future<Result<PayInfo>> payInfo(String orderId);
+
+  /// "Got everything": completes a collected order.
+  Future<Result<void>> confirmCollected(String orderId);
+
   /// The order's history, oldest first (timeline, ready-date changes).
   Future<Result<List<OrderEvent>>> events(String orderId);
 
@@ -451,6 +482,50 @@ abstract interface class BookingRepository {
 
   /// The customer's reports on this order, newest first.
   Future<Result<List<OrderIssue>>> issues(String orderId);
+}
+
+/// How the customer paid the shop (`orders.payment_mode`).
+enum PaymentMode {
+  cash('cash'),
+  upi('upi'),
+  other('other');
+
+  new(this.wire);
+
+  final String wire;
+
+  static PaymentMode? parse(Object? v) => values.where((m) => m.wire == v).firstOrNull;
+}
+
+/// The amount to pay the shop and where to send it (`get_order_bill`).
+@immutable
+class PayInfo {
+  const new({required this.totalPaise, required this.payeeName, this.upiId});
+
+  final int? totalPaise;
+  final String payeeName;
+
+  /// Shown once the shop has the items, until the order is completed.
+  final String? upiId;
+
+  /// Opens any UPI app with the shop, the amount and the order code filled
+  /// in (NPCI deep link). The money goes straight to the shop.
+  Uri? upiLink(String orderCode) {
+    final id = upiId;
+    final total = totalPaise;
+    if (id == null || total == null || total <= 0) return null;
+    return Uri(
+      scheme: 'upi',
+      host: 'pay',
+      queryParameters: {
+        'pa': id,
+        'pn': payeeName,
+        'am': (total / 100).toStringAsFixed(2),
+        'cu': 'INR',
+        'tn': 'Dwaartak $orderCode',
+      },
+    );
+  }
 }
 
 /// Why a customer reports a problem (spec §6 help).
@@ -574,7 +649,8 @@ class SupabaseBookingRepository implements BookingRepository {
       'id, code, status, mode, partner_id, created_at, slot_start, slot_end, respond_by, promised_ready_date, '
       'revised_ready_date, amount_estimated_paise, amount_final_paise, discount_pct, pickup_fee_paise, express_pct, '
       'pickup_address, notes, status_note, customer_name, category_id, partners(shop_name), '
-      'final_approval_requested_at, final_approved_at, final_amount_note, '
+      'final_approval_requested_at, final_approved_at, final_amount_note, amount_paid_paise, payment_mode, '
+      'paid_at, delivered_at, pickup_lat, pickup_lng, '
       'order_items(id, label, qty, weight_g, unit_price_paise, pricing_mode, tag_no, garment_types(name))';
 
   Future<Result<T>> _guard<T>(Future<T> Function() run) async {
@@ -610,6 +686,10 @@ class SupabaseBookingRepository implements BookingRepository {
         if (notes != null && notes.isNotEmpty) 'p_notes': notes,
         if (r.handOver == HandOver.pickup) 'p_pickup_address': address,
         if (r.express) 'p_express': true,
+        if (r.handOver == HandOver.pickup && r.pickupLat != null && r.pickupLng != null) ...{
+          'p_pickup_lat': r.pickupLat,
+          'p_pickup_lng': r.pickupLng,
+        },
       },
     );
   });
@@ -701,6 +781,21 @@ class SupabaseBookingRepository implements BookingRepository {
   });
 
   @override
+  Future<Result<PayInfo>> payInfo(String orderId) => _guard(() async {
+    final j = await _client.rpc<Map<String, dynamic>>('get_order_bill', params: {'p_order': orderId});
+    return PayInfo(
+      totalPaise: (j['total_paise'] as num?)?.toInt(),
+      payeeName: j['payee_name'] as String? ?? '',
+      upiId: j['upi_id'] as String?,
+    );
+  });
+
+  @override
+  Future<Result<void>> confirmCollected(String orderId) => _guard(
+    () => _client.rpc<void>('transition_order', params: {'p_order': orderId, 'p_to': OrderStatus.completed.wire}),
+  );
+
+  @override
   Future<Result<void>> approveFinalAmount(String orderId) =>
       _guard(() => _client.rpc<void>('approve_final_amount', params: {'p_order': orderId}));
 
@@ -751,6 +846,9 @@ abstract interface class ShopOrdersRepository {
   Future<Result<void>> startWork(String orderId);
 
   Future<Result<void>> markReady(String orderId);
+
+  /// The items leave the shop: what was paid and how.
+  Future<Result<void>> handOver(String orderId, int amountPaise, PaymentMode mode);
 
   Future<Result<void>> reviseReadyDate(String orderId, DateTime date, String reason);
 
@@ -926,6 +1024,14 @@ class SupabaseShopOrdersRepository implements ShopOrdersRepository {
 
   @override
   Future<Result<void>> markReady(String orderId) => _move(orderId, OrderStatus.ready);
+
+  @override
+  Future<Result<void>> handOver(String orderId, int amountPaise, PaymentMode mode) => _guard(
+    () => _client.rpc<void>(
+      'deliver_order',
+      params: {'p_order': orderId, 'p_amount_paid_paise': amountPaise, 'p_payment_mode': mode.wire},
+    ),
+  );
 
   @override
   Future<Result<void>> reviseReadyDate(String orderId, DateTime date, String reason) => _guard(
