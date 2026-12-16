@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_admin/src/admin_data.dart';
 import 'package:gys_admin/src/common.dart';
 import 'package:gys_admin/src/home.dart';
+import 'package:gys_admin/src/pages/reports.dart' show ReportsTab;
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
@@ -42,13 +43,28 @@ class DashboardPage extends ConsumerWidget {
               true,
             ),
             (l.dashDocs, d['documents_pending'], () => nav.go(AdminSection.gst), true),
-            (l.dashReports, d['reports_open'], () => nav.go(AdminSection.complaints), true),
+            (
+              l.dashIssues,
+              d['issues_open'],
+              () => nav.go(AdminSection.reports, reportsTab: ReportsTab.orderProblems),
+              true,
+            ),
+            (
+              l.dashChatReports,
+              d['chat_reports_open'],
+              () => nav.go(AdminSection.reports, reportsTab: ReportsTab.chats),
+              true,
+            ),
+            (l.dashReports, d['reports_open'], () => nav.go(AdminSection.reports, reportsTab: ReportsTab.shops), true),
             (
               l.dashReviewRequests,
               d['review_requests'],
               () => nav.go(AdminSection.shops, shopFilter: ShopStatus.live),
               true,
             ),
+            (l.dashOrdersToday, d['orders_today'], () => nav.go(AdminSection.orders), false),
+            (l.dashOrdersMonth, d['orders_month'], () => nav.go(AdminSection.orders), false),
+            (l.dashOrdersActive, d['orders_active'], () => nav.go(AdminSection.orders), false),
             (l.dashLive, d['shops_live'], () => nav.go(AdminSection.shops, shopFilter: ShopStatus.live), false),
             (l.dashDraft, d['shops_draft'], () => nav.go(AdminSection.shops, shopFilter: ShopStatus.draft), false),
             (
@@ -109,8 +125,6 @@ class DashboardPage extends ConsumerWidget {
                   );
                 },
               ),
-              const SizedBox(height: AppSpacing.s24),
-              Text(l.dashMoneyLater, style: t.bodySm.copyWith(color: c.ink2)),
             ],
           );
         }),

@@ -6386,6 +6386,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exact pickup spot'**
   String get pickupSpot;
+
+  /// Admin nav: shop complaints, order problems, reported chats
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get navReports;
+
+  /// Admin nav
+  ///
+  /// In en, this message translates to:
+  /// **'Commission'**
+  String get navCommission;
+
+  /// Admin dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'Orders today'**
+  String get dashOrdersToday;
+
+  /// Admin dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'Orders this month'**
+  String get dashOrdersMonth;
+
+  /// Admin dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'Active orders'**
+  String get dashOrdersActive;
+
+  /// Admin dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'Order problems'**
+  String get dashIssues;
+
+  /// Admin dashboard tile
+  ///
+  /// In en, this message translates to:
+  /// **'Reported chats'**
+  String get dashChatReports;
+
+  /// Admin orders search
+  ///
+  /// In en, this message translates to:
+  /// **'Order code, shop, customer name or mobile'**
+  String get ordersSearchHint;
+
+  /// Admin orders filter
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// Admin orders filter
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get filterActive;
+
+  /// Admin orders filter
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get filterDone;
+
+  /// Admin orders filter / badge
+  ///
+  /// In en, this message translates to:
+  /// **'Problem'**
+  String get filterProblem;
+
+  /// Admin reports tab
+  ///
+  /// In en, this message translates to:
+  /// **'Shop complaints'**
+  String get tabShopComplaints;
+
+  /// Admin reports tab
+  ///
+  /// In en, this message translates to:
+  /// **'Order problems'**
+  String get tabOrderProblems;
+
+  /// Admin reports tab
+  ///
+  /// In en, this message translates to:
+  /// **'Reported chats'**
+  String get tabReportedChats;
+
+  /// Admin: open an order
+  ///
+  /// In en, this message translates to:
+  /// **'Open order'**
+  String get openOrder;
+
+  /// Admin: resolve a problem report
+  ///
+  /// In en, this message translates to:
+  /// **'Resolve'**
+  String get issueResolve;
+
+  /// Admin: resolve dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Answer the customer'**
+  String get issueResolveTitle;
+
+  /// Admin: resolve dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'The customer sees your answer. An order on hold is completed and its commission recorded.'**
+  String get issueResolveBody;
+
+  /// Admin: problem report action
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as being looked at'**
+  String get issueReview;
+
+  /// Admin: a disputed order
+  ///
+  /// In en, this message translates to:
+  /// **'On hold until resolved'**
+  String get orderOnHold;
+
+  /// Admin: who reported a chat message
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by the customer'**
+  String get reportedByCustomer;
+
+  /// Admin: who reported a chat message
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by the shop'**
+  String get reportedByShop;
+
+  /// Admin: open the reported chat
+  ///
+  /// In en, this message translates to:
+  /// **'Show the chat'**
+  String get showChat;
+
+  /// Admin: chat title
+  ///
+  /// In en, this message translates to:
+  /// **'{shop} and {customer}'**
+  String chatBetween(String shop, String customer);
+
+  /// Admin chat: a shop message with the staff EMP ID
+  ///
+  /// In en, this message translates to:
+  /// **'Shop · {code}'**
+  String fromShopCode(String code);
+
+  /// Admin chat: a customer message
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get fromCustomer;
+
+  /// Admin shop page
+  ///
+  /// In en, this message translates to:
+  /// **'App discount: {pct}%'**
+  String discountLine(int pct);
+
+  /// Admin shop page action
+  ///
+  /// In en, this message translates to:
+  /// **'Change discount'**
+  String get changeDiscount;
+
+  /// Admin: discount field
+  ///
+  /// In en, this message translates to:
+  /// **'Discount (0–30 %)'**
+  String get fieldDiscount;
+
+  /// Admin shop page section
+  ///
+  /// In en, this message translates to:
+  /// **'Commission by month'**
+  String get commissionByMonth;
+
+  /// Admin: one month
+  ///
+  /// In en, this message translates to:
+  /// **'{month}: {orders} orders · {base} after discount · {commission} commission'**
+  String commissionRow(String month, int orders, String base, String commission);
+
+  /// Admin commission table
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get colShop;
+
+  /// Admin commission table
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get colOrders;
+
+  /// Admin commission table
+  ///
+  /// In en, this message translates to:
+  /// **'After discount'**
+  String get colBase;
+
+  /// Admin commission table
+  ///
+  /// In en, this message translates to:
+  /// **'Commission'**
+  String get colCommission;
+
+  /// Admin commission table: total row
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get totalLabel;
+
+  /// Admin: month back
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get prevMonth;
+
+  /// Admin: month forward
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// Admin commission page note
+  ///
+  /// In en, this message translates to:
+  /// **'Completed app orders only, on the work after the app discount (not the pickup fee). Monthly statements come later.'**
+  String get commissionNote;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

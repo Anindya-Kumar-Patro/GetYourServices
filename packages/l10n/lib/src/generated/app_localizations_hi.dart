@@ -3536,4 +3536,133 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get pickupSpot => 'पिकअप की सही जगह';
+
+  @override
+  String get navReports => 'शिकायतें';
+
+  @override
+  String get navCommission => 'कमीशन';
+
+  @override
+  String get dashOrdersToday => 'आज के ऑर्डर';
+
+  @override
+  String get dashOrdersMonth => 'इस महीने के ऑर्डर';
+
+  @override
+  String get dashOrdersActive => 'चालू ऑर्डर';
+
+  @override
+  String get dashIssues => 'ऑर्डर की समस्याएँ';
+
+  @override
+  String get dashChatReports => 'शिकायत वाली चैट';
+
+  @override
+  String get ordersSearchHint => 'ऑर्डर कोड, दुकान, ग्राहक का नाम या मोबाइल';
+
+  @override
+  String get filterAll => 'सभी';
+
+  @override
+  String get filterActive => 'चालू';
+
+  @override
+  String get filterDone => 'पूरे';
+
+  @override
+  String get filterProblem => 'समस्या';
+
+  @override
+  String get tabShopComplaints => 'दुकान की शिकायतें';
+
+  @override
+  String get tabOrderProblems => 'ऑर्डर की समस्याएँ';
+
+  @override
+  String get tabReportedChats => 'शिकायत वाली चैट';
+
+  @override
+  String get openOrder => 'ऑर्डर खोलें';
+
+  @override
+  String get issueResolve => 'सुलझाएँ';
+
+  @override
+  String get issueResolveTitle => 'ग्राहक को जवाब दें';
+
+  @override
+  String get issueResolveBody => 'ग्राहक आपका जवाब देखेंगे। रुका हुआ ऑर्डर पूरा होगा और कमीशन दर्ज होगा।';
+
+  @override
+  String get issueReview => 'देखा जा रहा है चिह्नित करें';
+
+  @override
+  String get orderOnHold => 'सुलझने तक रुका हुआ';
+
+  @override
+  String get reportedByCustomer => 'ग्राहक ने शिकायत की';
+
+  @override
+  String get reportedByShop => 'दुकान ने शिकायत की';
+
+  @override
+  String get showChat => 'चैट दिखाएँ';
+
+  @override
+  String chatBetween(String shop, String customer) {
+    return '$shop और $customer';
+  }
+
+  @override
+  String fromShopCode(String code) {
+    return 'दुकान · $code';
+  }
+
+  @override
+  String get fromCustomer => 'ग्राहक';
+
+  @override
+  String discountLine(int pct) {
+    return 'ऐप छूट: $pct%';
+  }
+
+  @override
+  String get changeDiscount => 'छूट बदलें';
+
+  @override
+  String get fieldDiscount => 'छूट (0–30 %)';
+
+  @override
+  String get commissionByMonth => 'महीने के हिसाब से कमीशन';
+
+  @override
+  String commissionRow(String month, int orders, String base, String commission) {
+    return '$month: $orders ऑर्डर · छूट के बाद $base · कमीशन $commission';
+  }
+
+  @override
+  String get colShop => 'दुकान';
+
+  @override
+  String get colOrders => 'ऑर्डर';
+
+  @override
+  String get colBase => 'छूट के बाद';
+
+  @override
+  String get colCommission => 'कमीशन';
+
+  @override
+  String get totalLabel => 'कुल';
+
+  @override
+  String get prevMonth => 'पिछला महीना';
+
+  @override
+  String get nextMonth => 'अगला महीना';
+
+  @override
+  String get commissionNote =>
+      'सिर्फ़ पूरे हुए ऐप ऑर्डर, ऐप छूट के बाद के काम पर (पिकअप शुल्क नहीं)। मासिक हिसाब बाद में आएगा।';
 }

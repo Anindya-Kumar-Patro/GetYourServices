@@ -3528,4 +3528,133 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get pickupSpot => 'ପିକଅପ୍‌ର ସଠିକ୍ ସ୍ଥାନ';
+
+  @override
+  String get navReports => 'ରିପୋର୍ଟ';
+
+  @override
+  String get navCommission => 'କମିଶନ୍';
+
+  @override
+  String get dashOrdersToday => 'ଆଜିର ଅର୍ଡର';
+
+  @override
+  String get dashOrdersMonth => 'ଏହି ମାସର ଅର୍ଡର';
+
+  @override
+  String get dashOrdersActive => 'ଚାଲୁ ଅର୍ଡର';
+
+  @override
+  String get dashIssues => 'ଅର୍ଡର ସମସ୍ୟା';
+
+  @override
+  String get dashChatReports => 'ରିପୋର୍ଟ ହୋଇଥିବା ଚାଟ୍';
+
+  @override
+  String get ordersSearchHint => 'ଅର୍ଡର କୋଡ୍, ଦୋକାନ, ଗ୍ରାହକଙ୍କ ନାମ ବା ମୋବାଇଲ୍';
+
+  @override
+  String get filterAll => 'ସବୁ';
+
+  @override
+  String get filterActive => 'ଚାଲୁ';
+
+  @override
+  String get filterDone => 'ଶେଷ';
+
+  @override
+  String get filterProblem => 'ସମସ୍ୟା';
+
+  @override
+  String get tabShopComplaints => 'ଦୋକାନ ଅଭିଯୋଗ';
+
+  @override
+  String get tabOrderProblems => 'ଅର୍ଡର ସମସ୍ୟା';
+
+  @override
+  String get tabReportedChats => 'ରିପୋର୍ଟ ହୋଇଥିବା ଚାଟ୍';
+
+  @override
+  String get openOrder => 'ଅର୍ଡର ଖୋଲନ୍ତୁ';
+
+  @override
+  String get issueResolve => 'ସମାଧାନ କରନ୍ତୁ';
+
+  @override
+  String get issueResolveTitle => 'ଗ୍ରାହକଙ୍କୁ ଉତ୍ତର ଦିଅନ୍ତୁ';
+
+  @override
+  String get issueResolveBody => 'ଗ୍ରାହକ ଆପଣଙ୍କ ଉତ୍ତର ଦେଖିବେ। ଅଟକି ରହିଥିବା ଅର୍ଡର ସମ୍ପୂର୍ଣ୍ଣ ହେବ ଓ କମିଶନ୍ ଲେଖାହେବ।';
+
+  @override
+  String get issueReview => 'ଦେଖାଯାଉଛି ବୋଲି ଚିହ୍ନିତ କରନ୍ତୁ';
+
+  @override
+  String get orderOnHold => 'ସମାଧାନ ପର୍ଯ୍ୟନ୍ତ ଅଟକି ରହିଛି';
+
+  @override
+  String get reportedByCustomer => 'ଗ୍ରାହକ ରିପୋର୍ଟ କଲେ';
+
+  @override
+  String get reportedByShop => 'ଦୋକାନ ରିପୋର୍ଟ କଲା';
+
+  @override
+  String get showChat => 'ଚାଟ୍ ଦେଖାନ୍ତୁ';
+
+  @override
+  String chatBetween(String shop, String customer) {
+    return '$shop ଓ $customer';
+  }
+
+  @override
+  String fromShopCode(String code) {
+    return 'ଦୋକାନ · $code';
+  }
+
+  @override
+  String get fromCustomer => 'ଗ୍ରାହକ';
+
+  @override
+  String discountLine(int pct) {
+    return 'ଆପ୍ ରିହାତି: $pct%';
+  }
+
+  @override
+  String get changeDiscount => 'ରିହାତି ବଦଳାନ୍ତୁ';
+
+  @override
+  String get fieldDiscount => 'ରିହାତି (0–30 %)';
+
+  @override
+  String get commissionByMonth => 'ମାସ ଅନୁସାରେ କମିଶନ୍';
+
+  @override
+  String commissionRow(String month, int orders, String base, String commission) {
+    return '$month: $ordersଟି ଅର୍ଡର · ରିହାତି ପରେ $base · କମିଶନ୍ $commission';
+  }
+
+  @override
+  String get colShop => 'ଦୋକାନ';
+
+  @override
+  String get colOrders => 'ଅର୍ଡର';
+
+  @override
+  String get colBase => 'ରିହାତି ପରେ';
+
+  @override
+  String get colCommission => 'କମିଶନ୍';
+
+  @override
+  String get totalLabel => 'ମୋଟ';
+
+  @override
+  String get prevMonth => 'ପୂର୍ବ ମାସ';
+
+  @override
+  String get nextMonth => 'ପରବର୍ତ୍ତୀ ମାସ';
+
+  @override
+  String get commissionNote =>
+      'କେବଳ ସମ୍ପୂର୍ଣ୍ଣ ଆପ୍ ଅର୍ଡର, ଆପ୍ ରିହାତି ପରର କାମ ଉପରେ (ପିକଅପ୍ ଶୁଳ୍କ ନୁହେଁ)। ମାସିକ ହିସାବ ପରେ ଆସିବ।';
 }

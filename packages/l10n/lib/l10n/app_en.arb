@@ -5068,5 +5068,197 @@
   "pickupSpot": "Exact pickup spot",
   "@pickupSpot": {
     "description": "Shop: the order has a pin"
+  },
+  "navReports": "Reports",
+  "@navReports": {
+    "description": "Admin nav: shop complaints, order problems, reported chats"
+  },
+  "navCommission": "Commission",
+  "@navCommission": {
+    "description": "Admin nav"
+  },
+  "dashOrdersToday": "Orders today",
+  "@dashOrdersToday": {
+    "description": "Admin dashboard tile"
+  },
+  "dashOrdersMonth": "Orders this month",
+  "@dashOrdersMonth": {
+    "description": "Admin dashboard tile"
+  },
+  "dashOrdersActive": "Active orders",
+  "@dashOrdersActive": {
+    "description": "Admin dashboard tile"
+  },
+  "dashIssues": "Order problems",
+  "@dashIssues": {
+    "description": "Admin dashboard tile"
+  },
+  "dashChatReports": "Reported chats",
+  "@dashChatReports": {
+    "description": "Admin dashboard tile"
+  },
+  "ordersSearchHint": "Order code, shop, customer name or mobile",
+  "@ordersSearchHint": {
+    "description": "Admin orders search"
+  },
+  "filterAll": "All",
+  "@filterAll": {
+    "description": "Admin orders filter"
+  },
+  "filterActive": "Active",
+  "@filterActive": {
+    "description": "Admin orders filter"
+  },
+  "filterDone": "Done",
+  "@filterDone": {
+    "description": "Admin orders filter"
+  },
+  "filterProblem": "Problem",
+  "@filterProblem": {
+    "description": "Admin orders filter / badge"
+  },
+  "tabShopComplaints": "Shop complaints",
+  "@tabShopComplaints": {
+    "description": "Admin reports tab"
+  },
+  "tabOrderProblems": "Order problems",
+  "@tabOrderProblems": {
+    "description": "Admin reports tab"
+  },
+  "tabReportedChats": "Reported chats",
+  "@tabReportedChats": {
+    "description": "Admin reports tab"
+  },
+  "openOrder": "Open order",
+  "@openOrder": {
+    "description": "Admin: open an order"
+  },
+  "issueResolve": "Resolve",
+  "@issueResolve": {
+    "description": "Admin: resolve a problem report"
+  },
+  "issueResolveTitle": "Answer the customer",
+  "@issueResolveTitle": {
+    "description": "Admin: resolve dialog title"
+  },
+  "issueResolveBody": "The customer sees your answer. An order on hold is completed and its commission recorded.",
+  "@issueResolveBody": {
+    "description": "Admin: resolve dialog body"
+  },
+  "issueReview": "Mark as being looked at",
+  "@issueReview": {
+    "description": "Admin: problem report action"
+  },
+  "orderOnHold": "On hold until resolved",
+  "@orderOnHold": {
+    "description": "Admin: a disputed order"
+  },
+  "reportedByCustomer": "Reported by the customer",
+  "@reportedByCustomer": {
+    "description": "Admin: who reported a chat message"
+  },
+  "reportedByShop": "Reported by the shop",
+  "@reportedByShop": {
+    "description": "Admin: who reported a chat message"
+  },
+  "showChat": "Show the chat",
+  "@showChat": {
+    "description": "Admin: open the reported chat"
+  },
+  "chatBetween": "{shop} and {customer}",
+  "@chatBetween": {
+    "description": "Admin: chat title",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "fromShopCode": "Shop · {code}",
+  "@fromShopCode": {
+    "description": "Admin chat: a shop message with the staff EMP ID",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "fromCustomer": "Customer",
+  "@fromCustomer": {
+    "description": "Admin chat: a customer message"
+  },
+  "discountLine": "App discount: {pct}%",
+  "@discountLine": {
+    "description": "Admin shop page",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "changeDiscount": "Change discount",
+  "@changeDiscount": {
+    "description": "Admin shop page action"
+  },
+  "fieldDiscount": "Discount (0–30 %)",
+  "@fieldDiscount": {
+    "description": "Admin: discount field"
+  },
+  "commissionByMonth": "Commission by month",
+  "@commissionByMonth": {
+    "description": "Admin shop page section"
+  },
+  "commissionRow": "{month}: {orders} orders · {base} after discount · {commission} commission",
+  "@commissionRow": {
+    "description": "Admin: one month",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "orders": {
+        "type": "int"
+      },
+      "base": {
+        "type": "String"
+      },
+      "commission": {
+        "type": "String"
+      }
+    }
+  },
+  "colShop": "Shop",
+  "@colShop": {
+    "description": "Admin commission table"
+  },
+  "colOrders": "Orders",
+  "@colOrders": {
+    "description": "Admin commission table"
+  },
+  "colBase": "After discount",
+  "@colBase": {
+    "description": "Admin commission table"
+  },
+  "colCommission": "Commission",
+  "@colCommission": {
+    "description": "Admin commission table"
+  },
+  "totalLabel": "Total",
+  "@totalLabel": {
+    "description": "Admin commission table: total row"
+  },
+  "prevMonth": "Previous month",
+  "@prevMonth": {
+    "description": "Admin: month back"
+  },
+  "nextMonth": "Next month",
+  "@nextMonth": {
+    "description": "Admin: month forward"
+  },
+  "commissionNote": "Completed app orders only, on the work after the app discount (not the pickup fee). Monthly statements come later.",
+  "@commissionNote": {
+    "description": "Admin commission page note"
   }
 }

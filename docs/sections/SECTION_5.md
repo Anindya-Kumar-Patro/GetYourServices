@@ -24,7 +24,7 @@ Every step works in the phone apps and the web apps (`/app/`, `/pro/`, `/admin/`
 | 5 ✅ | Shop: counter | Receive items: count / weigh, photos (incl. damage on receipt), tag numbers, final amount (> 15 % over the estimate → the customer approves in the app first), ready date; In progress → Ready (one tap each); revise the ready date with a reason; owner can undo a staff change within 30 min. |
 | 6 ✅ | Customer: Orders | Orders tab (active / past), order detail: timeline with times, items, photos, ready date (and revisions with reasons), chat, approve a higher final amount, cancel (free before the shop receives the items), help. Active orders on Home. |
 | 7 ✅ | Collect: "What to pay" | Customer and shop see the same bill: items, app discount, pickup fee, total to pay. Pay the shop directly: cash, or "Pay the shop by UPI" (opens the UPI app with the shop's UPI ID and amount; the money never passes through Dwaartak); the shop marks delivered with the amount and cash/UPI → completed; commission recorded for the monthly statement (on the amount after discount). |
-| 8 | Admin | Orders (search, status, timeline), chats only when reported, discount per shop, commission per shop and month (the statement itself is a later section), dashboard adds orders today / this month. |
+| 8 ✅ | Admin | Orders (search, status, timeline), chats only when reported, discount per shop, commission per shop and month (the statement itself is a later section), dashboard adds orders today / this month. |
 | 9 | End of section | Impeccable audit + polish (dark, 200 %, en/or/hi), docs, goldens. **→ phone check, stop for review.** |
 
 ## Answers (user, 2026-12-09)

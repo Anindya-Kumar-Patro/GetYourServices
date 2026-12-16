@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:gys_admin/src/admin_auth.dart';
 import 'package:gys_admin/src/admin_data.dart';
 import 'package:gys_core/gys_core.dart';
+import 'package:gys_core/testing.dart';
 
 const qrSvg =
     '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="black"/></svg>';
@@ -102,6 +103,11 @@ class FakeAdminRepository implements AdminRepository {
       'customers': 120,
       'shop_people': 61,
       'new_people_7d': 9,
+      'orders_today': 7,
+      'orders_month': 132,
+      'orders_active': 18,
+      'issues_open': 1,
+      'chat_reports_open': 1,
     }),
   );
 
@@ -129,6 +135,7 @@ class FakeAdminRepository implements AdminRepository {
         'languages': ['or', 'hi'],
         'serves': ['women'],
         'women_tailors_declared': true,
+        'app_discount_pct': 10,
       },
       documents: [
         AdminDocument(id: 'd1', kind: 'id_proof', status: DocStatus.pending, path: 'p1/id.pdf', createdAt: created),
@@ -268,4 +275,145 @@ class FakeAdminRepository implements AdminRepository {
   @override
   Future<AdminResult> resolveReport(String reportId, String status, String note) async =>
       _change('report $reportId $status');
+
+  static final CustomerOrder sampleOrder = copyOrder(
+    FakeShopOrdersRepository.sampleRequest(
+      id: 'o1',
+      createdAt: created,
+      respondBy: created,
+      status: OrderStatus.disputed,
+    ),
+    bill: const Bill(itemsPaise: 16000, discountPct: 10, pickupFeePaise: 3000, isFinal: true),
+    amountPaidPaise: 17400,
+    paymentMode: PaymentMode.cash,
+  );
+
+  static final sampleIssue = AdminIssue(
+    id: 'i1',
+    orderId: 'o1',
+    orderCode: 'BBS-2612-0042',
+    orderStatus: OrderStatus.disputed,
+    shopId: 'p1',
+    shopName: 'Maa Tarini Tailors',
+    customerName: 'Asha',
+    reason: IssueReason.lostItem,
+    note: 'One saree missing',
+    status: IssueStatus.open,
+    createdAt: created,
+  );
+
+  @override
+  Future<Result<List<AdminOrderRow>>> orders({String? query, String? filter}) async {
+    calls.add(['orders', ?filter, if (query != null && query.isNotEmpty) query].join(' '));
+    return Ok([
+      AdminOrderRow(
+        id: 'o1',
+        code: 'BBS-2612-0042',
+        status: OrderStatus.disputed,
+        shopId: 'p1',
+        shopName: 'Maa Tarini Tailors',
+        customerName: 'Asha',
+        customerPhone: '+919000000001',
+        totalPaise: 17400,
+        createdAt: created,
+        problem: true,
+      ),
+      if (filter != 'problem')
+        AdminOrderRow(
+          id: 'o2',
+          code: 'BBS-2612-0043',
+          status: OrderStatus.inProgress,
+          shopId: 'p2',
+          shopName: 'Neel Wash & Iron',
+          customerName: 'Rina',
+          totalPaise: 9000,
+          createdAt: created,
+        ),
+    ]);
+  }
+
+  @override
+  Future<Result<AdminOrderDetail>> order(String orderId) async => Ok(
+    AdminOrderDetail(
+      order: sampleOrder,
+      events: [
+        OrderEvent(kind: 'created', toStatus: OrderStatus.requested, actorRole: 'customer', createdAt: created),
+        OrderEvent(
+          kind: 'status',
+          fromStatus: OrderStatus.requested,
+          toStatus: OrderStatus.accepted,
+          actorRole: 'shop',
+          employeeCode: 'EMP-03',
+          createdAt: created,
+        ),
+      ],
+      photos: const [OrderPhoto(id: 'ph1', stage: 'damage', path: 'o1/damage-1.jpg')],
+      issues: [sampleIssue],
+    ),
+  );
+
+  @override
+  Future<Result<String>> orderPhotoLink(String path) async => const Err(NetworkFailure());
+
+  @override
+  Future<Result<List<AdminIssue>>> issues({bool openOnly = true}) async => Ok([sampleIssue]);
+
+  @override
+  Future<AdminResult> updateIssue(String issueId, IssueStatus status, String note) async =>
+      _change('issue $issueId ${status.name}');
+
+  @override
+  Future<Result<List<AdminChatReport>>> chatReports({bool openOnly = true}) async => Ok([
+    AdminChatReport(
+      id: 'cr1',
+      reason: 'abusive',
+      status: 'open',
+      createdAt: created,
+      messageId: 'm1',
+      body: 'Stop wasting my time',
+      fromShop: true,
+      employeeCode: 'EMP-03',
+      threadId: 't1',
+      shopName: 'Maa Tarini Tailors',
+      customerName: 'Asha',
+      orderCode: 'BBS-2612-0042',
+      byCustomer: true,
+    ),
+  ]);
+
+  @override
+  Future<Result<List<ChatMessage>>> chatMessages(String threadId) async => Ok([
+    ChatMessage(id: 'm0', fromShop: false, body: 'Where is my saree?', createdAt: created),
+    ChatMessage(id: 'm1', fromShop: true, body: 'Stop wasting my time', employeeCode: 'EMP-03', createdAt: created),
+  ]);
+
+  @override
+  Future<Result<String>> chatPhotoLink(String path) async => const Err(NetworkFailure());
+
+  @override
+  Future<AdminResult> resolveChatReport(String reportId, String status, String note) async =>
+      _change('chat report $reportId $status');
+
+  @override
+  Future<AdminResult> setDiscount(String partnerId, int pct, String reason) async =>
+      _change('discount $partnerId $pct');
+
+  @override
+  Future<Result<List<CommissionRow>>> commission(DateTime month) async {
+    calls.add('commission ${month.year}-${month.month}');
+    return const Ok([
+      CommissionRow(
+        shopId: 'p1',
+        shopName: 'Maa Tarini Tailors',
+        orders: 12,
+        basePaise: 320000,
+        commissionPaise: 32000,
+      ),
+      CommissionRow(shopId: 'p2', shopName: 'Neel Wash & Iron', orders: 0, basePaise: 0, commissionPaise: 0),
+    ]);
+  }
+
+  @override
+  Future<Result<List<CommissionRow>>> shopCommission(String partnerId) async =>
+      Ok([CommissionRow(month: DateTime.utc(2026, 12), orders: 12, basePaise: 320000, commissionPaise: 32000)]);
 }

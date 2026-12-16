@@ -640,6 +640,15 @@ Future<Result<String>> _uploadOrderPhoto(SupabaseClient client, String orderId, 
   }
 }
 
+/// What every app reads for an order (admin website included).
+const String orderSelectColumns = SupabaseBookingRepository._orderColumns;
+
+/// An order's history, oldest first (row-level security decides who reads).
+Future<List<OrderEvent>> readOrderEvents(SupabaseClient client, String orderId) => _eventsOf(client, orderId);
+
+/// An order's photos (row-level security decides who reads).
+Future<List<OrderPhoto>> readOrderPhotos(SupabaseClient client, String orderId) => _photosOf(client, orderId);
+
 class SupabaseBookingRepository implements BookingRepository {
   const new(this._client);
 

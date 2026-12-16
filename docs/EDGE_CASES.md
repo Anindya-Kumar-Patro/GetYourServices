@@ -214,3 +214,7 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S5-55 | Problem after collection → order on hold, no auto-complete, no commission | handled | `collection.test.sql` "something's wrong" |
 | S5-56 | Only approximate location allowed → can't add an exact spot; says to turn on Precise location | handled | `booking_test.dart` "location not allowed" |
 | S5-57 | Exact spot is personal data → only the order's shop sees it; cleared after 7 days | handled | `pickup_location.test.sql` |
+| S5-58 | Admin resolves a problem on an order on hold → order completed, commission recorded | handled | `admin_orders.test.sql` |
+| S5-59 | Admin reads a chat that nobody reported → not possible | handled | `can_see_thread` (step 1), `bookings_chat.test.sql` |
+| S5-60 | Admin changes a shop's discount → booked orders keep theirs; audited | handled | `admin_orders.test.sql`, S5-1 |
+| S5-61 | Admin pages without MFA → refused | handled | `admin_orders.test.sql` "admins need MFA" |

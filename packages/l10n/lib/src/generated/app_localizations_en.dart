@@ -3539,4 +3539,134 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pickupSpot => 'Exact pickup spot';
+
+  @override
+  String get navReports => 'Reports';
+
+  @override
+  String get navCommission => 'Commission';
+
+  @override
+  String get dashOrdersToday => 'Orders today';
+
+  @override
+  String get dashOrdersMonth => 'Orders this month';
+
+  @override
+  String get dashOrdersActive => 'Active orders';
+
+  @override
+  String get dashIssues => 'Order problems';
+
+  @override
+  String get dashChatReports => 'Reported chats';
+
+  @override
+  String get ordersSearchHint => 'Order code, shop, customer name or mobile';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterActive => 'Active';
+
+  @override
+  String get filterDone => 'Done';
+
+  @override
+  String get filterProblem => 'Problem';
+
+  @override
+  String get tabShopComplaints => 'Shop complaints';
+
+  @override
+  String get tabOrderProblems => 'Order problems';
+
+  @override
+  String get tabReportedChats => 'Reported chats';
+
+  @override
+  String get openOrder => 'Open order';
+
+  @override
+  String get issueResolve => 'Resolve';
+
+  @override
+  String get issueResolveTitle => 'Answer the customer';
+
+  @override
+  String get issueResolveBody =>
+      'The customer sees your answer. An order on hold is completed and its commission recorded.';
+
+  @override
+  String get issueReview => 'Mark as being looked at';
+
+  @override
+  String get orderOnHold => 'On hold until resolved';
+
+  @override
+  String get reportedByCustomer => 'Reported by the customer';
+
+  @override
+  String get reportedByShop => 'Reported by the shop';
+
+  @override
+  String get showChat => 'Show the chat';
+
+  @override
+  String chatBetween(String shop, String customer) {
+    return '$shop and $customer';
+  }
+
+  @override
+  String fromShopCode(String code) {
+    return 'Shop · $code';
+  }
+
+  @override
+  String get fromCustomer => 'Customer';
+
+  @override
+  String discountLine(int pct) {
+    return 'App discount: $pct%';
+  }
+
+  @override
+  String get changeDiscount => 'Change discount';
+
+  @override
+  String get fieldDiscount => 'Discount (0–30 %)';
+
+  @override
+  String get commissionByMonth => 'Commission by month';
+
+  @override
+  String commissionRow(String month, int orders, String base, String commission) {
+    return '$month: $orders orders · $base after discount · $commission commission';
+  }
+
+  @override
+  String get colShop => 'Shop';
+
+  @override
+  String get colOrders => 'Orders';
+
+  @override
+  String get colBase => 'After discount';
+
+  @override
+  String get colCommission => 'Commission';
+
+  @override
+  String get totalLabel => 'Total';
+
+  @override
+  String get prevMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get commissionNote =>
+      'Completed app orders only, on the work after the app discount (not the pickup fee). Monthly statements come later.';
 }

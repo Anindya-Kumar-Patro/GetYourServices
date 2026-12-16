@@ -4305,5 +4305,165 @@
   "pickupSpot": "पिकअप की सही जगह",
   "@pickupSpot": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "navReports": "शिकायतें",
+  "@navReports": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "navCommission": "कमीशन",
+  "@navCommission": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashOrdersToday": "आज के ऑर्डर",
+  "@dashOrdersToday": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashOrdersMonth": "इस महीने के ऑर्डर",
+  "@dashOrdersMonth": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashOrdersActive": "चालू ऑर्डर",
+  "@dashOrdersActive": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashIssues": "ऑर्डर की समस्याएँ",
+  "@dashIssues": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashChatReports": "शिकायत वाली चैट",
+  "@dashChatReports": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ordersSearchHint": "ऑर्डर कोड, दुकान, ग्राहक का नाम या मोबाइल",
+  "@ordersSearchHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filterAll": "सभी",
+  "@filterAll": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filterActive": "चालू",
+  "@filterActive": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filterDone": "पूरे",
+  "@filterDone": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filterProblem": "समस्या",
+  "@filterProblem": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "tabShopComplaints": "दुकान की शिकायतें",
+  "@tabShopComplaints": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "tabOrderProblems": "ऑर्डर की समस्याएँ",
+  "@tabOrderProblems": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "tabReportedChats": "शिकायत वाली चैट",
+  "@tabReportedChats": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "openOrder": "ऑर्डर खोलें",
+  "@openOrder": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueResolve": "सुलझाएँ",
+  "@issueResolve": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueResolveTitle": "ग्राहक को जवाब दें",
+  "@issueResolveTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueResolveBody": "ग्राहक आपका जवाब देखेंगे। रुका हुआ ऑर्डर पूरा होगा और कमीशन दर्ज होगा।",
+  "@issueResolveBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueReview": "देखा जा रहा है चिह्नित करें",
+  "@issueReview": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "orderOnHold": "सुलझने तक रुका हुआ",
+  "@orderOnHold": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportedByCustomer": "ग्राहक ने शिकायत की",
+  "@reportedByCustomer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportedByShop": "दुकान ने शिकायत की",
+  "@reportedByShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "showChat": "चैट दिखाएँ",
+  "@showChat": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatBetween": "{shop} और {customer}",
+  "@chatBetween": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fromShopCode": "दुकान · {code}",
+  "@fromShopCode": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fromCustomer": "ग्राहक",
+  "@fromCustomer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "discountLine": "ऐप छूट: {pct}%",
+  "@discountLine": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "changeDiscount": "छूट बदलें",
+  "@changeDiscount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldDiscount": "छूट (0–30 %)",
+  "@fieldDiscount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "commissionByMonth": "महीने के हिसाब से कमीशन",
+  "@commissionByMonth": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "commissionRow": "{month}: {orders} ऑर्डर · छूट के बाद {base} · कमीशन {commission}",
+  "@commissionRow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "colShop": "दुकान",
+  "@colShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "colOrders": "ऑर्डर",
+  "@colOrders": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "colBase": "छूट के बाद",
+  "@colBase": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "colCommission": "कमीशन",
+  "@colCommission": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "totalLabel": "कुल",
+  "@totalLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "prevMonth": "पिछला महीना",
+  "@prevMonth": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "nextMonth": "अगला महीना",
+  "@nextMonth": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "commissionNote": "सिर्फ़ पूरे हुए ऐप ऑर्डर, ऐप छूट के बाद के काम पर (पिकअप शुल्क नहीं)। मासिक हिसाब बाद में आएगा।",
+  "@commissionNote": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

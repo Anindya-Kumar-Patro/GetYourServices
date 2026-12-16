@@ -415,13 +415,24 @@ class _ShopDetail extends ConsumerWidget {
 
         section(
           l.sectionMoney,
-          action: AppButton(
-            label: l.changeCommission,
-            variant: AppButtonVariant.ghost,
-            onPressed: () => _changeCommission(context, ref, s.id, reload),
+          action: Wrap(
+            spacing: AppSpacing.s8,
+            children: [
+              AppButton(
+                label: l.changeCommission,
+                variant: AppButtonVariant.ghost,
+                onPressed: () => _changeCommission(context, ref, s.id, reload),
+              ),
+              AppButton(
+                label: l.changeDiscount,
+                variant: AppButtonVariant.ghost,
+                onPressed: () => _changeDiscount(context, ref, s.id, reload),
+              ),
+            ],
           ),
           [
             line(detail.commissionBps == null ? l.notSet : l.commissionLine(_rate(detail.commissionBps!))),
+            line(l.discountLine((detail.partner['app_discount_pct'] as num?)?.toInt() ?? 0)),
             line(switch (detail.agreement) {
               final Map<String, dynamic> a => l.agreementLine(
                 a['version'] as String,
@@ -432,6 +443,27 @@ class _ShopDetail extends ConsumerWidget {
             }, color: c.ink2),
           ],
         ),
+
+        section(l.commissionByMonth, [
+          switch (ref.watch(_shopCommissionProvider(s.id))) {
+            AsyncData(value: Ok(:final value)) when value.isEmpty => line(l.noneYet, color: c.ink2),
+            AsyncData(value: Ok(:final value)) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final m in value)
+                  line(
+                    l.commissionRow(
+                      f.monthYear(m.month!),
+                      m.orders,
+                      GysFormat.rupees(m.basePaise),
+                      GysFormat.rupees(m.commissionPaise),
+                    ),
+                  ),
+              ],
+            ),
+            _ => const SizedBox.shrink(),
+          },
+        ]),
 
         section(l.sectionPrices, [
           if (detail.services.isEmpty) line(l.noneYet, color: c.ink2),
@@ -649,6 +681,25 @@ Future<void> _editTax(BuildContext context, WidgetRef ref, AdminShopDetail d, Vo
   await runAdminAction(
     context,
     (why) => ref.read(adminRepositoryProvider).updateShopPrivate(d.shop.id, changes, why),
+    after: reload,
+  );
+}
+
+final FutureProviderFamily<Result<List<CommissionRow>>, String> _shopCommissionProvider = FutureProvider.autoDispose
+    .family<Result<List<CommissionRow>>, String>((ref, id) => ref.watch(adminRepositoryProvider).shopCommission(id));
+
+Future<void> _changeDiscount(BuildContext context, WidgetRef ref, String partnerId, VoidCallback reload) async {
+  final l = context.l10n;
+  final changes = await editFields(context, l.changeDiscount, [('pct', l.fieldDiscount, '', 1)]);
+  final pct = int.tryParse(changes?['pct']?.toString().trim() ?? '');
+  if (changes == null || !context.mounted) return;
+  if (pct == null || pct < 0 || pct > 30) {
+    AppToast.show(context, message: l.appDiscountError, tone: AppToastTone.error);
+    return;
+  }
+  await runAdminAction(
+    context,
+    (why) => ref.read(adminRepositoryProvider).setDiscount(partnerId, pct, why),
     after: reload,
   );
 }

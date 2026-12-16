@@ -62,6 +62,13 @@ Do them in this order; 1–3 take about 10 minutes.
   - **Database:** migration `collection_dispute` (pgTAP 14; 784 total, green on dev).
   - **Checks:** customer 109, shop app 136, all packages green, analyze and format clean.
 - Phone review (2026-12-12): "Your orders" removed from Home. "Use my current location" adds the exact spot to saved addresses and pickups; the shop opens it in Google Maps (no map inside the app). Migration `pickup_location` (pgTAP 10; 794 total, green on dev). Customer 111, shop app 137. Dev apps installed on your phone.
+- Step 8 ✅ admin website, orders (2026-12-16):
+  - **Dashboard:** orders today / this month / active, order problems, reported chats.
+  - **Orders:** search (code, shop, customer, mobile), filter, order page with history (who did what), items, bill and payment, photos, problem reports.
+  - **Reports:** order problems (look into / resolve with an answer; resolving completes an order on hold), reported chats (read the chat; actioned / dismissed), shop complaints.
+  - **Shops:** change a shop's app discount (with a reason), commission by month. **Commission** page per shop and month with a total.
+  - **Database:** migration `admin_orders` (pgTAP 18; 812 total, green on dev).
+  - **Checks:** admin 19 (goldens wide + narrow), customer 111, shop app 137, all packages green.
 
 ## Website + web apps (2026-12-08, your request)
 - Front page (English, Odia, Hindi) in `apps/website` with Sign in as customer / partner at the top; customer and shop apps run in the browser at `/app/` and `/pro/` (Flutter web). `tool/build_site.sh` builds it all into `apps/website/public`. Checked: speed 0 FAIL on all pages, design gate OPEN 1 (an intentional cut in the drawn app window), both apps start in a browser. Live at https://anindya-kumar-patro.github.io/GetYourServices/ (GitHub Pages, rebuilt on every push to main). Details and what you need to supply: `docs/WEBSITE.md`.

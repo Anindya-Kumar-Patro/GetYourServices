@@ -2,10 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_admin/src/admin_auth.dart';
 import 'package:gys_admin/src/gate.dart' show refreshStage;
 import 'package:gys_admin/src/pages/audit.dart';
-import 'package:gys_admin/src/pages/complaints.dart';
+import 'package:gys_admin/src/pages/commission.dart';
 import 'package:gys_admin/src/pages/dashboard.dart';
 import 'package:gys_admin/src/pages/gst.dart';
+import 'package:gys_admin/src/pages/orders.dart';
 import 'package:gys_admin/src/pages/people.dart';
+import 'package:gys_admin/src/pages/reports.dart';
 import 'package:gys_admin/src/pages/shops.dart';
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
@@ -13,17 +15,19 @@ import 'package:gys_l10n/gys_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Pages of the admin website, in navigation order.
-enum AdminSection { dashboard, shops, customers, shopPeople, complaints, gst, audit }
+enum AdminSection { dashboard, shops, orders, customers, shopPeople, reports, commission, gst, audit }
 
-/// The page showing, and the shop filter the dashboard can set.
-class AdminNav extends Notifier<(AdminSection, ShopStatus?)> {
+/// The page showing, and the filter the dashboard can set (a shop status,
+/// or which reports tab).
+class AdminNav extends Notifier<(AdminSection, Object?)> {
   @override
-  (AdminSection, ShopStatus?) build() => (AdminSection.dashboard, null);
+  (AdminSection, Object?) build() => (AdminSection.dashboard, null);
 
-  void go(AdminSection section, {ShopStatus? shopFilter}) => state = (section, shopFilter);
+  void go(AdminSection section, {ShopStatus? shopFilter, ReportsTab? reportsTab}) =>
+      state = (section, shopFilter ?? reportsTab);
 }
 
-final adminNavProvider = NotifierProvider<AdminNav, (AdminSection, ShopStatus?)>(AdminNav.new);
+final adminNavProvider = NotifierProvider<AdminNav, (AdminSection, Object?)>(AdminNav.new);
 
 /// Navigation rail on a laptop, a bottom bar on a narrow window.
 class AdminHome extends ConsumerWidget {
@@ -34,9 +38,11 @@ class AdminHome extends ConsumerWidget {
     AdminSection.shops => (AppIcons.stitching, l.navShops),
     AdminSection.customers => (AppIcons.user, l.navCustomers),
     AdminSection.shopPeople => (AppIcons.staff, l.navShopPeople),
-    AdminSection.complaints => (AppIcons.alert, l.navComplaints),
+    AdminSection.orders => (AppIcons.orders, l.orders),
+    AdminSection.reports => (AppIcons.alert, l.navReports),
+    AdminSection.commission => (AppIcons.discount, l.navCommission),
     AdminSection.gst => (AppIcons.idCard, l.navGst),
-    AdminSection.audit => (AppIcons.orders, l.navAudit),
+    AdminSection.audit => (AppIcons.notes, l.navAudit),
   };
 
   @override
@@ -46,10 +52,15 @@ class AdminHome extends ConsumerWidget {
     final (section, filter) = ref.watch(adminNavProvider);
     final page = switch (section) {
       AdminSection.dashboard => const DashboardPage(),
-      AdminSection.shops => ShopsPage(key: ValueKey(filter), initialStatus: filter),
+      AdminSection.shops => ShopsPage(key: ValueKey(filter), initialStatus: filter as ShopStatus?),
+      AdminSection.orders => const OrdersPage(),
       AdminSection.customers => const PeoplePage(kind: 'customers'),
       AdminSection.shopPeople => const PeoplePage(kind: 'shop'),
-      AdminSection.complaints => const ComplaintsPage(),
+      AdminSection.reports => ReportsPage(
+        key: ValueKey(filter),
+        initial: filter is ReportsTab ? filter : ReportsTab.orderProblems,
+      ),
+      AdminSection.commission => const CommissionPage(),
       AdminSection.gst => const GstPage(),
       AdminSection.audit => const AuditPage(),
     };
@@ -68,22 +79,32 @@ class AdminHome extends ConsumerWidget {
           return Scaffold(
             body: Row(
               children: [
-                NavigationRail(
-                  selectedIndex: section.index,
-                  onDestinationSelected: go,
-                  labelType: NavigationRailLabelType.all,
-                  leading: const Padding(
-                    padding: EdgeInsets.symmetric(vertical: AppSpacing.s16),
-                    child: BrandMark(size: 40),
+                // Nine pages: the rail scrolls when the window is short.
+                LayoutBuilder(
+                  builder: (context, box) => SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: box.maxHeight),
+                      child: IntrinsicHeight(
+                        child: NavigationRail(
+                          selectedIndex: section.index,
+                          onDestinationSelected: go,
+                          labelType: NavigationRailLabelType.all,
+                          leading: const Padding(
+                            padding: EdgeInsets.symmetric(vertical: AppSpacing.s16),
+                            child: BrandMark(size: 40),
+                          ),
+                          trailing: Padding(
+                            padding: const EdgeInsets.only(top: AppSpacing.s16),
+                            child: signOut,
+                          ),
+                          destinations: [
+                            for (final s in AdminSection.values)
+                              NavigationRailDestination(icon: Icon(_item(l, s).$1), label: Text(_item(l, s).$2)),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
-                  trailing: Padding(
-                    padding: const EdgeInsets.only(top: AppSpacing.s16),
-                    child: signOut,
-                  ),
-                  destinations: [
-                    for (final s in AdminSection.values)
-                      NavigationRailDestination(icon: Icon(_item(l, s).$1), label: Text(_item(l, s).$2)),
-                  ],
                 ),
                 VerticalDivider(width: 1, color: c.border),
                 Expanded(child: SafeArea(child: page)),

@@ -13,15 +13,16 @@ final FutureProviderFamily<Result<List<AdminReport>>, bool> adminReportsProvider
       (ref, openOnly) => ref.watch(adminRepositoryProvider).reports(openOnly: openOnly),
     );
 
-/// Customer reports about shops: open first; close with a note.
-class ComplaintsPage extends ConsumerStatefulWidget {
+/// Customer reports about shops: open first; close with a note. One tab of
+/// the Reports page.
+class ShopComplaintsSection extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  ConsumerState<ComplaintsPage> createState() => _ComplaintsPageState();
+  ConsumerState<ShopComplaintsSection> createState() => _ShopComplaintsSectionState();
 }
 
-class _ComplaintsPageState extends ConsumerState<ComplaintsPage> {
+class _ShopComplaintsSectionState extends ConsumerState<ShopComplaintsSection> {
   bool _openOnly = true;
 
   @override
@@ -32,8 +33,8 @@ class _ComplaintsPageState extends ConsumerState<ComplaintsPage> {
     final f = GysFormat(l);
     final repo = ref.read(adminRepositoryProvider);
     void reload() => ref.invalidate(adminReportsProvider(_openOnly));
-    return AdminPage(
-      title: l.navComplaints,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Align(
           alignment: AlignmentDirectional.centerStart,

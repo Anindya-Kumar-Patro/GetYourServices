@@ -126,6 +126,9 @@ class GysFormat {
 
   static DateTime _noonIst(DateTime date) => DateTime.utc(date.year, date.month, date.day, 12).subtract(istOffset);
 
+  /// A month: "Dec 2026" (a calendar date anywhere in it).
+  String monthYear(DateTime date) => '${(_names[_lang] ?? _names['en']!).months[date.month - 1]} ${date.year}';
+
   /// "Mon, 1 Dec · 6:05 PM".
   String dayTime(DateTime instant, {DateTime? now}) => '${day(instant, now: now)} · ${time(instant)}';
 }

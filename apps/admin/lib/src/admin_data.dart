@@ -292,6 +292,198 @@ class AuditEntry {
   final DateTime createdAt;
 }
 
+/// One row of the admin order search (`admin_orders`).
+@immutable
+class AdminOrderRow {
+  const new({
+    required this.id,
+    required this.code,
+    required this.status,
+    required this.shopId,
+    required this.shopName,
+    required this.customerName,
+    required this.createdAt,
+    this.customerPhone,
+    this.totalPaise,
+    this.problem = false,
+  });
+
+  factory fromRow(Map<String, dynamic> r) => AdminOrderRow(
+    id: r['order_id'] as String,
+    code: r['code'] as String,
+    status: OrderStatus.parse(r['status']),
+    shopId: r['partner_id'] as String,
+    shopName: r['shop_name'] as String,
+    customerName: r['customer_name'] as String,
+    customerPhone: r['customer_phone'] as String?,
+    totalPaise: (r['total_paise'] as num?)?.toInt(),
+    createdAt: _ts(r['created_at'])!,
+    problem: r['problem'] as bool? ?? false,
+  );
+
+  final String id;
+  final String code;
+  final OrderStatus status;
+  final String shopId;
+  final String shopName;
+  final String customerName;
+  final String? customerPhone;
+  final int? totalPaise;
+  final DateTime createdAt;
+
+  /// An open problem report, or on hold after collection.
+  final bool problem;
+}
+
+/// An order with its history, photos and problem reports, for the admin.
+@immutable
+class AdminOrderDetail {
+  const new({required this.order, this.events = const [], this.photos = const [], this.issues = const []});
+
+  final CustomerOrder order;
+  final List<OrderEvent> events;
+  final List<OrderPhoto> photos;
+  final List<AdminIssue> issues;
+}
+
+/// A customer's problem report on an order (`admin_issues`).
+@immutable
+class AdminIssue {
+  const new({
+    required this.id,
+    required this.orderId,
+    required this.orderCode,
+    required this.orderStatus,
+    required this.shopId,
+    required this.shopName,
+    required this.customerName,
+    required this.reason,
+    required this.status,
+    required this.createdAt,
+    this.note,
+    this.photoPaths = const [],
+    this.resolution,
+  });
+
+  factory fromRow(Map<String, dynamic> r) => AdminIssue(
+    id: r['issue_id'] as String,
+    orderId: r['order_id'] as String,
+    orderCode: r['order_code'] as String,
+    orderStatus: OrderStatus.parse(r['order_status']),
+    shopId: r['partner_id'] as String,
+    shopName: r['shop_name'] as String,
+    customerName: r['customer_name'] as String,
+    reason: IssueReason.parse(r['reason']),
+    note: r['note'] as String?,
+    photoPaths: [for (final x in r['photo_paths'] as List? ?? const []) x as String],
+    status: switch (r['status']) {
+      'in_review' => IssueStatus.inReview,
+      'resolved' => IssueStatus.resolved,
+      _ => IssueStatus.open,
+    },
+    resolution: r['resolution_note'] as String?,
+    createdAt: _ts(r['created_at'])!,
+  );
+
+  final String id;
+  final String orderId;
+  final String orderCode;
+  final OrderStatus orderStatus;
+  final String shopId;
+  final String shopName;
+  final String customerName;
+  final IssueReason reason;
+  final String? note;
+  final List<String> photoPaths;
+  final IssueStatus status;
+  final String? resolution;
+  final DateTime createdAt;
+}
+
+/// A reported chat message with the chat it belongs to (`admin_chat_reports`).
+@immutable
+class AdminChatReport {
+  const new({
+    required this.id,
+    required this.reason,
+    required this.status,
+    required this.createdAt,
+    required this.messageId,
+    required this.fromShop,
+    required this.threadId,
+    required this.shopName,
+    required this.customerName,
+    required this.byCustomer,
+    this.note,
+    this.resolution,
+    this.body,
+    this.photoPath,
+    this.employeeCode,
+    this.orderCode,
+  });
+
+  factory fromRow(Map<String, dynamic> r) => AdminChatReport(
+    id: r['report_id'] as String,
+    reason: r['reason'] as String,
+    note: r['note'] as String?,
+    status: r['status'] as String,
+    resolution: r['resolution_note'] as String?,
+    createdAt: _ts(r['created_at'])!,
+    messageId: r['message_id'] as String,
+    body: r['message_body'] as String?,
+    photoPath: r['message_photo'] as String?,
+    fromShop: r['sender_role'] == 'shop',
+    employeeCode: r['employee_code'] as String?,
+    threadId: r['thread_id'] as String,
+    shopName: r['shop_name'] as String,
+    customerName: r['customer_name'] as String,
+    orderCode: r['order_code'] as String?,
+    byCustomer: r['reporter_role'] == 'customer',
+  );
+
+  final String id;
+
+  /// abusive, spam, unsafe, other.
+  final String reason;
+  final String? note;
+
+  /// open, actioned, dismissed.
+  final String status;
+  final String? resolution;
+  final DateTime createdAt;
+  final String messageId;
+  final String? body;
+  final String? photoPath;
+  final bool fromShop;
+  final String? employeeCode;
+  final String threadId;
+  final String shopName;
+  final String customerName;
+  final String? orderCode;
+  final bool byCustomer;
+}
+
+/// Commission for one shop in one month (`admin_commission`), or one month
+/// of one shop (`admin_shop_commission`, [shopId] empty).
+@immutable
+class CommissionRow {
+  const new({
+    required this.orders,
+    required this.basePaise,
+    required this.commissionPaise,
+    this.shopId = '',
+    this.shopName = '',
+    this.month,
+  });
+
+  final String shopId;
+  final String shopName;
+  final DateTime? month;
+  final int orders;
+  final int basePaise;
+  final int commissionPaise;
+}
+
 /// The admin website's reads and changes. Every change takes a reason.
 abstract interface class AdminRepository {
   Future<Result<DashboardCounts>> dashboard();
@@ -328,6 +520,32 @@ abstract interface class AdminRepository {
 
   /// [status]: actioned, dismissed or open (re-open).
   Future<AdminResult> resolveReport(String reportId, String status, String note);
+
+  /// [filter]: null, active, done or problem.
+  Future<Result<List<AdminOrderRow>>> orders({String? query, String? filter});
+  Future<Result<AdminOrderDetail>> order(String orderId);
+
+  /// A link to an order photo, valid for 5 minutes.
+  Future<Result<String>> orderPhotoLink(String path);
+  Future<Result<List<AdminIssue>>> issues({bool openOnly = true});
+
+  /// [status]: in_review, resolved (answer shown to the customer) or open.
+  Future<AdminResult> updateIssue(String issueId, IssueStatus status, String note);
+  Future<Result<List<AdminChatReport>>> chatReports({bool openOnly = true});
+
+  /// The whole reported chat, oldest first.
+  Future<Result<List<ChatMessage>>> chatMessages(String threadId);
+  Future<Result<String>> chatPhotoLink(String path);
+
+  /// [status]: actioned, dismissed or open.
+  Future<AdminResult> resolveChatReport(String reportId, String status, String note);
+  Future<AdminResult> setDiscount(String partnerId, int pct, String reason);
+
+  /// Every live shop for the month of [month].
+  Future<Result<List<CommissionRow>>> commission(DateTime month);
+
+  /// One shop, newest month first.
+  Future<Result<List<CommissionRow>>> shopCommission(String partnerId);
 }
 
 class SupabaseAdminRepository implements AdminRepository {
@@ -585,6 +803,117 @@ class SupabaseAdminRepository implements AdminRepository {
     'p_can_see_customer_phone': permissions.seeCustomerPhone,
     'p_name': name,
     'p_reason': reason.trim(),
+  });
+
+  @override
+  Future<Result<List<AdminOrderRow>>> orders({String? query, String? filter}) => _guard(() async {
+    final q = query?.trim();
+    final rows = await _client.rpc<List<dynamic>>(
+      'admin_orders',
+      params: {'p_query': q == null || q.isEmpty ? null : q, 'p_filter': filter, 'p_limit': 300},
+    );
+    return [for (final r in rows.cast<Map<String, dynamic>>()) AdminOrderRow.fromRow(r)];
+  });
+
+  @override
+  Future<Result<AdminOrderDetail>> order(String orderId) => _guard(() async {
+    final results = await Future.wait<Object?>([
+      _client.from('orders').select(orderSelectColumns).eq('id', orderId).single(),
+      readOrderEvents(_client, orderId),
+      readOrderPhotos(_client, orderId),
+      _client.rpc<List<dynamic>>('admin_issues', params: {'p_open_only': false}),
+    ]);
+    return AdminOrderDetail(
+      order: CustomerOrder.fromJson(results[0]! as Map<String, dynamic>),
+      events: results[1]! as List<OrderEvent>,
+      photos: results[2]! as List<OrderPhoto>,
+      issues: [
+        for (final r in (results[3]! as List).cast<Map<String, dynamic>>())
+          if (r['order_id'] == orderId) AdminIssue.fromRow(r),
+      ],
+    );
+  });
+
+  @override
+  Future<Result<String>> orderPhotoLink(String path) =>
+      _guard(() => _client.storage.from('order-media').createSignedUrl(path, 300));
+
+  @override
+  Future<Result<List<AdminIssue>>> issues({bool openOnly = true}) => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>('admin_issues', params: {'p_open_only': openOnly});
+    return [for (final r in rows.cast<Map<String, dynamic>>()) AdminIssue.fromRow(r)];
+  });
+
+  @override
+  Future<AdminResult> updateIssue(String issueId, IssueStatus status, String note) => _rpc('admin_update_issue', {
+    'p_issue': issueId,
+    'p_status': switch (status) {
+      IssueStatus.open => 'open',
+      IssueStatus.inReview => 'in_review',
+      IssueStatus.resolved => 'resolved',
+    },
+    'p_note': note.trim(),
+  });
+
+  @override
+  Future<Result<List<AdminChatReport>>> chatReports({bool openOnly = true}) => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>('admin_chat_reports', params: {'p_open_only': openOnly});
+    return [for (final r in rows.cast<Map<String, dynamic>>()) AdminChatReport.fromRow(r)];
+  });
+
+  @override
+  Future<Result<List<ChatMessage>>> chatMessages(String threadId) => _guard(() async {
+    final rows = await _client
+        .from('chat_messages')
+        .select('id, sender_id, sender_role, employee_code, body, photo_path, created_at')
+        .eq('thread_id', threadId)
+        .order('created_at', ascending: true)
+        .limit(500);
+    return [for (final r in rows) ChatMessage.fromJson(r)];
+  });
+
+  @override
+  Future<Result<String>> chatPhotoLink(String path) =>
+      _guard(() => _client.storage.from('chat-photos').createSignedUrl(path, 300));
+
+  @override
+  Future<AdminResult> resolveChatReport(String reportId, String status, String note) =>
+      _rpc('admin_resolve_chat_report', {'p_report': reportId, 'p_status': status, 'p_note': note.trim()});
+
+  @override
+  Future<AdminResult> setDiscount(String partnerId, int pct, String reason) =>
+      _rpc('admin_set_discount', {'p_partner': partnerId, 'p_pct': pct, 'p_reason': reason.trim()});
+
+  @override
+  Future<Result<List<CommissionRow>>> commission(DateTime month) => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>(
+      'admin_commission',
+      params: {'p_month': '${month.year.toString().padLeft(4, '0')}-${month.month.toString().padLeft(2, '0')}-01'},
+    );
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        CommissionRow(
+          shopId: r['partner_id'] as String,
+          shopName: r['shop_name'] as String,
+          orders: _n(r['orders']),
+          basePaise: _n(r['base_paise']),
+          commissionPaise: _n(r['commission_paise']),
+        ),
+    ];
+  });
+
+  @override
+  Future<Result<List<CommissionRow>>> shopCommission(String partnerId) => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>('admin_shop_commission', params: {'p_partner': partnerId});
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        CommissionRow(
+          month: DateTime.parse(r['month'] as String),
+          orders: _n(r['orders']),
+          basePaise: _n(r['base_paise']),
+          commissionPaise: _n(r['commission_paise']),
+        ),
+    ];
   });
 
   @override

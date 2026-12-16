@@ -4305,5 +4305,165 @@
   "pickupSpot": "ପିକଅପ୍‌ର ସଠିକ୍ ସ୍ଥାନ",
   "@pickupSpot": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "navReports": "ରିପୋର୍ଟ",
+  "@navReports": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "navCommission": "କମିଶନ୍",
+  "@navCommission": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashOrdersToday": "ଆଜିର ଅର୍ଡର",
+  "@dashOrdersToday": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashOrdersMonth": "ଏହି ମାସର ଅର୍ଡର",
+  "@dashOrdersMonth": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashOrdersActive": "ଚାଲୁ ଅର୍ଡର",
+  "@dashOrdersActive": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashIssues": "ଅର୍ଡର ସମସ୍ୟା",
+  "@dashIssues": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "dashChatReports": "ରିପୋର୍ଟ ହୋଇଥିବା ଚାଟ୍",
+  "@dashChatReports": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "ordersSearchHint": "ଅର୍ଡର କୋଡ୍, ଦୋକାନ, ଗ୍ରାହକଙ୍କ ନାମ ବା ମୋବାଇଲ୍",
+  "@ordersSearchHint": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filterAll": "ସବୁ",
+  "@filterAll": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filterActive": "ଚାଲୁ",
+  "@filterActive": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filterDone": "ଶେଷ",
+  "@filterDone": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "filterProblem": "ସମସ୍ୟା",
+  "@filterProblem": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "tabShopComplaints": "ଦୋକାନ ଅଭିଯୋଗ",
+  "@tabShopComplaints": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "tabOrderProblems": "ଅର୍ଡର ସମସ୍ୟା",
+  "@tabOrderProblems": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "tabReportedChats": "ରିପୋର୍ଟ ହୋଇଥିବା ଚାଟ୍",
+  "@tabReportedChats": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "openOrder": "ଅର୍ଡର ଖୋଲନ୍ତୁ",
+  "@openOrder": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueResolve": "ସମାଧାନ କରନ୍ତୁ",
+  "@issueResolve": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueResolveTitle": "ଗ୍ରାହକଙ୍କୁ ଉତ୍ତର ଦିଅନ୍ତୁ",
+  "@issueResolveTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueResolveBody": "ଗ୍ରାହକ ଆପଣଙ୍କ ଉତ୍ତର ଦେଖିବେ। ଅଟକି ରହିଥିବା ଅର୍ଡର ସମ୍ପୂର୍ଣ୍ଣ ହେବ ଓ କମିଶନ୍ ଲେଖାହେବ।",
+  "@issueResolveBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "issueReview": "ଦେଖାଯାଉଛି ବୋଲି ଚିହ୍ନିତ କରନ୍ତୁ",
+  "@issueReview": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "orderOnHold": "ସମାଧାନ ପର୍ଯ୍ୟନ୍ତ ଅଟକି ରହିଛି",
+  "@orderOnHold": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportedByCustomer": "ଗ୍ରାହକ ରିପୋର୍ଟ କଲେ",
+  "@reportedByCustomer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "reportedByShop": "ଦୋକାନ ରିପୋର୍ଟ କଲା",
+  "@reportedByShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "showChat": "ଚାଟ୍ ଦେଖାନ୍ତୁ",
+  "@showChat": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "chatBetween": "{shop} ଓ {customer}",
+  "@chatBetween": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fromShopCode": "ଦୋକାନ · {code}",
+  "@fromShopCode": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fromCustomer": "ଗ୍ରାହକ",
+  "@fromCustomer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "discountLine": "ଆପ୍ ରିହାତି: {pct}%",
+  "@discountLine": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "changeDiscount": "ରିହାତି ବଦଳାନ୍ତୁ",
+  "@changeDiscount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "fieldDiscount": "ରିହାତି (0–30 %)",
+  "@fieldDiscount": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "commissionByMonth": "ମାସ ଅନୁସାରେ କମିଶନ୍",
+  "@commissionByMonth": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "commissionRow": "{month}: {orders}ଟି ଅର୍ଡର · ରିହାତି ପରେ {base} · କମିଶନ୍ {commission}",
+  "@commissionRow": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "colShop": "ଦୋକାନ",
+  "@colShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "colOrders": "ଅର୍ଡର",
+  "@colOrders": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "colBase": "ରିହାତି ପରେ",
+  "@colBase": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "colCommission": "କମିଶନ୍",
+  "@colCommission": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "totalLabel": "ମୋଟ",
+  "@totalLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "prevMonth": "ପୂର୍ବ ମାସ",
+  "@prevMonth": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "nextMonth": "ପରବର୍ତ୍ତୀ ମାସ",
+  "@nextMonth": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "commissionNote": "କେବଳ ସମ୍ପୂର୍ଣ୍ଣ ଆପ୍ ଅର୍ଡର, ଆପ୍ ରିହାତି ପରର କାମ ଉପରେ (ପିକଅପ୍ ଶୁଳ୍କ ନୁହେଁ)। ମାସିକ ହିସାବ ପରେ ଆସିବ।",
+  "@commissionNote": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

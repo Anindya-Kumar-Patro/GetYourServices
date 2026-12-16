@@ -4,6 +4,7 @@ import 'package:gys_admin/src/admin_auth.dart';
 import 'package:gys_admin/src/admin_data.dart';
 import 'package:gys_admin/src/app.dart';
 import 'package:gys_admin/src/common.dart';
+import 'package:gys_design_system/gys_design_system.dart' show AppChip;
 import 'package:gys_design_system/testing.dart';
 import 'package:gys_shell/gys_shell.dart' show externalLauncherProvider, supabaseReadyProvider;
 import 'package:material_ui/material_ui.dart';
@@ -197,11 +198,82 @@ void main() {
 
   testWidgets('complaints: close one as actioned', (tester) async {
     await pumpAdmin(tester);
-    await tapText(tester, 'Complaints');
+    await tapText(tester, 'Reports');
+    await tapText(tester, 'Shop complaints');
     expect(find.text('Maa Tarini Tailors · Wrong prices or details'), findsOneWidget);
     await tapText(tester, 'Action taken');
     await giveReason(tester, 'Address fixed with the owner');
     expect(repo.calls, contains('report r1 actioned'));
+  });
+
+  testWidgets('dashboard: orders and reports open their pages', (tester) async {
+    await pumpAdmin(tester);
+    expect(find.bySemanticsLabel('Orders today: 7'), findsOneWidget);
+    expect(find.bySemanticsLabel('Order problems: 1'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Reported chats: 1'));
+    await tester.pumpAndSettle();
+    expect(find.text('Stop wasting my time'), findsOneWidget);
+  });
+
+  testWidgets('orders: search, filter, open one with its history, bill and problem', (tester) async {
+    await pumpAdmin(tester);
+    await tapText(tester, 'Orders');
+    expect(find.text('BBS-2612-0042 · Maa Tarini Tailors'), findsOneWidget);
+    expect(find.text('BBS-2612-0043 · Neel Wash & Iron'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, '9000000001');
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    expect(repo.calls, contains('orders 9000000001'));
+    await tester.tap(find.widgetWithText(AppChip, 'Problem'));
+    await tester.pumpAndSettle();
+    expect(repo.calls.last, 'orders problem 9000000001');
+    await tapText(tester, 'BBS-2612-0042 · Maa Tarini Tailors');
+    expect(find.text('Order BBS-2612-0042'), findsOneWidget);
+    expect(find.text('On hold until resolved'), findsWidgets);
+    expect(find.textContaining('EMP-03'), findsOneWidget);
+    expect(find.text('Paid ₹174 · Cash'), findsOneWidget);
+    await tapText(tester, 'Resolve');
+    expect(find.text('Answer the customer'), findsOneWidget);
+    await giveReason(tester, 'Shop found the saree; returned today');
+    expect(repo.calls, contains('issue i1 resolved'));
+  });
+
+  testWidgets('reported chat: read the whole chat, then mark actioned', (tester) async {
+    await pumpAdmin(tester);
+    await tapText(tester, 'Reports');
+    await tapText(tester, 'Reported chats');
+    expect(find.text('Reported by the customer · Tue, 8 Dec · 11:30 AM'), findsOneWidget);
+    await tapText(tester, 'Show the chat');
+    expect(find.text('Where is my saree?'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Action taken');
+    await giveReason(tester, 'Warned the shop');
+    expect(repo.calls, contains('chat report cr1 actioned'));
+  });
+
+  testWidgets('commission: per shop for the month, with a total', (tester) async {
+    await pumpAdmin(tester);
+    await tapText(tester, 'Commission');
+    expect(find.text('₹320'), findsWidgets);
+    expect(find.text('Total'), findsOneWidget);
+    await tester.tap(find.byTooltip('Previous month'));
+    await tester.pumpAndSettle();
+    expect(repo.calls.where((c) => c.startsWith('commission')), hasLength(2));
+  });
+
+  testWidgets('shop page: change the app discount with a reason; commission by month', (tester) async {
+    await pumpAdmin(tester);
+    await tapText(tester, 'Shops');
+    await tapText(tester, 'Maa Tarini Tailors');
+    expect(find.text('App discount: 10%'), findsOneWidget);
+    await tapText(tester, 'Dec 2026: 12 orders · ₹3,200 after discount · ₹320 commission');
+    await tapText(tester, 'Change discount');
+    await tester.enterText(find.descendant(of: find.byType(Dialog), matching: find.byType(TextField)).first, '15');
+    await tester.tap(find.text('Save').last);
+    await tester.pumpAndSettle();
+    await giveReason(tester, 'Launch offer agreed with the owner');
+    expect(repo.calls, contains('discount p1 15'));
   });
 
   testWidgets('GST list and audit log', (tester) async {
@@ -219,10 +291,10 @@ void main() {
     expect(find.byType(NavigationBar), findsNothing);
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
-    await tester.tap(find.descendant(of: find.byType(NavigationDrawer), matching: find.text('Complaints')));
+    await tester.tap(find.descendant(of: find.byType(NavigationDrawer), matching: find.text('Reports')));
     await tester.pumpAndSettle();
     expect(find.byType(NavigationDrawer), findsNothing);
-    expect(find.text('Complaints'), findsWidgets);
+    expect(find.text('Reports'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 

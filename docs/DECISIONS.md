@@ -273,6 +273,15 @@ Model:
 - **Blank test numbers** +91 90000 00010–12 (no seed data) to see first-time setup and try linking.
 - **Advisor note:** the one remaining advisor warning is "leaked password protection" (an Auth password setting). Dwaartak has no passwords; left as is.
 
+## 2026-12-16 · Section 5 step 8 (admin website: orders)
+- **Navigation:** Dashboard, Shops, **Orders**, Customers, Owners & workers, **Reports** (replaces Complaints), **Commission**, GST & documents, Audit log. Nine pages: the side rail scrolls on short windows; narrow windows keep the menu drawer.
+- **Dashboard** adds orders today, this month and active (opening Orders), and order problems and reported chats (needs attention, opening the right Reports tab). The "money comes later" note is gone.
+- **Orders:** search by order code, shop, customer name or mobile (4+ digits), filter All / Active / Done / Problem (an open report, or on hold after collection), newest first, 300 at most. An order shows status (and "On hold until resolved"), shop and customer, pickup address and notes, the history with who did it (role and EMP ID), items with tags, the bill and what was paid, photos (5-minute private links), and its problem reports.
+- **Reports:** three tabs. **Order problems:** "Mark as being looked at" or **Resolve** with an answer the customer reads (required, audited). Resolving a report on an order on hold completes it (disputed → resolved → completed), so its commission is recorded; refunds don't exist (no payments through Dwaartak), so there is no other outcome yet. **Reported chats:** the reported message, who reported it, then "Show the chat" (the whole chat, read-only, the reported message marked); Action taken / Dismiss. This is the only way an admin reads a chat (step 1 rule). **Shop complaints:** the existing list.
+- **Discount:** each shop's page shows the app discount and "Change discount" (0–30 %, a reason, audited), next to the commission rate.
+- **Commission:** per shop for a month (every live shop, 0 when nothing completed), with a total, month back / forward (not past this month); each shop's page lists commission by month. On completed app orders, on the work after the discount. Statements and invoices are a later section.
+- **Database:** migration `admin_orders` (`admin_dashboard` recreated with the new counts, `admin_orders`, `admin_issues`, `admin_update_issue`, `admin_chat_reports`, `admin_resolve_chat_report`, `admin_set_discount`, `admin_commission`, `admin_shop_commission`); super admin with MFA; pgTAP 18.
+
 ## 2026-12-16 · Customer APK: release lint off (CI)
 - CI's Android lint crashed on `firebase_core`'s sources (NoSuchMethodError in JavaDocParser, a lint bug; local builds don't hit it), failing the customer release APK once Firebase and image_picker came in through the shell. Same setting as the partner app since 2026-12-09: `lint { checkReleaseBuilds = false }`. `flutter analyze`, format and the tests still gate every change.
 
