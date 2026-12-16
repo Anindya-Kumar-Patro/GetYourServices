@@ -273,6 +273,9 @@ Model:
 - **Blank test numbers** +91 90000 00010–12 (no seed data) to see first-time setup and try linking.
 - **Advisor note:** the one remaining advisor warning is "leaked password protection" (an Auth password setting). Dwaartak has no passwords; left as is.
 
+## 2026-12-16 · Customer APK: release lint off (CI)
+- CI's Android lint crashed on `firebase_core`'s sources (NoSuchMethodError in JavaDocParser, a lint bug; local builds don't hit it), failing the customer release APK once Firebase and image_picker came in through the shell. Same setting as the partner app since 2026-12-09: `lint { checkReleaseBuilds = false }`. `flutter analyze`, format and the tests still gate every change.
+
 ## 2026-12-12 · Phone review: Home and address location (user)
 - **"Your orders" removed from customer Home** (user: too cluttered; the Orders tab is enough). Home is location, search, categories, shops.
 - **Exact pickup spot** (user picked "pin from phone, no map" over a Google Maps search + map, a free OpenStreetMap map, or text only): "Use my current location" when saving an address or booking a pickup takes the phone's **precise** position once and keeps it with the address (`customer_addresses.lat/lng`) and on the pickup order (`orders.pickup_lat/lng`). The shop sees "Open in Google Maps" on the request, an external link (`url_launcher`), so spec §5 "no Google Maps in v1" still holds inside the apps: no Maps SDK, no Places API, no billing. The customer still types the flat number and a landmark.

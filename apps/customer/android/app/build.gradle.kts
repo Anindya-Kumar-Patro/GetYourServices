@@ -55,6 +55,14 @@ android {
         }
     }
 
+    // Android lint crashes on plugin sources in CI (NoSuchMethodError in
+    // JavaDocParser on firebase_core / image_picker_android, a lint bug),
+    // failing release builds. Same as the partner app; flutter analyze and
+    // the tests still gate the code.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             // Release signing lands with Play Store prep (spec M10); debug
