@@ -11,7 +11,7 @@ Do them in this order; 1–3 take about 10 minutes.
 7. **Whenever you're ready (paused):** Google sign-in keys (Google Cloud OAuth clients), WhatsApp setup, Odia/Hindi translation review, area centre check.
 8. ~~Review Section 4 and say "start Section 5"~~ (started 2026-12-09).
 
-## Section 5 — Quick jobs + chat (started 2026-12-09)
+## Section 5 — Quick jobs + chat (done 2026-12-16, waiting for your phone check)
 - Plan approved: `docs/sections/SECTION_5.md`. Booking + chat; no payments through Dwaartak yet (customers pay the shop directly, "Pay the shop by UPI" link); shop-chosen app discount; pickup free / paid as the shop decides; push notifications.
 - Step 1 ✅ data (pushed to dev, 2026-12-09): two migrations, `bookings_bill_commission` and `chat_notifications`.
   - **Discount and pickup:** the shop's app discount (0–30 %, owner only). Orders freeze the discount and the pickup fee, and a pickup needs an address and a time.
@@ -69,6 +69,15 @@ Do them in this order; 1–3 take about 10 minutes.
   - **Shops:** change a shop's app discount (with a reason), commission by month. **Commission** page per shop and month with a total.
   - **Database:** migration `admin_orders` (pgTAP 18; 812 total, green on dev).
   - **Checks:** admin 19 (goldens wide + narrow), customer 111, shop app 137, all packages green.
+- Step 9 ✅ audit and polish (2026-12-16): Impeccable audit 16/20 (Good). Fixed: request buttons stack at large text, warnings no longer look like offers, unread notifications say "New", audit screenshots now really at 200 %. Details and the known minor items in DECISIONS.
+- **Section 5 done.** 812 database tests green on dev; customer 111, shop app 137, admin 19, shell 142, core 44, design system 116, gallery 113, l10n 15, Edge Functions 21; analyze and format clean; CI green.
+- **Your phone check (both dev apps are installed):**
+  1. Customer: book a quick job with pickup and "Use my current location"; see the banner, the estimate, "Request sent".
+  2. Shop (owner or staff of that shop): the push arrives; Accept → Receive items (weigh, tag, a damage photo) → Start work → Mark ready → Hand over (cash / UPI).
+  3. Customer: the order's progress and photos, chat with the shop (a photo too), "What to pay" → Pay the shop by UPI, then "Yes, I got everything".
+  4. Try a cancel with a reason, a decline with a reason, and "Something's wrong" after collection; then resolve it on the admin website (Reports).
+  5. Dark mode and the largest font size in Odia or Hindi on a few screens.
+- **Waiting on you:** the phone check above; Firebase repository variables if you want push in GitHub-built apps; admin login setup and leaked-password protection (from Section 4); the storage clean-up approval (it now also removes deleted chat photos).
 
 ## Website + web apps (2026-12-08, your request)
 - Front page (English, Odia, Hindi) in `apps/website` with Sign in as customer / partner at the top; customer and shop apps run in the browser at `/app/` and `/pro/` (Flutter web). `tool/build_site.sh` builds it all into `apps/website/public`. Checked: speed 0 FAIL on all pages, design gate OPEN 1 (an intentional cut in the drawn app window), both apps start in a browser. Live at https://anindya-kumar-patro.github.io/GetYourServices/ (GitHub Pages, rebuilt on every push to main). Details and what you need to supply: `docs/WEBSITE.md`.

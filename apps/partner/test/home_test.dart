@@ -5,6 +5,7 @@ import 'package:gys_core/testing.dart';
 import 'package:gys_design_system/testing.dart';
 import 'package:gys_partner/main.dart';
 import 'package:gys_shell/gys_shell.dart';
+import 'package:gys_test_support/gys_test_support.dart' show goldenScale;
 import 'package:material_ui/material_ui.dart';
 
 class _Saved implements LanguagePreference {
@@ -81,7 +82,7 @@ void main() {
           await tester.tap(find.byType(NavigationDestination).at(i));
           await tester.pumpAndSettle();
         }
-        if (scale == 1) {
+        if (scale == goldenScale) {
           await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/home_$lang.png'));
         }
       });

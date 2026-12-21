@@ -182,6 +182,11 @@ class NotificationsScreen extends ConsumerWidget {
                                   ],
                                 ),
                               ),
+                              // Unread in words too, never weight or colour alone.
+                              if (n.unread) ...[
+                                const SizedBox(width: AppSpacing.s8),
+                                StatusPill(label: l.chatUnread, tone: StatusTone.info, icon: AppIcons.bell),
+                              ],
                             ],
                           ),
                         ),

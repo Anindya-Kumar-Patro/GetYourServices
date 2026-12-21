@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'dart:ui' show Tristate;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +10,7 @@ import 'package:gys_customer/src/favourites.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_design_system/testing.dart';
 import 'package:gys_shell/gys_shell.dart';
+import 'package:gys_test_support/gys_test_support.dart' show goldenScale;
 import 'package:material_ui/material_ui.dart';
 
 class _Saved implements LanguagePreference {
@@ -59,6 +59,7 @@ void main() {
           languagePreferenceProvider.overrideWithValue(_Saved(lang)),
           isOnlineProvider.overrideWith((ref) => Stream.value(true)),
           chatRepositoryProvider.overrideWithValue(chatFake),
+          bookingRepositoryProvider.overrideWithValue(FakeBookingRepository()),
           notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
           shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
           authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),
@@ -218,7 +219,7 @@ void main() {
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         await pumpApp(tester, lang: lang, saved: ['s1', 's3']);
         await openSaved(tester);
-        if (scale == 1) {
+        if (scale == goldenScale) {
           await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/saved_shops_$lang.png'));
         }
       });

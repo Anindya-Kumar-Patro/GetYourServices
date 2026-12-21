@@ -12,6 +12,7 @@ import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_design_system/testing.dart';
 import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_shell/gys_shell.dart';
+import 'package:gys_test_support/gys_test_support.dart' show goldenScale;
 import 'package:material_ui/material_ui.dart';
 
 class _Saved implements LanguagePreference {
@@ -862,7 +863,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text(l.addToRequest));
         await tester.pumpAndSettle();
-        if (scale == 1) {
+        if (scale == goldenScale) {
           await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/booking_$lang.png'));
         }
         // The whole form lays out at 200 % (no overflow while scrolling).

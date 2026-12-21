@@ -7,6 +7,7 @@ import 'package:gys_customer/src/results_screen.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_design_system/testing.dart';
 import 'package:gys_shell/gys_shell.dart';
+import 'package:gys_test_support/gys_test_support.dart' show goldenScale;
 import 'package:material_ui/material_ui.dart';
 
 class _Saved implements LanguagePreference {
@@ -63,6 +64,7 @@ void main() {
           languagePreferenceProvider.overrideWithValue(_Saved(lang)),
           isOnlineProvider.overrideWith((ref) => Stream.value(online)),
           chatRepositoryProvider.overrideWithValue(chatFake),
+          bookingRepositoryProvider.overrideWithValue(FakeBookingRepository()),
           notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
           shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
           authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),
@@ -91,7 +93,7 @@ void main() {
           await tester.tap(find.byType(NavigationDestination).at(i));
           await tester.pumpAndSettle();
         }
-        if (scale == 1) {
+        if (scale == goldenScale) {
           await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/home_$lang.png'));
         }
       });
@@ -329,7 +331,7 @@ void main() {
           find.text(lang == 'en' ? 'Show shops' : (lang == 'or' ? 'ଦୋକାନ ଦେଖନ୍ତୁ' : 'दुकानें दिखाएँ')),
           findsOneWidget,
         );
-        if (scale == 1) {
+        if (scale == goldenScale) {
           await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/filters_$lang.png'));
         }
       });

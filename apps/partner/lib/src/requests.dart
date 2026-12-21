@@ -400,6 +400,7 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                     icon: AppIcons.waiting,
                     title: l.awaitingApproval(GysFormat.rupees(o.bill.totalPaise ?? 0)),
                     body: o.finalAmountNote,
+                    tone: BannerTone.warning,
                   ),
                 ],
                 if (o.customerName case final n?) fact(AppIcons.user, l.customerNamed(n)),
@@ -618,12 +619,24 @@ class _ActionBar extends StatelessWidget {
         top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.s12, AppSpacing.screen, AppSpacing.s12),
-          child: Row(
-            children: [
-              if (secondary != null) ...[Expanded(child: secondary!), const SizedBox(width: AppSpacing.s12)],
-              Expanded(child: primary),
-            ],
-          ),
+          // Side by side normally; stacked (primary on top) once large text
+          // would wrap a label, so both buttons stay one line and equal.
+          child: MediaQuery.textScalerOf(context).scale(1) > 1.3 && secondary != null
+              ? Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    primary,
+                    const SizedBox(height: AppSpacing.s8),
+                    secondary!,
+                  ],
+                )
+              : Row(
+                  children: [
+                    if (secondary != null) ...[Expanded(child: secondary!), const SizedBox(width: AppSpacing.s12)],
+                    Expanded(child: primary),
+                  ],
+                ),
         ),
       ),
     );

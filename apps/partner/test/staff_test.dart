@@ -11,6 +11,7 @@ import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_partner/main.dart';
 import 'package:gys_partner/src/media_picker.dart';
 import 'package:gys_shell/gys_shell.dart';
+import 'package:gys_test_support/gys_test_support.dart' show goldenScale;
 import 'package:material_ui/material_ui.dart';
 
 class _Saved implements LanguagePreference {
@@ -379,7 +380,7 @@ void main() {
         await reveal(tester, find.text(l.staffTitle));
         await tester.tap(find.text(l.staffTitle).last);
         await tester.pumpAndSettle();
-        if (scale == 1) {
+        if (scale == goldenScale) {
           await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/staff_$lang.png'));
         }
         await tester.tap(find.text(l.addEmployee).last);
@@ -387,7 +388,7 @@ void main() {
         await reveal(tester, find.text(l.roleManager));
         await tester.tap(find.text(l.roleManager).last);
         await tester.pumpAndSettle();
-        if (scale == 1) {
+        if (scale == goldenScale) {
           await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/add_employee_$lang.png'));
         }
         expect(tester.takeException(), isNull);

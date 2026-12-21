@@ -25,7 +25,7 @@ Every step works in the phone apps and the web apps (`/app/`, `/pro/`, `/admin/`
 | 6 ✅ | Customer: Orders | Orders tab (active / past), order detail: timeline with times, items, photos, ready date (and revisions with reasons), chat, approve a higher final amount, cancel (free before the shop receives the items), help. Active orders on Home. |
 | 7 ✅ | Collect: "What to pay" | Customer and shop see the same bill: items, app discount, pickup fee, total to pay. Pay the shop directly: cash, or "Pay the shop by UPI" (opens the UPI app with the shop's UPI ID and amount; the money never passes through Dwaartak); the shop marks delivered with the amount and cash/UPI → completed; commission recorded for the monthly statement (on the amount after discount). |
 | 8 ✅ | Admin | Orders (search, status, timeline), chats only when reported, discount per shop, commission per shop and month (the statement itself is a later section), dashboard adds orders today / this month. |
-| 9 | End of section | Impeccable audit + polish (dark, 200 %, en/or/hi), docs, goldens. **→ phone check, stop for review.** |
+| 9 ✅ | End of section | Impeccable audit + polish (dark, 200 %, en/or/hi), docs, goldens. **→ phone check, stop for review.** |
 
 ## Answers (user, 2026-12-09)
 1. **Chat:** yes as proposed — "Ask the shop" before booking (counts toward reply rate) and one chat per order until 7 days after collection; text + photos; staff with request permission answer with their EMP ID; kept 1 year; report a message; admin reads a chat only when reported.

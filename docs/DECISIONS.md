@@ -273,6 +273,16 @@ Model:
 - **Blank test numbers** +91 90000 00010–12 (no seed data) to see first-time setup and try linking.
 - **Advisor note:** the one remaining advisor warning is "leaked password protection" (an Auth password setting). Dwaartak has no passwords; left as is.
 
+## 2026-12-16 · Section 5 step 9 (audit and polish)
+- **Impeccable audit (native, Android), Section 5 screens:** booking, order page, What to pay, chat, saved addresses, notifications (customer); requests, counter, hand-over, chats (shop); orders, reports, commission (admin). Evidence: dark mode at 200 % text in English, Odia and Hindi (`tool/audit_shots.sh`), the 200 % no-overflow tests, and the light goldens. Score: accessibility 3, performance 3, theming 4, platform 3, adaptivity 3 = **16/20, Good**.
+- **Fixed:**
+  - Shop request page: Decline / Accept side by side wrapped "स्वीकार करें" to two lines at 200 % (unequal buttons); the bar now stacks (primary on top) when text is larger than 130 %.
+  - "More than 15 % above the estimate" (counter) and "Waiting for the customer to approve" (shop order) used the rose offer banner; a warning now looks like one (`AppOfferBanner(tone: BannerTone.warning)`: warning tint and icon).
+  - Notifications: unread was bold text and a maroon icon only; it now also says "New" (icon + word), like the chats list.
+  - **Audit tool:** screenshot tests loop over 100 % / 200 % and captured at 100 %, so "200 %" audit shots weren't. `goldenScale` (test support) makes audit mode capture during the 200 % run; normal goldens unchanged.
+  - Customer Home / shop-page tests had no booking fake, so their Orders tab showed a load error in audit shots (test only).
+- **Known, not fixed (minor):** chat message text can't be selected or copied (long-press opens Report); the shop order history uses a 120 dp time column (fine at 200 % in all three languages); landscape and tablet layouts weren't separately checked (content is width-capped at 600 dp); real-device check of push and photo upload is with the phone check below.
+
 ## 2026-12-16 · Section 5 step 8 (admin website: orders)
 - **Navigation:** Dashboard, Shops, **Orders**, Customers, Owners & workers, **Reports** (replaces Complaints), **Commission**, GST & documents, Audit log. Nine pages: the side rail scrolls on short windows; narrow windows keep the menu drawer.
 - **Dashboard** adds orders today, this month and active (opening Orders), and order problems and reported chats (needs attention, opening the right Reports tab). The "money comes later" note is gone.

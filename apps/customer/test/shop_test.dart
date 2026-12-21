@@ -9,6 +9,7 @@ import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_design_system/testing.dart';
 import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_shell/gys_shell.dart';
+import 'package:gys_test_support/gys_test_support.dart' show goldenScale;
 import 'package:material_ui/material_ui.dart';
 
 class _Saved implements LanguagePreference {
@@ -73,6 +74,7 @@ void main() {
           languagePreferenceProvider.overrideWithValue(_Saved(lang)),
           isOnlineProvider.overrideWith((ref) => Stream.value(true)),
           chatRepositoryProvider.overrideWithValue(chatFake),
+          bookingRepositoryProvider.overrideWithValue(FakeBookingRepository()),
           notificationsRepositoryProvider.overrideWithValue(FakeNotificationsRepository()),
           shopOrdersRepositoryProvider.overrideWithValue(FakeShopOrdersRepository()),
           authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),
@@ -309,7 +311,7 @@ void main() {
         tester.platformDispatcher.textScaleFactorTestValue = scale;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         await openShop(tester, lang: lang);
-        if (scale == 1) {
+        if (scale == goldenScale) {
           await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/shop_$lang.png'));
         }
         // Every section lays out without overflow.

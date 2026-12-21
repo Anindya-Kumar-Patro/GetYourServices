@@ -8,6 +8,7 @@ import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_partner/main.dart';
 import 'package:gys_partner/src/requests.dart';
 import 'package:gys_shell/gys_shell.dart';
+import 'package:gys_test_support/gys_test_support.dart' show goldenScale;
 import 'package:material_ui/material_ui.dart';
 
 class _Saved implements LanguagePreference {
@@ -232,14 +233,14 @@ void main() {
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         await pumpApp(tester, lang: lang);
         final l = await AppLocalizations.delegate.load(Locale(lang));
-        if (scale == 1) {
+        if (scale == goldenScale) {
           await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/requests_home_$lang.png'));
         }
         await tester.ensureVisible(find.text(l.replyWithinMinutes(40)));
         await tester.pumpAndSettle();
         await tester.tap(find.text(l.replyWithinMinutes(40)));
         await tester.pumpAndSettle();
-        if (scale == 1) {
+        if (scale == goldenScale) {
           await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/request_$lang.png'));
         }
         await tester.scrollUntilVisible(find.byType(BillSummary), 300, scrollable: find.byType(Scrollable).first);

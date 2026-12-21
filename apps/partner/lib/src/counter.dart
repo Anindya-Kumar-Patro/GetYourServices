@@ -345,7 +345,7 @@ class _ReceiveScreenState extends ConsumerState<ReceiveScreen> {
                 ),
               if (_over) ...[
                 const SizedBox(height: AppSpacing.s16),
-                AppOfferBanner(icon: AppIcons.alert, title: l.overEstimateWarning),
+                AppOfferBanner(icon: AppIcons.alert, title: l.overEstimateWarning, tone: BannerTone.warning),
                 const SizedBox(height: AppSpacing.s12),
                 AppTextField(
                   label: l.overReasonLabel,

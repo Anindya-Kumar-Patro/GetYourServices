@@ -8,6 +8,7 @@ import 'package:gys_partner/main.dart';
 import 'package:gys_partner/src/hours.dart';
 import 'package:gys_partner/src/leave.dart';
 import 'package:gys_shell/gys_shell.dart';
+import 'package:gys_test_support/gys_test_support.dart' show goldenScale;
 import 'package:material_ui/material_ui.dart';
 
 class _Saved implements LanguagePreference {
@@ -421,12 +422,12 @@ void main() {
         await openShopTab(tester);
         await tester.tap(find.byType(SettingsTile).at(3));
         await tester.pumpAndSettle();
-        if (scale == 1) {
+        if (scale == goldenScale) {
           await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/hours_$lang.png'));
         }
         await tester.tap(find.byType(SettingsTile).first);
         await tester.pumpAndSettle();
-        if (scale == 1) {
+        if (scale == goldenScale) {
           await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/hours_day_$lang.png'));
         }
         expect(tester.takeException(), isNull);

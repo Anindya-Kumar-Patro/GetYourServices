@@ -65,6 +65,11 @@ class TolerantGoldenComparator extends LocalFileComparator {
 /// Empty (off) by default. See `tool/audit_shots.sh`.
 const String auditShotsDir = String.fromEnvironment('AUDIT_SHOTS');
 
+/// The text scale whose run captures goldens: 100 % normally, 200 % in audit
+/// mode (so audit screenshots really are at 200 %). Tests that loop over
+/// scales write `if (scale == goldenScale)` around `matchesGoldenFile`.
+final double goldenScale = auditShotsDir.isEmpty ? 1.0 : 2.0;
+
 /// Writes each golden image to [dir] instead of comparing it.
 class AuditShotComparator extends GoldenFileComparator {
   new(this.dir);
