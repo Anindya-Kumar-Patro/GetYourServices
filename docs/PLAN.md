@@ -5,13 +5,14 @@ Source of truth for scope: `docs/SPEC.md` and `docs/sections/SECTION_<n>.md`. Th
 ## Architecture
 
 ```
-apps/customer   Flutter, Android (iOS-ready)      customer app
-apps/partner    Flutter, Android (iOS-ready)      partner app: owner, staff, later delivery mode
+apps/customer   Flutter, Android (iOS-ready) + web /app/   the one Dwaartak app: customer and shop modes (switch in Profile)
 apps/admin      Flutter web → GitHub Pages /admin/  admin + support panel
 apps/gallery    Flutter, Android + web            design-system gallery (never shipped)
 packages/design_system   tokens, theme, components, motif, icons, fonts
 packages/l10n            ARB (en, or, hi), ₹/Indian grouping, IST dates, mm↔in/cm
 packages/core            config, logger (no PII), errors, Result, Supabase + connectivity providers
+packages/shell           startup, sign-in, modes, tabs, Profile, chat, notifications, push
+packages/shop            shop mode: requests, counter, shop setup, staff (was apps/partner until 2026-12-21)
 supabase/                migrations, seed, RLS tests, Edge Functions (Deno/TS)
 ```
 
@@ -24,8 +25,8 @@ supabase/                migrations, seed, RLS tests, Edge Functions (Deno/TS)
 
 | App | Android applicationId |
 |---|---|
-| Customer (Dwaartak) | `in.dwaartak.app` (+ `.dev`, `.staging`) |
-| Partner (Dwaartak Pro) | `in.dwaartak.pro` (+ `.dev`, `.staging`) |
+| Dwaartak (customers and shops, one app since 2026-12-21) | `in.dwaartak.app` (+ `.dev`, `.staging`) |
+| ~~Dwaartak Pro~~ retired, never uploaded | ~~`in.dwaartak.pro`~~ |
 
 Permanent once uploaded to Play. They can still change before the first upload.
 
@@ -50,13 +51,13 @@ Section 2 steps: `docs/sections/SECTION_2.md` (all 12 done, pending review).
 ```sh
 dart pub get                                   # whole workspace, from repo root
 flutter analyze                                # whole workspace (expect zero issues)
-for d in packages/* apps/gallery apps/customer apps/partner apps/admin; do (cd $d && flutter test); done
+for d in packages/* apps/gallery apps/customer apps/admin; do (cd $d && flutter test); done
 # CI runs the tests on a macOS runner, exact (Linux text anti-aliasing differs 0.6-6 %)
 dart format --set-exit-if-changed --output=none .   # CI fails on unformatted code
 git config core.hooksPath .githooks                  # once per clone: pre-commit format + analyze
 
 # Design audit: every golden-tested screen in dark mode at 200 % text (goldens untouched)
-tool/audit_shots.sh partner          # -> build/audit/partner/*.png (also: customer, admin, gallery)
+tool/audit_shots.sh packages/shop    # -> build/audit/shop/*.png (also: apps/customer, apps/admin, apps/gallery)
 
 # Frame timings on a connected phone (profile mode)
 (cd apps/gallery && flutter drive --profile --no-dds -d <device> \

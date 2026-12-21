@@ -5,6 +5,8 @@ import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_shell/src/locale_controller.dart';
+import 'package:gys_shell/src/mode.dart';
+import 'package:gys_shell/src/mode_ui.dart';
 import 'package:gys_shell/src/notifications.dart';
 import 'package:gys_shell/src/push.dart';
 import 'package:gys_shell/src/session.dart';
@@ -203,6 +205,17 @@ class ShellHome extends ConsumerStatefulWidget {
   ConsumerState<ShellHome> createState() => _ShellHomeState();
 }
 
+// Per launch, not per Home: the one app rebuilds Home when it switches mode.
+bool _initialOpenHandled = false;
+Map<String, String>? _pendingPush;
+
+/// Tests: forget which push launched the app.
+@visibleForTesting
+void resetPushOpenState() {
+  _initialOpenHandled = false;
+  _pendingPush = null;
+}
+
 class _ShellHomeState extends ConsumerState<ShellHome> {
   int _index = 0;
   StreamSubscription<Map<String, String>>? _opened;
@@ -211,9 +224,19 @@ class _ShellHomeState extends ConsumerState<ShellHome> {
   void initState() {
     super.initState();
     // Register this device for pushes, and open what a tapped push is about.
-    final push = ref.read(pushServiceProvider(ref.read(appRoleProvider)));
+    final push = ref.read(pushServiceProvider(pushRoleOf(ref)));
     _opened = push.opened.listen(_openPush);
-    unawaited(push.initialOpen().then((d) => d == null ? null : _openPush(d)));
+    // The push that launched the app, once per launch (Home is rebuilt when
+    // the one app switches mode).
+    if (!_initialOpenHandled) {
+      _initialOpenHandled = true;
+      unawaited(push.initialOpen().then((d) => d == null ? null : _openPush(d)));
+    }
+    // A push for the other mode switched mode first; open it now.
+    if (_pendingPush case final data?) {
+      _pendingPush = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openPush(data));
+    }
   }
 
   @override
@@ -227,6 +250,16 @@ class _ShellHomeState extends ConsumerState<ShellHome> {
     final kind = data['kind'];
     final nav = shellNavigatorKey.currentContext;
     if (id == null || kind == null || nav == null || !mounted) return;
+    // The one app: a push for the other mode switches to it, then opens.
+    if (ref.read(dualModeProvider)) {
+      final want = data['audience'] == 'shop' ? AppRole.partner : AppRole.customer;
+      if (want != ref.read(appRoleProvider)) {
+        if (want == AppRole.customer && ref.read(authRepositoryProvider).sharedDeviceSession) return;
+        _pendingPush = data;
+        unawaited(ref.read(appModeProvider.notifier).set(want));
+        return;
+      }
+    }
     ref.invalidate(notificationsProvider);
     unawaited(ref.read(notificationsRepositoryProvider).markRead([id]));
     ref
@@ -247,7 +280,7 @@ class _ShellHomeState extends ConsumerState<ShellHome> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final online = ref.watch(isOnlineProvider).value ?? true;
-    ref.watch(pushRegistrationProvider(ref.watch(appRoleProvider)));
+    ref.watch(pushRegistrationProvider(pushAppOf(ref)));
     final tab = widget.tabs[_index];
     // Android: Back on another tab returns to the first tab; Back there
     // leaves the app.
@@ -302,6 +335,8 @@ class ProfilePlaceholder extends ConsumerWidget {
         return ListView(
           padding: EdgeInsets.fromLTRB(side, AppSpacing.screen, side, AppSpacing.screen),
           children: [
+            // The one app: switch between customer and shop mode, first.
+            if (ref.watch(dualModeProvider)) ...[const ModeSwitchGroup(), const SizedBox(height: AppSpacing.s24)],
             for (final group in top) ...[group, const SizedBox(height: AppSpacing.s24)],
             SettingsGroup(
               children: [

@@ -1528,11 +1528,11 @@
       }
     }
   },
-  "shopSpotImprecise": "Your phone gave only an approximate location. Turn on Precise location for Dwaartak Pro, step near the shop door and try again.",
+  "shopSpotImprecise": "Your phone gave only an approximate location. Turn on Precise location for Dwaartak, step near the shop door and try again.",
   "@shopSpotImprecise": {
     "description": "Register shop: approximate location only"
   },
-  "shopSpotDenied": "Location is off for Dwaartak Pro. Allow it in Settings, or set the location later.",
+  "shopSpotDenied": "Location is off for Dwaartak. Allow it in Settings, or set the location later.",
   "@shopSpotDenied": {
     "description": "Register shop: permission denied"
   },
@@ -2632,7 +2632,7 @@
       }
     }
   },
-  "inviteReadyBody": "Ask them to open Dwaartak Pro, sign in with their mobile, choose “I work at a shop” and enter this code within 48 hours. It works once, only for their number.",
+  "inviteReadyBody": "Ask them to open Dwaartak, sign in with their mobile, go to Profile → Register your shop → “I work at a shop” and enter this code within 48 hours. It works once, only for their number.",
   "@inviteReadyBody": {
     "description": "Invite code screen"
   },
@@ -2640,7 +2640,7 @@
   "@sendOnWhatsApp": {
     "description": "Button"
   },
-  "inviteMessage": "{shop} added you on Dwaartak Pro. Sign in with this mobile, choose “I work at a shop” and enter code {code}. It works for 48 hours.",
+  "inviteMessage": "{shop} added you on Dwaartak. Sign in with this mobile, go to Profile → Register your shop → “I work at a shop” and enter code {code}. It works for 48 hours.",
   "@inviteMessage": {
     "description": "WhatsApp message text",
     "placeholders": {
@@ -5260,5 +5260,55 @@
   "commissionNote": "Completed app orders only, on the work after the app discount (not the pickup fee). Monthly statements come later.",
   "@commissionNote": {
     "description": "Admin commission page note"
+  },
+  "switchToShop": "Switch to shop mode",
+  "@switchToShop": {
+    "description": "Profile (customer mode): open the shop side"
+  },
+  "switchToShopMany": "{count} shops",
+  "@switchToShopMany": {
+    "description": "Profile: how many shops the person works at",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "switchToCustomer": "Switch to customer mode",
+  "@switchToCustomer": {
+    "description": "Profile (shop mode): open the customer side"
+  },
+  "switchToCustomerSub": "Book and track your own orders",
+  "@switchToCustomerSub": {
+    "description": "Profile (shop mode): switch detail"
+  },
+  "registerYourShop": "Register your shop",
+  "@registerYourShop": {
+    "description": "Profile (customer mode, no shop): start shop mode"
+  },
+  "registerYourShopSub": "Own or work at a shop? Get orders on Dwaartak.",
+  "@registerYourShopSub": {
+    "description": "Profile: register / join a shop detail"
+  },
+  "backToCustomer": "Back to customer mode",
+  "@backToCustomer": {
+    "description": "Shop setup start: leave shop mode"
+  },
+  "modeSwitchedShop": "Shop mode",
+  "@modeSwitchedShop": {
+    "description": "Toast after switching to shop mode"
+  },
+  "modeSwitchedCustomer": "Customer mode",
+  "@modeSwitchedCustomer": {
+    "description": "Toast after switching to customer mode"
+  },
+  "modeUnread": "{count} new",
+  "@modeUnread": {
+    "description": "Profile switch tile: unread notifications waiting in the other mode",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

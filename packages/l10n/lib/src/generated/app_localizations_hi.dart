@@ -1058,10 +1058,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get shopSpotImprecise =>
-      'आपके फ़ोन ने सिर्फ़ अनुमानित लोकेशन दी। द्वारतक प्रो के लिए Precise location चालू करें, दुकान के दरवाज़े के पास जाकर फिर कोशिश करें।';
+      'आपके फ़ोन ने सिर्फ़ अनुमानित लोकेशन दी। द्वारतक के लिए Precise location चालू करें, दुकान के दरवाज़े के पास जाकर फिर कोशिश करें।';
 
   @override
-  String get shopSpotDenied => 'द्वारतक प्रो के लिए लोकेशन बंद है। सेटिंग्स में अनुमति दें, या बाद में सेट करें।';
+  String get shopSpotDenied => 'द्वारतक के लिए लोकेशन बंद है। सेटिंग्स में अनुमति दें, या बाद में सेट करें।';
 
   @override
   String get shopSpotUnavailable => 'लोकेशन नहीं मिली। खुली जगह में फिर कोशिश करें, या बाद में सेट करें।';
@@ -1872,14 +1872,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get inviteReadyBody =>
-      'उनसे कहें कि द्वारतक प्रो खोलें, मोबाइल से साइन इन करें, “मैं दुकान में काम करता/करती हूँ” चुनें और 48 घंटे के अंदर यह कोड डालें। यह एक बार, सिर्फ़ उनके नंबर के लिए काम करता है।';
+      'उनसे कहें कि द्वारतक खोलें, मोबाइल से साइन इन करें, प्रोफ़ाइल → अपनी दुकान रजिस्टर करें → “मैं दुकान में काम करता/करती हूँ” चुनें और 48 घंटे के अंदर यह कोड डालें। यह एक बार, सिर्फ़ उनके नंबर के लिए काम करता है।';
 
   @override
   String get sendOnWhatsApp => 'WhatsApp पर भेजें';
 
   @override
   String inviteMessage(String shop, String code) {
-    return '$shop ने आपको द्वारतक प्रो पर जोड़ा है। इसी मोबाइल से साइन इन करें, “मैं दुकान में काम करता/करती हूँ” चुनें और कोड $code डालें। यह 48 घंटे तक चलेगा।';
+    return '$shop ने आपको द्वारतक पर जोड़ा है। इसी मोबाइल से साइन इन करें, प्रोफ़ाइल → अपनी दुकान रजिस्टर करें → “मैं दुकान में काम करता/करती हूँ” चुनें और कोड $code डालें। यह 48 घंटे तक चलेगा।';
   }
 
   @override
@@ -3665,4 +3665,38 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get commissionNote =>
       'सिर्फ़ पूरे हुए ऐप ऑर्डर, ऐप छूट के बाद के काम पर (पिकअप शुल्क नहीं)। मासिक हिसाब बाद में आएगा।';
+
+  @override
+  String get switchToShop => 'दुकान मोड पर जाएँ';
+
+  @override
+  String switchToShopMany(int count) {
+    return '$count दुकानें';
+  }
+
+  @override
+  String get switchToCustomer => 'ग्राहक मोड पर जाएँ';
+
+  @override
+  String get switchToCustomerSub => 'अपने ऑर्डर बुक और ट्रैक करें';
+
+  @override
+  String get registerYourShop => 'अपनी दुकान रजिस्टर करें';
+
+  @override
+  String get registerYourShopSub => 'दुकान है या दुकान पर काम करते हैं? Dwaartak पर ऑर्डर पाएँ।';
+
+  @override
+  String get backToCustomer => 'ग्राहक मोड पर लौटें';
+
+  @override
+  String get modeSwitchedShop => 'दुकान मोड';
+
+  @override
+  String get modeSwitchedCustomer => 'ग्राहक मोड';
+
+  @override
+  String modeUnread(int count) {
+    return '$count नई';
+  }
 }

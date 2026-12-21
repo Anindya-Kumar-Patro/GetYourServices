@@ -1378,11 +1378,11 @@
   "@shopSpotFar": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "shopSpotImprecise": "आपके फ़ोन ने सिर्फ़ अनुमानित लोकेशन दी। द्वारतक प्रो के लिए Precise location चालू करें, दुकान के दरवाज़े के पास जाकर फिर कोशिश करें।",
+  "shopSpotImprecise": "आपके फ़ोन ने सिर्फ़ अनुमानित लोकेशन दी। द्वारतक के लिए Precise location चालू करें, दुकान के दरवाज़े के पास जाकर फिर कोशिश करें।",
   "@shopSpotImprecise": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "shopSpotDenied": "द्वारतक प्रो के लिए लोकेशन बंद है। सेटिंग्स में अनुमति दें, या बाद में सेट करें।",
+  "shopSpotDenied": "द्वारतक के लिए लोकेशन बंद है। सेटिंग्स में अनुमति दें, या बाद में सेट करें।",
   "@shopSpotDenied": {
     "description": "TODO(l10n-review): machine draft"
   },
@@ -2342,7 +2342,7 @@
   "@inviteReadyTitle": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "inviteReadyBody": "उनसे कहें कि द्वारतक प्रो खोलें, मोबाइल से साइन इन करें, “मैं दुकान में काम करता/करती हूँ” चुनें और 48 घंटे के अंदर यह कोड डालें। यह एक बार, सिर्फ़ उनके नंबर के लिए काम करता है।",
+  "inviteReadyBody": "उनसे कहें कि द्वारतक खोलें, मोबाइल से साइन इन करें, प्रोफ़ाइल → अपनी दुकान रजिस्टर करें → “मैं दुकान में काम करता/करती हूँ” चुनें और 48 घंटे के अंदर यह कोड डालें। यह एक बार, सिर्फ़ उनके नंबर के लिए काम करता है।",
   "@inviteReadyBody": {
     "description": "TODO(l10n-review): machine draft"
   },
@@ -2350,7 +2350,7 @@
   "@sendOnWhatsApp": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "inviteMessage": "{shop} ने आपको द्वारतक प्रो पर जोड़ा है। इसी मोबाइल से साइन इन करें, “मैं दुकान में काम करता/करती हूँ” चुनें और कोड {code} डालें। यह 48 घंटे तक चलेगा।",
+  "inviteMessage": "{shop} ने आपको द्वारतक पर जोड़ा है। इसी मोबाइल से साइन इन करें, प्रोफ़ाइल → अपनी दुकान रजिस्टर करें → “मैं दुकान में काम करता/करती हूँ” चुनें और कोड {code} डालें। यह 48 घंटे तक चलेगा।",
   "@inviteMessage": {
     "description": "TODO(l10n-review): machine draft"
   },
@@ -4465,5 +4465,55 @@
   "commissionNote": "सिर्फ़ पूरे हुए ऐप ऑर्डर, ऐप छूट के बाद के काम पर (पिकअप शुल्क नहीं)। मासिक हिसाब बाद में आएगा।",
   "@commissionNote": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "switchToShop": "दुकान मोड पर जाएँ",
+  "@switchToShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "switchToShopMany": "{count} दुकानें",
+  "@switchToShopMany": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "switchToCustomer": "ग्राहक मोड पर जाएँ",
+  "@switchToCustomer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "switchToCustomerSub": "अपने ऑर्डर बुक और ट्रैक करें",
+  "@switchToCustomerSub": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "registerYourShop": "अपनी दुकान रजिस्टर करें",
+  "@registerYourShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "registerYourShopSub": "दुकान है या दुकान पर काम करते हैं? Dwaartak पर ऑर्डर पाएँ।",
+  "@registerYourShopSub": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "backToCustomer": "ग्राहक मोड पर लौटें",
+  "@backToCustomer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeSwitchedShop": "दुकान मोड",
+  "@modeSwitchedShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeSwitchedCustomer": "ग्राहक मोड",
+  "@modeSwitchedCustomer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeUnread": "{count} नई",
+  "@modeUnread": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

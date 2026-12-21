@@ -2,7 +2,8 @@
     <!-- Release builds need this too: Flutter only adds it to debug/profile. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Approximate location snaps Home to the nearest area (coordinates not stored). Precise location is asked
-         only when the customer taps "Use my current location" for a pickup address (saved with that address). -->
+         only when someone taps "Use my current location" (a pickup address, saved with that address) or, in shop
+         mode, "I'm at the shop" (the shop's own door, a public business address). -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <application

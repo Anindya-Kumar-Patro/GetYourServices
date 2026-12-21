@@ -4,13 +4,13 @@ environment:
   sdk: ^3.14.0
 workspace:
   - apps/customer
-  - apps/partner
   - apps/admin
   - apps/gallery
   - packages/core
   - packages/design_system
   - packages/l10n
   - packages/shell
+  - packages/shop
   - packages/test_support
 dev_dependencies:
   very_good_analysis: ^11.0.0

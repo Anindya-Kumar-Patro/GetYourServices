@@ -218,3 +218,9 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S5-59 | Admin reads a chat that nobody reported → not possible | handled | `can_see_thread` (step 1), `bookings_chat.test.sql` |
 | S5-60 | Admin changes a shop's discount → booked orders keep theirs; audited | handled | `admin_orders.test.sql`, S5-1 |
 | S5-61 | Admin pages without MFA → refused | handled | `admin_orders.test.sql` "admins need MFA" |
+| S5-62 | Shop owner wants to book as a customer → Profile → Switch to customer mode (remembered) | handled | `mode_test` shop_owner_switches_both_ways_and_it_is_remembered |
+| S5-63 | Customer taps "Register your shop" by mistake → Back to customer mode | handled | `mode_test` customer_without_shop_registers_from_profile_and_can_go_back |
+| S5-64 | Staff on a shared shop phone (shop code sign-in) → never customer mode | handled | `mode_test` shared_shop_phone_session_stays_in_shop_mode |
+| S5-65 | Push for the other mode tapped → that mode opens, then the order/chat | handled | `mode_test` tapping_a_shop_push_in_customer_mode_opens_shop_mode |
+| S5-66 | One device, both modes → one token gets both audiences; old app tokens only their own | handled | `one_app_push.test.sql` |
+| S5-67 | Person works at several shops → Switch to shop mode shows the count, then the picker | handled | `mode_test` several_shops_show_a_count_then_the_picker |

@@ -1378,11 +1378,11 @@
   "@shopSpotFar": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "shopSpotImprecise": "ଆପଣଙ୍କ ଫୋନ କେବଳ ଆନୁମାନିକ ଅବସ୍ଥାନ ଦେଲା। ଦ୍ୱାରତକ ପ୍ରୋ ପାଇଁ Precise location ଅନ କରନ୍ତୁ, ଦୋକାନ ଦ୍ୱାର ପାଖକୁ ଯାଇ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "shopSpotImprecise": "ଆପଣଙ୍କ ଫୋନ କେବଳ ଆନୁମାନିକ ଅବସ୍ଥାନ ଦେଲା। ଦ୍ୱାରତକ ପାଇଁ Precise location ଅନ କରନ୍ତୁ, ଦୋକାନ ଦ୍ୱାର ପାଖକୁ ଯାଇ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
   "@shopSpotImprecise": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "shopSpotDenied": "ଦ୍ୱାରତକ ପ୍ରୋ ପାଇଁ ଅବସ୍ଥାନ ବନ୍ଦ ଅଛି। ସେଟିଂସରେ ଅନୁମତି ଦିଅନ୍ତୁ, କିମ୍ବା ପରେ ସେଟ କରନ୍ତୁ।",
+  "shopSpotDenied": "ଦ୍ୱାରତକ ପାଇଁ ଅବସ୍ଥାନ ବନ୍ଦ ଅଛି। ସେଟିଂସରେ ଅନୁମତି ଦିଅନ୍ତୁ, କିମ୍ବା ପରେ ସେଟ କରନ୍ତୁ।",
   "@shopSpotDenied": {
     "description": "TODO(l10n-review): machine draft"
   },
@@ -2342,7 +2342,7 @@
   "@inviteReadyTitle": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "inviteReadyBody": "ସେମାନଙ୍କୁ ଦ୍ୱାରତକ ପ୍ରୋ ଖୋଲି, ମୋବାଇଲ୍‌ରେ ସାଇନ୍ ଇନ୍ କରି, “ମୁଁ ଦୋକାନରେ କାମ କରେ” ବାଛି 48 ଘଣ୍ଟା ଭିତରେ ଏହି କୋଡ୍ ଦେବାକୁ କୁହନ୍ତୁ। ଏହା ଥରେ, କେବଳ ତାଙ୍କ ନମ୍ବର ପାଇଁ କାମ କରେ।",
+  "inviteReadyBody": "ସେମାନଙ୍କୁ ଦ୍ୱାରତକ ଖୋଲି, ମୋବାଇଲ୍‌ରେ ସାଇନ୍ ଇନ୍ କରି, ପ୍ରୋଫାଇଲ → ଆପଣଙ୍କ ଦୋକାନ ରେଜିଷ୍ଟର କରନ୍ତୁ → “ମୁଁ ଦୋକାନରେ କାମ କରେ” ବାଛି 48 ଘଣ୍ଟା ଭିତରେ ଏହି କୋଡ୍ ଦେବାକୁ କୁହନ୍ତୁ। ଏହା ଥରେ, କେବଳ ତାଙ୍କ ନମ୍ବର ପାଇଁ କାମ କରେ।",
   "@inviteReadyBody": {
     "description": "TODO(l10n-review): machine draft"
   },
@@ -2350,7 +2350,7 @@
   "@sendOnWhatsApp": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "inviteMessage": "{shop} ଆପଣଙ୍କୁ ଦ୍ୱାରତକ ପ୍ରୋରେ ଯୋଡିଛି। ଏହି ମୋବାଇଲ୍‌ରେ ସାଇନ୍ ଇନ୍ କରି “ମୁଁ ଦୋକାନରେ କାମ କରେ” ବାଛନ୍ତୁ ଓ କୋଡ୍ {code} ଦିଅନ୍ତୁ। 48 ଘଣ୍ଟା ପାଇଁ କାମ କରିବ।",
+  "inviteMessage": "{shop} ଆପଣଙ୍କୁ ଦ୍ୱାରତକରେ ଯୋଡିଛି। ଏହି ମୋବାଇଲ୍‌ରେ ସାଇନ୍ ଇନ୍ କରି ପ୍ରୋଫାଇଲ → ଆପଣଙ୍କ ଦୋକାନ ରେଜିଷ୍ଟର କରନ୍ତୁ → “ମୁଁ ଦୋକାନରେ କାମ କରେ” ବାଛନ୍ତୁ ଓ କୋଡ୍ {code} ଦିଅନ୍ତୁ। 48 ଘଣ୍ଟା ପାଇଁ କାମ କରିବ।",
   "@inviteMessage": {
     "description": "TODO(l10n-review): machine draft"
   },
@@ -4465,5 +4465,55 @@
   "commissionNote": "କେବଳ ସମ୍ପୂର୍ଣ୍ଣ ଆପ୍ ଅର୍ଡର, ଆପ୍ ରିହାତି ପରର କାମ ଉପରେ (ପିକଅପ୍ ଶୁଳ୍କ ନୁହେଁ)। ମାସିକ ହିସାବ ପରେ ଆସିବ।",
   "@commissionNote": {
     "description": "TODO(l10n-review): machine draft"
+  },
+  "switchToShop": "ଦୋକାନ ମୋଡ୍‌କୁ ଯାଆନ୍ତୁ",
+  "@switchToShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "switchToShopMany": "{count}ଟି ଦୋକାନ",
+  "@switchToShopMany": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "switchToCustomer": "ଗ୍ରାହକ ମୋଡ୍‌କୁ ଯାଆନ୍ତୁ",
+  "@switchToCustomer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "switchToCustomerSub": "ନିଜ ଅର୍ଡର ବୁକ୍ ଓ ଟ୍ରାକ୍ କରନ୍ତୁ",
+  "@switchToCustomerSub": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "registerYourShop": "ଆପଣଙ୍କ ଦୋକାନ ରେଜିଷ୍ଟର କରନ୍ତୁ",
+  "@registerYourShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "registerYourShopSub": "ଦୋକାନ ଅଛି ବା ଦୋକାନରେ କାମ କରନ୍ତି? ଦ୍ୱାରତକରେ ଅର୍ଡର ପାଆନ୍ତୁ।",
+  "@registerYourShopSub": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "backToCustomer": "ଗ୍ରାହକ ମୋଡ୍‌କୁ ଫେରନ୍ତୁ",
+  "@backToCustomer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeSwitchedShop": "ଦୋକାନ ମୋଡ୍",
+  "@modeSwitchedShop": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeSwitchedCustomer": "ଗ୍ରାହକ ମୋଡ୍",
+  "@modeSwitchedCustomer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "modeUnread": "{count}ଟି ନୂଆ",
+  "@modeUnread": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

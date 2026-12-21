@@ -11,6 +11,12 @@ Do them in this order; 1–3 take about 10 minutes.
 7. **Whenever you're ready (paused):** Google sign-in keys (Google Cloud OAuth clients), WhatsApp setup, Odia/Hindi translation review, area centre check.
 8. ~~Review Section 4 and say "start Section 5"~~ (started 2026-12-09).
 
+## One app: customer and shop modes (2026-12-21, waiting for your review)
+- Steps 1–4 ✅ (plan and details: `docs/sections/SECTION_5_MERGE.md`, decisions in DECISIONS). One Android app "Dwaartak" (`in.dwaartak.app`) and one web app `/app/`; Profile → "Switch to shop mode" / "Switch to customer mode"; no shop yet → "Register your shop". `apps/partner` removed; shop screens live in `packages/shop`.
+- Database: `one_app_push` migration pushed to dev; pgTAP 818 in 30 files.
+- **Checks:** shell 155 (13 new for modes), shop 135, customer 112, admin 19, gallery 113, design system 116, core 44, l10n 15, test support 4; analyze and format clean.
+- **Step 5 (your phone check):** install, sign in with a shop owner's test number → opens in shop mode; Profile → Switch to customer mode → book at another shop; a customer number → Profile → Register your shop → Back to customer mode; a push for the other mode opens that mode. Then uninstall "Dwaartak Pro dev".
+
 ## Section 5 — Quick jobs + chat (done 2026-12-16, waiting for your phone check)
 - Plan approved: `docs/sections/SECTION_5.md`. Booking + chat; no payments through Dwaartak yet (customers pay the shop directly, "Pay the shop by UPI" link); shop-chosen app discount; pickup free / paid as the shop decides; push notifications.
 - Step 1 ✅ data (pushed to dev, 2026-12-09): two migrations, `bookings_bill_commission` and `chat_notifications`.

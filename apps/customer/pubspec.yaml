@@ -16,6 +16,7 @@ dependencies:
   gys_design_system: any
   gys_l10n: any
   gys_shell: any
+  gys_shop: any
   lucide_icons_flutter: ^4.0.5
   material_ui: ^1.11.1
 

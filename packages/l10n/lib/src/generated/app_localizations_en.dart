@@ -1063,10 +1063,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopSpotImprecise =>
-      'Your phone gave only an approximate location. Turn on Precise location for Dwaartak Pro, step near the shop door and try again.';
+      'Your phone gave only an approximate location. Turn on Precise location for Dwaartak, step near the shop door and try again.';
 
   @override
-  String get shopSpotDenied => 'Location is off for Dwaartak Pro. Allow it in Settings, or set the location later.';
+  String get shopSpotDenied => 'Location is off for Dwaartak. Allow it in Settings, or set the location later.';
 
   @override
   String get shopSpotUnavailable => 'Couldn’t get the location. Try again in the open, or set it later.';
@@ -1875,14 +1875,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inviteReadyBody =>
-      'Ask them to open Dwaartak Pro, sign in with their mobile, choose “I work at a shop” and enter this code within 48 hours. It works once, only for their number.';
+      'Ask them to open Dwaartak, sign in with their mobile, go to Profile → Register your shop → “I work at a shop” and enter this code within 48 hours. It works once, only for their number.';
 
   @override
   String get sendOnWhatsApp => 'Send on WhatsApp';
 
   @override
   String inviteMessage(String shop, String code) {
-    return '$shop added you on Dwaartak Pro. Sign in with this mobile, choose “I work at a shop” and enter code $code. It works for 48 hours.';
+    return '$shop added you on Dwaartak. Sign in with this mobile, go to Profile → Register your shop → “I work at a shop” and enter code $code. It works for 48 hours.';
   }
 
   @override
@@ -3669,4 +3669,38 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get commissionNote =>
       'Completed app orders only, on the work after the app discount (not the pickup fee). Monthly statements come later.';
+
+  @override
+  String get switchToShop => 'Switch to shop mode';
+
+  @override
+  String switchToShopMany(int count) {
+    return '$count shops';
+  }
+
+  @override
+  String get switchToCustomer => 'Switch to customer mode';
+
+  @override
+  String get switchToCustomerSub => 'Book and track your own orders';
+
+  @override
+  String get registerYourShop => 'Register your shop';
+
+  @override
+  String get registerYourShopSub => 'Own or work at a shop? Get orders on Dwaartak.';
+
+  @override
+  String get backToCustomer => 'Back to customer mode';
+
+  @override
+  String get modeSwitchedShop => 'Shop mode';
+
+  @override
+  String get modeSwitchedCustomer => 'Customer mode';
+
+  @override
+  String modeUnread(int count) {
+    return '$count new';
+  }
 }

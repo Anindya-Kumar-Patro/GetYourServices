@@ -12,7 +12,6 @@ import 'package:material_ui/material_ui.dart';
 ///   cd packages/design_system
 ///   flutter test test/tool/brand_assets_test.dart --dart-define=RENDER_BRAND=true
 ///   cd ../../apps/customer && dart run flutter_launcher_icons && dart run flutter_native_splash:create
-///   (same in apps/partner)
 void main() {
   const render = bool.fromEnvironment('RENDER_BRAND');
   final ivory = AppColors.light.bg;

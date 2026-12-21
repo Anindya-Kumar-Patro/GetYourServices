@@ -273,6 +273,19 @@ Model:
 - **Blank test numbers** +91 90000 00010–12 (no seed data) to see first-time setup and try linking.
 - **Advisor note:** the one remaining advisor warning is "leaked password protection" (an Auth password setting). Dwaartak has no passwords; left as is.
 
+## 2026-12-21 · One app for customers and shops (docs/sections/SECTION_5_MERGE.md)
+- **User decision:** one Play app instead of two, so one closed test (12 testers for 14 days) covers everyone, and shop owners can also book as customers. Shape: one app, switch in Profile (like Airbnb hosting); now, before Section 6; the web merges into one `/app/` too.
+- **Kept `in.dwaartak.app`** (and `apps/customer`'s folder name, to avoid churn): `in.dwaartak.pro` was never uploaded to Play, so nothing is lost. The shop screens moved to `packages/shop` (gys_shop), unchanged.
+- **Mode = which tabs and gate the shell shows** (`appModeProvider`, stored on the device with shared_preferences like the language). `appRoleProvider` is now overridden with the current mode, so everything that already asked "customer or shop?" (consents source, notifications audience, sign-in options, the shop gate) follows the mode with no other change. The gate is keyed by mode, so switching rebuilds Home from scratch: no state leaks between modes.
+- **First launch:** customer mode, except someone who already works at a shop, who starts in shop mode (applied once memberships load; never overrides a stored choice). A web link `?mode=shop|customer` wins on that load.
+- **Shared shop phone:** a session from shop code + EMP ID + password (JWT `amr` = password, set by the server) always stays in shop mode and hides "Switch to customer", so a shared counter phone never shows a staff member's own orders or addresses. Read from the token, not stored on the device.
+- **"Register your shop"** in customer Profile opens shop mode's existing start page (register, or join with a code); "Back to customer mode" on the start, picker and join pages undoes a mistaken tap.
+- **Push:** the one app registers its device once as app `both` (new allowed value) and the queue sends every audience to `both` tokens; old `customer`/`partner` tokens keep working for builds still installed. Pushes already carried `audience`; a tap on a push for the other mode switches mode, then opens it (kept across the Home rebuild). The launch push is handled once per launch, not once per Home. Firebase: one Android app id (the customer one); the shop app's id is no longer read.
+- **Unread elsewhere:** the Switch tile shows "N new" for unread notifications in the other mode (text, not a dot).
+- **Google sign-in** now shows in the one app (it was customer-only); a Google account still confirms a mobile first, so the staff rule "tied to a verified number" holds.
+- **Copy:** invite texts now say "open Dwaartak … Profile → Register your shop → I work at a shop" (en/or/hi; or/hi stay machine drafts).
+- **Web:** `/pro/` forwards to `/app/?mode=shop` (a tiny page, since GitHub Pages has no redirects; `_redirects` has a 301 for Cloudflare). Website buttons open `?mode=shop` / `?mode=customer`. Known: reloading a page opened with `?mode=` reapplies it; changing the address bar needs web-only interop, not worth it yet.
+
 ## 2026-12-16 · Section 5 step 9 (audit and polish)
 - **Impeccable audit (native, Android), Section 5 screens:** booking, order page, What to pay, chat, saved addresses, notifications (customer); requests, counter, hand-over, chats (shop); orders, reports, commission (admin). Evidence: dark mode at 200 % text in English, Odia and Hindi (`tool/audit_shots.sh`), the 200 % no-overflow tests, and the light goldens. Score: accessibility 3, performance 3, theming 4, platform 3, adaptivity 3 = **16/20, Good**.
 - **Fixed:**

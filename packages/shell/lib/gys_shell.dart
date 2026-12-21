@@ -4,6 +4,8 @@ library;
 export 'src/chat.dart';
 export 'src/external_links.dart';
 export 'src/locale_controller.dart';
+export 'src/mode.dart';
+export 'src/mode_ui.dart';
 export 'src/notifications.dart';
 export 'src/orders_ui.dart';
 export 'src/push.dart';

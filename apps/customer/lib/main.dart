@@ -6,6 +6,7 @@ import 'package:gys_customer/src/home_screen.dart';
 import 'package:gys_customer/src/orders_screen.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_shell/gys_shell.dart';
+import 'package:gys_shop/gys_shop.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,6 +14,9 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   // Keep only the Lucide glyphs we use in release builds.
   LucideIcons.forceCompileTimeTreeShaking();
+  // The website's "Sign in as partner" opens /app/?mode=shop (and the old
+  // /pro/ address forwards there); "?mode=customer" opens customer mode.
+  AppModeController.linkMode = modeFromLink(Uri.base);
   runApp(
     ProviderScope(
       child: GysShellApp(
@@ -20,6 +24,11 @@ void main() {
         packageName: 'in.dwaartak.app',
         tabs: tabs,
         openNotification: openCustomerNotification,
+        // One app for customers and shops (docs/sections/SECTION_5_MERGE.md):
+        // Profile switches between the two.
+        shopTabs: shopTabs,
+        openShopNotification: openShopNotification,
+        registerShop: (_) => const RegisterShopScreen(),
       ),
     ),
   );

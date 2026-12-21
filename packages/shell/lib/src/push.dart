@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatf
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show NotifierProviderFamily, ProviderFamily;
 import 'package:gys_core/gys_core.dart';
+import 'package:gys_shell/src/mode.dart';
 import 'package:gys_shell/src/session.dart';
 
 /// Firebase client values, passed with `--dart-define-from-file` (public by
@@ -20,7 +21,6 @@ abstract final class PushConfig {
   static const webAppId = String.fromEnvironment('FIREBASE_WEB_APP_ID');
   static const vapidKey = String.fromEnvironment('FIREBASE_VAPID_KEY');
   static const androidCustomerAppId = String.fromEnvironment('FIREBASE_ANDROID_APP_ID_CUSTOMER');
-  static const androidPartnerAppId = String.fromEnvironment('FIREBASE_ANDROID_APP_ID_PARTNER');
 
   /// Null when this build has no Firebase values for this platform.
   static FirebaseOptions? options(AppRole role) {
@@ -36,9 +36,14 @@ abstract final class PushConfig {
       );
     }
     if (defaultTargetPlatform != TargetPlatform.android) return null;
-    final appId = role == AppRole.partner ? androidPartnerAppId : androidCustomerAppId;
-    if (androidApiKey.isEmpty || appId.isEmpty) return null;
-    return FirebaseOptions(apiKey: androidApiKey, appId: appId, messagingSenderId: senderId, projectId: projectId);
+    // One Android app (in.dwaartak.app) for customers and shops.
+    if (androidApiKey.isEmpty || androidCustomerAppId.isEmpty) return null;
+    return const FirebaseOptions(
+      apiKey: androidApiKey,
+      appId: androidCustomerAppId,
+      messagingSenderId: senderId,
+      projectId: projectId,
+    );
   }
 
   /// The web service worker, with the config in its URL (it can't read
@@ -149,13 +154,28 @@ final ProviderFamily<PushService, AppRole> pushServiceProvider = Provider.family
 
 /// Keeps this device's token registered for the signed-in person and this
 /// app, and forgets it on sign-out ([signOutAndForgetDevice]).
-final NotifierProviderFamily<PushRegistration, String?, AppRole> pushRegistrationProvider =
-    NotifierProvider.family<PushRegistration, String?, AppRole>(PushRegistration.new);
+/// Keyed by the server's app name: 'customer', 'partner', or 'both' (the one
+/// Dwaartak app, which gets pushes for both modes): [pushAppOf].
+final NotifierProviderFamily<PushRegistration, String?, String> pushRegistrationProvider =
+    NotifierProvider.family<PushRegistration, String?, String>(PushRegistration.new);
+
+/// Which Firebase app this build is (the one app uses the customer app's
+/// id: it is the same Android package, in.dwaartak.app).
+AppRole pushRoleOf(WidgetRef ref) => ref.read(dualModeProvider) ? AppRole.customer : ref.read(appRoleProvider);
+
+/// How this device registers with the server (see [pushRegistrationProvider]).
+String pushAppOf(WidgetRef ref) => ref.read(dualModeProvider)
+    ? 'both'
+    : ref.read(appRoleProvider) == AppRole.partner
+    ? 'partner'
+    : 'customer';
 
 class PushRegistration extends Notifier<String?> {
-  new(this.role);
+  new(this._app);
 
-  final AppRole role;
+  final String _app;
+
+  AppRole get role => _app == 'partner' ? AppRole.partner : AppRole.customer;
   StreamSubscription<String>? _refresh;
 
   @override
@@ -165,8 +185,6 @@ class PushRegistration extends Notifier<String?> {
     if (uid != null) unawaited(_register());
     return null;
   }
-
-  String get _app => role == AppRole.partner ? 'partner' : 'customer';
 
   Future<void> _register() async {
     final push = ref.read(pushServiceProvider(role));
@@ -199,6 +217,6 @@ class PushRegistration extends Notifier<String?> {
 /// Sign out, after telling the server this device no longer gets this
 /// person's pushes (a shared phone must not show someone else's orders).
 Future<void> signOutAndForgetDevice(WidgetRef ref) async {
-  await ref.read(pushRegistrationProvider(ref.read(appRoleProvider)).notifier).forget();
+  await ref.read(pushRegistrationProvider(pushAppOf(ref)).notifier).forget();
   await ref.read(authRepositoryProvider).signOut();
 }

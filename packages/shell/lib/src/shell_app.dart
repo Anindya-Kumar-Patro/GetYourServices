@@ -1,8 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gys_core/gys_core.dart' show AppRole;
+import 'package:gys_core/gys_core.dart' show AppRole, authRepositoryProvider, currentUserIdProvider;
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_shell/src/locale_controller.dart';
+import 'package:gys_shell/src/mode.dart';
 import 'package:gys_shell/src/notifications.dart';
 import 'package:gys_shell/src/screens.dart';
 import 'package:gys_shell/src/session.dart';
@@ -27,8 +28,18 @@ class GysShellApp extends ConsumerWidget {
     this.role = AppRole.customer,
     this.registerShop,
     this.openNotification,
+    this.shopTabs,
+    this.openShopNotification,
     super.key,
   });
+
+  /// Set in the one Dwaartak app: shop mode's tabs. The app then switches
+  /// between [tabs] (customer) and these by [appModeProvider], and [role]
+  /// is ignored.
+  final List<ShellTab>? shopTabs;
+
+  /// What a tapped shop notification opens (with [shopTabs]).
+  final NotificationOpener? openShopNotification;
 
   /// What a tapped notification opens (an order, a request).
   final NotificationOpener? openNotification;
@@ -52,11 +63,25 @@ class GysShellApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final chosen = ref.watch(localeProvider);
     final locale = chosen ?? deviceLocale(context);
+    final shop = shopTabs;
+    final dual = shop != null;
+    ref.watch(currentUserIdProvider); // re-check the session's kind on sign-in / out
+    final shared = dual && ref.watch(authRepositoryProvider).sharedDeviceSession;
+    final mode = !dual ? role : (shared ? AppRole.partner : ref.watch(appModeProvider));
+    if (dual) {
+      // First sign-in on this device: someone who works at a shop starts in
+      // shop mode (never overrides a choice).
+      ref.listen(membershipsProvider, (_, next) {
+        if (next.value?.valueOrNull case final shops?) ref.read(appModeProvider.notifier).suggestFor(shops);
+      });
+    }
+    final isShop = mode == AppRole.partner;
     return ProviderScope(
       overrides: [
-        appRoleProvider.overrideWithValue(role),
+        appRoleProvider.overrideWithValue(mode),
+        dualModeProvider.overrideWithValue(dual),
         registerShopBuilderProvider.overrideWithValue(registerShop),
-        notificationOpenerProvider.overrideWithValue(openNotification),
+        notificationOpenerProvider.overrideWithValue(isShop && dual ? openShopNotification : openNotification),
       ],
       child: MaterialApp(
         navigatorKey: shellNavigatorKey,
@@ -67,14 +92,14 @@ class GysShellApp extends ConsumerWidget {
         localizationsDelegates: GysLocales.delegates,
         theme: AppTheme.light(locale),
         darkTheme: AppTheme.dark(locale),
-        home: _StartupGate(packageName: packageName, tabs: tabs),
+        home: _StartupGate(key: ValueKey(mode), packageName: packageName, tabs: isShop && shop != null ? shop : tabs),
       ),
     );
   }
 }
 
 class _StartupGate extends ConsumerWidget {
-  const new({required this.packageName, required this.tabs});
+  const new({required this.packageName, required this.tabs, super.key});
 
   final String packageName;
   final List<ShellTab> tabs;

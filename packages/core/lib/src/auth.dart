@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/src/app_failure.dart';
@@ -39,6 +40,11 @@ abstract interface class AuthRepository {
 
   /// Whether this build can offer Google (a client id was configured).
   bool get googleAvailable;
+
+  /// True when the current session came from shop code + EMP ID + password
+  /// (a shared shop phone): the app then stays in shop mode. Read from the
+  /// access token's `amr` (sign-in method), which the server sets.
+  bool get sharedDeviceSession;
 
   /// Google's account sheet, then a Supabase session. Ok(false) = the
   /// person closed the sheet.
@@ -151,6 +157,20 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   bool get googleAvailable => _google != null;
+
+  @override
+  bool get sharedDeviceSession {
+    final token = _client.auth.currentSession?.accessToken;
+    if (token == null) return false;
+    try {
+      final part = token.split('.')[1];
+      final claims = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(part)))) as Map<String, dynamic>;
+      final amr = (claims['amr'] as List?) ?? const [];
+      return amr.any((m) => m is Map && m['method'] == 'password');
+    } on Object {
+      return false;
+    }
+  }
 
   @override
   Future<Result<bool>> signInWithGoogle() async {

@@ -7,8 +7,8 @@ Started 2026-12-08 at the user's request: a fast front page with "Sign in as cus
 | Path | What | Source |
 |---|---|---|
 | `/` · `/or/` · `/hi/` | Front page in English, Odia, Hindi (static HTML, no framework) | `apps/website/src/template.html` + `src/strings/<lang>.json`, built by `apps/website/build.mjs` |
-| `/app/` | Customer app in the browser (Flutter web, same code as Android) | `apps/customer` |
-| `/pro/` | Shop app, Dwaartak Pro, in the browser | `apps/partner` |
+| `/app/` | Dwaartak in the browser (Flutter web, same code as Android): customer and shop modes; `?mode=shop` / `?mode=customer` opens a mode | `apps/customer` + `packages/shop` |
+| `/pro/` | Old shop-app address: forwards to `/app/?mode=shop` (a small page for GitHub Pages; a 301 in `_redirects`) | `tool/build_site.sh` |
 | `/admin/` | Admin website (email + password + authenticator; not indexed) | `apps/admin` |
 
 Build everything into `apps/website/public` (the folder to host):

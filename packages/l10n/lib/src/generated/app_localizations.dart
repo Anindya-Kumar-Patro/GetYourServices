@@ -1998,13 +1998,13 @@ abstract class AppLocalizations {
   /// Register shop: approximate location only
   ///
   /// In en, this message translates to:
-  /// **'Your phone gave only an approximate location. Turn on Precise location for Dwaartak Pro, step near the shop door and try again.'**
+  /// **'Your phone gave only an approximate location. Turn on Precise location for Dwaartak, step near the shop door and try again.'**
   String get shopSpotImprecise;
 
   /// Register shop: permission denied
   ///
   /// In en, this message translates to:
-  /// **'Location is off for Dwaartak Pro. Allow it in Settings, or set the location later.'**
+  /// **'Location is off for Dwaartak. Allow it in Settings, or set the location later.'**
   String get shopSpotDenied;
 
   /// Register shop: no fix
@@ -3444,7 +3444,7 @@ abstract class AppLocalizations {
   /// Invite code screen
   ///
   /// In en, this message translates to:
-  /// **'Ask them to open Dwaartak Pro, sign in with their mobile, choose “I work at a shop” and enter this code within 48 hours. It works once, only for their number.'**
+  /// **'Ask them to open Dwaartak, sign in with their mobile, go to Profile → Register your shop → “I work at a shop” and enter this code within 48 hours. It works once, only for their number.'**
   String get inviteReadyBody;
 
   /// Button
@@ -3456,7 +3456,7 @@ abstract class AppLocalizations {
   /// WhatsApp message text
   ///
   /// In en, this message translates to:
-  /// **'{shop} added you on Dwaartak Pro. Sign in with this mobile, choose “I work at a shop” and enter code {code}. It works for 48 hours.'**
+  /// **'{shop} added you on Dwaartak. Sign in with this mobile, go to Profile → Register your shop → “I work at a shop” and enter code {code}. It works for 48 hours.'**
   String inviteMessage(String shop, String code);
 
   /// Screen title
@@ -6626,6 +6626,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Completed app orders only, on the work after the app discount (not the pickup fee). Monthly statements come later.'**
   String get commissionNote;
+
+  /// Profile (customer mode): open the shop side
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to shop mode'**
+  String get switchToShop;
+
+  /// Profile: how many shops the person works at
+  ///
+  /// In en, this message translates to:
+  /// **'{count} shops'**
+  String switchToShopMany(int count);
+
+  /// Profile (shop mode): open the customer side
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to customer mode'**
+  String get switchToCustomer;
+
+  /// Profile (shop mode): switch detail
+  ///
+  /// In en, this message translates to:
+  /// **'Book and track your own orders'**
+  String get switchToCustomerSub;
+
+  /// Profile (customer mode, no shop): start shop mode
+  ///
+  /// In en, this message translates to:
+  /// **'Register your shop'**
+  String get registerYourShop;
+
+  /// Profile: register / join a shop detail
+  ///
+  /// In en, this message translates to:
+  /// **'Own or work at a shop? Get orders on Dwaartak.'**
+  String get registerYourShopSub;
+
+  /// Shop setup start: leave shop mode
+  ///
+  /// In en, this message translates to:
+  /// **'Back to customer mode'**
+  String get backToCustomer;
+
+  /// Toast after switching to shop mode
+  ///
+  /// In en, this message translates to:
+  /// **'Shop mode'**
+  String get modeSwitchedShop;
+
+  /// Toast after switching to customer mode
+  ///
+  /// In en, this message translates to:
+  /// **'Customer mode'**
+  String get modeSwitchedCustomer;
+
+  /// Profile switch tile: unread notifications waiting in the other mode
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String modeUnread(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

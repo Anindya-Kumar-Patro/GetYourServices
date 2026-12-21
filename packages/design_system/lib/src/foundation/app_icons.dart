@@ -96,6 +96,9 @@ abstract final class AppIcons {
   static const IconData discount = LucideIcons300.badgePercent;
   static const IconData pickup = LucideIcons300.truck;
   static const IconData shop = LucideIcons300.store;
+
+  // Modes (one app, customer and shop)
+  static const IconData switchMode = LucideIcons300.arrowLeftRight;
   static const IconData notes = LucideIcons300.notebookPen;
   static const IconData waiting = LucideIcons300.hourglass;
   static const IconData send = LucideIcons300.send;

@@ -79,9 +79,13 @@ class FakeAuthRepository implements AuthRepository {
     final uid = staffLogins[(shopCode.toUpperCase(), employeeCode.toUpperCase(), password)];
     if (uid == null) return const Err(ValidationFailure(field: 'staff_login'));
     _uid = uid;
+    sharedDeviceSession = true;
     _changes.add(_uid);
     return const Ok(null);
   }
+
+  @override
+  bool sharedDeviceSession = false;
 
   @override
   Future<Result<void>> setPassword(String password) async {
@@ -95,6 +99,7 @@ class FakeAuthRepository implements AuthRepository {
   Future<void> signOut() async {
     calls.add('signOut');
     _uid = null;
+    sharedDeviceSession = false;
     _changes.add(null);
   }
 

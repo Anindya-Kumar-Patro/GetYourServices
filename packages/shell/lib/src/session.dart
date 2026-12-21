@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
+import 'package:gys_shell/src/mode.dart';
+import 'package:gys_shell/src/mode_ui.dart';
 import 'package:gys_shell/src/push.dart';
 import 'package:gys_shell/src/screens.dart' show BottomActionColumn;
 import 'package:gys_shell/src/shop_code_sign_in.dart';
@@ -371,8 +373,11 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     final sentTo = _sentTo;
     // Customers only (decided 2026-12-06): shop staff sign in by mobile, since
     // invites and employee IDs are tied to the verified number.
+    // The one app shows both: Google for customers, the shop code for staff
+    // on a shared shop phone.
+    final dual = ref.watch(dualModeProvider);
     final showGoogle =
-        ref.watch(appRoleProvider) == AppRole.customer && ref.watch(authRepositoryProvider).googleAvailable;
+        (dual || ref.watch(appRoleProvider) == AppRole.customer) && ref.watch(authRepositoryProvider).googleAvailable;
 
     if (sentTo == null) {
       return FormPage(
@@ -402,7 +407,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 onPressed: _busy ? null : _google,
               ),
             ],
-            if (ref.watch(appRoleProvider) == AppRole.partner) ...[
+            if (dual || ref.watch(appRoleProvider) == AppRole.partner) ...[
               const SizedBox(height: AppSpacing.s4),
               AppButton(
                 label: l.shopCodeSignInLink,
@@ -956,6 +961,7 @@ class PartnerStartScreen extends ConsumerWidget {
             ),
           ],
         ),
+        const BackToCustomerButton(),
       ],
     );
   }
@@ -1073,6 +1079,7 @@ class ShopPickerScreen extends ConsumerWidget {
               ),
           ],
         ),
+        const BackToCustomerButton(),
       ],
     );
   }
