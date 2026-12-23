@@ -1618,8 +1618,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get agreementIntro => 'दुकान मंज़ूरी के लिए भेजने से पहले इसे पढ़ें।';
 
   @override
-  String agreementP1(String rate) {
-    return 'कमीशन: ऐप से पूरे हुए हर ऑर्डर का $rate% द्वारतक लेता है, आपकी दी गई छूट के बाद। ख़ुद दर्ज किए गए सीधे आए ऑर्डर मुफ़्त हैं।';
+  String agreementP1(String fee) {
+    return 'मासिक शुल्क: महीने का $fee, दुकान लाइव होने के अगले महीने से (वह पहला महीना मुफ़्त)। आपके ऑर्डर पर कोई कमीशन नहीं, और खुद दर्ज किए वॉक-इन ऑर्डर पर कुछ अतिरिक्त नहीं।';
   }
 
   @override
@@ -1645,7 +1645,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'छोड़ना: आप कभी भी द्वारतक छोड़ सकते हैं। पहले से स्वीकार किए ऑर्डर पूरे करने होंगे, या ग्राहक के साथ रद्द करने होंगे।';
 
   @override
-  String get agreementP8 => 'बदलाव: कमीशन बढ़ने पर, लागू होने से पहले आपसे फिर से मंज़ूरी माँगी जाएगी।';
+  String get agreementP8 => 'बदलाव: शुल्क बदलने पर, लागू होने से पहले आपसे फिर से स्वीकार करने को कहा जाएगा।';
 
   @override
   String agreementDraftNote(String version) {
@@ -2220,7 +2220,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sectionStaffAdmin => 'मालिक और कर्मचारी';
 
   @override
-  String get sectionMoney => 'कमीशन और अनुबंध';
+  String get sectionMoney => 'शुल्क और अनुबंध';
 
   @override
   String get sectionTaxIds => 'GST, उद्यम और UPI';
@@ -2253,25 +2253,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get docKindOther => 'अन्य दस्तावेज़';
 
   @override
-  String commissionLine(String rate) {
-    return 'कमीशन $rate%';
-  }
-
-  @override
-  String get changeCommission => 'कमीशन बदलें';
-
-  @override
-  String get fieldCommission => 'नई दर (8 से 12 %)';
-
-  @override
-  String get commissionError => '8 से 12 लिखें।';
-
-  @override
-  String get commissionFrom => 'आज से नए ऑर्डर पर लागू; बढ़ाने पर मालिक से फिर मंज़ूरी माँगी जाती है।';
-
-  @override
-  String agreementLine(String version, String date, String rate) {
-    return 'अनुबंध $version $date को $rate% पर स्वीकार';
+  String agreementLine(String version, String date) {
+    return 'अनुबंध $version $date को स्वीकार';
   }
 
   @override
@@ -3541,9 +3524,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get navReports => 'शिकायतें';
 
   @override
-  String get navCommission => 'कमीशन';
-
-  @override
   String get dashOrdersToday => 'आज के ऑर्डर';
 
   @override
@@ -3592,7 +3572,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get issueResolveTitle => 'ग्राहक को जवाब दें';
 
   @override
-  String get issueResolveBody => 'ग्राहक आपका जवाब देखेंगे। रुका हुआ ऑर्डर पूरा होगा और कमीशन दर्ज होगा।';
+  String get issueResolveBody => 'ग्राहक आपका जवाब देखेगा। रुका हुआ ऑर्डर पूरा हो जाएगा।';
 
   @override
   String get issueReview => 'देखा जा रहा है चिह्नित करें';
@@ -3634,24 +3614,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get fieldDiscount => 'छूट (0–30 %)';
 
   @override
-  String get commissionByMonth => 'महीने के हिसाब से कमीशन';
-
-  @override
-  String commissionRow(String month, int orders, String base, String commission) {
-    return '$month: $orders ऑर्डर · छूट के बाद $base · कमीशन $commission';
-  }
-
-  @override
   String get colShop => 'दुकान';
-
-  @override
-  String get colOrders => 'ऑर्डर';
-
-  @override
-  String get colBase => 'छूट के बाद';
-
-  @override
-  String get colCommission => 'कमीशन';
 
   @override
   String get totalLabel => 'कुल';
@@ -3661,10 +3624,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get nextMonth => 'अगला महीना';
-
-  @override
-  String get commissionNote =>
-      'सिर्फ़ पूरे हुए ऐप ऑर्डर, ऐप छूट के बाद के काम पर (पिकअप शुल्क नहीं)। मासिक हिसाब बाद में आएगा।';
 
   @override
   String get switchToShop => 'दुकान मोड पर जाएँ';
@@ -3698,5 +3657,96 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String modeUnread(int count) {
     return '$count नई';
+  }
+
+  @override
+  String get feeTitle => 'मासिक शुल्क';
+
+  @override
+  String feeIntro(String fee) {
+    return 'महीने का $fee, आपके ऑर्डर पर कोई कमीशन नहीं। जिस महीने दुकान लाइव होती है, वह मुफ़्त है।';
+  }
+
+  @override
+  String feeSummaryDue(String amount) {
+    return '$amount बाकी';
+  }
+
+  @override
+  String get feeAllPaid => 'सब चुका दिया';
+
+  @override
+  String get feeNotStarted => 'लाइव होने के अगले महीने से शुरू';
+
+  @override
+  String get feeNone => 'अभी कुछ नहीं देना। दुकान लाइव होने के अगले महीने से शुल्क शुरू होगा।';
+
+  @override
+  String get feeStatusDue => 'बाकी';
+
+  @override
+  String get feeStatusPaid => 'चुकाया';
+
+  @override
+  String get feeStatusWaived => 'माफ़';
+
+  @override
+  String feePayUpi(String amount) {
+    return 'UPI से $amount चुकाएँ';
+  }
+
+  @override
+  String get feePayNote => 'पैसे पहुँचने पर द्वारतक इसे चुकाया हुआ दिखाएगा, आमतौर पर एक दिन में।';
+
+  @override
+  String get feeNoUpi => 'कैसे चुकाना है, द्वारतक आपको बताएगा।';
+
+  @override
+  String get feeLoadError => 'मासिक शुल्क लोड नहीं हुआ। कनेक्शन जाँचकर फिर कोशिश करें।';
+
+  @override
+  String feeUpiNote(String shop, String month) {
+    return 'Dwaartak fee $shop $month';
+  }
+
+  @override
+  String get navFees => 'मासिक शुल्क';
+
+  @override
+  String get feesNote =>
+      'हर दुकान ₹99 महीना, लाइव होने के अगले महीने से। पैसे आने पर चुकाया दर्ज करें; बाकी रहने पर अपने-आप कुछ नहीं होता।';
+
+  @override
+  String feesSummary(int paid, int due, int waived) {
+    return '$paid चुकाया · $due बाकी · $waived माफ़';
+  }
+
+  @override
+  String get feeMarkPaid => 'चुकाया दर्ज करें';
+
+  @override
+  String get feeWaive => 'माफ़ करें';
+
+  @override
+  String get feeMarkDue => 'फिर से बाकी करें';
+
+  @override
+  String get feeHowPaid => 'कैसे चुकाया?';
+
+  @override
+  String get feeMethodUpi => 'UPI';
+
+  @override
+  String get feeMethodCash => 'नकद';
+
+  @override
+  String get feeMethodOther => 'अन्य';
+
+  @override
+  String get feeReasonPaid => 'UPI रेफ़रेंस या किसने लिया, लिखें।';
+
+  @override
+  String shopFeeLine(String status) {
+    return 'मासिक शुल्क: $status';
   }
 }

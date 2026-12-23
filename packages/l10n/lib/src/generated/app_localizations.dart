@@ -2985,11 +2985,11 @@ abstract class AppLocalizations {
   /// **'Please read this before sending your shop for approval.'**
   String get agreementIntro;
 
-  /// Agreement point
+  /// Agreement point 1: the monthly fee (2026-12-23: ₹99, no commission)
   ///
   /// In en, this message translates to:
-  /// **'Commission: Dwaartak takes {rate}% of each order completed through the app, worked out after any discount you give. Walk-in orders you record yourself are free.'**
-  String agreementP1(String rate);
+  /// **'Monthly fee: {fee} a month, starting the month after your shop goes live (that first month is free). There is no commission on your orders, and walk-in orders you record yourself cost nothing extra.'**
+  String agreementP1(String fee);
 
   /// Agreement point
   ///
@@ -3030,7 +3030,7 @@ abstract class AppLocalizations {
   /// Agreement point
   ///
   /// In en, this message translates to:
-  /// **'Changes: if the commission goes up, you’ll be asked to accept again before it applies to you.'**
+  /// **'Changes: if the fee changes, you’ll be asked to accept again before it applies to you.'**
   String get agreementP8;
 
   /// Agreement footnote
@@ -4056,7 +4056,7 @@ abstract class AppLocalizations {
   /// Shop detail section
   ///
   /// In en, this message translates to:
-  /// **'Commission and agreement'**
+  /// **'Fee and agreement'**
   String get sectionMoney;
 
   /// Shop detail section
@@ -4122,38 +4122,8 @@ abstract class AppLocalizations {
   /// Shop detail
   ///
   /// In en, this message translates to:
-  /// **'Commission {rate}%'**
-  String commissionLine(String rate);
-
-  /// Button
-  ///
-  /// In en, this message translates to:
-  /// **'Change commission'**
-  String get changeCommission;
-
-  /// Field
-  ///
-  /// In en, this message translates to:
-  /// **'New rate (8 to 12 %)'**
-  String get fieldCommission;
-
-  /// Validation
-  ///
-  /// In en, this message translates to:
-  /// **'Enter 8 to 12.'**
-  String get commissionError;
-
-  /// Help
-  ///
-  /// In en, this message translates to:
-  /// **'Applies to new orders from today; a rise asks the owner to accept again.'**
-  String get commissionFrom;
-
-  /// Shop detail
-  ///
-  /// In en, this message translates to:
-  /// **'Agreement {version} accepted {date} at {rate}%'**
-  String agreementLine(String version, String date, String rate);
+  /// **'Agreement {version} accepted {date}'**
+  String agreementLine(String version, String date);
 
   /// Shop detail
   ///
@@ -6393,12 +6363,6 @@ abstract class AppLocalizations {
   /// **'Reports'**
   String get navReports;
 
-  /// Admin nav
-  ///
-  /// In en, this message translates to:
-  /// **'Commission'**
-  String get navCommission;
-
   /// Admin dashboard tile
   ///
   /// In en, this message translates to:
@@ -6498,7 +6462,7 @@ abstract class AppLocalizations {
   /// Admin: resolve dialog body
   ///
   /// In en, this message translates to:
-  /// **'The customer sees your answer. An order on hold is completed and its commission recorded.'**
+  /// **'The customer sees your answer. An order on hold is completed.'**
   String get issueResolveBody;
 
   /// Admin: problem report action
@@ -6567,41 +6531,11 @@ abstract class AppLocalizations {
   /// **'Discount (0–30 %)'**
   String get fieldDiscount;
 
-  /// Admin shop page section
-  ///
-  /// In en, this message translates to:
-  /// **'Commission by month'**
-  String get commissionByMonth;
-
-  /// Admin: one month
-  ///
-  /// In en, this message translates to:
-  /// **'{month}: {orders} orders · {base} after discount · {commission} commission'**
-  String commissionRow(String month, int orders, String base, String commission);
-
   /// Admin commission table
   ///
   /// In en, this message translates to:
   /// **'Shop'**
   String get colShop;
-
-  /// Admin commission table
-  ///
-  /// In en, this message translates to:
-  /// **'Orders'**
-  String get colOrders;
-
-  /// Admin commission table
-  ///
-  /// In en, this message translates to:
-  /// **'After discount'**
-  String get colBase;
-
-  /// Admin commission table
-  ///
-  /// In en, this message translates to:
-  /// **'Commission'**
-  String get colCommission;
 
   /// Admin commission table: total row
   ///
@@ -6620,12 +6554,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next month'**
   String get nextMonth;
-
-  /// Admin commission page note
-  ///
-  /// In en, this message translates to:
-  /// **'Completed app orders only, on the work after the app discount (not the pickup fee). Monthly statements come later.'**
-  String get commissionNote;
 
   /// Profile (customer mode): open the shop side
   ///
@@ -6686,6 +6614,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} new'**
   String modeUnread(int count);
+
+  /// Shop tab / screen: Dwaartak's monthly fee
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly fee'**
+  String get feeTitle;
+
+  /// Monthly fee screen intro
+  ///
+  /// In en, this message translates to:
+  /// **'{fee} a month, with no commission on your orders. The month your shop goes live is free.'**
+  String feeIntro(String fee);
+
+  /// Shop tab: fee owed
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} due'**
+  String feeSummaryDue(String amount);
+
+  /// Shop tab: no fee owed
+  ///
+  /// In en, this message translates to:
+  /// **'All paid'**
+  String get feeAllPaid;
+
+  /// Shop tab: fee not started yet
+  ///
+  /// In en, this message translates to:
+  /// **'Starts the month after you go live'**
+  String get feeNotStarted;
+
+  /// Monthly fee screen: no billable months
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay yet. Your fee starts the month after your shop goes live.'**
+  String get feeNone;
+
+  /// Fee month status
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get feeStatusDue;
+
+  /// Fee month status
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get feeStatusPaid;
+
+  /// Fee month status: Dwaartak let it go
+  ///
+  /// In en, this message translates to:
+  /// **'Waived'**
+  String get feeStatusWaived;
+
+  /// Monthly fee: pay button
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount} by UPI'**
+  String feePayUpi(String amount);
+
+  /// Monthly fee: after paying
+  ///
+  /// In en, this message translates to:
+  /// **'Dwaartak marks it paid when the money arrives, usually within a day.'**
+  String get feePayNote;
+
+  /// Monthly fee: no UPI ID set yet
+  ///
+  /// In en, this message translates to:
+  /// **'Dwaartak will tell you how to pay.'**
+  String get feeNoUpi;
+
+  /// Monthly fee load error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your monthly fee. Check your connection and try again.'**
+  String get feeLoadError;
+
+  /// UPI payment note sent to the bank (shop code + month)
+  ///
+  /// In en, this message translates to:
+  /// **'Dwaartak fee {shop} {month}'**
+  String feeUpiNote(String shop, String month);
+
+  /// Admin nav: shops' monthly fees
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly fees'**
+  String get navFees;
+
+  /// Admin fees page note
+  ///
+  /// In en, this message translates to:
+  /// **'₹99 a month per shop, from the month after it goes live. Mark a month paid when the money arrives; nothing happens automatically when it’s unpaid.'**
+  String get feesNote;
+
+  /// Admin fees: month summary
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} paid · {due} due · {waived} waived'**
+  String feesSummary(int paid, int due, int waived);
+
+  /// Admin: record a fee payment
+  ///
+  /// In en, this message translates to:
+  /// **'Mark paid'**
+  String get feeMarkPaid;
+
+  /// Admin: let a month's fee go
+  ///
+  /// In en, this message translates to:
+  /// **'Waive'**
+  String get feeWaive;
+
+  /// Admin: undo paid/waived
+  ///
+  /// In en, this message translates to:
+  /// **'Mark due again'**
+  String get feeMarkDue;
+
+  /// Admin: payment method question
+  ///
+  /// In en, this message translates to:
+  /// **'How was it paid?'**
+  String get feeHowPaid;
+
+  /// Payment method
+  ///
+  /// In en, this message translates to:
+  /// **'UPI'**
+  String get feeMethodUpi;
+
+  /// Payment method
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get feeMethodCash;
+
+  /// Payment method
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get feeMethodOther;
+
+  /// Admin: reason prompt when marking paid
+  ///
+  /// In en, this message translates to:
+  /// **'Write the UPI reference or who collected it.'**
+  String get feeReasonPaid;
+
+  /// Admin shop page: this month's fee
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly fee: {status}'**
+  String shopFeeLine(String status);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

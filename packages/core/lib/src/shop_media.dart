@@ -27,9 +27,10 @@ const minWorkPhotos = 5;
 const int maxPhotoBytes = 5 * 1024 * 1024;
 const int maxDocumentBytes = 10 * 1024 * 1024;
 
-/// The partner agreement version the app shows (drafted 2026-12-08, to be
-/// reviewed by a lawyer before launch).
-const agreementVersion = 'v0-draft';
+/// The partner agreement version the app shows: ₹99 a month, no commission
+/// (2026-12-23; to be reviewed by a lawyer before launch). The database only
+/// accepts its current version (`private.agreement_version()`).
+const agreementVersion = 'v1-fee99';
 
 /// What a file's first bytes say it is: `image/jpeg`, `image/png`,
 /// `image/webp`, `application/pdf`, or null for anything else. The name a
@@ -100,12 +101,12 @@ class ShopDocument {
 
 @immutable
 class AgreementState {
-  const new({required this.rateBps, required this.needed, this.acceptedVersion, this.acceptedAt});
+  const new({required this.needed, this.feePaise = 9900, this.acceptedVersion, this.acceptedAt});
 
-  /// Commission in basis points (1000 = 10 %).
-  final int rateBps;
+  /// The monthly fee in these terms (₹99 = 9900).
+  final int feePaise;
 
-  /// Never accepted, or the rate went up since.
+  /// Never accepted, or the terms changed since.
   final bool needed;
   final String? acceptedVersion;
   final DateTime? acceptedAt;
@@ -323,7 +324,7 @@ class SupabaseShopMediaRepository implements ShopMediaRepository {
     final rows = await _client.rpc<List<dynamic>>('my_agreement', params: {'p_partner': partnerId});
     final r = (rows.first as Map).cast<String, dynamic>();
     return AgreementState(
-      rateBps: (r['rate_bps'] as num?)?.toInt() ?? 1000,
+      feePaise: (r['fee_paise'] as num?)?.toInt() ?? 9900,
       needed: r['needed'] as bool,
       acceptedVersion: r['accepted_version'] as String?,
       acceptedAt: r['accepted_at'] == null ? null : DateTime.parse(r['accepted_at'] as String),

@@ -121,7 +121,7 @@ select tests.logout();
 insert into public.partner_photos (partner_id, kind, storage_path) values (tests.val('shop')::uuid, 'work', tests.val('shop') || '/p9.jpg');
 insert into public.partner_documents (partner_id, kind, storage_path) values (tests.val('shop')::uuid, 'id_proof', tests.val('shop') || '/id.jpg');
 select tests.login_as('olga');
-select lives_ok($$select public.accept_agreement(tests.val('shop')::uuid, 'v0-draft', '{}')$$, 'the owner accepts the agreement');
+select lives_ok($$select public.accept_agreement(tests.val('shop')::uuid, 'v1-fee99', '{}')$$, 'the owner accepts the agreement');
 select is((select count(*)::int from public.onboarding_checklist(tests.val('shop')::uuid) where required and not done), 0,
   'every required item is done (location still missing)');
 select lives_ok($$select public.submit_shop(tests.val('shop')::uuid)$$, 'the owner submits once the checklist is done');

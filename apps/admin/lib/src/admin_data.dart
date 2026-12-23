@@ -182,7 +182,7 @@ class AdminShopDetail {
     this.hours = const [],
     this.staff = const [],
     this.reports = const [],
-    this.commissionBps,
+    this.feeThisMonth,
     this.agreement,
     this.upi,
   });
@@ -201,9 +201,11 @@ class AdminShopDetail {
   final List<OpeningHours> hours;
   final List<AdminStaff> staff;
   final List<AdminReport> reports;
-  final int? commissionBps;
 
-  /// (version, accepted at, rate bps, device info).
+  /// This month's ₹99: due / paid / waived; null when not billable yet.
+  final FeeStatus? feeThisMonth;
+
+  /// (version, accepted at, fee paise, device info).
   final Map<String, dynamic>? agreement;
   final String? upi;
 }
@@ -463,25 +465,32 @@ class AdminChatReport {
   final bool byCustomer;
 }
 
-/// Commission for one shop in one month (`admin_commission`), or one month
-/// of one shop (`admin_shop_commission`, [shopId] empty).
+/// One shop's ₹99 for one month (`admin_fees`).
 @immutable
-class CommissionRow {
+class AdminFeeRow {
   const new({
-    required this.orders,
-    required this.basePaise,
-    required this.commissionPaise,
-    this.shopId = '',
-    this.shopName = '',
-    this.month,
+    required this.shopId,
+    required this.shopName,
+    required this.status,
+    required this.amountPaise,
+    this.shopCode,
+    this.method,
+    this.note,
+    this.recordedAt,
   });
 
   final String shopId;
   final String shopName;
-  final DateTime? month;
-  final int orders;
-  final int basePaise;
-  final int commissionPaise;
+  final String? shopCode;
+  final FeeStatus status;
+  final int amountPaise;
+
+  /// upi, cash or other (paid months).
+  final String? method;
+
+  /// The admin's reason (UPI reference, who collected it…).
+  final String? note;
+  final DateTime? recordedAt;
 }
 
 /// The admin website's reads and changes. Every change takes a reason.
@@ -504,7 +513,6 @@ abstract interface class AdminRepository {
 
   /// A live shop's new name or address was checked.
   Future<AdminResult> clearReview(String partnerId, String reason);
-  Future<AdminResult> setCommission(String partnerId, int bps, DateTime from, String reason);
   Future<AdminResult> verifyWomenTailors(String partnerId, {required bool verified, required String reason});
   Future<AdminResult> updateShop(String partnerId, Map<String, Object?> changes, String reason);
   Future<AdminResult> updateShopPrivate(String partnerId, Map<String, Object?> changes, String reason);
@@ -541,11 +549,11 @@ abstract interface class AdminRepository {
   Future<AdminResult> resolveChatReport(String reportId, String status, String note);
   Future<AdminResult> setDiscount(String partnerId, int pct, String reason);
 
-  /// Every live shop for the month of [month].
-  Future<Result<List<CommissionRow>>> commission(DateTime month);
+  /// Every shop billable in the month of [month], unpaid first.
+  Future<Result<List<AdminFeeRow>>> fees(DateTime month);
 
-  /// One shop, newest month first.
-  Future<Result<List<CommissionRow>>> shopCommission(String partnerId);
+  /// [status]: paid ([method] upi / cash / other), waived, or due (undo).
+  Future<AdminResult> setFee(String partnerId, DateTime month, FeeStatus status, String? method, String reason);
 }
 
 class SupabaseAdminRepository implements AdminRepository {
@@ -618,15 +626,10 @@ class SupabaseAdminRepository implements AdminRepository {
           .select('id, reason, note, status, resolution_note, created_at')
           .eq('partner_id', partnerId)
           .order('created_at', ascending: false),
-      _client
-          .from('commission_rates')
-          .select('rate_bps, effective_from')
-          .eq('partner_id', partnerId)
-          .order('effective_from', ascending: false)
-          .limit(1),
+      _client.rpc<List<dynamic>>('admin_fees'),
       _client
           .from('partner_agreements')
-          .select('version, accepted_at, rate_bps, device_info')
+          .select('version, accepted_at, fee_paise, device_info')
           .eq('partner_id', partnerId)
           .order('accepted_at', ascending: false)
           .limit(1),
@@ -682,7 +685,10 @@ class SupabaseAdminRepository implements AdminRepository {
             createdAt: _ts(r['created_at'])!,
           ),
       ],
-      commissionBps: rows(8).isEmpty ? null : _n(rows(8).first['rate_bps']),
+      feeThisMonth: switch (rows(8).where((r) => r['partner_id'] == partnerId).firstOrNull?['status']) {
+        final String s => FeeStatus.values.byName(s),
+        _ => null,
+      },
       agreement: rows(9).isEmpty ? null : rows(9).first,
       upi: (results[10] as Map<String, dynamic>?)?['upi_id'] as String?,
     );
@@ -755,20 +761,6 @@ class SupabaseAdminRepository implements AdminRepository {
   @override
   Future<AdminResult> reviewDocument(String documentId, DocStatus status, String note) =>
       _rpc('admin_review_document', {'p_document': documentId, 'p_status': status.name, 'p_note': note.trim()});
-
-  @override
-  Future<AdminResult> setCommission(
-    String partnerId,
-    int bps,
-    DateTime from,
-    String reason,
-  ) => _rpc('admin_set_commission', {
-    'p_partner': partnerId,
-    'p_rate_bps': bps,
-    'p_effective_from':
-        '${from.year.toString().padLeft(4, '0')}-${from.month.toString().padLeft(2, '0')}-${from.day.toString().padLeft(2, '0')}',
-    'p_reason': reason.trim(),
-  });
 
   @override
   Future<AdminResult> verifyWomenTailors(String partnerId, {required bool verified, required String reason}) =>
@@ -884,37 +876,36 @@ class SupabaseAdminRepository implements AdminRepository {
   Future<AdminResult> setDiscount(String partnerId, int pct, String reason) =>
       _rpc('admin_set_discount', {'p_partner': partnerId, 'p_pct': pct, 'p_reason': reason.trim()});
 
+  static String _monthParam(DateTime m) =>
+      '${m.year.toString().padLeft(4, '0')}-${m.month.toString().padLeft(2, '0')}-01';
+
   @override
-  Future<Result<List<CommissionRow>>> commission(DateTime month) => _guard(() async {
-    final rows = await _client.rpc<List<dynamic>>(
-      'admin_commission',
-      params: {'p_month': '${month.year.toString().padLeft(4, '0')}-${month.month.toString().padLeft(2, '0')}-01'},
-    );
+  Future<Result<List<AdminFeeRow>>> fees(DateTime month) => _guard(() async {
+    final rows = await _client.rpc<List<dynamic>>('admin_fees', params: {'p_month': _monthParam(month)});
     return [
       for (final r in rows.cast<Map<String, dynamic>>())
-        CommissionRow(
+        AdminFeeRow(
           shopId: r['partner_id'] as String,
           shopName: r['shop_name'] as String,
-          orders: _n(r['orders']),
-          basePaise: _n(r['base_paise']),
-          commissionPaise: _n(r['commission_paise']),
+          shopCode: r['shop_code'] as String?,
+          status: FeeStatus.values.byName(r['status'] as String),
+          amountPaise: _n(r['amount_paise']),
+          method: r['method'] as String?,
+          note: r['note'] as String?,
+          recordedAt: _ts(r['recorded_at']),
         ),
     ];
   });
 
   @override
-  Future<Result<List<CommissionRow>>> shopCommission(String partnerId) => _guard(() async {
-    final rows = await _client.rpc<List<dynamic>>('admin_shop_commission', params: {'p_partner': partnerId});
-    return [
-      for (final r in rows.cast<Map<String, dynamic>>())
-        CommissionRow(
-          month: DateTime.parse(r['month'] as String),
-          orders: _n(r['orders']),
-          basePaise: _n(r['base_paise']),
-          commissionPaise: _n(r['commission_paise']),
-        ),
-    ];
-  });
+  Future<AdminResult> setFee(String partnerId, DateTime month, FeeStatus status, String? method, String reason) =>
+      _rpc('admin_set_fee', {
+        'p_partner': partnerId,
+        'p_month': _monthParam(month),
+        'p_status': status.name,
+        'p_method': method,
+        'p_reason': reason.trim(),
+      });
 
   @override
   Future<AdminResult> resolveReport(String reportId, String status, String note) =>

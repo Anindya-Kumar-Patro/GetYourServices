@@ -1619,8 +1619,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agreementIntro => 'Please read this before sending your shop for approval.';
 
   @override
-  String agreementP1(String rate) {
-    return 'Commission: Dwaartak takes $rate% of each order completed through the app, worked out after any discount you give. Walk-in orders you record yourself are free.';
+  String agreementP1(String fee) {
+    return 'Monthly fee: $fee a month, starting the month after your shop goes live (that first month is free). There is no commission on your orders, and walk-in orders you record yourself cost nothing extra.';
   }
 
   @override
@@ -1647,8 +1647,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Leaving: you can stop using Dwaartak at any time. Orders you have already accepted must be finished, or cancelled with the customer.';
 
   @override
-  String get agreementP8 =>
-      'Changes: if the commission goes up, you’ll be asked to accept again before it applies to you.';
+  String get agreementP8 => 'Changes: if the fee changes, you’ll be asked to accept again before it applies to you.';
 
   @override
   String agreementDraftNote(String version) {
@@ -2223,7 +2222,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionStaffAdmin => 'Owner and staff';
 
   @override
-  String get sectionMoney => 'Commission and agreement';
+  String get sectionMoney => 'Fee and agreement';
 
   @override
   String get sectionTaxIds => 'GST, Udyam and UPI';
@@ -2256,25 +2255,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get docKindOther => 'Other document';
 
   @override
-  String commissionLine(String rate) {
-    return 'Commission $rate%';
-  }
-
-  @override
-  String get changeCommission => 'Change commission';
-
-  @override
-  String get fieldCommission => 'New rate (8 to 12 %)';
-
-  @override
-  String get commissionError => 'Enter 8 to 12.';
-
-  @override
-  String get commissionFrom => 'Applies to new orders from today; a rise asks the owner to accept again.';
-
-  @override
-  String agreementLine(String version, String date, String rate) {
-    return 'Agreement $version accepted $date at $rate%';
+  String agreementLine(String version, String date) {
+    return 'Agreement $version accepted $date';
   }
 
   @override
@@ -3544,9 +3526,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navReports => 'Reports';
 
   @override
-  String get navCommission => 'Commission';
-
-  @override
   String get dashOrdersToday => 'Orders today';
 
   @override
@@ -3595,8 +3574,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get issueResolveTitle => 'Answer the customer';
 
   @override
-  String get issueResolveBody =>
-      'The customer sees your answer. An order on hold is completed and its commission recorded.';
+  String get issueResolveBody => 'The customer sees your answer. An order on hold is completed.';
 
   @override
   String get issueReview => 'Mark as being looked at';
@@ -3638,24 +3616,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldDiscount => 'Discount (0–30 %)';
 
   @override
-  String get commissionByMonth => 'Commission by month';
-
-  @override
-  String commissionRow(String month, int orders, String base, String commission) {
-    return '$month: $orders orders · $base after discount · $commission commission';
-  }
-
-  @override
   String get colShop => 'Shop';
-
-  @override
-  String get colOrders => 'Orders';
-
-  @override
-  String get colBase => 'After discount';
-
-  @override
-  String get colCommission => 'Commission';
 
   @override
   String get totalLabel => 'Total';
@@ -3665,10 +3626,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextMonth => 'Next month';
-
-  @override
-  String get commissionNote =>
-      'Completed app orders only, on the work after the app discount (not the pickup fee). Monthly statements come later.';
 
   @override
   String get switchToShop => 'Switch to shop mode';
@@ -3702,5 +3659,96 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String modeUnread(int count) {
     return '$count new';
+  }
+
+  @override
+  String get feeTitle => 'Monthly fee';
+
+  @override
+  String feeIntro(String fee) {
+    return '$fee a month, with no commission on your orders. The month your shop goes live is free.';
+  }
+
+  @override
+  String feeSummaryDue(String amount) {
+    return '$amount due';
+  }
+
+  @override
+  String get feeAllPaid => 'All paid';
+
+  @override
+  String get feeNotStarted => 'Starts the month after you go live';
+
+  @override
+  String get feeNone => 'Nothing to pay yet. Your fee starts the month after your shop goes live.';
+
+  @override
+  String get feeStatusDue => 'Due';
+
+  @override
+  String get feeStatusPaid => 'Paid';
+
+  @override
+  String get feeStatusWaived => 'Waived';
+
+  @override
+  String feePayUpi(String amount) {
+    return 'Pay $amount by UPI';
+  }
+
+  @override
+  String get feePayNote => 'Dwaartak marks it paid when the money arrives, usually within a day.';
+
+  @override
+  String get feeNoUpi => 'Dwaartak will tell you how to pay.';
+
+  @override
+  String get feeLoadError => 'Couldn’t load your monthly fee. Check your connection and try again.';
+
+  @override
+  String feeUpiNote(String shop, String month) {
+    return 'Dwaartak fee $shop $month';
+  }
+
+  @override
+  String get navFees => 'Monthly fees';
+
+  @override
+  String get feesNote =>
+      '₹99 a month per shop, from the month after it goes live. Mark a month paid when the money arrives; nothing happens automatically when it’s unpaid.';
+
+  @override
+  String feesSummary(int paid, int due, int waived) {
+    return '$paid paid · $due due · $waived waived';
+  }
+
+  @override
+  String get feeMarkPaid => 'Mark paid';
+
+  @override
+  String get feeWaive => 'Waive';
+
+  @override
+  String get feeMarkDue => 'Mark due again';
+
+  @override
+  String get feeHowPaid => 'How was it paid?';
+
+  @override
+  String get feeMethodUpi => 'UPI';
+
+  @override
+  String get feeMethodCash => 'Cash';
+
+  @override
+  String get feeMethodOther => 'Other';
+
+  @override
+  String get feeReasonPaid => 'Write the UPI reference or who collected it.';
+
+  @override
+  String shopFeeLine(String status) {
+    return 'Monthly fee: $status';
   }
 }

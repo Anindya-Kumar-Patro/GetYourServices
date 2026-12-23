@@ -20,7 +20,7 @@ class ModeSwitchGroup extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (!ref.watch(dualModeProvider)) return const SizedBox.shrink();
     final l = context.l10n;
-    final mode = ref.watch(appModeProvider);
+    final mode = ref.watch(appRoleProvider);
     // Unread notifications waiting in the other mode, in words on the tile.
     final waiting = ref.watch(
       unreadNotificationsProvider(mode == AppRole.partner ? NotificationAudience.customer : NotificationAudience.shop),

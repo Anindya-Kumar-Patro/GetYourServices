@@ -123,6 +123,7 @@ void main() {
           shopSetupRepositoryProvider.overrideWithValue(setup),
           staffRepositoryProvider.overrideWithValue(FakeStaffRepository()),
           priceListRepositoryProvider.overrideWithValue(FakePriceListRepository()),
+          shopFeesRepositoryProvider.overrideWithValue(FakeShopFeesRepository()),
           shopMediaRepositoryProvider.overrideWithValue(media),
           mediaPickerProvider.overrideWithValue(picker),
           photoImageProvider.overrideWithValue((url) => null),
@@ -261,18 +262,19 @@ void main() {
     expect(media.calls.where((c) => c.startsWith('addDocument')), isEmpty);
   });
 
-  testWidgets('agreement: rate shown, must tick, accepted with device facts', (tester) async {
+  testWidgets('agreement: ₹99 a month shown, must tick, accepted with device facts', (tester) async {
     await pumpApp(tester);
     await openShopTab(tester);
     expect(find.text('To accept'), findsOneWidget);
     await tapText(tester, 'Partner agreement');
-    expect(find.textContaining('Dwaartak takes 10% of each order'), findsOneWidget);
+    expect(find.textContaining('Monthly fee: ₹99 a month'), findsOneWidget);
+    expect(find.textContaining('no commission on your orders'), findsOneWidget);
     await tapText(tester, 'Accept');
     expect(find.text('Tick the box to agree first.'), findsOneWidget);
     expect(media.calls, isNot(contains('accept')));
     await tapText(tester, 'I have read this and I agree');
     await tapText(tester, 'Accept');
-    expect(media.acceptedWith, {'platform': 'android', 'app': 'pro', 'app_version': '0.1.0', 'language': 'en'});
+    expect(media.acceptedWith, {'platform': 'android', 'app': 'dwaartak', 'app_version': '0.1.0', 'language': 'en'});
     expect(find.text('Agreement accepted'), findsWidgets);
   });
 

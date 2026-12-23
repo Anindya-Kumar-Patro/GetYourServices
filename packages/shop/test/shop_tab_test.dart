@@ -42,10 +42,20 @@ void main() {
   setUpAll(loadAppFonts);
 
   late FakeShopSetupRepository setup;
+  late FakeShopFeesRepository fees;
+  final launched = <Uri>[];
   DateTimeRange? nextRange;
 
-  Future<void> pumpApp(WidgetTester tester, {String role = 'owner', String lang = 'en', ShopSettings? shop}) async {
+  Future<void> pumpApp(
+    WidgetTester tester, {
+    String role = 'owner',
+    String lang = 'en',
+    ShopSettings? shop,
+    List<FeeMonth> feeMonths = const [],
+  }) async {
     setup = FakeShopSetupRepository();
+    fees = FakeShopFeesRepository(feeMonths);
+    launched.clear();
     if (shop != null) setup.shop = shop;
     tester.view
       ..physicalSize = const Size(390 * 2, 844 * 2)
@@ -81,6 +91,11 @@ void main() {
           ),
           shopSetupRepositoryProvider.overrideWithValue(setup),
           pickDateRangeProvider.overrideWithValue((context, first, initial) async => nextRange),
+          shopFeesRepositoryProvider.overrideWithValue(fees),
+          externalLauncherProvider.overrideWithValue((uri) async {
+            launched.add(uri);
+            return true;
+          }),
           shopMediaRepositoryProvider.overrideWithValue(FakeShopMediaRepository()),
           staffRepositoryProvider.overrideWithValue(FakeStaffRepository()),
           priceListRepositoryProvider.overrideWithValue(FakePriceListRepository()),
@@ -120,6 +135,62 @@ void main() {
     await tester.enterText(field, text);
     await tester.pump();
   }
+
+  group('Monthly fee', () {
+    FeeMonth month(int m, FeeStatus status, {String? upi = 'dwaartak@okaxis'}) =>
+        FeeMonth(month: DateTime.utc(2026, m), amountPaise: 9900, status: status, upiId: upi);
+
+    testWidgets('owner sees what is due and pays a month by UPI', (tester) async {
+      await pumpApp(tester, feeMonths: [month(12, FeeStatus.due), month(11, FeeStatus.due), month(10, FeeStatus.paid)]);
+      await openShopTab(tester);
+      await reveal(tester, find.text('Monthly fee'));
+      expect(find.text('₹198 due'), findsOneWidget);
+      await tapText(tester, 'Monthly fee');
+      expect(find.textContaining('with no commission on your orders'), findsOneWidget);
+      expect(find.text('Due'), findsNWidgets(2));
+      expect(find.text('Paid'), findsOneWidget);
+      expect(find.text('Pay ₹99 by UPI'), findsNWidgets(2), reason: 'only due months can be paid');
+      await tester.tap(find.text('Pay ₹99 by UPI').first);
+      await tester.pumpAndSettle();
+      final link = launched.single;
+      expect(link.scheme, 'upi');
+      expect(link.queryParameters['pa'], 'dwaartak@okaxis');
+      expect(link.queryParameters['am'], '99.00');
+      expect(link.queryParameters['tn'], contains('Dec 2026'));
+      expect(find.textContaining('marks it paid when the money arrives'), findsOneWidget);
+    });
+
+    testWidgets('no UPI ID yet: no pay button, Dwaartak will say how', (tester) async {
+      await pumpApp(tester, feeMonths: [month(12, FeeStatus.due, upi: null)]);
+      await openShopTab(tester);
+      await reveal(tester, find.text('Monthly fee'));
+      await tapText(tester, 'Monthly fee');
+      expect(find.textContaining('Pay ₹99'), findsNothing);
+      expect(find.text('Dwaartak will tell you how to pay.'), findsOneWidget);
+    });
+
+    testWidgets('before the fee starts and when all is paid', (tester) async {
+      await pumpApp(tester);
+      await openShopTab(tester);
+      await reveal(tester, find.text('Monthly fee'));
+      expect(find.text('Starts the month after you go live'), findsOneWidget);
+      await tapText(tester, 'Monthly fee');
+      expect(find.textContaining('Nothing to pay yet'), findsOneWidget);
+    });
+
+    testWidgets('all paid or waived says so', (tester) async {
+      await pumpApp(tester, feeMonths: [month(12, FeeStatus.waived), month(11, FeeStatus.paid)]);
+      await openShopTab(tester);
+      await reveal(tester, find.text('Monthly fee'));
+      expect(find.text('All paid'), findsOneWidget);
+    });
+
+    testWidgets('staff never see the fee', (tester) async {
+      await pumpApp(tester, role: 'staff', feeMonths: [month(12, FeeStatus.due)]);
+      await openShopTab(tester);
+      expect(find.text('Monthly fee'), findsNothing);
+    });
+  });
 
   group('Shop tab', () {
     testWidgets('a new shop: details, hours and leave, each not set yet', (tester) async {

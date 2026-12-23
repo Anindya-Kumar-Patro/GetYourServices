@@ -4,6 +4,7 @@ import 'package:gys_admin/src/admin_auth.dart';
 import 'package:gys_admin/src/admin_data.dart';
 import 'package:gys_admin/src/app.dart';
 import 'package:gys_admin/src/common.dart';
+import 'package:gys_core/gys_core.dart' show todayInIndia;
 import 'package:gys_design_system/gys_design_system.dart' show AppChip;
 import 'package:gys_design_system/testing.dart';
 import 'package:gys_shell/gys_shell.dart' show externalLauncherProvider, supabaseReadyProvider;
@@ -149,7 +150,7 @@ void main() {
     expect(find.text('Not done: cannot move a shop from submitted to live'), findsOneWidget);
   });
 
-  testWidgets('documents, staff ID, GST and commission from the shop page', (tester) async {
+  testWidgets('documents, staff ID and the monthly fee on the shop page', (tester) async {
     await pumpAdmin(tester);
     await tapText(tester, 'Shops');
     await tapText(tester, 'Maa Tarini Tailors');
@@ -163,15 +164,8 @@ void main() {
     await tapText(tester, 'Open ID');
     expect(repo.calls, contains('link p1/staff/m2/a.jpg'));
 
-    await tapText(tester, 'Change commission');
-    await tester.enterText(find.descendant(of: find.byType(Dialog), matching: find.byType(TextField)), '15');
-    await tapText(tester, 'Save');
-    expect(find.text('Enter 8 to 12.'), findsOneWidget);
-    await tapText(tester, 'Change commission');
-    await tester.enterText(find.descendant(of: find.byType(Dialog), matching: find.byType(TextField)), '9');
-    await tapText(tester, 'Save');
-    await giveReason(tester, 'Launch offer');
-    expect(repo.calls, contains('commission p1 900'));
+    expect(find.text('Monthly fee: Due'), findsOneWidget);
+    expect(find.text('Change commission'), findsNothing, reason: 'no commission since 2026-12-23');
   });
 
   testWidgets('pause an employee from the shop page', (tester) async {
@@ -252,22 +246,37 @@ void main() {
     expect(repo.calls, contains('chat report cr1 actioned'));
   });
 
-  testWidgets('commission: per shop for the month, with a total', (tester) async {
+  testWidgets('monthly fees: mark a month paid with how and a reference; undo; months back', (tester) async {
     await pumpAdmin(tester);
-    await tapText(tester, 'Commission');
-    expect(find.text('₹320'), findsWidgets);
-    expect(find.text('Total'), findsOneWidget);
+    await tapText(tester, 'Monthly fees');
+    expect(find.text('1 paid · 1 due · 0 waived'), findsOneWidget);
+    expect(find.text('MAAT34 · UPI · UPI ref 4411'), findsOneWidget);
+    await tapText(tester, 'Mark paid');
+    await tapText(tester, 'UPI');
+    await giveReason(tester, 'UPI ref 5520');
+    final month = todayInIndia();
+    expect(repo.calls, contains('fee p2 ${month.year}-${month.month} paid upi'));
+    await tapText(tester, 'Mark due again');
+    await giveReason(tester, 'Marked the wrong shop');
+    expect(repo.calls, contains('fee p1 ${month.year}-${month.month} due -'));
     await tester.tap(find.byTooltip('Previous month'));
     await tester.pumpAndSettle();
-    expect(repo.calls.where((c) => c.startsWith('commission')), hasLength(2));
+    expect(repo.calls.where((c) => c.startsWith('fees')), hasLength(greaterThanOrEqualTo(2)));
   });
 
-  testWidgets('shop page: change the app discount with a reason; commission by month', (tester) async {
+  testWidgets('monthly fees: waive a month', (tester) async {
+    await pumpAdmin(tester);
+    await tapText(tester, 'Monthly fees');
+    await tapText(tester, 'Waive');
+    await giveReason(tester, 'Shop closed for Raja festival');
+    expect(repo.calls.where((c) => c.startsWith('fee p2') && c.endsWith('waived -')), hasLength(1));
+  });
+
+  testWidgets('shop page: change the app discount with a reason', (tester) async {
     await pumpAdmin(tester);
     await tapText(tester, 'Shops');
     await tapText(tester, 'Maa Tarini Tailors');
     expect(find.text('App discount: 10%'), findsOneWidget);
-    await tapText(tester, 'Dec 2026: 12 orders · ₹3,200 after discount · ₹320 commission');
     await tapText(tester, 'Change discount');
     await tester.enterText(find.descendant(of: find.byType(Dialog), matching: find.byType(TextField)).first, '15');
     await tester.tap(find.text('Save').last);

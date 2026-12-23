@@ -102,6 +102,7 @@ void main() {
             FakeAccountRepository(profile: onboardedProfile, memberships: List.of(shops)),
           ),
           shopSetupRepositoryProvider.overrideWithValue(setup),
+          shopFeesRepositoryProvider.overrideWithValue(FakeShopFeesRepository()),
           shopMediaRepositoryProvider.overrideWithValue(FakeShopMediaRepository()),
           staffRepositoryProvider.overrideWithValue(FakeStaffRepository()),
           priceListRepositoryProvider.overrideWithValue(FakePriceListRepository()),

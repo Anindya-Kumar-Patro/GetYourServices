@@ -169,7 +169,7 @@ class FakeAdminRepository implements AdminRepository {
       services: const [
         {'name': 'Blouse stitching', 'mode': 'from', 'price_paise': 45000, 'active': true, 'days': 5},
       ],
-      commissionBps: 1000,
+      feeThisMonth: FeeStatus.due,
     ),
   );
 
@@ -241,10 +241,6 @@ class FakeAdminRepository implements AdminRepository {
 
   @override
   Future<AdminResult> clearReview(String partnerId, String reason) async => _change('clearReview $partnerId');
-
-  @override
-  Future<AdminResult> setCommission(String partnerId, int bps, DateTime from, String reason) async =>
-      _change('commission $partnerId $bps');
 
   @override
   Future<AdminResult> verifyWomenTailors(String partnerId, {required bool verified, required String reason}) async =>
@@ -399,21 +395,29 @@ class FakeAdminRepository implements AdminRepository {
       _change('discount $partnerId $pct');
 
   @override
-  Future<Result<List<CommissionRow>>> commission(DateTime month) async {
-    calls.add('commission ${month.year}-${month.month}');
+  Future<Result<List<AdminFeeRow>>> fees(DateTime month) async {
+    calls.add('fees ${month.year}-${month.month}');
     return const Ok([
-      CommissionRow(
+      AdminFeeRow(
+        shopId: 'p2',
+        shopName: 'Neel Wash & Iron',
+        shopCode: 'NEEL22',
+        status: FeeStatus.due,
+        amountPaise: 9900,
+      ),
+      AdminFeeRow(
         shopId: 'p1',
         shopName: 'Maa Tarini Tailors',
-        orders: 12,
-        basePaise: 320000,
-        commissionPaise: 32000,
+        shopCode: 'MAAT34',
+        status: FeeStatus.paid,
+        amountPaise: 9900,
+        method: 'upi',
+        note: 'UPI ref 4411',
       ),
-      CommissionRow(shopId: 'p2', shopName: 'Neel Wash & Iron', orders: 0, basePaise: 0, commissionPaise: 0),
     ]);
   }
 
   @override
-  Future<Result<List<CommissionRow>>> shopCommission(String partnerId) async =>
-      Ok([CommissionRow(month: DateTime.utc(2026, 12), orders: 12, basePaise: 320000, commissionPaise: 32000)]);
+  Future<AdminResult> setFee(String partnerId, DateTime month, FeeStatus status, String? method, String reason) async =>
+      _change('fee $partnerId ${month.year}-${month.month} ${status.name} ${method ?? '-'}');
 }

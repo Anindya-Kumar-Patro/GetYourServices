@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
-import 'package:gys_shell/src/mode.dart';
 import 'package:gys_shell/src/session.dart' show FormBackButton, FormPage;
 import 'package:material_ui/material_ui.dart';
 
@@ -58,8 +57,7 @@ class _ShopCodeSignInScreenState extends ConsumerState<ShopCodeSignInScreen> {
     if (!mounted) return;
     switch (result) {
       case Ok():
-        // A shared shop phone works in shop mode (the one app).
-        if (ref.read(dualModeProvider)) unawaited(ref.read(appModeProvider.notifier).set(AppRole.partner));
+        // A shared shop phone always opens shop mode (the session says so).
         // The sign-in gate takes over from here.
         Navigator.of(context).popUntil((r) => r.isFirst);
       case Err(failure: RateLimitedFailure()):

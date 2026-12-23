@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gys_admin/src/admin_auth.dart';
 import 'package:gys_admin/src/gate.dart' show refreshStage;
 import 'package:gys_admin/src/pages/audit.dart';
-import 'package:gys_admin/src/pages/commission.dart';
 import 'package:gys_admin/src/pages/dashboard.dart';
+import 'package:gys_admin/src/pages/fees.dart';
 import 'package:gys_admin/src/pages/gst.dart';
 import 'package:gys_admin/src/pages/orders.dart';
 import 'package:gys_admin/src/pages/people.dart';
@@ -15,7 +15,7 @@ import 'package:gys_l10n/gys_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Pages of the admin website, in navigation order.
-enum AdminSection { dashboard, shops, orders, customers, shopPeople, reports, commission, gst, audit }
+enum AdminSection { dashboard, shops, orders, customers, shopPeople, reports, fees, gst, audit }
 
 /// The page showing, and the filter the dashboard can set (a shop status,
 /// or which reports tab).
@@ -40,7 +40,7 @@ class AdminHome extends ConsumerWidget {
     AdminSection.shopPeople => (AppIcons.staff, l.navShopPeople),
     AdminSection.orders => (AppIcons.orders, l.orders),
     AdminSection.reports => (AppIcons.alert, l.navReports),
-    AdminSection.commission => (AppIcons.discount, l.navCommission),
+    AdminSection.fees => (AppIcons.discount, l.navFees),
     AdminSection.gst => (AppIcons.idCard, l.navGst),
     AdminSection.audit => (AppIcons.notes, l.navAudit),
   };
@@ -60,7 +60,7 @@ class AdminHome extends ConsumerWidget {
         key: ValueKey(filter),
         initial: filter is ReportsTab ? filter : ReportsTab.orderProblems,
       ),
-      AdminSection.commission => const CommissionPage(),
+      AdminSection.fees => const FeesPage(),
       AdminSection.gst => const GstPage(),
       AdminSection.audit => const AuditPage(),
     };

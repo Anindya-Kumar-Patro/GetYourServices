@@ -1023,10 +1023,22 @@ final Uint8List fakeJpeg = Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xE0, ...List.f
 /// A tiny PDF header.
 final Uint8List fakePdf = Uint8List.fromList([0x25, 0x50, 0x44, 0x46, ...List.filled(32, 0)]);
 
+/// Fee months for one shop, newest first.
+class FakeShopFeesRepository implements ShopFeesRepository {
+  new([List<FeeMonth>? months]) : items = [...?months];
+
+  final List<FeeMonth> items;
+  AppFailure? failure;
+
+  @override
+  Future<Result<List<FeeMonth>>> months(String partnerId) async =>
+      failure == null ? Ok(List.unmodifiable(items)) : Err(failure!);
+}
+
 class FakeShopMediaRepository implements ShopMediaRepository {
   new({List<ShopPhoto>? photos, this.docs = const [], AgreementState? agreement})
     : photoList = photos ?? [],
-      agreementState = agreement ?? const AgreementState(rateBps: 1000, needed: true);
+      agreementState = agreement ?? const AgreementState(needed: true);
 
   List<ShopPhoto> photoList;
   List<ShopDocument> docs;
@@ -1143,7 +1155,7 @@ class FakeShopMediaRepository implements ShopMediaRepository {
     if (failed != null) return failed;
     acceptedWith = deviceInfo;
     agreementState = AgreementState(
-      rateBps: agreementState.rateBps,
+      feePaise: agreementState.feePaise,
       needed: false,
       acceptedVersion: agreementVersion,
       acceptedAt: DateTime.utc(2026, 12, 9, 6),

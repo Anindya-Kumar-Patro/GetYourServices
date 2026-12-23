@@ -19,8 +19,6 @@ final FutureProviderFamily<Result<List<AdminShop>>, (ShopStatus?, String)> admin
 final FutureProviderFamily<Result<AdminShopDetail>, String> adminShopProvider = FutureProvider.autoDispose
     .family<Result<AdminShopDetail>, String>((ref, id) => ref.watch(adminRepositoryProvider).shop(id));
 
-String _rate(int bps) => bps % 100 == 0 ? '${bps ~/ 100}' : (bps / 100).toStringAsFixed(1);
-
 /// One shop row for lists (Shops, GST & documents).
 class AdminShopTile extends StatelessWidget {
   const new({required this.shop, required this.onTap, this.extra, super.key});
@@ -415,55 +413,30 @@ class _ShopDetail extends ConsumerWidget {
 
         section(
           l.sectionMoney,
-          action: Wrap(
-            spacing: AppSpacing.s8,
-            children: [
-              AppButton(
-                label: l.changeCommission,
-                variant: AppButtonVariant.ghost,
-                onPressed: () => _changeCommission(context, ref, s.id, reload),
-              ),
-              AppButton(
-                label: l.changeDiscount,
-                variant: AppButtonVariant.ghost,
-                onPressed: () => _changeDiscount(context, ref, s.id, reload),
-              ),
-            ],
+          action: AppButton(
+            label: l.changeDiscount,
+            variant: AppButtonVariant.ghost,
+            onPressed: () => _changeDiscount(context, ref, s.id, reload),
           ),
           [
-            line(detail.commissionBps == null ? l.notSet : l.commissionLine(_rate(detail.commissionBps!))),
+            line(
+              l.shopFeeLine(switch (detail.feeThisMonth) {
+                FeeStatus.due => l.feeStatusDue,
+                FeeStatus.paid => l.feeStatusPaid,
+                FeeStatus.waived => l.feeStatusWaived,
+                null => l.feeNotStarted,
+              }),
+            ),
             line(l.discountLine((detail.partner['app_discount_pct'] as num?)?.toInt() ?? 0)),
             line(switch (detail.agreement) {
               final Map<String, dynamic> a => l.agreementLine(
                 a['version'] as String,
                 f.day(DateTime.parse(a['accepted_at'] as String)),
-                _rate((a['rate_bps'] as num).toInt()),
               ),
               null => '${l.setupAgreement}: ${l.noneYet}',
             }, color: c.ink2),
           ],
         ),
-
-        section(l.commissionByMonth, [
-          switch (ref.watch(_shopCommissionProvider(s.id))) {
-            AsyncData(value: Ok(:final value)) when value.isEmpty => line(l.noneYet, color: c.ink2),
-            AsyncData(value: Ok(:final value)) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final m in value)
-                  line(
-                    l.commissionRow(
-                      f.monthYear(m.month!),
-                      m.orders,
-                      GysFormat.rupees(m.basePaise),
-                      GysFormat.rupees(m.commissionPaise),
-                    ),
-                  ),
-              ],
-            ),
-            _ => const SizedBox.shrink(),
-          },
-        ]),
 
         section(l.sectionPrices, [
           if (detail.services.isEmpty) line(l.noneYet, color: c.ink2),
@@ -685,9 +658,6 @@ Future<void> _editTax(BuildContext context, WidgetRef ref, AdminShopDetail d, Vo
   );
 }
 
-final FutureProviderFamily<Result<List<CommissionRow>>, String> _shopCommissionProvider = FutureProvider.autoDispose
-    .family<Result<List<CommissionRow>>, String>((ref, id) => ref.watch(adminRepositoryProvider).shopCommission(id));
-
 Future<void> _changeDiscount(BuildContext context, WidgetRef ref, String partnerId, VoidCallback reload) async {
   final l = context.l10n;
   final changes = await editFields(context, l.changeDiscount, [('pct', l.fieldDiscount, '', 1)]);
@@ -700,23 +670,6 @@ Future<void> _changeDiscount(BuildContext context, WidgetRef ref, String partner
   await runAdminAction(
     context,
     (why) => ref.read(adminRepositoryProvider).setDiscount(partnerId, pct, why),
-    after: reload,
-  );
-}
-
-Future<void> _changeCommission(BuildContext context, WidgetRef ref, String partnerId, VoidCallback reload) async {
-  final l = context.l10n;
-  final changes = await editFields(context, l.changeCommission, [('rate', l.fieldCommission, '', 1)]);
-  final rate = double.tryParse(changes?['rate']?.toString() ?? '');
-  if (rate == null || !context.mounted) return;
-  if (rate < 8 || rate > 12) {
-    AppToast.show(context, message: l.commissionError, tone: AppToastTone.error);
-    return;
-  }
-  await runAdminAction(
-    context,
-    (why) => ref.read(adminRepositoryProvider).setCommission(partnerId, (rate * 100).round(), todayInIndia(), why),
-    body: l.commissionFrom,
     after: reload,
   );
 }

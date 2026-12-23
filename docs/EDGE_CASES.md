@@ -224,3 +224,9 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S5-65 | Push for the other mode tapped → that mode opens, then the order/chat | handled | `mode_test` tapping_a_shop_push_in_customer_mode_opens_shop_mode |
 | S5-66 | One device, both modes → one token gets both audiences; old app tokens only their own | handled | `one_app_push.test.sql` |
 | S5-67 | Person works at several shops → Switch to shop mode shows the count, then the picker | handled | `mode_test` several_shops_show_a_count_then_the_picker |
+| S5-68 | Shop's go-live month → no fee; billing from the next month | handled | `monthly_fee.test.sql` "the go-live month is free" |
+| S5-69 | Owner on an old app accepts the old (commission) agreement → refused; must accept v1-fee99 | handled | `monthly_fee.test.sql` "old terms can't be accepted" |
+| S5-70 | Shop marks its own month paid → refused; only a super admin with MFA, with a reason, audited | handled | `monthly_fee.test.sql` |
+| S5-71 | Admin marks the wrong shop paid → "Mark due again" (audited) | handled | `monthly_fee.test.sql` "undo works", admin_test |
+| S5-72 | No Dwaartak UPI ID set → no pay button, "Dwaartak will tell you how to pay" | handled | shop_tab_test "no UPI ID yet" |
+| S5-73 | Staff look for the fee → hidden (owner only) | handled | `monthly_fee.test.sql`, shop_tab_test "staff never see the fee" |

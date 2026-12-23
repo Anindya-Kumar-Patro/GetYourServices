@@ -84,7 +84,7 @@
   "shops": {
     "h2": "An order book for tailoring and laundry shops",
     "lead": "Answer requests from your phone, set prices and how many jobs you take a day, and give each worker an employee ID.",
-    "fact1": "Commission only on orders completed through the app, 8 to 12% set per shop",
+    "fact1": "₹99 a month, no commission on orders; the month you go live is free",
     "fact2": "Walk-in orders recorded for free",
     "fact3": "Owner, manager and staff roles, each action signed with an EMP ID",
     "label": "The shop app's today screen: a new request with its reply timer, jobs due today and the staff list"
@@ -108,7 +108,7 @@
     "items": [
       [
         "Does Dwaartak cost anything for customers?",
-        "No. You pay only the shop, for the work. Shops pay Dwaartak a commission on completed app orders."
+        "No. You pay only the shop, for the work. Shops pay Dwaartak a flat ₹99 a month, with no commission on orders."
       ],
       [
         "Which areas of Bhubaneswar does it cover?",

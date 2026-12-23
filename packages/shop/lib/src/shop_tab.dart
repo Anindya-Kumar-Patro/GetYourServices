@@ -5,6 +5,7 @@ import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_shell/gys_shell.dart';
 import 'package:gys_shop/src/documents.dart';
+import 'package:gys_shop/src/fees.dart';
 import 'package:gys_shop/src/home.dart' show setupChecklistProvider;
 import 'package:gys_shop/src/hours.dart';
 import 'package:gys_shop/src/leave.dart';
@@ -133,6 +134,12 @@ class ShopTab extends ConsumerWidget {
                     null => null,
                   },
                   onTap: () => _open(context, AgreementScreen(partnerId: shop.partnerId)),
+                ),
+                SettingsTile(
+                  icon: AppIcons.discount,
+                  title: l.feeTitle,
+                  subtitle: feeSummary(l, ref.watch(feeMonthsProvider(shop.partnerId)).value?.valueOrNull),
+                  onTap: () => _open(context, FeesScreen(shop: shop)),
                 ),
               ],
             )

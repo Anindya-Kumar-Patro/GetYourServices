@@ -140,6 +140,40 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('before_supabase_starts_the_one_app_never_touches_the_session', (tester) async {
+    // Regression (2026-12-23): the mode check read the session before the
+    // Supabase client existed, so the first frame crashed (grey screen).
+    final never = Completer<void>();
+    tester.platformDispatcher.localeTestValue = const Locale('en');
+    addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appConfigResultProvider.overrideWithValue(
+            AppConfig.fromMap(const {
+              'APP_FLAVOR': 'dev',
+              'SUPABASE_URL': 'http://127.0.0.1:54321',
+              'SUPABASE_PUBLISHABLE_KEY': 'sb_publishable_test',
+            }),
+          ),
+          supabaseReadyProvider.overrideWith((ref) => never.future),
+          minimumSplashProvider.overrideWithValue(Duration.zero),
+          isOnlineProvider.overrideWith((ref) => Stream.value(true)),
+          languagePreferenceProvider.overrideWithValue(_Saved()),
+          modePreferenceProvider.overrideWithValue(_Mode()),
+          authRepositoryProvider.overrideWith((ref) => throw StateError('Supabase client not ready')),
+          accountRepositoryProvider.overrideWith((ref) => throw StateError('Supabase client not ready')),
+        ],
+        child: GysShellApp(title: 'Test', packageName: 'in.dwaartak.app', tabs: _customerTabs, shopTabs: _shopTabs),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.takeException(), isNull);
+    expect(find.byType(ErrorWidget), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 30));
+  });
+
   testWidgets('customer_without_shop_registers_from_profile_and_can_go_back', (tester) async {
     final mode = _Mode();
     await pumpApp(tester, mode: mode);
@@ -149,17 +183,17 @@ void main() {
     await tester.tap(find.text('Register your shop'));
     await tester.pumpAndSettle();
     expect(find.byType(PartnerStartScreen), findsOneWidget);
-    expect(mode.value, 'shop');
+    expect(mode.value, 'u1|shop');
 
     await tester.ensureVisible(find.text('Back to customer mode'));
     await tester.tap(find.text('Back to customer mode'));
     await tester.pumpAndSettle();
     expect(find.text('customer home'), findsOneWidget);
-    expect(mode.value, 'customer');
+    expect(mode.value, 'u1|customer');
   });
 
   testWidgets('shop_owner_switches_both_ways_and_it_is_remembered', (tester) async {
-    final mode = _Mode('customer');
+    final mode = _Mode('u1|customer');
     await pumpApp(tester, shops: [_shop], mode: mode);
     expect(find.text('customer home'), findsOneWidget, reason: 'a stored choice wins over having a shop');
     await openProfile(tester);
@@ -168,19 +202,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('shop home'), findsOneWidget);
     expect(find.text('Shop mode'), findsOneWidget, reason: 'the switch is confirmed in words');
-    expect(mode.value, 'shop');
+    expect(mode.value, 'u1|shop');
 
     await openProfile(tester);
     await tester.tap(find.text('Switch to customer mode'));
     await tester.pumpAndSettle();
     expect(find.text('customer home'), findsOneWidget);
-    expect(mode.value, 'customer');
+    expect(mode.value, 'u1|customer');
   });
 
   testWidgets('several_shops_show_a_count_then_the_picker', (tester) async {
     await pumpApp(
       tester,
-      mode: _Mode('customer'),
+      mode: _Mode('u1|customer'),
       shops: [
         _shop,
         const ShopMembership(partnerId: 'p2', shopName: 'Second', role: 'staff', employeeCode: 'EMP 4'),
@@ -203,45 +237,76 @@ void main() {
         (NotificationAudience.customer, AppNotification(id: 'n3', kind: 'request_accepted', createdAt: at)),
       ],
     );
-    await pumpApp(tester, shops: [_shop], mode: _Mode('customer'));
+    await pumpApp(tester, shops: [_shop], mode: _Mode('u1|customer'));
     await openProfile(tester);
     expect(find.text('2 new'), findsOneWidget, reason: 'two shop notifications wait in shop mode');
   });
 
   testWidgets('one_app_registers_its_device_for_both_modes', (tester) async {
-    await pumpApp(tester, shops: [_shop], mode: _Mode('customer'));
+    await pumpApp(tester, shops: [_shop], mode: _Mode('u1|customer'));
     expect(notifications.tokens['device-token-0000000000001']?.app, 'both');
   });
 
   testWidgets('tapping_a_shop_push_in_customer_mode_opens_shop_mode', (tester) async {
     final opened = <String>[];
     shopOpener = (context, n) => opened.add(n.orderId ?? '');
-    final mode = _Mode('customer');
+    final mode = _Mode('u1|customer');
     await pumpApp(tester, shops: [_shop], mode: mode);
     _push.taps.add({'notification_id': 'n1', 'kind': 'new_request', 'audience': 'shop', 'order_id': 'o1'});
     await tester.pumpAndSettle();
     expect(find.text('shop home'), findsOneWidget);
-    expect(mode.value, 'shop');
+    expect(mode.value, 'u1|shop');
     expect(opened, ['o1'], reason: 'then the request opens, once');
+  });
+
+  testWidgets('a_different_account_starts_where_it_belongs_not_where_the_last_one_left', (tester) async {
+    final mode = _Mode('someone-else|customer');
+    await pumpApp(tester, shops: [_shop], mode: mode);
+    expect(find.text('shop home'), findsOneWidget, reason: 'the owner opens the shop, whatever the last person chose');
+    expect(mode.value, 'u1|shop');
+  });
+
+  testWidgets('signing_in_as_a_shop_owner_opens_shop_mode', (tester) async {
+    final mode = _Mode('user-+919000000001|customer'); // a customer used this phone before
+    await pumpApp(tester, auth: FakeAuthRepository(), shops: [_shop], mode: mode);
+    await tester.enterText(find.byType(TextField), '9000000002');
+    await tester.tap(find.text('Send code on WhatsApp'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(EditableText).first, '123456');
+    await tester.pumpAndSettle();
+    expect(find.text('shop home'), findsOneWidget);
+    expect(find.text('customer home'), findsNothing);
+    await openProfile(tester);
+    expect(find.text('Switch to customer mode'), findsOneWidget);
+  });
+
+  testWidgets('signing_in_as_a_customer_opens_customer_mode', (tester) async {
+    await pumpApp(tester, auth: FakeAuthRepository(), mode: _Mode('user-+919000000002|shop'));
+    await tester.enterText(find.byType(TextField), '9000000001');
+    await tester.tap(find.text('Send code on WhatsApp'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(EditableText).first, '123456');
+    await tester.pumpAndSettle();
+    expect(find.text('customer home'), findsOneWidget);
   });
 
   testWidgets('first_launch_opens_shop_mode_for_someone_who_works_at_a_shop', (tester) async {
     final mode = _Mode();
     await pumpApp(tester, shops: [_shop], mode: mode);
     expect(find.text('shop home'), findsOneWidget);
-    expect(mode.value, 'shop');
+    expect(mode.value, 'u1|shop');
   });
 
   testWidgets('first_launch_without_a_shop_is_customer_mode', (tester) async {
     final mode = _Mode();
     await pumpApp(tester, mode: mode);
     expect(find.text('customer home'), findsOneWidget);
-    expect(mode.value, isNull, reason: 'nothing chosen yet');
+    expect(mode.value, 'u1|customer', reason: 'decided for this account and remembered');
   });
 
   testWidgets('shared_shop_phone_session_stays_in_shop_mode', (tester) async {
     final auth = FakeAuthRepository(signedInAs: 'u1')..sharedDeviceSession = true;
-    await pumpApp(tester, auth: auth, shops: [_shop], mode: _Mode('customer'));
+    await pumpApp(tester, auth: auth, shops: [_shop], mode: _Mode('u1|customer'));
     expect(find.text('shop home'), findsOneWidget, reason: 'shop code + password sessions never open customer mode');
     await openProfile(tester);
     expect(find.text('Switch to customer mode'), findsNothing);
@@ -249,10 +314,10 @@ void main() {
 
   testWidgets('link_mode_shop_opens_shop_mode', (tester) async {
     AppModeController.linkMode = AppRole.partner;
-    final mode = _Mode('customer');
+    final mode = _Mode('u1|customer');
     await pumpApp(tester, shops: [_shop], mode: mode);
     expect(find.text('shop home'), findsOneWidget);
-    expect(mode.value, 'shop');
+    expect(mode.value, 'u1|shop');
   });
 
   testWidgets('sign_in_offers_shop_code_in_the_one_app', (tester) async {
@@ -270,7 +335,7 @@ void main() {
   testWidgets('mode_switch_survives_200_percent_text', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await pumpApp(tester, shops: [_shop], mode: _Mode('customer'));
+    await pumpApp(tester, shops: [_shop], mode: _Mode('u1|customer'));
     await openProfile(tester);
     expect(find.text('Switch to shop mode'), findsOneWidget);
     expect(tester.takeException(), isNull);

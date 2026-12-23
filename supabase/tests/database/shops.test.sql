@@ -161,7 +161,7 @@ insert into public.partner_documents (partner_id, kind, storage_path) values
 select tests.login_as('olga');
 select throws_like($$select public.submit_shop(tests.val('shop')::uuid)$$, '%agreement%', 'submitting needs the agreement');
 select ok(public.agreement_needed(tests.val('shop')::uuid), 'the agreement is needed before the first acceptance');
-select lives_ok($$select public.accept_agreement(tests.val('shop')::uuid, '2026-12', '{"app": "pro 0.1.0"}')$$, 'the owner accepts the agreement');
+select lives_ok($$select public.accept_agreement(tests.val('shop')::uuid, 'v1-fee99', '{"app": "0.1.0"}')$$, 'the owner accepts the agreement');
 select ok(not public.agreement_needed(tests.val('shop')::uuid), 'no agreement needed after accepting');
 select lives_ok($$select public.submit_shop(tests.val('shop')::uuid)$$, 'the owner submits the shop');
 select tests.logout();
@@ -180,16 +180,14 @@ select lives_ok($$select public.admin_set_shop_status(tests.val('shop')::uuid, '
 select throws_like($$select public.admin_set_shop_status(tests.val('shop')::uuid, 'draft', 'oops')$$, '%cannot move%', 'invalid status moves are rejected');
 select is((select count(*)::int from public.audit_log where entity_id = tests.val('shop') and action = 'shop_status'), 1,
   'the approval is in the audit log');
-select throws_ok($$select public.admin_set_commission(tests.val('shop')::uuid, 1300, current_date + 1, 'too high')$$, '23514', null,
-  'commission stays within 8-12 %');
-select throws_like($$select public.admin_set_commission(tests.val('shop')::uuid, 1200, current_date - 5, 'backdated')$$, '%past%',
-  'a rate cannot start in the past');
-select lives_ok($$select public.admin_set_commission(tests.val('shop')::uuid, 1200, (now() at time zone 'Asia/Kolkata')::date, 'agreed by phone')$$,
-  'admin sets 12 % from today');
+-- No commission since 2026-12-23 (₹99 a month): the admin rate setter is gone.
+select hasnt_function('public', 'admin_set_commission', 'admins no longer set a commission');
+select hasnt_function('private', 'admin_set_commission', 'not even privately');
+select hasnt_function('public', 'admin_shop_commission', 'nor see commission per shop');
 select tests.logout();
 
 select tests.login_as('olga');
-select ok(public.agreement_needed(tests.val('shop')::uuid), 'a rate increase needs the agreement again');
+select ok(not public.agreement_needed(tests.val('shop')::uuid), 'having accepted the current terms, the owner isn''t asked again');
 select throws_ok($$insert into public.commission_rates (partner_id, rate_bps, effective_from, reason) values (tests.val('shop')::uuid, 800, current_date, 'me')$$,
   '42501', null, 'shops cannot set their own commission');
 select lives_ok($$update public.partners set women_tailors_declared = true where id = tests.val('shop')::uuid$$, 'the shop declares women tailors');

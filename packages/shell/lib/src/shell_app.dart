@@ -1,5 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gys_core/gys_core.dart' show AppRole, authRepositoryProvider, currentUserIdProvider;
+import 'package:gys_core/gys_core.dart' show AppRole, Err, authRepositoryProvider, currentUserIdProvider;
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_shell/src/locale_controller.dart';
@@ -65,16 +67,24 @@ class GysShellApp extends ConsumerWidget {
     final locale = chosen ?? deviceLocale(context);
     final shop = shopTabs;
     final dual = shop != null;
-    ref.watch(currentUserIdProvider); // re-check the session's kind on sign-in / out
-    final shared = dual && ref.watch(authRepositoryProvider).sharedDeviceSession;
-    final mode = !dual ? role : (shared ? AppRole.partner : ref.watch(appModeProvider));
-    if (dual) {
-      // First sign-in on this device: someone who works at a shop starts in
-      // shop mode (never overrides a choice).
-      ref.listen(membershipsProvider, (_, next) {
-        if (next.value?.valueOrNull case final shops?) ref.read(appModeProvider.notifier).suggestFor(shops);
-      });
+    // Supabase starts inside the startup gate below: nothing here may touch
+    // the session until it's ready (the Supabase client doesn't exist yet).
+    final ready = dual && ref.watch(supabaseReadyProvider).hasValue;
+    final uid = ready ? ref.watch(currentUserIdProvider).value : null;
+    final shared = uid != null && ref.watch(authRepositoryProvider).sharedDeviceSession;
+    if (ready) {
+      // Each sign-in starts where the account belongs (see appModeProvider).
+      // Idempotent: it decides once per signed-in account.
+      final shops = uid == null ? null : ref.watch(membershipsProvider);
+      final failed = shops != null && (shops.hasError || shops.value is Err);
+      final list = shops?.value?.valueOrNull;
+      unawaited(Future.microtask(() => ref.read(appModeProvider.notifier).onSession(uid, list, shopsFailed: failed)));
     }
+    final decided = dual ? ref.watch(appModeProvider) : role;
+    final mode = !dual ? role : (shared ? AppRole.partner : (decided ?? AppRole.customer));
+    // A fresh sign-in waits on the splash until its mode is known, instead of
+    // flashing customer Home first.
+    final deciding = dual && uid != null && decided == null && !shared;
     final isShop = mode == AppRole.partner;
     return ProviderScope(
       overrides: [
@@ -92,7 +102,9 @@ class GysShellApp extends ConsumerWidget {
         localizationsDelegates: GysLocales.delegates,
         theme: AppTheme.light(locale),
         darkTheme: AppTheme.dark(locale),
-        home: _StartupGate(key: ValueKey(mode), packageName: packageName, tabs: isShop && shop != null ? shop : tabs),
+        home: deciding
+            ? const _ModeSplash()
+            : _StartupGate(key: ValueKey(mode), packageName: packageName, tabs: isShop && shop != null ? shop : tabs),
       ),
     );
   }
@@ -138,4 +150,14 @@ class _StartupGate extends ConsumerWidget {
       child: KeyedSubtree(key: ValueKey(page.runtimeType), child: page),
     );
   }
+}
+
+/// The brand splash while a fresh sign-in's mode is decided (a moment).
+class _ModeSplash extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: BrandSplash(name: context.l10n.brandName, tagline: context.l10n.brandTagline),
+  );
 }

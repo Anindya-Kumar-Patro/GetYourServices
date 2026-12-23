@@ -2279,11 +2279,11 @@
   "@agreementIntro": {
     "description": "Agreement intro"
   },
-  "agreementP1": "Commission: Dwaartak takes {rate}% of each order completed through the app, worked out after any discount you give. Walk-in orders you record yourself are free.",
+  "agreementP1": "Monthly fee: {fee} a month, starting the month after your shop goes live (that first month is free). There is no commission on your orders, and walk-in orders you record yourself cost nothing extra.",
   "@agreementP1": {
-    "description": "Agreement point",
+    "description": "Agreement point 1: the monthly fee (2026-12-23: ₹99, no commission)",
     "placeholders": {
-      "rate": {
+      "fee": {
         "type": "String"
       }
     }
@@ -2312,7 +2312,7 @@
   "@agreementP7": {
     "description": "Agreement point"
   },
-  "agreementP8": "Changes: if the commission goes up, you’ll be asked to accept again before it applies to you.",
+  "agreementP8": "Changes: if the fee changes, you’ll be asked to accept again before it applies to you.",
   "@agreementP8": {
     "description": "Agreement point"
   },
@@ -3120,7 +3120,7 @@
   "@sectionStaffAdmin": {
     "description": "Shop detail section"
   },
-  "sectionMoney": "Commission and agreement",
+  "sectionMoney": "Fee and agreement",
   "@sectionMoney": {
     "description": "Shop detail section"
   },
@@ -3164,32 +3164,7 @@
   "@docKindOther": {
     "description": "Document kind"
   },
-  "commissionLine": "Commission {rate}%",
-  "@commissionLine": {
-    "description": "Shop detail",
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
-  "changeCommission": "Change commission",
-  "@changeCommission": {
-    "description": "Button"
-  },
-  "fieldCommission": "New rate (8 to 12 %)",
-  "@fieldCommission": {
-    "description": "Field"
-  },
-  "commissionError": "Enter 8 to 12.",
-  "@commissionError": {
-    "description": "Validation"
-  },
-  "commissionFrom": "Applies to new orders from today; a rise asks the owner to accept again.",
-  "@commissionFrom": {
-    "description": "Help"
-  },
-  "agreementLine": "Agreement {version} accepted {date} at {rate}%",
+  "agreementLine": "Agreement {version} accepted {date}",
   "@agreementLine": {
     "description": "Shop detail",
     "placeholders": {
@@ -3197,9 +3172,6 @@
         "type": "String"
       },
       "date": {
-        "type": "String"
-      },
-      "rate": {
         "type": "String"
       }
     }
@@ -5073,10 +5045,6 @@
   "@navReports": {
     "description": "Admin nav: shop complaints, order problems, reported chats"
   },
-  "navCommission": "Commission",
-  "@navCommission": {
-    "description": "Admin nav"
-  },
   "dashOrdersToday": "Orders today",
   "@dashOrdersToday": {
     "description": "Admin dashboard tile"
@@ -5141,7 +5109,7 @@
   "@issueResolveTitle": {
     "description": "Admin: resolve dialog title"
   },
-  "issueResolveBody": "The customer sees your answer. An order on hold is completed and its commission recorded.",
+  "issueResolveBody": "The customer sees your answer. An order on hold is completed.",
   "@issueResolveBody": {
     "description": "Admin: resolve dialog body"
   },
@@ -5207,42 +5175,8 @@
   "@fieldDiscount": {
     "description": "Admin: discount field"
   },
-  "commissionByMonth": "Commission by month",
-  "@commissionByMonth": {
-    "description": "Admin shop page section"
-  },
-  "commissionRow": "{month}: {orders} orders · {base} after discount · {commission} commission",
-  "@commissionRow": {
-    "description": "Admin: one month",
-    "placeholders": {
-      "month": {
-        "type": "String"
-      },
-      "orders": {
-        "type": "int"
-      },
-      "base": {
-        "type": "String"
-      },
-      "commission": {
-        "type": "String"
-      }
-    }
-  },
   "colShop": "Shop",
   "@colShop": {
-    "description": "Admin commission table"
-  },
-  "colOrders": "Orders",
-  "@colOrders": {
-    "description": "Admin commission table"
-  },
-  "colBase": "After discount",
-  "@colBase": {
-    "description": "Admin commission table"
-  },
-  "colCommission": "Commission",
-  "@colCommission": {
     "description": "Admin commission table"
   },
   "totalLabel": "Total",
@@ -5256,10 +5190,6 @@
   "nextMonth": "Next month",
   "@nextMonth": {
     "description": "Admin: month forward"
-  },
-  "commissionNote": "Completed app orders only, on the work after the app discount (not the pickup fee). Monthly statements come later.",
-  "@commissionNote": {
-    "description": "Admin commission page note"
   },
   "switchToShop": "Switch to shop mode",
   "@switchToShop": {
@@ -5308,6 +5238,149 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "feeTitle": "Monthly fee",
+  "@feeTitle": {
+    "description": "Shop tab / screen: Dwaartak's monthly fee"
+  },
+  "feeIntro": "{fee} a month, with no commission on your orders. The month your shop goes live is free.",
+  "@feeIntro": {
+    "description": "Monthly fee screen intro",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "feeSummaryDue": "{amount} due",
+  "@feeSummaryDue": {
+    "description": "Shop tab: fee owed",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "feeAllPaid": "All paid",
+  "@feeAllPaid": {
+    "description": "Shop tab: no fee owed"
+  },
+  "feeNotStarted": "Starts the month after you go live",
+  "@feeNotStarted": {
+    "description": "Shop tab: fee not started yet"
+  },
+  "feeNone": "Nothing to pay yet. Your fee starts the month after your shop goes live.",
+  "@feeNone": {
+    "description": "Monthly fee screen: no billable months"
+  },
+  "feeStatusDue": "Due",
+  "@feeStatusDue": {
+    "description": "Fee month status"
+  },
+  "feeStatusPaid": "Paid",
+  "@feeStatusPaid": {
+    "description": "Fee month status"
+  },
+  "feeStatusWaived": "Waived",
+  "@feeStatusWaived": {
+    "description": "Fee month status: Dwaartak let it go"
+  },
+  "feePayUpi": "Pay {amount} by UPI",
+  "@feePayUpi": {
+    "description": "Monthly fee: pay button",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "feePayNote": "Dwaartak marks it paid when the money arrives, usually within a day.",
+  "@feePayNote": {
+    "description": "Monthly fee: after paying"
+  },
+  "feeNoUpi": "Dwaartak will tell you how to pay.",
+  "@feeNoUpi": {
+    "description": "Monthly fee: no UPI ID set yet"
+  },
+  "feeLoadError": "Couldn’t load your monthly fee. Check your connection and try again.",
+  "@feeLoadError": {
+    "description": "Monthly fee load error"
+  },
+  "feeUpiNote": "Dwaartak fee {shop} {month}",
+  "@feeUpiNote": {
+    "description": "UPI payment note sent to the bank (shop code + month)",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "navFees": "Monthly fees",
+  "@navFees": {
+    "description": "Admin nav: shops' monthly fees"
+  },
+  "feesNote": "₹99 a month per shop, from the month after it goes live. Mark a month paid when the money arrives; nothing happens automatically when it’s unpaid.",
+  "@feesNote": {
+    "description": "Admin fees page note"
+  },
+  "feesSummary": "{paid} paid · {due} due · {waived} waived",
+  "@feesSummary": {
+    "description": "Admin fees: month summary",
+    "placeholders": {
+      "paid": {
+        "type": "int"
+      },
+      "due": {
+        "type": "int"
+      },
+      "waived": {
+        "type": "int"
+      }
+    }
+  },
+  "feeMarkPaid": "Mark paid",
+  "@feeMarkPaid": {
+    "description": "Admin: record a fee payment"
+  },
+  "feeWaive": "Waive",
+  "@feeWaive": {
+    "description": "Admin: let a month's fee go"
+  },
+  "feeMarkDue": "Mark due again",
+  "@feeMarkDue": {
+    "description": "Admin: undo paid/waived"
+  },
+  "feeHowPaid": "How was it paid?",
+  "@feeHowPaid": {
+    "description": "Admin: payment method question"
+  },
+  "feeMethodUpi": "UPI",
+  "@feeMethodUpi": {
+    "description": "Payment method"
+  },
+  "feeMethodCash": "Cash",
+  "@feeMethodCash": {
+    "description": "Payment method"
+  },
+  "feeMethodOther": "Other",
+  "@feeMethodOther": {
+    "description": "Payment method"
+  },
+  "feeReasonPaid": "Write the UPI reference or who collected it.",
+  "@feeReasonPaid": {
+    "description": "Admin: reason prompt when marking paid"
+  },
+  "shopFeeLine": "Monthly fee: {status}",
+  "@shopFeeLine": {
+    "description": "Admin shop page: this month's fee",
+    "placeholders": {
+      "status": {
+        "type": "String"
       }
     }
   }

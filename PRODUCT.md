@@ -10,15 +10,15 @@ android
 
 - **Customers (primary):** women aged 22–50 in Bhubaneswar, Odisha, plus families and working professionals. They need clothes stitched, altered, laundered or embroidered, or fabric bought. Today they phone or visit shops without knowing the price or ready date, and they re-explain measurements at every shop.
 - **Partners:** owners of neighbourhood tailoring, alteration, laundry/dry-clean, embroidery (aari/zari) and fabric/handloom shops. Many are not tech-savvy and read Odia first. They use the app one-handed in a busy shop.
-- **Partner staff:** work at a shop and update orders. They cannot change prices or see commission.
-- **Our team (admin, support):** verify partners, handle disputes, run monthly commission invoices. They use a web panel.
+- **Partner staff:** work at a shop and update orders. They cannot change prices or see the shop's fee.
+- **Our team (admin, support):** verify partners, handle disputes, record shops' monthly fees. They use a web panel.
 
 ## Product Purpose
 
-Dwaartak is a two-sided marketplace for clothing services in Bhubaneswar. Customers discover, compare and book local shops, see real price lists, save family measurements, track orders and get a promised ready date. Partners get a free digital order book, customer measurement records, WhatsApp updates and new customers. The business earns a commission on completed orders that came through the app, invoiced to partners monthly.
+Dwaartak is a two-sided marketplace for clothing services in Bhubaneswar. Customers discover, compare and book local shops, see real price lists, save family measurements, track orders and get a promised ready date. Partners get a free digital order book, customer measurement records, WhatsApp updates and new customers. The business earns a flat ₹99 a month from each shop (from the month after it goes live; no commission on orders), paid by UPI and recorded by the team.
 
 Success for customers: "Know the price before you go, know the date it'll be ready, and never re-explain your measurements."
-Success for partners: "Free digital order book + new customers. You only pay a small commission on orders that come through us."
+Success for partners: "A digital order book + new customers for ₹99 a month. No commission on your orders."
 
 ## Positioning
 

@@ -2038,9 +2038,14 @@
   "@agreementIntro": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "agreementP1": "କମିଶନ: ଆପ୍ ମାଧ୍ୟମରେ ସରିଥିବା ପ୍ରତି ଅର୍ଡରରୁ ଦ୍ୱାରତକ {rate}% ନିଏ, ଆପଣ ଦେଉଥିବା ରିହାତି ପରେ ହିସାବ। ନିଜେ ଲେଖୁଥିବା ସିଧା ଆସିଥିବା ଅର୍ଡର ମାଗଣା।",
+  "agreementP1": "ମାସିକ ଶୁଳ୍କ: ମାସକୁ {fee}, ଦୋକାନ ଲାଇଭ ହେବାର ପର ମାସରୁ (ସେହି ପ୍ରଥମ ମାସ ମାଗଣା)। ଆପଣଙ୍କ ଅର୍ଡରରେ କୌଣସି କମିଶନ ନାହିଁ, ଏବଂ ନିଜେ ଲେଖୁଥିବା ୱାକ୍-ଇନ୍ ଅର୍ଡର ପାଇଁ ଅତିରିକ୍ତ କିଛି ଲାଗେ ନାହିଁ।",
   "@agreementP1": {
-    "description": "TODO(l10n-review): machine draft"
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
   },
   "agreementP2": "ଆପଣଙ୍କ ଦାମ: ଆପଣ ଦେଖାଉଥିବା ଦାମ ଓ ପ୍ରସ୍ତୁତ ତାରିଖରେ ଗ୍ରାହକ ବୁକ୍ କରନ୍ତି। ଯେକୌଣସି ସମୟରେ ବଦଳାନ୍ତୁ; ଆଗରୁ ଦିଆଯାଇଥିବା ଅର୍ଡରର ଦାମ ବଦଳେ ନାହିଁ।",
   "@agreementP2": {
@@ -2066,7 +2071,7 @@
   "@agreementP7": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "agreementP8": "ପରିବର୍ତ୍ତନ: କମିଶନ ବଢ଼ିଲେ, ତାହା ଲାଗୁ ହେବା ଆଗରୁ ଆପଣଙ୍କୁ ପୁଣି ସ୍ୱୀକାର କରିବାକୁ କୁହାଯିବ।",
+  "agreementP8": "ପରିବର୍ତ୍ତନ: ଶୁଳ୍କ ବଦଳିଲେ, ତାହା ଲାଗୁ ହେବା ପୂର୍ବରୁ ଆପଣଙ୍କୁ ପୁଣି ସ୍ୱୀକାର କରିବାକୁ କୁହାଯିବ।",
   "@agreementP8": {
     "description": "TODO(l10n-review): machine draft"
   },
@@ -2750,7 +2755,7 @@
   "@sectionStaffAdmin": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "sectionMoney": "କମିଶନ ଓ ଚୁକ୍ତି",
+  "sectionMoney": "ଶୁଳ୍କ ଓ ଚୁକ୍ତି",
   "@sectionMoney": {
     "description": "TODO(l10n-review): machine draft"
   },
@@ -2794,27 +2799,7 @@
   "@docKindOther": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "commissionLine": "କମିଶନ {rate}%",
-  "@commissionLine": {
-    "description": "TODO(l10n-review): machine draft"
-  },
-  "changeCommission": "କମିଶନ ବଦଳାନ୍ତୁ",
-  "@changeCommission": {
-    "description": "TODO(l10n-review): machine draft"
-  },
-  "fieldCommission": "ନୂଆ ହାର (8 ରୁ 12 %)",
-  "@fieldCommission": {
-    "description": "TODO(l10n-review): machine draft"
-  },
-  "commissionError": "8 ରୁ 12 ଲେଖନ୍ତୁ।",
-  "@commissionError": {
-    "description": "TODO(l10n-review): machine draft"
-  },
-  "commissionFrom": "ଆଜିଠାରୁ ନୂଆ ଅର୍ଡରରେ ଲାଗୁ; ବଢ଼ିଲେ ମାଲିକଙ୍କୁ ପୁଣି ସ୍ୱୀକାର କରିବାକୁ କୁହାଯାଏ।",
-  "@commissionFrom": {
-    "description": "TODO(l10n-review): machine draft"
-  },
-  "agreementLine": "ଚୁକ୍ତି {version} {date} ରେ {rate}% ରେ ସ୍ୱୀକୃତ",
+  "agreementLine": "ଚୁକ୍ତି {version} {date} ରେ ସ୍ୱୀକୃତ",
   "@agreementLine": {
     "description": "TODO(l10n-review): machine draft"
   },
@@ -4310,10 +4295,6 @@
   "@navReports": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "navCommission": "କମିଶନ୍",
-  "@navCommission": {
-    "description": "TODO(l10n-review): machine draft"
-  },
   "dashOrdersToday": "ଆଜିର ଅର୍ଡର",
   "@dashOrdersToday": {
     "description": "TODO(l10n-review): machine draft"
@@ -4378,7 +4359,7 @@
   "@issueResolveTitle": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "issueResolveBody": "ଗ୍ରାହକ ଆପଣଙ୍କ ଉତ୍ତର ଦେଖିବେ। ଅଟକି ରହିଥିବା ଅର୍ଡର ସମ୍ପୂର୍ଣ୍ଣ ହେବ ଓ କମିଶନ୍ ଲେଖାହେବ।",
+  "issueResolveBody": "ଗ୍ରାହକ ଆପଣଙ୍କ ଉତ୍ତର ଦେଖିବେ। ଅଟକି ଥିବା ଅର୍ଡର ସମ୍ପୂର୍ଣ୍ଣ ହେବ।",
   "@issueResolveBody": {
     "description": "TODO(l10n-review): machine draft"
   },
@@ -4426,28 +4407,8 @@
   "@fieldDiscount": {
     "description": "TODO(l10n-review): machine draft"
   },
-  "commissionByMonth": "ମାସ ଅନୁସାରେ କମିଶନ୍",
-  "@commissionByMonth": {
-    "description": "TODO(l10n-review): machine draft"
-  },
-  "commissionRow": "{month}: {orders}ଟି ଅର୍ଡର · ରିହାତି ପରେ {base} · କମିଶନ୍ {commission}",
-  "@commissionRow": {
-    "description": "TODO(l10n-review): machine draft"
-  },
   "colShop": "ଦୋକାନ",
   "@colShop": {
-    "description": "TODO(l10n-review): machine draft"
-  },
-  "colOrders": "ଅର୍ଡର",
-  "@colOrders": {
-    "description": "TODO(l10n-review): machine draft"
-  },
-  "colBase": "ରିହାତି ପରେ",
-  "@colBase": {
-    "description": "TODO(l10n-review): machine draft"
-  },
-  "colCommission": "କମିଶନ୍",
-  "@colCommission": {
     "description": "TODO(l10n-review): machine draft"
   },
   "totalLabel": "ମୋଟ",
@@ -4460,10 +4421,6 @@
   },
   "nextMonth": "ପରବର୍ତ୍ତୀ ମାସ",
   "@nextMonth": {
-    "description": "TODO(l10n-review): machine draft"
-  },
-  "commissionNote": "କେବଳ ସମ୍ପୂର୍ଣ୍ଣ ଆପ୍ ଅର୍ଡର, ଆପ୍ ରିହାତି ପରର କାମ ଉପରେ (ପିକଅପ୍ ଶୁଳ୍କ ନୁହେଁ)। ମାସିକ ହିସାବ ପରେ ଆସିବ।",
-  "@commissionNote": {
     "description": "TODO(l10n-review): machine draft"
   },
   "switchToShop": "ଦୋକାନ ମୋଡ୍‌କୁ ଯାଆନ୍ତୁ",
@@ -4513,6 +4470,149 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "feeTitle": "ମାସିକ ଶୁଳ୍କ",
+  "@feeTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeIntro": "ମାସକୁ {fee}, ଆପଣଙ୍କ ଅର୍ଡରରେ କୌଣସି କମିଶନ ନାହିଁ। ଦୋକାନ ଲାଇଭ ହେବା ମାସ ମାଗଣା।",
+  "@feeIntro": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "feeSummaryDue": "{amount} ବାକି",
+  "@feeSummaryDue": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "feeAllPaid": "ସବୁ ଦିଆଯାଇଛି",
+  "@feeAllPaid": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeNotStarted": "ଲାଇଭ ହେବାର ପର ମାସରୁ ଆରମ୍ଭ",
+  "@feeNotStarted": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeNone": "ଏବେ କିଛି ଦେବାକୁ ନାହିଁ। ଦୋକାନ ଲାଇଭ ହେବାର ପର ମାସରୁ ଶୁଳ୍କ ଆରମ୍ଭ ହେବ।",
+  "@feeNone": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeStatusDue": "ବାକି",
+  "@feeStatusDue": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeStatusPaid": "ଦିଆଯାଇଛି",
+  "@feeStatusPaid": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeStatusWaived": "ଛାଡ଼ ଦିଆଯାଇଛି",
+  "@feeStatusWaived": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feePayUpi": "UPI ରେ {amount} ଦିଅନ୍ତୁ",
+  "@feePayUpi": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "feePayNote": "ଟଙ୍କା ପହଞ୍ଚିଲେ ଦ୍ୱାରତକ ଏହାକୁ ଦିଆଯାଇଛି ବୋଲି ଚିହ୍ନିତ କରିବ, ସାଧାରଣତଃ ଦିନେ ଭିତରେ।",
+  "@feePayNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeNoUpi": "କିପରି ଦେବେ ଦ୍ୱାରତକ ଆପଣଙ୍କୁ ଜଣାଇବ।",
+  "@feeNoUpi": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeLoadError": "ମାସିକ ଶୁଳ୍କ ଲୋଡ୍ ହେଲା ନାହିଁ। ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@feeLoadError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeUpiNote": "Dwaartak fee {shop} {month}",
+  "@feeUpiNote": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "navFees": "ମାସିକ ଶୁଳ୍କ",
+  "@navFees": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feesNote": "ପ୍ରତି ଦୋକାନ ମାସକୁ ₹99, ଲାଇଭ ହେବାର ପର ମାସରୁ। ଟଙ୍କା ପହଞ୍ଚିଲେ ଦିଆଯାଇଛି ଚିହ୍ନିତ କରନ୍ତୁ; ବାକି ରହିଲେ ନିଜେ କିଛି ହୁଏ ନାହିଁ।",
+  "@feesNote": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feesSummary": "{paid} ଦିଆଯାଇଛି · {due} ବାକି · {waived} ଛାଡ଼",
+  "@feesSummary": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "paid": {
+        "type": "int"
+      },
+      "due": {
+        "type": "int"
+      },
+      "waived": {
+        "type": "int"
+      }
+    }
+  },
+  "feeMarkPaid": "ଦିଆଯାଇଛି ଚିହ୍ନିତ କରନ୍ତୁ",
+  "@feeMarkPaid": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeWaive": "ଛାଡ଼ନ୍ତୁ",
+  "@feeWaive": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeMarkDue": "ପୁଣି ବାକି କରନ୍ତୁ",
+  "@feeMarkDue": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeHowPaid": "କିପରି ଦିଆଗଲା?",
+  "@feeHowPaid": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeMethodUpi": "UPI",
+  "@feeMethodUpi": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeMethodCash": "ନଗଦ",
+  "@feeMethodCash": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeMethodOther": "ଅନ୍ୟ",
+  "@feeMethodOther": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "feeReasonPaid": "UPI ରେଫରେନ୍ସ ବା କିଏ ନେଲେ ଲେଖନ୍ତୁ।",
+  "@feeReasonPaid": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopFeeLine": "ମାସିକ ଶୁଳ୍କ: {status}",
+  "@shopFeeLine": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "status": {
+        "type": "String"
       }
     }
   }

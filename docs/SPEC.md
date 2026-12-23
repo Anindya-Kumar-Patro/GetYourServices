@@ -19,13 +19,15 @@ Working name: GetYourServices — replace everywhere before you start. Paste thi
 
 A two-sided marketplace (like Luzo, but for clothing services) for Bhubaneswar, Odisha, Android-first.
 
-Customers discover, compare and book neighbourhood tailors, alteration shops, laundries/dry cleaners, embroidery workers and fabric/handloom shops, see real price lists, save family measurements, track orders, and get a promised ready date. Partners (shops) get a free order book, customer measurement records, WhatsApp updates, and new customers. We earn a commission on completed orders, invoiced to partners monthly.
+Customers discover, compare and book neighbourhood tailors, alteration shops, laundries/dry cleaners, embroidery workers and fabric/handloom shops, see real price lists, save family measurements, track orders, and get a promised ready date. Partners (shops) get a free order book, customer measurement records, WhatsApp updates, and new customers. We earn a flat ₹99 a month per shop, from the month after it goes live, with no commission on orders (decided 2026-12-23; replaces the commission model).
 
 Payment in v1 is "pay at shop / on delivery" (cash or UPI directly to the partner). The app records the amount paid but does NOT process money. (This keeps us out of payment-gateway fees and e-commerce TCS rules in v1. Design the schema so online payment can be added later without migration pain.)
 
 Core promise to customers: "Know the price before you go, know the date it'll be ready, and never re-explain your measurements."
 
-Core promise to partners: "Free digital order book + new customers. You only pay a small commission on orders that come through us."
+Core promise to partners: "A digital order book + new customers for ₹99 a month. No commission on your orders." (2026-12-23)
+
+> **2026-12-23:** shops pay ₹99 a month instead of a commission (see DECISIONS). Where this spec says commission, read the monthly fee: admins record paid / waived months, the agreement states the fee, and nothing is invoiced per order.
 
 ## 2. USER ROLES
 

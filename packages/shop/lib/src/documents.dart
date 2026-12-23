@@ -20,9 +20,6 @@ final FutureProviderFamily<Result<AgreementState>, String> agreementProvider = F
       (ref, partnerId) => ref.watch(shopMediaRepositoryProvider).agreement(partnerId),
     );
 
-/// 1000 → "10", 850 → "8.5".
-String ratePercent(int bps) => bps % 100 == 0 ? '${bps ~/ 100}' : (bps / 100).toStringAsFixed(1);
-
 StatusPill docPill(AppLocalizations l, ShopDocument? d) {
   final (label, tone) = switch (d?.status) {
     null => (l.docNotUploaded, StatusTone.neutral),
@@ -172,7 +169,7 @@ class _AgreementScreenState extends ConsumerState<AgreementScreen> {
     // Device facts only (no personal data); the database adds the IP.
     final info = <String, Object>{
       'platform': kIsWeb ? 'web' : defaultTargetPlatform.name,
-      'app': 'pro',
+      'app': 'dwaartak',
       'app_version': ref.read(appVersionProvider).value ?? '',
       'language': Localizations.localeOf(context).languageCode,
     };
@@ -212,7 +209,7 @@ class _AgreementScreenState extends ConsumerState<AgreementScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final (i, point) in [
-                l.agreementP1(ratePercent(a.rateBps)),
+                l.agreementP1(GysFormat.rupees(a.feePaise)),
                 l.agreementP2,
                 l.agreementP3,
                 l.agreementP4,

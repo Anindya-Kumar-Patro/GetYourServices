@@ -50,8 +50,8 @@ select tests.logout();
 
 -- commission on the work after the discount (no pickup fee)
 UPDATE public.orders set status = 'completed', completed_at = now(), amount_paid_paise = 24600 where id = tests.val('fast')::uuid;
-select is((select base_paise from public.commission_entries where order_id = tests.val('fast')::uuid), 21600::bigint,
-  'commission base: 160 + 80 - 24 = Rs 216, pickup fee left out');
+select is((select count(*)::int from public.commission_entries where order_id = tests.val('fast')::uuid), 0,
+  'no commission recorded (₹99 a month instead)');
 
 -- ------------------------------------------------------------ addresses
 select tests.login_as('asha');

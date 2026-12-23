@@ -86,6 +86,7 @@ void main() {
             ),
           ),
           shopSetupRepositoryProvider.overrideWithValue(setup),
+          shopFeesRepositoryProvider.overrideWithValue(FakeShopFeesRepository()),
           shopMediaRepositoryProvider.overrideWithValue(FakeShopMediaRepository()),
           staffRepositoryProvider.overrideWithValue(FakeStaffRepository()),
           priceListRepositoryProvider.overrideWithValue(prices),

@@ -100,13 +100,10 @@ SELECT public.deliver_order(tests.val('o1')::uuid, 26400, 'upi');
 select is((select count(*)::int from public.commission_entries), 0, 'no commission before the order completes (and staff see none)');
 select tests.logout();
 select ok(private.system_move(tests.val('o1')::uuid, 'completed', null), 'the order completes');
-select results_eq($$select base_paise, commission_paise, month from public.commission_entries where order_id = tests.val('o1')::uuid$$,
-  $$select 23400::bigint, round(23400 * commission_rate_bps / 10000.0)::bigint,
-           date_trunc('month', now() at time zone 'Asia/Kolkata')::date
-    from public.orders where id = tests.val('o1')::uuid$$,
-  'commission on the items after the discount (Rs 234; not the pickup fee), in this IST month');
+select is((select count(*)::int from public.commission_entries where order_id = tests.val('o1')::uuid), 0,
+  'completing records no commission (shops pay ₹99 a month instead)');
 select tests.login_as('olga');
-select is((select count(*)::int from public.commission_entries), 1, 'the owner sees the commission');
+select is((select count(*)::int from public.commission_entries where order_id = tests.val('o1')::uuid), 0, 'the owner sees none either');
 select throws_ok($$insert into public.commission_entries (order_id, partner_id, month, base_paise, rate_bps, commission_paise)
   values (tests.val('o2')::uuid, tests.val('shop')::uuid, '2026-12-01', 0, 0, 0)$$, '42501', null, 'nobody writes commission directly');
 select tests.logout();

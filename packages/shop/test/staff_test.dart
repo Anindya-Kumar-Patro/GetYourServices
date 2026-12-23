@@ -151,6 +151,7 @@ void main() {
           ),
           shopSetupRepositoryProvider.overrideWithValue(setup),
           priceListRepositoryProvider.overrideWithValue(FakePriceListRepository()),
+          shopFeesRepositoryProvider.overrideWithValue(FakeShopFeesRepository()),
           shopMediaRepositoryProvider.overrideWithValue(FakeShopMediaRepository()),
           staffRepositoryProvider.overrideWithValue(staff),
           mediaPickerProvider.overrideWithValue(picker),

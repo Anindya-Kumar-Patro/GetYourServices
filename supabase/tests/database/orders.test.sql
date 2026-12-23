@@ -78,8 +78,8 @@ select tests.login_as('asha');
 select tests.remember('o1', public.create_order_request(tests.val('shop')::uuid,
   jsonb_build_array(jsonb_build_object('service_id', tests.val('blouse'), 'qty', 2)), p_notes => 'Boat neck')::text);
 select results_eq($$select code, status::text, promised_ready_date, amount_estimated_paise, commission_rate_bps from public.orders where id = tests.val('o1')::uuid$$,
-  $$values ('BBS-' || tests.val('yymm') || '-' || lpad(tests.val('next_no'), 4, '0'), 'requested', tests.val('today')::date + 3, 90000::bigint, 1000)$$,
-  'a request gets a BBS code, the earliest date, the estimate and the frozen 10 % rate');
+  $$values ('BBS-' || tests.val('yymm') || '-' || lpad(tests.val('next_no'), 4, '0'), 'requested', tests.val('today')::date + 3, 90000::bigint, 0)$$,
+  'a request gets a BBS code, the earliest date and the estimate (no commission: shops pay ₹99 a month)');
 select ok((select respond_by between now() + interval '59 minutes' and now() + interval '61 minutes' from public.orders where id = tests.val('o1')::uuid),
   'the shop has 1 hour to answer');
 select is((select count(*)::int from public.order_events where order_id = tests.val('o1')::uuid and kind = 'created'), 1, 'the history starts with "created"');

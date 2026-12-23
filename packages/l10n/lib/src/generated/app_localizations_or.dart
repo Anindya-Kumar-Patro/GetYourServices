@@ -1612,8 +1612,8 @@ class AppLocalizationsOr extends AppLocalizations {
   String get agreementIntro => 'ଦୋକାନ ଅନୁମୋଦନ ପାଇଁ ପଠାଇବା ଆଗରୁ ଏହା ପଢ଼ନ୍ତୁ।';
 
   @override
-  String agreementP1(String rate) {
-    return 'କମିଶନ: ଆପ୍ ମାଧ୍ୟମରେ ସରିଥିବା ପ୍ରତି ଅର୍ଡରରୁ ଦ୍ୱାରତକ $rate% ନିଏ, ଆପଣ ଦେଉଥିବା ରିହାତି ପରେ ହିସାବ। ନିଜେ ଲେଖୁଥିବା ସିଧା ଆସିଥିବା ଅର୍ଡର ମାଗଣା।';
+  String agreementP1(String fee) {
+    return 'ମାସିକ ଶୁଳ୍କ: ମାସକୁ $fee, ଦୋକାନ ଲାଇଭ ହେବାର ପର ମାସରୁ (ସେହି ପ୍ରଥମ ମାସ ମାଗଣା)। ଆପଣଙ୍କ ଅର୍ଡରରେ କୌଣସି କମିଶନ ନାହିଁ, ଏବଂ ନିଜେ ଲେଖୁଥିବା ୱାକ୍-ଇନ୍ ଅର୍ଡର ପାଇଁ ଅତିରିକ୍ତ କିଛି ଲାଗେ ନାହିଁ।';
   }
 
   @override
@@ -1639,7 +1639,7 @@ class AppLocalizationsOr extends AppLocalizations {
       'ଛାଡ଼ିବା: ଯେକୌଣସି ସମୟରେ ଦ୍ୱାରତକ ବ୍ୟବହାର ବନ୍ଦ କରିପାରିବେ। ଆଗରୁ ଗ୍ରହଣ କରିଥିବା ଅର୍ଡର ସାରିବାକୁ ହେବ, ବା ଗ୍ରାହକଙ୍କ ସହ ବାତିଲ କରିବାକୁ ହେବ।';
 
   @override
-  String get agreementP8 => 'ପରିବର୍ତ୍ତନ: କମିଶନ ବଢ଼ିଲେ, ତାହା ଲାଗୁ ହେବା ଆଗରୁ ଆପଣଙ୍କୁ ପୁଣି ସ୍ୱୀକାର କରିବାକୁ କୁହାଯିବ।';
+  String get agreementP8 => 'ପରିବର୍ତ୍ତନ: ଶୁଳ୍କ ବଦଳିଲେ, ତାହା ଲାଗୁ ହେବା ପୂର୍ବରୁ ଆପଣଙ୍କୁ ପୁଣି ସ୍ୱୀକାର କରିବାକୁ କୁହାଯିବ।';
 
   @override
   String agreementDraftNote(String version) {
@@ -2214,7 +2214,7 @@ class AppLocalizationsOr extends AppLocalizations {
   String get sectionStaffAdmin => 'ମାଲିକ ଓ କର୍ମଚାରୀ';
 
   @override
-  String get sectionMoney => 'କମିଶନ ଓ ଚୁକ୍ତି';
+  String get sectionMoney => 'ଶୁଳ୍କ ଓ ଚୁକ୍ତି';
 
   @override
   String get sectionTaxIds => 'GST, ଉଦ୍ୟମ ଓ UPI';
@@ -2247,25 +2247,8 @@ class AppLocalizationsOr extends AppLocalizations {
   String get docKindOther => 'ଅନ୍ୟ ଦଲିଲ';
 
   @override
-  String commissionLine(String rate) {
-    return 'କମିଶନ $rate%';
-  }
-
-  @override
-  String get changeCommission => 'କମିଶନ ବଦଳାନ୍ତୁ';
-
-  @override
-  String get fieldCommission => 'ନୂଆ ହାର (8 ରୁ 12 %)';
-
-  @override
-  String get commissionError => '8 ରୁ 12 ଲେଖନ୍ତୁ।';
-
-  @override
-  String get commissionFrom => 'ଆଜିଠାରୁ ନୂଆ ଅର୍ଡରରେ ଲାଗୁ; ବଢ଼ିଲେ ମାଲିକଙ୍କୁ ପୁଣି ସ୍ୱୀକାର କରିବାକୁ କୁହାଯାଏ।';
-
-  @override
-  String agreementLine(String version, String date, String rate) {
-    return 'ଚୁକ୍ତି $version $date ରେ $rate% ରେ ସ୍ୱୀକୃତ';
+  String agreementLine(String version, String date) {
+    return 'ଚୁକ୍ତି $version $date ରେ ସ୍ୱୀକୃତ';
   }
 
   @override
@@ -3533,9 +3516,6 @@ class AppLocalizationsOr extends AppLocalizations {
   String get navReports => 'ରିପୋର୍ଟ';
 
   @override
-  String get navCommission => 'କମିଶନ୍';
-
-  @override
   String get dashOrdersToday => 'ଆଜିର ଅର୍ଡର';
 
   @override
@@ -3584,7 +3564,7 @@ class AppLocalizationsOr extends AppLocalizations {
   String get issueResolveTitle => 'ଗ୍ରାହକଙ୍କୁ ଉତ୍ତର ଦିଅନ୍ତୁ';
 
   @override
-  String get issueResolveBody => 'ଗ୍ରାହକ ଆପଣଙ୍କ ଉତ୍ତର ଦେଖିବେ। ଅଟକି ରହିଥିବା ଅର୍ଡର ସମ୍ପୂର୍ଣ୍ଣ ହେବ ଓ କମିଶନ୍ ଲେଖାହେବ।';
+  String get issueResolveBody => 'ଗ୍ରାହକ ଆପଣଙ୍କ ଉତ୍ତର ଦେଖିବେ। ଅଟକି ଥିବା ଅର୍ଡର ସମ୍ପୂର୍ଣ୍ଣ ହେବ।';
 
   @override
   String get issueReview => 'ଦେଖାଯାଉଛି ବୋଲି ଚିହ୍ନିତ କରନ୍ତୁ';
@@ -3626,24 +3606,7 @@ class AppLocalizationsOr extends AppLocalizations {
   String get fieldDiscount => 'ରିହାତି (0–30 %)';
 
   @override
-  String get commissionByMonth => 'ମାସ ଅନୁସାରେ କମିଶନ୍';
-
-  @override
-  String commissionRow(String month, int orders, String base, String commission) {
-    return '$month: $ordersଟି ଅର୍ଡର · ରିହାତି ପରେ $base · କମିଶନ୍ $commission';
-  }
-
-  @override
   String get colShop => 'ଦୋକାନ';
-
-  @override
-  String get colOrders => 'ଅର୍ଡର';
-
-  @override
-  String get colBase => 'ରିହାତି ପରେ';
-
-  @override
-  String get colCommission => 'କମିଶନ୍';
 
   @override
   String get totalLabel => 'ମୋଟ';
@@ -3653,10 +3616,6 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get nextMonth => 'ପରବର୍ତ୍ତୀ ମାସ';
-
-  @override
-  String get commissionNote =>
-      'କେବଳ ସମ୍ପୂର୍ଣ୍ଣ ଆପ୍ ଅର୍ଡର, ଆପ୍ ରିହାତି ପରର କାମ ଉପରେ (ପିକଅପ୍ ଶୁଳ୍କ ନୁହେଁ)। ମାସିକ ହିସାବ ପରେ ଆସିବ।';
 
   @override
   String get switchToShop => 'ଦୋକାନ ମୋଡ୍‌କୁ ଯାଆନ୍ତୁ';
@@ -3690,5 +3649,96 @@ class AppLocalizationsOr extends AppLocalizations {
   @override
   String modeUnread(int count) {
     return '$countଟି ନୂଆ';
+  }
+
+  @override
+  String get feeTitle => 'ମାସିକ ଶୁଳ୍କ';
+
+  @override
+  String feeIntro(String fee) {
+    return 'ମାସକୁ $fee, ଆପଣଙ୍କ ଅର୍ଡରରେ କୌଣସି କମିଶନ ନାହିଁ। ଦୋକାନ ଲାଇଭ ହେବା ମାସ ମାଗଣା।';
+  }
+
+  @override
+  String feeSummaryDue(String amount) {
+    return '$amount ବାକି';
+  }
+
+  @override
+  String get feeAllPaid => 'ସବୁ ଦିଆଯାଇଛି';
+
+  @override
+  String get feeNotStarted => 'ଲାଇଭ ହେବାର ପର ମାସରୁ ଆରମ୍ଭ';
+
+  @override
+  String get feeNone => 'ଏବେ କିଛି ଦେବାକୁ ନାହିଁ। ଦୋକାନ ଲାଇଭ ହେବାର ପର ମାସରୁ ଶୁଳ୍କ ଆରମ୍ଭ ହେବ।';
+
+  @override
+  String get feeStatusDue => 'ବାକି';
+
+  @override
+  String get feeStatusPaid => 'ଦିଆଯାଇଛି';
+
+  @override
+  String get feeStatusWaived => 'ଛାଡ଼ ଦିଆଯାଇଛି';
+
+  @override
+  String feePayUpi(String amount) {
+    return 'UPI ରେ $amount ଦିଅନ୍ତୁ';
+  }
+
+  @override
+  String get feePayNote => 'ଟଙ୍କା ପହଞ୍ଚିଲେ ଦ୍ୱାରତକ ଏହାକୁ ଦିଆଯାଇଛି ବୋଲି ଚିହ୍ନିତ କରିବ, ସାଧାରଣତଃ ଦିନେ ଭିତରେ।';
+
+  @override
+  String get feeNoUpi => 'କିପରି ଦେବେ ଦ୍ୱାରତକ ଆପଣଙ୍କୁ ଜଣାଇବ।';
+
+  @override
+  String get feeLoadError => 'ମାସିକ ଶୁଳ୍କ ଲୋଡ୍ ହେଲା ନାହିଁ। ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String feeUpiNote(String shop, String month) {
+    return 'Dwaartak fee $shop $month';
+  }
+
+  @override
+  String get navFees => 'ମାସିକ ଶୁଳ୍କ';
+
+  @override
+  String get feesNote =>
+      'ପ୍ରତି ଦୋକାନ ମାସକୁ ₹99, ଲାଇଭ ହେବାର ପର ମାସରୁ। ଟଙ୍କା ପହଞ୍ଚିଲେ ଦିଆଯାଇଛି ଚିହ୍ନିତ କରନ୍ତୁ; ବାକି ରହିଲେ ନିଜେ କିଛି ହୁଏ ନାହିଁ।';
+
+  @override
+  String feesSummary(int paid, int due, int waived) {
+    return '$paid ଦିଆଯାଇଛି · $due ବାକି · $waived ଛାଡ଼';
+  }
+
+  @override
+  String get feeMarkPaid => 'ଦିଆଯାଇଛି ଚିହ୍ନିତ କରନ୍ତୁ';
+
+  @override
+  String get feeWaive => 'ଛାଡ଼ନ୍ତୁ';
+
+  @override
+  String get feeMarkDue => 'ପୁଣି ବାକି କରନ୍ତୁ';
+
+  @override
+  String get feeHowPaid => 'କିପରି ଦିଆଗଲା?';
+
+  @override
+  String get feeMethodUpi => 'UPI';
+
+  @override
+  String get feeMethodCash => 'ନଗଦ';
+
+  @override
+  String get feeMethodOther => 'ଅନ୍ୟ';
+
+  @override
+  String get feeReasonPaid => 'UPI ରେଫରେନ୍ସ ବା କିଏ ନେଲେ ଲେଖନ୍ତୁ।';
+
+  @override
+  String shopFeeLine(String status) {
+    return 'ମାସିକ ଶୁଳ୍କ: $status';
   }
 }

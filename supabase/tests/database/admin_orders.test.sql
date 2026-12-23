@@ -72,8 +72,8 @@ select throws_like($$select public.admin_update_issue(tests.val('i1')::uuid, 're
 select lives_ok($$select public.admin_update_issue(tests.val('i1')::uuid, 'resolved', 'Shop found the saree; returned on 16 Dec')$$,
   'Dwaartak resolves the report');
 select is((select status::text from public.orders where id = tests.val('o1')::uuid), 'completed', 'which completes the order on hold');
-select is((select base_paise from public.commission_entries where order_id = tests.val('o1')::uuid), 16000::bigint,
-  'and records the commission on Rs 160 (this shop gives no discount)');
+select is((select count(*)::int from public.commission_entries where order_id = tests.val('o1')::uuid), 0,
+  'and records no commission (₹99 a month instead)');
 
 -- ------------------------------------------------------------ reported chat
 select is((select message_body from public.admin_chat_reports() limit 1), 'Stop wasting my time', 'the reported message is shown');
@@ -86,8 +86,7 @@ SELECT public.admin_set_discount(tests.val('shop')::uuid, 15, 'Launch offer agre
 select is((select app_discount_pct from public.partners where id = tests.val('shop')::uuid), 15::smallint, 'admins set a shop''s discount');
 select is((select count(*)::int from public.audit_log where action in ('admin_update_issue', 'admin_resolve_chat_report', 'admin_set_discount')), 3,
   'every change is audited');
-select results_eq($$select orders, commission_paise > 0 from public.admin_commission() where partner_id = tests.val('shop')::uuid$$,
-  $$values (1, true)$$, 'commission per shop for this month');
+select hasnt_function('public', 'admin_commission', 'the commission report is gone (see admin_fees)');
 select tests.logout();
 
 select * from finish();

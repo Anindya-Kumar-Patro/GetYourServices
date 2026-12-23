@@ -70,8 +70,8 @@ SELECT public.transition_order(tests.val('o1')::uuid, 'completed');
 select is((select status::text from public.orders where id = tests.val('o1')::uuid), 'completed', 'the customer confirms');
 select is(public.get_order_bill(tests.val('o1')::uuid) ->> 'upi_id', null, 'and the UPI ID is no longer shown');
 select tests.logout();
-select is((select base_paise from public.commission_entries where order_id = tests.val('o1')::uuid), 14400::bigint,
-  'commission recorded on Rs 144 (after the discount)');
+select is((select count(*)::int from public.commission_entries where order_id = tests.val('o1')::uuid), 0,
+  'completed, and no commission recorded (₹99 a month instead)');
 
 -- ------------------------------------------------------------ something's wrong
 select tests.login_as('asha');

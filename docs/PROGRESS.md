@@ -1,15 +1,29 @@
 # Progress
 
-## Waiting on you (all in one place, 2026-12-09)
-Do them in this order; 1–3 take about 10 minutes.
-1. **Say "commit and push"** for Section 4 steps 6–9, so the website (with `/admin/`) updates.
-2. **Your admin login:** Supabase dashboard → Authentication → Users → Add user (your email + a password, auto-confirm) → run `ADMIN_EMAIL=<your email> tool/grant_admin.sh` → open `/admin/` on the website, sign in, scan the QR code with an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…).
-3. **Leaked-password protection:** Supabase → Authentication → Attack Protection (older dashboards: Providers → Email) → "Prevent use of leaked passwords" on (may need the Pro plan; tell me if it's greyed out).
-4. **Phone (or browser) check of Section 4:** shop app (phone, or `/pro/` on the website) with test number …10, …11 or …12 → register a shop → fill the checklist (details, hours, price list, photos, documents, agreement) → Send for approval → approve it in `/admin/` → it shows as live. Also: Shop → Staff → Add employee; and on another device "Sign in with shop code" with the dev staff account (EMP-02, password `DEV_STAFF_PASSWORD` in `supabase/.env`). Try dark mode and the largest font size.
-5. **Say yes** to deploying the 90-day staff ID deletion job (`purge-staff-ids`) together with the storage clean-up you paused.
-6. ~~**Push notifications (Section 5):** Firebase project~~ — done 2026-12-09: project `dwaartak-dev` (Android apps `in.dwaartak.app.dev` + `in.dwaartak.pro.dev`, web app, Web Push key). `google-services.json` in each app's `android/app/src/dev/` (git-ignored), web config in `.env.dev`, service account in `supabase/firebase-service-account.json` (git-ignored) and the Supabase secret `FCM_SERVICE_ACCOUNT`. Staging/prod get their own Firebase projects later.
-7. **Whenever you're ready (paused):** Google sign-in keys (Google Cloud OAuth clients), WhatsApp setup, Odia/Hindi translation review, area centre check.
-8. ~~Review Section 4 and say "start Section 5"~~ (started 2026-12-09).
+## Waiting on you (all in one place, updated 2026-12-21)
+
+**Now (to finish Section 5 and the one-app merge)**
+1. **Phone check of the one app:** reconnect the phone and say "install". Then: a shop owner's test number opens in shop mode → full order (Accept → Receive items → Start work → Mark ready → Hand over); Profile → Switch to customer mode → book at another shop, chat, "What to pay", "Yes, I got everything"; a customer number → Profile → Register your shop → Back to customer mode; a cancel, a decline and "Something's wrong" (resolve it in `/admin/` → Reports); dark mode and the largest font in Odia or Hindi. Tell me anything that looks wrong.
+2. **Uninstall "Dwaartak Pro dev"** from the phone (retired).
+3. **Review Section 5 and the merge, then say "start Section 6".**
+
+**Setup only you can do (about 15 minutes)**
+0. **Dwaartak's UPI ID** (and the name shops should see) for the ₹99 monthly fee: tell me and I'll add it for dev (and later staging/prod) in a migration.
+4. **Your admin login:** Supabase dashboard → Authentication → Users → Add user (your email + a password, auto-confirm) → run `ADMIN_EMAIL=<your email> tool/grant_admin.sh` → open `/admin/` on the website, sign in, scan the QR code with an authenticator app.
+5. **Leaked-password protection:** Supabase → Authentication → Attack Protection → "Prevent use of leaked passwords" on (may need the Pro plan; tell me if it's greyed out).
+6. **Say yes** to deploying the clean-up jobs: the 90-day staff ID deletion (`purge-staff-ids`) and the storage clean-up (removes photos of deleted shops, orders and chats).
+
+**When convenient (optional)**
+7. **Push in GitHub-built apps:** add the `FIREBASE_*` values from `.env.dev` as GitHub repository variables (Settings → Secrets and variables → Actions → Variables). Without them, CI-built APKs and the website work but send no push.
+8. **Firebase tidy-up:** delete the Android app `in.dwaartak.pro.dev` from the `dwaartak-dev` Firebase project; remove `FIREBASE_ANDROID_APP_ID_PARTNER` from `.env.dev` (and the repository variables if you added it). Nothing reads it any more.
+
+**Paused until you're ready**
+9. Google sign-in keys (Google Cloud OAuth clients), WhatsApp Business setup (real OTP and invite messages), Odia/Hindi translation review (every `TODO(l10n-review)` string), area centre check.
+
+## ₹99 a month instead of commission (2026-12-23, waiting for your review)
+- Shop agreement now says ₹99 a month from the month after going live, no commission (en/or/hi). Owner: Shop → **Monthly fee** (months due / paid / waived, Pay by UPI). Admin website: **Monthly fees** page replaces Commission (mark paid with how + reference, waive, undo; month by month); the shop page shows this month's fee. Website copy updated. Commission tracking removed (history kept).
+- Migration `monthly_fee` pushed to dev. **Checks:** database 837 tests in 31 files; shop 140, admin 20, shell 155, customer 112, the rest unchanged; analyze clean.
+- **Needed from you:** Dwaartak's UPI ID (and the name to show) for shops to pay to. Until then the app says "Dwaartak will tell you how to pay".
 
 ## One app: customer and shop modes (2026-12-21, waiting for your review)
 - Steps 1–4 ✅ (plan and details: `docs/sections/SECTION_5_MERGE.md`, decisions in DECISIONS). One Android app "Dwaartak" (`in.dwaartak.app`) and one web app `/app/`; Profile → "Switch to shop mode" / "Switch to customer mode"; no shop yet → "Register your shop". `apps/partner` removed; shop screens live in `packages/shop`.

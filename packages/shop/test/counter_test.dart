@@ -94,6 +94,7 @@ void main() {
           notificationsRepositoryProvider.overrideWithValue(notifications),
           shopOrdersRepositoryProvider.overrideWithValue(orders),
           shopSetupRepositoryProvider.overrideWithValue(FakeShopSetupRepository()),
+          shopFeesRepositoryProvider.overrideWithValue(FakeShopFeesRepository()),
           shopMediaRepositoryProvider.overrideWithValue(FakeShopMediaRepository()),
           staffRepositoryProvider.overrideWithValue(FakeStaffRepository()),
           priceListRepositoryProvider.overrideWithValue(FakePriceListRepository()),
