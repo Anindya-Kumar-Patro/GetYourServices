@@ -17,11 +17,19 @@ class QuantityStepper extends StatelessWidget {
     required this.increaseLabel,
     this.min = 0,
     this.max = 99,
+    this.step = 1,
+    this.valueLabel,
     super.key,
   });
 
   final int value;
   final ValueChanged<int>? onChanged;
+
+  /// How much one tap changes [value] (e.g. 15 for minutes).
+  final int step;
+
+  /// Shown and read instead of the bare number ("45 min").
+  final String Function(int value)? valueLabel;
 
   /// What is being counted, read with the value: "Blouses, 2".
   final String label;
@@ -38,9 +46,10 @@ class QuantityStepper extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppTypography.of(context);
     final enabled = onChanged != null;
+    final shown = valueLabel?.call(value) ?? '$value';
     return Semantics(
       label: label,
-      value: '$value',
+      value: shown,
       container: true,
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -48,18 +57,18 @@ class QuantityStepper extends StatelessWidget {
           AppIconButton(
             icon: AppIcons.minus,
             tooltip: decreaseLabel,
-            onPressed: enabled && value > min ? () => onChanged!(value - 1) : null,
+            onPressed: enabled && value > min ? () => onChanged!((value - step).clamp(min, max)) : null,
           ),
           ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 44),
             child: ExcludeSemantics(
-              child: Text('$value', textAlign: TextAlign.center, style: AppTypography.tabular(t.h3)),
+              child: Text(shown, textAlign: TextAlign.center, style: AppTypography.tabular(t.h3)),
             ),
           ),
           AppIconButton(
             icon: AppIcons.plus,
             tooltip: increaseLabel,
-            onPressed: enabled && value < max ? () => onChanged!(value + 1) : null,
+            onPressed: enabled && value < max ? () => onChanged!((value + step).clamp(min, max)) : null,
           ),
         ],
       ),

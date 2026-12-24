@@ -374,7 +374,7 @@ class AppLocalizationsOr extends AppLocalizations {
   String get brandName => 'ଦ୍ୱାରତକ';
 
   @override
-  String get brandTagline => 'କାରିଗରୀ, ଆପଣଙ୍କ ପାଖରେ।';
+  String get brandTagline => 'ଜୀବନକୁ ସହଜ କରୁଛୁ।';
 
   @override
   String get continueWithGoogle => 'Google ସହ ଆଗକୁ ବଢ଼ନ୍ତୁ';
@@ -3741,4 +3741,122 @@ class AppLocalizationsOr extends AppLocalizations {
   String shopFeeLine(String status) {
     return 'ମାସିକ ଶୁଳ୍କ: $status';
   }
+
+  @override
+  String get shopKindLabel => 'ଏହା କେଉଁ ପ୍ରକାର ଦୋକାନ?';
+
+  @override
+  String get shopKindHairSalon => 'ହେୟାର ସାଲୁନ୍';
+
+  @override
+  String get shopKindBeautyParlour => 'ବ୍ୟୁଟି ପାର୍ଲର';
+
+  @override
+  String get shopKindTailor => 'ଦର୍ଜି ବା ଲଣ୍ଡ୍ରି';
+
+  @override
+  String get shopKindError => 'ଦୋକାନର ପ୍ରକାର ବାଛନ୍ତୁ।';
+
+  @override
+  String get whoYouServe => 'ଆପଣ କାହାକୁ ସେବା ଦିଅନ୍ତି?';
+
+  @override
+  String get serveError => 'ଆପଣ କାହାକୁ ସେବା ଦିଅନ୍ତି ବାଛନ୍ତୁ।';
+
+  @override
+  String get audienceUnisex => 'ୟୁନିସେକ୍ସ';
+
+  @override
+  String get audienceLabel => 'କାହା ପାଇଁ';
+
+  @override
+  String get serviceTemplatesLabel => 'ସାଧାରଣ ସେବା';
+
+  @override
+  String get serviceTemplatesHelper =>
+      'ନାମ, ସମୟ ଓ କାହା ପାଇଁ ପୂରଣ କରିବାକୁ ଗୋଟିଏ ଟ୍ୟାପ୍ କରନ୍ତୁ। ଆପଣ ସବୁକିଛି ବଦଳାଇ ପାରିବେ।';
+
+  @override
+  String get serviceDescriptionLabel => 'କ’ଣ ଅନ୍ତର୍ଭୁକ୍ତ';
+
+  @override
+  String get serviceDescriptionHelper => 'ବୁକ୍ କରିବା ପୂର୍ବରୁ ଗ୍ରାହକ ଏହା ପଢ଼ନ୍ତି। ଇଚ୍ଛାଧୀନ।';
+
+  @override
+  String get durationLabel => 'କେତେ ସମୟ ଲାଗେ';
+
+  @override
+  String get durationHelper => 'ପୂରା ସେବା ସମୟରେ ଆପଣ ଖୋଲା ଥିଲେ ହିଁ ଗ୍ରାହକ ସେହି ସମୟ ବୁକ୍ କରିପାରିବେ।';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes ମିନିଟ୍';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    return '$hours ଘଣ୍ଟା';
+  }
+
+  @override
+  String hoursMinutesShort(int hours, int minutes) {
+    return '$hours ଘଣ୍ଟା $minutes ମିନିଟ୍';
+  }
+
+  @override
+  String minutesLess(int minutes) {
+    return '$minutes ମିନିଟ୍ କମ୍';
+  }
+
+  @override
+  String minutesMore(int minutes) {
+    return '$minutes ମିନିଟ୍ ଅଧିକ';
+  }
+
+  @override
+  String get seatFewer => 'ଗୋଟିଏ ସିଟ୍ କମ୍';
+
+  @override
+  String get seatMore => 'ଗୋଟିଏ ସିଟ୍ ଅଧିକ';
+
+  @override
+  String get bookingSettingsTitle => 'ବୁକିଂ ସେଟିଂସ୍';
+
+  @override
+  String get bookingSettingsBody => 'ଗ୍ରାହକ ଆପଣଙ୍କ ସହ କିପରି ସମୟ ବୁକ୍ କରନ୍ତି।';
+
+  @override
+  String bookingSettingsSummary(int seats, int minutes) {
+    return '$seats ଟି ସିଟ୍ · ପ୍ରତି $minutes ମିନିଟ୍';
+  }
+
+  @override
+  String get seatsLabel => 'ସିଟ୍';
+
+  @override
+  String get seatsHelper => 'ଏକା ସମୟରେ କେତେ ଜଣ ଗ୍ରାହକଙ୍କୁ ସେବା ଦେଇପାରିବେ।';
+
+  @override
+  String get slotStepLabel => 'ଆରମ୍ଭ ସମୟ ପ୍ରତି';
+
+  @override
+  String get slotStepHelper => 'ଖୋଲିବା ସମୟରୁ ଗଣି ଗ୍ରାହକ ଏହି ସମୟରେ ବୁକିଂ ଆରମ୍ଭ କରିପାରିବେ।';
+
+  @override
+  String get slotStepOther => 'ଅନ୍ୟ';
+
+  @override
+  String get slotPreviewLabel => 'ଗ୍ରାହକ ଦେଖିବେ';
+
+  @override
+  String get slotPreviewNoHours => 'ସମୟ ଦେଖିବାକୁ ଖୋଲିବା ସମୟ ସେଟ୍ କରନ୍ତୁ।';
+
+  @override
+  String get bookingSettingsSaved => 'ବୁକିଂ ସେଟିଂସ୍ ସେଭ୍ ହେଲା।';
+
+  @override
+  String get adminShopKind => 'ଦୋକାନର ପ୍ରକାର';
+
+  @override
+  String get adminAllKinds => 'ସବୁ ପ୍ରକାର';
 }

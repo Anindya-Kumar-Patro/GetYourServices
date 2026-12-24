@@ -555,3 +555,59 @@ Model:
 - **Shop card** gained a reply line ("Replies to 92% · usually within 20 min", spec §6) and an availability line ("Closed now" / "Not taking requests"); shops without history say "New on Dwaartak".
 - **ARB placeholders with 2+ values must be declared** (typed, in order): untyped placeholders are ordered alphabetically by gen-l10n, which swapped reply % and minutes. Caught by a widget test; all new multi-value strings now declare `placeholders`.
 - **Dev sample data:** 44 live shops (10 original + 34) over 23 areas, every category incl. 4 shoe laundries, map positions, Sunday hours for a third, pickup/home measurement/express variety, one paused shop, fabric stock. Metrics are not typed in (the nightly job would wipe them): each shop gets a short order history (requested → accepted → completed, varied reply times, some unanswered requests, some late deliveries, reviews), so the real job computes them.
+
+## Salons and beauty parlours first; tailoring hidden (2026-12-24)
+- **Decision (user):** Dwaartak now focuses on hair salons and beauty parlours, booked by time slot at the salon.
+  - The flow is like Luzo: services (with description, price and duration) → timings → offers + final bill → Book.
+  - Tailoring and laundry code stays in the repo for later use, but is hidden in the app.
+  - Plan: `docs/sections/SECTION_6.md`. Custom tailoring orders (the old Section 6) move later.
+- **Luzo is a reference for the flow and structure only.** The look, copy and components stay Dwaartak's own (A · Maroon-forward, design tokens).
+- **Tagline:** "Craft, Closer to You." becomes "Making life easier." (user's choice, 2026-12-24).
+  - The Odia and Hindi drafts are marked for review.
+  - The brand guide and the mockups in `docs/brand/` still show the old tagline as history; they are not used by the app.
+
+## Salon bookings: data rules (Section 6 step 1, 2026-12-24)
+
+These follow the user's answers. Where they needed a detail filled in, it was filled the cautious way, as below.
+
+- **Appointments are orders with `flow_type = 'appointment'`,** so chat, notifications, "What to pay", issues and admin orders work as they are.
+  - Status path: confirmed → in_progress (arrived) → completed.
+  - Side exits: cancelled_by_customer, cancelled_by_partner, no_show.
+- **Instant booking.** The salon's row is locked (`select … for update`) while the slot is checked again inside `book_appointment`. Bookings at one salon go one at a time, so the last seat can't be sold twice. Reschedules take the same lock.
+- **Seats:** a slot is free while, at every moment of the visit, fewer than `seats` bookings and blocks overlap.
+  - Blocked time with no seat count takes the whole salon.
+  - Peak occupancy is counted at the visit's start and at every booking start inside it. Overlap counts would over-count.
+- **Slot interval:** start times run every `slot_step_min` minutes from each opening time. The services must end by closing. The salon sets the interval (5–240 min, steps of 5).
+- **Booking window:** 14 days ahead (`app_config.booking_days_ahead`).
+- **Limits per customer:** at most 5 upcoming appointments, and none that overlap (any salon).
+- **Cancel:** free until 2 h before (`free_cancel_minutes`). A later cancel is still allowed so the seat is freed, but it is flagged `late_cancel`; there is no penalty in v1. Cancelling after the start is refused.
+- **Reschedule:** the customer can move a booking until 2 h before; the salon can move it any time, and the customer is told. An off-peak offer that no longer fits the new time is dropped. A coupon stays, because it counts as used.
+- **No-show:**
+  - The salon can mark it from 15 min after the start (`no_show_after_minutes`).
+  - If nobody marks the visit, the system marks it 1 h after the slot ends.
+  - A no-show marked by mistake can be closed as done within a day.
+- **Auto-complete:** a visit marked "arrived" but never closed completes 6 h after the slot.
+- **Reminder:** one push 2 h before, skipped if the booking was made in the last 15 minutes.
+- **Offers:**
+  - The salon's own offers: percent or flat, minimum bill, cap, weekdays, off-peak hours, dates, first visit only.
+  - Dwaartak coupons: admin-made, with a code, dates, first booking on Dwaartak, a per-customer and a total limit. They apply only at salons that accepted them, and the salon carries the discount.
+  - One per booking; the offers page pre-selects the best.
+  - The terms are frozen on the order (`orders.offer`). The bill works the offer out on the final amount, so a "from" price that ends higher still gets the right discount, and a bill under the offer's minimum gets none.
+- **The shop app-booking discount (0–30 %) isn't used for appointments.** Salons use offers instead, so there is one offer system and the "one offer" rule holds.
+- **Who does what:**
+  - Seats and interval: the owner or a manager (edit_hours).
+  - Offers: price editors.
+  - Accepting coupons: the owner only (money).
+  - Blocking time, arrived, done, no-show: owner, manager and staff.
+- **Hidden tailoring:** `app_config.visible_verticals = {beauty}`. The tailoring categories, flows and data stay in the database for later.
+
+## Salon setup in shop mode (Section 6 step 2, 2026-12-24)
+- **Vertical and kind on the shop.** `partners.vertical` (clothing / beauty) is set at registration and never changed by the shop; `partners.shop_kind` (hair_salon / beauty_parlour) is required for beauty shops and the owner or a manager can switch between the two. A check ties them together, so a tailor can't turn into a salon. The plan said `partners.vertical` already existed; only `service_categories` had one, so step 2 added it (existing shops are clothing).
+- **Categories must fit the shop.** `create_shop` and a trigger on `partner_categories` refuse a category of the other vertical (a salon can't add Tailoring later).
+- **Who a salon serves reuses `partners.serves`.** Women → `{women}`, Men → `{men}`, Unisex → `{men, women}`. No new column; the customer filter in step 3 reads the same field. A salon must choose one at registration.
+- **What the app shows comes from `app_config.visible_verticals`** (read at start-up, salons only until the server answers). Registration offers "Tailor or laundry" only when clothing is visible, so the tailoring code keeps working when it's switched back on.
+- **Salon menu templates are rows in `garment_types`** with a suggested length and audience (26, written by me as a starting set; Odia/Hindi names are machine drafts). Tapping one fills the name, length and audience; the salon can change all of it. The service keeps the template link (useful for search in step 3) and always stores its own name, so customers see exactly what the salon wrote.
+- **Lengths in the form go in 15-minute steps** (the brief); the database accepts any 5-minute step. The start-time gap offers 15 / 30 / 60 min, or "Other" in 5-minute steps (5–240).
+- **Shop details for salons** leave out home measurement, pickup, express and the app discount (salons use offers; nothing about them is deleted).
+- **Booking settings** save seats and the gap through `set_booking_settings` (edit_hours), then the kind with a direct update (edit_profile column grant).
+

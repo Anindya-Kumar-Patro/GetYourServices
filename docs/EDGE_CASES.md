@@ -230,3 +230,27 @@ Status: **handled** (with test) · **partial** · **todo** · **deferred** (with
 | S5-71 | Admin marks the wrong shop paid → "Mark due again" (audited) | handled | `monthly_fee.test.sql` "undo works", admin_test |
 | S5-72 | No Dwaartak UPI ID set → no pay button, "Dwaartak will tell you how to pay" | handled | shop_tab_test "no UPI ID yet" |
 | S5-73 | Staff look for the fee → hidden (owner only) | handled | `monthly_fee.test.sql`, shop_tab_test "staff never see the fee" |
+| S6-1 | Two customers try to take the last seat at the same time → the salon row is locked during booking and the slot re-checked; the second gets "this time was just booked" | handled | `salon_appointments.test.sql` "no third booking" |
+| S6-2 | Bookings that touch but don't overlap (10:00–10:45 and 11:00) → the seat is free again at 10:45 / 11:00 | handled | `salon_appointments.test.sql` "free again at 11:00" |
+| S6-3 | Two bookings inside one long window that never overlap each other → count as one seat, not two | handled | `salon_appointments.test.sql` "take one seat, not two" |
+| S6-4 | Services longer than the time left before closing → that start isn't offered | handled | `salon_appointments.test.sql` "the last start is 18:00" |
+| S6-5 | Holiday, past time, or more than 14 days ahead → no slots | handled | `salon_appointments.test.sql` |
+| S6-6 | A start that isn't on the salon's slot interval (10:15 with 30-min slots) → refused | handled | `salon_appointments.test.sql` |
+| S6-7 | Customer double-books themselves (any salon) → refused | handled | `salon_appointments.test.sql` "two places at once" |
+| S6-8 | Salon offer and coupon together → refused (one per booking) | handled | `salon_appointments.test.sql` |
+| S6-9 | Off-peak offer, then the booking is moved outside its hours → the offer is dropped and the app is told | handled | `salon_appointments.test.sql` "afternoon offer is dropped" |
+| S6-10 | Coupon the salon hasn't accepted, used twice, first-booking only, or used up → refused, with the reason on the offers page | handled | `salon_appointments.test.sql` |
+| S6-11 | "From ₹X" service costs more at the salon → the shop enters the final amount; the offer is worked out again on it | handled | `salon_appointments.test.sql` "Rs 600 paid by UPI" |
+| S6-12 | Customer cancels within 2 h → allowed but flagged late (no penalty in v1); after the start → refused | handled | `salon_appointments.test.sql` "flagged late" |
+| S6-13 | Customer moves a booking within 2 h → refused (chat with the salon) | handled | `salon_appointments.test.sql` |
+| S6-14 | Shop marks a no-show too early (< 15 min after the start) → refused; by mistake → can be closed the same day | handled | `salon_appointments.test.sql` |
+| S6-15 | Shop never marks the visit → system no-show 1 h after the slot; arrived but never closed → completed 6 h after | handled | `salon_appointments.test.sql` |
+| S6-16 | Booked within 15 minutes of the slot → no reminder (they just booked); otherwise exactly one reminder 2 h before | handled | `salon_appointments.test.sql` "one reminder only" |
+| S6-17 | Walk-ins or a break → the salon blocks the time; customers never see blocked time | handled | `salon_appointments.test.sql` |
+| S6-18 | Salon changes a service's duration after bookings exist → new service version; old bookings keep their length | handled | `salon_appointments.test.sql` "a new duration is a new version" |
+| S6-19 | A salon tries to offer Tailoring (at registration or later) → refused | handled | `salon_setup.test.sql` "a salon cannot offer tailoring", "cannot add a tailoring category later" |
+| S6-20 | A tailor tries to become a salon, or a salon drops its kind → refused | handled | `salon_setup.test.sql` "a tailor cannot turn into a salon", "a salon cannot drop its kind" |
+| S6-21 | Salon registers without saying who it serves → asked, nothing sent | handled | `salon_setup.test.sql` "a salon says who it serves"; `register_shop_test.dart` "a salon: kind, who it serves…" |
+| S6-22 | Owner switches the kind from salon to tailor mid-registration → salon categories already ticked are dropped | handled | `register_shop_test.dart` "switching from salon to tailor drops the salon categories" |
+| S6-23 | Staff (not owner/manager) tries to change the shop kind → nothing changes | handled | `salon_setup.test.sql` "staff cannot change the kind of shop" |
+| S6-24 | Salon service saved without who it's for or a name → asked, nothing saved | handled | `salon_setup_test.dart` "own service: name, price and who it is for are asked for" |

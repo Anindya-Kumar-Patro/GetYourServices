@@ -7,7 +7,8 @@ import 'package:gys_admin/src/common.dart';
 import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
-import 'package:gys_shell/gys_shell.dart' show backAppBar, externalLauncherProvider, mapsUri;
+import 'package:gys_shell/gys_shell.dart'
+    show audienceText, backAppBar, durationText, externalLauncherProvider, mapsUri, shopKindText;
 import 'package:material_ui/material_ui.dart';
 
 final FutureProviderFamily<Result<List<AdminShop>>, (ShopStatus?, String)> adminShopsProvider = FutureProvider
@@ -33,6 +34,7 @@ class AdminShopTile extends StatelessWidget {
     final c = AppColors.of(context);
     final t = AppTypography.of(context);
     final lines = [
+      shopKindText(l, shop.shopKind),
       l.adminShopLine(shop.area, shop.code, [shop.ownerName ?? l.noName, ?shop.ownerPhone].join(' ')),
       ?extra,
       if (shop.documentsPending > 0) l.adminDocsPending(shop.documentsPending),
@@ -75,6 +77,9 @@ class ShopsPage extends ConsumerStatefulWidget {
 
 class _ShopsPageState extends ConsumerState<ShopsPage> {
   late ShopStatus? _status = widget.initialStatus;
+
+  /// `hair_salon`, `beauty_parlour`, `tailor` or null (all kinds).
+  String? _kind;
   String _query = '';
   final _search = TextEditingController();
 
@@ -115,27 +120,51 @@ class _ShopsPageState extends ConsumerState<ShopsPage> {
               AppChip(label: label, selected: _status == s, onSelected: (_) => setState(() => _status = s)),
           ],
         ),
+        const SizedBox(height: AppSpacing.s12),
+        Semantics(
+          container: true,
+          label: l.adminShopKind,
+          child: Wrap(
+            spacing: AppSpacing.s8,
+            runSpacing: AppSpacing.s8,
+            children: [
+              for (final (k, label) in <(String?, String)>[
+                (null, l.adminAllKinds),
+                ('hair_salon', l.shopKindHairSalon),
+                ('beauty_parlour', l.shopKindBeautyParlour),
+                ('tailor', l.shopKindTailor),
+              ])
+                AppChip(label: label, selected: _kind == k, onSelected: (_) => setState(() => _kind = k)),
+            ],
+          ),
+        ),
         const SizedBox(height: AppSpacing.s16),
         asyncBody(
           context,
           ref.watch(adminShopsProvider(key)),
           () => ref.invalidate(adminShopsProvider(key)),
-          (shops) => shops.isEmpty
-              ? Text(l.adminNothingHere)
-              : SettingsGroup(
-                  children: [
-                    for (final s in shops)
-                      AdminShopTile(
-                        key: ValueKey(s.id),
-                        shop: s,
-                        onTap: () async {
-                          await Navigator.of(context)
-                              .push(MaterialPageRoute<void>(builder: (_) => AdminShopScreen(partnerId: s.id)));
-                          ref.invalidate(adminShopsProvider(key));
-                        },
-                      ),
-                  ],
-                ),
+          (all) => switch ([
+            for (final s in all)
+              if (_kind == null || (s.shopKind ?? 'tailor') == _kind) s,
+          ]) {
+            final shops =>
+              shops.isEmpty
+                  ? Text(l.adminNothingHere)
+                  : SettingsGroup(
+                      children: [
+                        for (final s in shops)
+                          AdminShopTile(
+                            key: ValueKey(s.id),
+                            shop: s,
+                            onTap: () async {
+                              await Navigator.of(context)
+                                  .push(MaterialPageRoute<void>(builder: (_) => AdminShopScreen(partnerId: s.id)));
+                              ref.invalidate(adminShopsProvider(key));
+                            },
+                          ),
+                      ],
+                    ),
+          },
         ),
       ],
     );
@@ -243,6 +272,7 @@ class _ShopDetail extends ConsumerWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             adminShopPill(l, s.status),
+            Text(shopKindText(l, s.shopKind), style: t.bodySm.copyWith(color: c.ink)),
             Text(s.code, style: t.bodySm.copyWith(color: c.ink2)),
           ],
         ),
@@ -448,7 +478,12 @@ class _ShopDetail extends ConsumerWidget {
                   '${sv['mode'] == 'from' ? '${l.fromPrice('')} ' : ''}${GysFormat.rupees(price.toInt())}'.trim()
                 else
                   l.priceOnQuote,
-                l.turnaroundDays((sv['days'] as num).toInt()),
+                // Salon services: how long and who for, instead of ready days.
+                if (sv['minutes'] case final num minutes) ...[
+                  durationText(l, minutes.toInt()),
+                  if (sv['audience'] case final String a) audienceText(l, a),
+                ] else
+                  l.turnaroundDays((sv['days'] as num).toInt()),
                 if (sv['active'] != true) l.hiddenFromCustomers,
               ].join(' · '),
             ),

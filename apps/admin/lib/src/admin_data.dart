@@ -58,6 +58,8 @@ class AdminShop {
     this.reportsOpen = 0,
     this.submittedAt,
     this.reviewRequestedAt,
+    this.vertical = 'clothing',
+    this.shopKind,
   });
 
   factory fromRow(Map<String, dynamic> r) => AdminShop(
@@ -76,6 +78,8 @@ class AdminShop {
     submittedAt: _ts(r['submitted_at']),
     reviewRequestedAt: _ts(r['review_requested_at']),
     createdAt: _ts(r['created_at'])!,
+    vertical: r['vertical'] as String? ?? 'clothing',
+    shopKind: r['shop_kind'] as String?,
   );
 
   final String id;
@@ -93,6 +97,12 @@ class AdminShop {
   final DateTime? submittedAt;
   final DateTime? reviewRequestedAt;
   final DateTime createdAt;
+
+  /// `clothing` or `beauty`.
+  final String vertical;
+
+  /// Beauty shops: `hair_salon` or `beauty_parlour`.
+  final String? shopKind;
 }
 
 @immutable
@@ -612,7 +622,9 @@ class SupabaseAdminRepository implements AdminRepository {
           .order('sort', ascending: true),
       _client
           .from('services')
-          .select('custom_name, pricing_mode, price_paise, active, turnaround_days, garment_types(name)')
+          .select(
+            'custom_name, pricing_mode, price_paise, active, turnaround_days, duration_min, audience, garment_types(name)',
+          )
           .eq('partner_id', partnerId)
           .order('created_at', ascending: true),
       _client
@@ -668,6 +680,8 @@ class SupabaseAdminRepository implements AdminRepository {
             'price_paise': s['price_paise'],
             'active': s['active'],
             'days': s['turnaround_days'],
+            'minutes': s['duration_min'],
+            'audience': s['audience'],
           },
       ],
       hours: [for (final h in rows(5)) OpeningHours.fromJson(h)],

@@ -12,14 +12,21 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// app user).
 @immutable
 class RemoteAppConfig {
-  const new({required this.minVersion, required this.maintenanceMode});
+  const new({required this.minVersion, required this.maintenanceMode, this.visibleVerticals = const ['beauty']});
 
-  factory fromRow(Map<String, dynamic> row) =>
-      RemoteAppConfig(minVersion: row['min_version'] as String, maintenanceMode: row['maintenance_mode'] as bool);
+  factory fromRow(Map<String, dynamic> row) => RemoteAppConfig(
+    minVersion: row['min_version'] as String,
+    maintenanceMode: row['maintenance_mode'] as bool,
+    visibleVerticals: (row['visible_verticals'] as List?)?.cast<String>() ?? const ['beauty'],
+  );
 
   /// Oldest app version allowed to run, "major.minor.patch".
   final String minVersion;
   final bool maintenanceMode;
+
+  /// What the apps show: `beauty` (salons, parlours) and/or `clothing`
+  /// (tailors, laundries; hidden for now, code kept).
+  final List<String> visibleVerticals;
 }
 
 class RemoteAppConfigRepository {
@@ -32,7 +39,7 @@ class RemoteAppConfigRepository {
     try {
       final row = await _client
           .from('app_config')
-          .select('min_version, maintenance_mode')
+          .select('min_version, maintenance_mode, visible_verticals')
           .eq('id', 1)
           .single()
           .timeout(timeout);

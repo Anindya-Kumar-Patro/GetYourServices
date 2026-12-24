@@ -38,7 +38,14 @@ void main() {
   late FakeAccountRepository account;
   late FakeLocationService location;
 
-  Future<void> pumpApp(WidgetTester tester, {String lang = 'en', LocationResult spot = _atPatia}) async {
+  /// [verticals]: what `app_config` shows. Tailoring is hidden in the app
+  /// for now; the tailor tests switch it back on.
+  Future<void> pumpApp(
+    WidgetTester tester, {
+    String lang = 'en',
+    LocationResult spot = _atPatia,
+    List<String> verticals = const ['beauty', 'clothing'],
+  }) async {
     account = FakeAccountRepository(profile: onboardedProfile);
     setup = FakeShopSetupRepository()
       ..onCreated = (id, shop) => account.addMembership(
@@ -67,7 +74,8 @@ void main() {
           ),
           supabaseReadyProvider.overrideWith((ref) async {}),
           remoteAppConfigProvider.overrideWith(
-            (ref) async => const Ok(RemoteAppConfig(minVersion: '0.1.0', maintenanceMode: false)),
+            (ref) async =>
+                Ok(RemoteAppConfig(minVersion: '0.1.0', maintenanceMode: false, visibleVerticals: verticals)),
           ),
           appVersionProvider.overrideWith((ref) async => '0.1.0'),
           minimumSplashProvider.overrideWithValue(Duration.zero),
@@ -79,7 +87,11 @@ void main() {
           authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedInAs: 'u1')),
           accountRepositoryProvider.overrideWithValue(account),
           shopSetupRepositoryProvider.overrideWithValue(setup),
-          discoveryRepositoryProvider.overrideWithValue(FakeDiscoveryRepository()),
+          discoveryRepositoryProvider.overrideWithValue(
+            FakeDiscoveryRepository(
+              categories: [...FakeDiscoveryRepository.categoryList, ...FakeDiscoveryRepository.beautyCategoryList],
+            ),
+          ),
           locationServiceProvider.overrideWithValue(location),
         ],
         child: GysShellApp(
@@ -126,6 +138,7 @@ void main() {
 
   Future<void> fillRequired(WidgetTester tester) async {
     await type(tester, 'Shop name', 'Maa Tarini Tailors');
+    await tapVisible(tester, find.widgetWithText(AppChip, 'Tailor or laundry'));
     await tapVisible(tester, find.widgetWithText(AppChip, 'Tailoring'));
     await tapVisible(tester, find.text('Choose the shop’s area'));
     await tester.tap(find.text('Patia').last);
@@ -172,6 +185,8 @@ void main() {
     expect(shop.landmark, 'Opposite the bus stand');
     expect((shop.lat, shop.lng), (_atPatia.lat, _atPatia.lng));
     expect(shop.phone, '+916742555123', reason: 'the landline 0 is dropped');
+    expect(shop.shopKind, isNull, reason: 'a tailor has no salon kind');
+    expect(shop.serves, isEmpty);
     expect(location.askedPrecise, 1);
     // Straight to the new shop's checklist.
     expect(find.byType(ShellHome), findsOneWidget);
@@ -194,10 +209,44 @@ void main() {
     await openRegister(tester);
     await create(tester);
     expect(find.text('Enter your shop’s name.'), findsOneWidget);
-    expect(find.text('Choose at least one.'), findsOneWidget);
+    expect(find.text('Choose what kind of shop it is.'), findsOneWidget);
     expect(find.text('Choose your area.'), findsOneWidget);
     expect(find.text('Enter the shop’s address.'), findsOneWidget);
     expect(setup.created, isEmpty);
+  });
+
+  testWidgets('a salon: kind, who it serves, beauty categories only', (tester) async {
+    await pumpApp(tester, verticals: const ['beauty']);
+    await openRegister(tester);
+    expect(find.widgetWithText(AppChip, 'Tailor or laundry'), findsNothing, reason: 'tailoring is hidden');
+    await type(tester, 'Shop name', 'Glow Salon');
+    await tapVisible(tester, find.widgetWithText(AppChip, 'Hair salon'));
+    expect(find.widgetWithText(AppChip, 'Tailoring'), findsNothing, reason: 'a salon only sees beauty categories');
+    await tapVisible(tester, find.widgetWithText(AppChip, 'Hair'));
+    await tapVisible(tester, find.text('Choose the shop’s area'));
+    await tester.tap(find.text('Patia').last);
+    await tester.pumpAndSettle();
+    await type(tester, 'Shop address', 'Plot 4, Patia');
+    await create(tester);
+    await reveal(tester, find.text('Choose who you serve.'), up: true);
+    expect(find.text('Choose who you serve.'), findsOneWidget);
+    expect(setup.created, isEmpty);
+    await tapVisible(tester, find.widgetWithText(AppChip, 'Unisex'), up: true);
+    await create(tester);
+    final shop = setup.created.single;
+    expect(shop.shopKind, 'hair_salon');
+    expect(shop.serves, ['men', 'women']);
+    expect(shop.categoryIds, [101]);
+  });
+
+  testWidgets('switching from salon to tailor drops the salon categories', (tester) async {
+    await pumpApp(tester);
+    await openRegister(tester);
+    await tapVisible(tester, find.widgetWithText(AppChip, 'Beauty parlour'));
+    await tapVisible(tester, find.widgetWithText(AppChip, 'Skin'));
+    await tapVisible(tester, find.widgetWithText(AppChip, 'Tailor or laundry'), up: true);
+    expect(find.widgetWithText(AppChip, 'Skin'), findsNothing);
+    expect(find.text('Who do you serve?'), findsNothing);
   });
 
   testWidgets('a short shop phone is refused', (tester) async {
@@ -248,7 +297,7 @@ void main() {
       testWidgets('register shop $lang ${scale == 1 ? '100' : '200'}', (tester) async {
         tester.platformDispatcher.textScaleFactorTestValue = scale;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-        await pumpApp(tester, lang: lang);
+        await pumpApp(tester, lang: lang, verticals: const ['beauty']);
         await tester.tap(find.byType(SettingsTile).first);
         await tester.pumpAndSettle();
         if (scale == goldenScale) {

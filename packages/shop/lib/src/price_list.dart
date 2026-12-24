@@ -131,8 +131,14 @@ class _Groups extends StatelessWidget {
     String serviceLine(ShopService s) => [
       if (!s.active) l.hiddenFromCustomers,
       priceLabel(l, s.draft.mode, s.draft.pricePaise),
-      l.turnaroundDays(s.draft.turnaroundDays),
-      l.dailyCount(s.draft.dailyCapacity),
+      // Salon services: how long and who for, instead of days and a daily count.
+      if (s.draft.durationMin case final minutes?) ...[
+        durationText(l, minutes),
+        if (s.draft.audience case final a?) audienceText(l, a),
+      ] else ...[
+        l.turnaroundDays(s.draft.turnaroundDays),
+        l.dailyCount(s.draft.dailyCapacity),
+      ],
     ].join(' · ');
 
     String stockLine(StockLine i) => [

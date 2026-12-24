@@ -783,10 +783,10 @@ abstract class AppLocalizations {
   /// **'Dwaartak'**
   String get brandName;
 
-  /// Approved English tagline (brand guide). Shown on the splash.
+  /// Tagline chosen by the user on 2026-12-24 (replaces "Craft, Closer to You."). Shown on the splash.
   ///
   /// In en, this message translates to:
-  /// **'Craft, Closer to You.'**
+  /// **'Making life easier.'**
   String get brandTagline;
 
   /// Sign-in button (Google branding requires this wording)
@@ -6770,6 +6770,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monthly fee: {status}'**
   String shopFeeLine(String status);
+
+  /// Register / booking settings: shop kind question
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of shop is it?'**
+  String get shopKindLabel;
+
+  /// Kind of shop
+  ///
+  /// In en, this message translates to:
+  /// **'Hair salon'**
+  String get shopKindHairSalon;
+
+  /// Kind of shop
+  ///
+  /// In en, this message translates to:
+  /// **'Beauty parlour'**
+  String get shopKindBeautyParlour;
+
+  /// Kind of shop (hidden while only salons are shown)
+  ///
+  /// In en, this message translates to:
+  /// **'Tailor or laundry'**
+  String get shopKindTailor;
+
+  /// Register: no shop kind chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what kind of shop it is.'**
+  String get shopKindError;
+
+  /// Register: women / men / unisex question
+  ///
+  /// In en, this message translates to:
+  /// **'Who do you serve?'**
+  String get whoYouServe;
+
+  /// Register: nobody chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who you serve.'**
+  String get serveError;
+
+  /// Salon service / shop for women and men
+  ///
+  /// In en, this message translates to:
+  /// **'Unisex'**
+  String get audienceUnisex;
+
+  /// Service form: women / men / unisex
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get audienceLabel;
+
+  /// Service form: salon menu templates
+  ///
+  /// In en, this message translates to:
+  /// **'Common services'**
+  String get serviceTemplatesLabel;
+
+  /// Service form: templates helper
+  ///
+  /// In en, this message translates to:
+  /// **'Tap one to fill in the name, time and who it’s for. You can change everything.'**
+  String get serviceTemplatesHelper;
+
+  /// Service form: description field
+  ///
+  /// In en, this message translates to:
+  /// **'What’s included'**
+  String get serviceDescriptionLabel;
+
+  /// Service form: description helper
+  ///
+  /// In en, this message translates to:
+  /// **'Customers read this before they book. Optional.'**
+  String get serviceDescriptionHelper;
+
+  /// Service form: duration
+  ///
+  /// In en, this message translates to:
+  /// **'How long it takes'**
+  String get durationLabel;
+
+  /// Service form: duration helper
+  ///
+  /// In en, this message translates to:
+  /// **'Customers can only book a time when you’re open for the whole service.'**
+  String get durationHelper;
+
+  /// Length of a salon service under an hour
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String minutesShort(int minutes);
+
+  /// Length in whole hours
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{1 hour} other{{hours} hours}}'**
+  String hoursShort(int hours);
+
+  /// Length over an hour: '1 h 45 min'
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String hoursMinutesShort(int hours, int minutes);
+
+  /// Stepper button
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes less'**
+  String minutesLess(int minutes);
+
+  /// Stepper button
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes more'**
+  String minutesMore(int minutes);
+
+  /// Stepper button
+  ///
+  /// In en, this message translates to:
+  /// **'One seat fewer'**
+  String get seatFewer;
+
+  /// Stepper button
+  ///
+  /// In en, this message translates to:
+  /// **'One seat more'**
+  String get seatMore;
+
+  /// Shop tab row and screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Booking settings'**
+  String get bookingSettingsTitle;
+
+  /// Booking settings intro
+  ///
+  /// In en, this message translates to:
+  /// **'How customers book a time with you.'**
+  String get bookingSettingsBody;
+
+  /// Shop tab: booking settings summary
+  ///
+  /// In en, this message translates to:
+  /// **'{seats, plural, =1{1 seat} other{{seats} seats}} · every {minutes} min'**
+  String bookingSettingsSummary(int seats, int minutes);
+
+  /// Booking settings: capacity
+  ///
+  /// In en, this message translates to:
+  /// **'Seats'**
+  String get seatsLabel;
+
+  /// Booking settings: seats helper
+  ///
+  /// In en, this message translates to:
+  /// **'How many customers you can serve at the same time.'**
+  String get seatsHelper;
+
+  /// Booking settings: slot interval
+  ///
+  /// In en, this message translates to:
+  /// **'Start times every'**
+  String get slotStepLabel;
+
+  /// Booking settings: slot interval helper
+  ///
+  /// In en, this message translates to:
+  /// **'Customers can start a booking at these times, counted from opening.'**
+  String get slotStepHelper;
+
+  /// Booking settings: a different interval
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get slotStepOther;
+
+  /// Booking settings: preview of start times
+  ///
+  /// In en, this message translates to:
+  /// **'Customers will see'**
+  String get slotPreviewLabel;
+
+  /// Booking settings: no hours yet
+  ///
+  /// In en, this message translates to:
+  /// **'Set your opening hours to see the times.'**
+  String get slotPreviewNoHours;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Booking settings saved.'**
+  String get bookingSettingsSaved;
+
+  /// Admin: shop kind label / filter
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of shop'**
+  String get adminShopKind;
+
+  /// Admin: shop kind filter
+  ///
+  /// In en, this message translates to:
+  /// **'All kinds'**
+  String get adminAllKinds;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

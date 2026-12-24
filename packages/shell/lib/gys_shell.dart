@@ -9,6 +9,7 @@ export 'src/mode_ui.dart';
 export 'src/notifications.dart';
 export 'src/orders_ui.dart';
 export 'src/push.dart';
+export 'src/salon_text.dart';
 export 'src/screens.dart';
 export 'src/session.dart';
 export 'src/shell_app.dart';

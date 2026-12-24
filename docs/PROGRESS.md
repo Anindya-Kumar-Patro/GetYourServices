@@ -20,6 +20,38 @@
 **Paused until you're ready**
 9. Google sign-in keys (Google Cloud OAuth clients), WhatsApp Business setup (real OTP and invite messages), Odia/Hindi translation review (every `TODO(l10n-review)` string), area centre check.
 
+## Section 6 — Hair salons and beauty parlours (started 2026-12-24)
+Plan: `docs/sections/SECTION_6.md`. Tailoring is hidden in the app; its code and data stay.
+
+**Step 1 ✅ data (2026-12-24):** migrations `appointment_flow` and `salon_appointments`, pushed to dev.
+- **Categories:** six beauty categories (Hair, Skin, Spa & massage, Nails, Makeup, Men's grooming).
+- **Services:** description, duration and men / women / unisex.
+- **Salon settings:** seats and its own slot interval.
+- **Free slots:** from hours, holidays, bookings and blocked time.
+- **Booking:** confirmed at once; the last seat can't be sold twice.
+- **Offers:** the salon's own offers plus Dwaartak coupons the salon accepts. One per booking, and the bill shows the offer.
+- **Changes after booking:** reschedule, cancel (late cancels flagged), arrived, done with amount and cash/UPI, no-show.
+- **Timers:** a reminder 2 h before, plus a system no-show and auto-complete.
+- **Tagline:** "Making life easier."
+- **Checks:** database 892 tests in 32 files, all passing; advisors show only the known leaked-password warning.
+- **Fixed on the way:** one old test failed after 9 PM IST (quiet hours delay pushes); it no longer depends on the time of day.
+
+**Step 2 ✅ salon setup in shop mode (2026-12-24):** migration `salon_setup`, pushed to dev.
+- **Register your shop:** first asks what kind of shop it is (Hair salon / Beauty parlour; "Tailor or laundry" only appears if tailoring is switched back on in `app_config.visible_verticals`), then who it serves (Women / Men / Unisex), then only the beauty categories.
+- **Price list → Add a service (salons):** "Common services" to start from (26 templates across the six categories, e.g. Female haircut 45 min, women), name, what's included, fixed or starting price, how long it takes (15-minute steps), who it's for. No ready days, daily count or express. The list shows "₹500 · 1 hour · Women".
+- **Shop → Booking settings (new):** hair salon / beauty parlour, seats (1–50), start times every 15 / 30 / 60 min or another gap (5-minute steps), and a preview of the times customers will see.
+- **Shop details (salons):** home measurement, pickup, express and the app discount are left out.
+- **Admin:** each shop shows its kind; the Shops page filters by kind; the shop page shows each salon service's length and who it's for.
+- **Database:** shops now have a vertical (clothing / beauty) and a kind; a shop can only offer categories of its own vertical; a tailor can't become a salon. pgTAP `salon_setup` 22 new.
+- **Checks:** database 915 tests in 33 files, all passing on dev; advisors only the known leaked-password warning. Flutter: core 44, design system 116, shell 159, shop 158 (18 new), l10n 15, admin 21, customer 112, gallery 113; analyze clean everywhere. New screenshots: register shop, salon service form and booking settings in en/or/hi (200 % text checked).
+- **Fixed on the way:** `catalogue.test.sql` counted every garment type and now counts tailoring ones separately from the salon templates.
+
+**Known (until step 3):** the customer app's category list on dev still shows tailoring categories next to the beauty ones (now with their own icons). Shop Home for a salon is still the tailoring Home (requests, counter) until step 5 brings the Today timeline.
+
+**To check on your phone:** Profile → Register your shop → Hair salon → Unisex → Hair → … → Shop tab → Price list → Add a service → tap "Female haircut" → price → Save; Shop → Booking settings → 2 seats, 15 min → Save.
+
+**Next:** step 3, customer Home and category pages.
+
 ## ₹99 a month instead of commission (2026-12-23, waiting for your review)
 - Shop agreement now says ₹99 a month from the month after going live, no commission (en/or/hi). Owner: Shop → **Monthly fee** (months due / paid / waived, Pay by UPI). Admin website: **Monthly fees** page replaces Commission (mark paid with how + reference, waive, undo; month by month); the shop page shows this month's fee. Website copy updated. Commission tracking removed (history kept).
 - Migration `monthly_fee` pushed to dev. **Checks:** database 837 tests in 31 files; shop 140, admin 20, shell 155, customer 112, the rest unchanged; analyze clean.

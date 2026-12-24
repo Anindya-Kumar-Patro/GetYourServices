@@ -34,9 +34,18 @@ int? rupeesToPaise(String text) {
 
 String paiseToRupees(int? paise) => paise == null ? '' : (paise ~/ 100).toString();
 
+/// Salon services: lengths offered, in 15-minute steps (the database takes
+/// any 5-minute step; the form keeps to the brief's 15).
+const durationStep = 15;
+const maxDuration = 480;
+
 /// Add or edit one service: what it is, how it's charged, the price, the
 /// days it takes, how many a day, express. Editing also shows one-day
 /// capacity changes and hide / show.
+///
+/// A salon service (an appointment category) instead has a template to
+/// start from, what's included, a fixed or "from" price, how long it takes
+/// and who it's for.
 class ServiceFormScreen extends ConsumerStatefulWidget {
   const new({required this.shop, required this.list, this.editing, super.key});
 
@@ -61,6 +70,9 @@ class _ServiceFormScreenState extends ConsumerState<ServiceFormScreen> {
   late int _days = _old?.turnaroundDays ?? 3;
   late final _capacity = TextEditingController(text: '${_old?.dailyCapacity ?? 5}');
   late bool _express = _old?.expressAllowed ?? false;
+  late final _description = TextEditingController(text: _old?.description ?? '');
+  late int _duration = _old?.durationMin ?? 30;
+  late String? _audience = _old?.audience;
   late final String _start = _snapshot();
   bool _busy = false;
   bool _tried = false;
@@ -72,6 +84,7 @@ class _ServiceFormScreenState extends ConsumerState<ServiceFormScreen> {
     _name.dispose();
     _price.dispose();
     _capacity.dispose();
+    _description.dispose();
     super.dispose();
   }
 
@@ -85,15 +98,30 @@ class _ServiceFormScreenState extends ConsumerState<ServiceFormScreen> {
     _days,
     _capacity.text,
     _express,
+    _description.text.trim(),
+    _duration,
+    _audience,
   ]);
+
+  bool get _appointment => widget.list.categories.where((c) => c.id == _categoryId).firstOrNull?.isAppointment ?? false;
+
+  /// Fills name, length and audience from a salon template.
+  void _useTemplate(GarmentOption g, String lang) => setState(() {
+    _garmentId = g.id;
+    _other = false;
+    _name.text = g.nameFor(lang);
+    if (g.defaultDurationMin case final d?) _duration = d;
+    if (g.defaultAudience case final a?) _audience = a;
+  });
 
   int? get _capacityValue {
     final v = int.tryParse(_capacity.text.trim());
     return v != null && v >= 1 && v <= 1000 ? v : null;
   }
 
+  // A salon service always carries its own name (the template only fills it).
   String? _nameError(AppLocalizations l) =>
-      _garmentId == null && _name.text.trim().length < 2 ? l.serviceNameError : null;
+      (_appointment || _garmentId == null) && _name.text.trim().length < 2 ? l.serviceNameError : null;
   String? _priceError(AppLocalizations l) =>
       _mode != PricingMode.quoteOnly && rupeesToPaise(_price.text) == null ? l.priceError : null;
 
@@ -102,16 +130,30 @@ class _ServiceFormScreenState extends ConsumerState<ServiceFormScreen> {
     setState(() => _tried = true);
     final capacity = _capacityValue;
     if (_nameError(l) != null || _priceError(l) != null || capacity == null) return;
-    final draft = ServiceDraft(
-      categoryId: _categoryId,
-      garmentTypeId: _garmentId,
-      customName: _name.text.trim().isEmpty ? null : _name.text.trim(),
-      mode: _mode,
-      pricePaise: _mode == PricingMode.quoteOnly ? null : rupeesToPaise(_price.text),
-      turnaroundDays: _days,
-      dailyCapacity: capacity,
-      expressAllowed: _express && widget.list.expressEnabled,
-    );
+    if (_appointment && _audience == null) return;
+    final draft = _appointment
+        ? ServiceDraft(
+            categoryId: _categoryId,
+            garmentTypeId: _garmentId,
+            customName: _name.text.trim(),
+            mode: _mode,
+            pricePaise: rupeesToPaise(_price.text),
+            turnaroundDays: 0,
+            dailyCapacity: 1000,
+            description: _description.text.trim().isEmpty ? null : _description.text.trim(),
+            durationMin: _duration,
+            audience: _audience,
+          )
+        : ServiceDraft(
+            categoryId: _categoryId,
+            garmentTypeId: _garmentId,
+            customName: _name.text.trim().isEmpty ? null : _name.text.trim(),
+            mode: _mode,
+            pricePaise: _mode == PricingMode.quoteOnly ? null : rupeesToPaise(_price.text),
+            turnaroundDays: _days,
+            dailyCapacity: capacity,
+            expressAllowed: _express && widget.list.expressEnabled,
+          );
     setState(() => _busy = true);
     final repo = ref.read(priceListRepositoryProvider);
     final editing = widget.editing;
@@ -191,108 +233,116 @@ class _ServiceFormScreenState extends ConsumerState<ServiceFormScreen> {
                   onSelected: (_) => setState(() {
                     _categoryId = cat.id;
                     _garmentId = null;
+                    // Salons charge a fixed or "from" price only.
+                    if (cat.isAppointment && _mode != PricingMode.fixed && _mode != PricingMode.from) {
+                      _mode = PricingMode.fixed;
+                    }
                   }),
                 ),
             ]),
             gap,
           ],
-          label(l.whatLabel),
-          chips([
-            for (final g in garments)
+          if (_appointment)
+            ..._salonFields(context, garments, lang)
+          else ...[
+            label(l.whatLabel),
+            chips([
+              for (final g in garments)
+                AppChip(
+                  label: g.nameFor(lang),
+                  selected: _garmentId == g.id,
+                  onSelected: (_) => setState(() {
+                    _garmentId = g.id;
+                    _other = false;
+                  }),
+                ),
               AppChip(
-                label: g.nameFor(lang),
-                selected: _garmentId == g.id,
+                label: l.somethingElse,
+                selected: _other,
                 onSelected: (_) => setState(() {
-                  _garmentId = g.id;
-                  _other = false;
+                  _garmentId = null;
+                  _other = true;
                 }),
               ),
-            AppChip(
-              label: l.somethingElse,
-              selected: _other,
-              onSelected: (_) => setState(() {
-                _garmentId = null;
-                _other = true;
-              }),
-            ),
-          ]),
-          const SizedBox(height: AppSpacing.s16),
-          AppTextField(
-            label: l.fieldServiceName,
-            helper: _garmentId == null ? null : l.serviceNameHelper,
-            controller: _name,
-            error: _tried ? _nameError(l) : null,
-            maxLength: 80,
-            onChanged: changed,
-          ),
-          gap,
-          label(l.priceTypeLabel),
-          chips([
-            for (final (mode, text) in [
-              (PricingMode.fixed, l.modeFixed),
-              (PricingMode.from, l.modeFrom),
-              (PricingMode.perKg, l.modePerKg),
-              (PricingMode.perMetre, l.modePerMetre),
-              (PricingMode.perPiece, l.modePerPiece),
-              (PricingMode.quoteOnly, l.modeQuote),
-            ])
-              AppChip(label: text, selected: _mode == mode, onSelected: (_) => setState(() => _mode = mode)),
-          ]),
-          if (_mode != PricingMode.quoteOnly) ...[
+            ]),
             const SizedBox(height: AppSpacing.s16),
             AppTextField(
-              label: l.fieldPrice,
-              controller: _price,
-              prefixText: '₹ ',
-              error: _tried ? _priceError(l) : null,
-              keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
+              label: l.fieldServiceName,
+              helper: _garmentId == null ? null : l.serviceNameHelper,
+              controller: _name,
+              error: _tried ? _nameError(l) : null,
+              maxLength: 80,
               onChanged: changed,
             ),
-          ],
-          if (_editing) ...[
-            const SizedBox(height: AppSpacing.s8),
-            Text(l.priceChangeNote, style: t.bodySm.copyWith(color: c.ink2)),
-          ],
-          gap,
-          label(l.turnaroundLabel),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: QuantityStepper(
-              value: _days,
-              max: 90,
-              label: l.turnaroundLabel,
-              decreaseLabel: l.removeOne,
-              increaseLabel: l.addOne,
-              onChanged: (v) => setState(() => _days = v),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.s4),
-          Text(l.turnaroundHelper, style: t.bodySm.copyWith(color: c.ink2)),
-          gap,
-          AppTextField(
-            label: l.dailyCapacityLabel,
-            helper: l.dailyCapacityHelper,
-            controller: _capacity,
-            error: _tried && _capacityValue == null ? l.capacityError : null,
-            keyboardType: TextInputType.number,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
-            onChanged: changed,
-          ),
-          gap,
-          SettingsGroup(
-            children: [
-              SettingsTile.toggle(
-                icon: AppIcons.dateRevised,
-                title: l.expressForService,
-                subtitle: widget.list.expressEnabled ? null : l.expressOffHint,
-                switchValue: _express && widget.list.expressEnabled,
-                onSwitch: widget.list.expressEnabled ? (v) => setState(() => _express = v) : null,
+            gap,
+            label(l.priceTypeLabel),
+            chips([
+              for (final (mode, text) in [
+                (PricingMode.fixed, l.modeFixed),
+                (PricingMode.from, l.modeFrom),
+                (PricingMode.perKg, l.modePerKg),
+                (PricingMode.perMetre, l.modePerMetre),
+                (PricingMode.perPiece, l.modePerPiece),
+                (PricingMode.quoteOnly, l.modeQuote),
+              ])
+                AppChip(label: text, selected: _mode == mode, onSelected: (_) => setState(() => _mode = mode)),
+            ]),
+            if (_mode != PricingMode.quoteOnly) ...[
+              const SizedBox(height: AppSpacing.s16),
+              AppTextField(
+                label: l.fieldPrice,
+                controller: _price,
+                prefixText: '₹ ',
+                error: _tried ? _priceError(l) : null,
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
+                onChanged: changed,
               ),
             ],
-          ),
+            if (_editing) ...[
+              const SizedBox(height: AppSpacing.s8),
+              Text(l.priceChangeNote, style: t.bodySm.copyWith(color: c.ink2)),
+            ],
+            gap,
+            label(l.turnaroundLabel),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: QuantityStepper(
+                value: _days,
+                max: 90,
+                label: l.turnaroundLabel,
+                decreaseLabel: l.removeOne,
+                increaseLabel: l.addOne,
+                onChanged: (v) => setState(() => _days = v),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.s4),
+            Text(l.turnaroundHelper, style: t.bodySm.copyWith(color: c.ink2)),
+            gap,
+            AppTextField(
+              label: l.dailyCapacityLabel,
+              helper: l.dailyCapacityHelper,
+              controller: _capacity,
+              error: _tried && _capacityValue == null ? l.capacityError : null,
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
+              onChanged: changed,
+            ),
+            gap,
+            SettingsGroup(
+              children: [
+                SettingsTile.toggle(
+                  icon: AppIcons.dateRevised,
+                  title: l.expressForService,
+                  subtitle: widget.list.expressEnabled ? null : l.expressOffHint,
+                  switchValue: _express && widget.list.expressEnabled,
+                  onSwitch: widget.list.expressEnabled ? (v) => setState(() => _express = v) : null,
+                ),
+              ],
+            ),
+          ],
           if (editing != null) ...[
-            if (widget.shop.mayEditHours) ...[gap, _CapacityDays(shop: widget.shop, service: editing)],
+            if (widget.shop.mayEditHours && !_appointment) ...[gap, _CapacityDays(shop: widget.shop, service: editing)],
             gap,
             Text(l.hideNote, style: t.bodySm.copyWith(color: c.ink2)),
             const SizedBox(height: AppSpacing.s8),
@@ -306,6 +356,98 @@ class _ServiceFormScreenState extends ConsumerState<ServiceFormScreen> {
         ],
       ),
     );
+  }
+
+  /// A salon service: templates, name, what's included, price, length, who
+  /// it's for.
+  List<Widget> _salonFields(BuildContext context, List<GarmentOption> templates, String lang) {
+    final l = context.l10n;
+    final c = AppColors.of(context);
+    final t = AppTypography.of(context);
+    Widget label(String text) => Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.s8),
+      child: Text(text, style: t.label.copyWith(color: c.ink)),
+    );
+    Widget chips(List<Widget> children) => Wrap(spacing: AppSpacing.s8, runSpacing: AppSpacing.s8, children: children);
+    const gap = SizedBox(height: AppSpacing.s24);
+    void changed(String _) => setState(() {});
+    return [
+      if (!_editing && templates.isNotEmpty) ...[
+        label(l.serviceTemplatesLabel),
+        Text(l.serviceTemplatesHelper, style: t.bodySm.copyWith(color: c.ink2)),
+        const SizedBox(height: AppSpacing.s12),
+        chips([
+          for (final g in templates)
+            AppChip(label: g.nameFor(lang), selected: _garmentId == g.id, onSelected: (_) => _useTemplate(g, lang)),
+        ]),
+        gap,
+      ],
+      AppTextField(
+        label: l.fieldServiceName,
+        controller: _name,
+        error: _tried ? _nameError(l) : null,
+        maxLength: 80,
+        onChanged: changed,
+      ),
+      const SizedBox(height: AppSpacing.s16),
+      AppTextField(
+        label: l.serviceDescriptionLabel,
+        helper: l.serviceDescriptionHelper,
+        controller: _description,
+        maxLength: 500,
+        maxLines: 3,
+        onChanged: changed,
+      ),
+      gap,
+      label(l.priceTypeLabel),
+      chips([
+        for (final (mode, text) in [(PricingMode.fixed, l.modeFixed), (PricingMode.from, l.modeFrom)])
+          AppChip(label: text, selected: _mode == mode, onSelected: (_) => setState(() => _mode = mode)),
+      ]),
+      const SizedBox(height: AppSpacing.s16),
+      AppTextField(
+        label: l.fieldPrice,
+        controller: _price,
+        prefixText: '₹ ',
+        error: _tried ? _priceError(l) : null,
+        keyboardType: TextInputType.number,
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
+        onChanged: changed,
+      ),
+      if (_editing) ...[
+        const SizedBox(height: AppSpacing.s8),
+        Text(l.priceChangeNote, style: t.bodySm.copyWith(color: c.ink2)),
+      ],
+      gap,
+      label(l.durationLabel),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: QuantityStepper(
+          value: _duration,
+          min: durationStep,
+          max: maxDuration,
+          step: durationStep,
+          valueLabel: (v) => durationText(l, v),
+          label: l.durationLabel,
+          decreaseLabel: l.minutesLess(durationStep),
+          increaseLabel: l.minutesMore(durationStep),
+          onChanged: (v) => setState(() => _duration = v),
+        ),
+      ),
+      const SizedBox(height: AppSpacing.s4),
+      Text(l.durationHelper, style: t.bodySm.copyWith(color: c.ink2)),
+      gap,
+      label(l.audienceLabel),
+      chips([
+        for (final a in ['women', 'men', 'unisex'])
+          AppChip(
+            label: audienceText(l, a),
+            selected: _audience == a,
+            onSelected: (_) => setState(() => _audience = a),
+          ),
+      ]),
+      if (_tried && _audience == null) AppFieldError(l.serveError),
+    ];
   }
 }
 

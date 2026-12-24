@@ -68,6 +68,8 @@ class NewShop {
     this.lat,
     this.lng,
     this.phone,
+    this.shopKind,
+    this.serves = const [],
   });
 
   final String name;
@@ -81,6 +83,39 @@ class NewShop {
   final double? lat;
   final double? lng;
   final String? phone;
+
+  /// `hair_salon` or `beauty_parlour`; null = a tailor or laundry (hidden
+  /// in the app for now).
+  final String? shopKind;
+
+  /// `women`, `men` (both = unisex). Required for a salon.
+  final List<String> serves;
+}
+
+/// How a salon takes bookings: its kind, how many customers at once, and
+/// how often a start time comes up.
+@immutable
+class BookingSettings {
+  const new({this.shopKind, this.seats = 1, this.slotStepMin = 30});
+
+  /// `hair_salon` or `beauty_parlour` (null for tailors).
+  final String? shopKind;
+
+  /// 1–50.
+  final int seats;
+
+  /// 5–240, in 5-minute steps.
+  final int slotStepMin;
+
+  @override
+  bool operator ==(Object other) =>
+      other is BookingSettings &&
+      other.shopKind == shopKind &&
+      other.seats == seats &&
+      other.slotStepMin == slotStepMin;
+
+  @override
+  int get hashCode => Object.hash(shopKind, seats, slotStepMin);
 }
 
 /// A visit the shop makes: home measurement or pickup & drop. [radiusKm]
@@ -153,9 +188,15 @@ class ShopLeave {
 /// A shop's details, weekly hours and upcoming leave, as its owner edits them.
 @immutable
 class ShopSettings {
-  const new({required this.details, this.hours = const [], this.leave = const []});
+  const new({
+    required this.details,
+    this.hours = const [],
+    this.leave = const [],
+    this.booking = const BookingSettings(),
+  });
 
   final ShopDetails details;
+  final BookingSettings booking;
   final List<OpeningHours> hours;
 
   /// Leave that hasn't ended yet, soonest first.
@@ -190,6 +231,9 @@ abstract interface class ShopSetupRepository {
 
   /// The shop's door, from "I'm at the shop" (a public business address).
   Future<Result<void>> saveLocation(String partnerId, double lat, double lng);
+
+  /// A salon's kind, seats and slot interval (owner or manager).
+  Future<Result<void>> saveBookingSettings(String partnerId, BookingSettings settings);
 }
 
 String _isoDate(DateTime d) =>
@@ -235,6 +279,8 @@ class SupabaseShopSetupRepository implements ShopSetupRepository {
         'p_lat': shop.lat,
         'p_lng': shop.lng,
         'p_phone_public': shop.phone,
+        if (shop.shopKind != null) 'p_shop_kind': shop.shopKind,
+        if (shop.serves.isNotEmpty) 'p_serves': shop.serves,
       },
     ),
   );
@@ -259,7 +305,7 @@ class SupabaseShopSetupRepository implements ShopSetupRepository {
   static const _detailColumns =
       'description, languages, serves, home_measurement_enabled, home_measurement_radius_km, '
       'home_measurement_fee_paise, pickup_enabled, pickup_radius_km, pickup_fee_paise, express_enabled, '
-      'express_surcharge_pct, app_discount_pct';
+      'express_surcharge_pct, app_discount_pct, shop_kind, seats, slot_step_min';
 
   @override
   Future<Result<ShopSettings>> profile(String partnerId) => _guard(() async {
@@ -305,6 +351,11 @@ class SupabaseShopSetupRepository implements ShopSetupRepository {
       ),
       hours: hours,
       leave: leave,
+      booking: BookingSettings(
+        shopKind: row['shop_kind'] as String?,
+        seats: n(row['seats']) ?? 1,
+        slotStepMin: n(row['slot_step_min']) ?? 30,
+      ),
     );
   });
 
@@ -389,6 +440,27 @@ class SupabaseShopSetupRepository implements ShopSetupRepository {
     );
     return switch (saved) {
       Ok(value: final rows) when rows.isEmpty => const Err(ForbiddenFailure(debugMessage: 'location not updated')),
+      Ok() => const Ok(null),
+      Err(:final failure) => Err(failure),
+    };
+  }
+
+  @override
+  Future<Result<void>> saveBookingSettings(String partnerId, BookingSettings s) async {
+    final saved = await _guard(
+      () => _client.rpc<void>(
+        'set_booking_settings',
+        params: {'p_partner': partnerId, 'p_seats': s.seats, 'p_slot_step_min': s.slotStepMin},
+      ),
+    );
+    final kind = s.shopKind;
+    if (saved is Err || kind == null) return saved;
+    final rows = await _guard(
+      () => _client.from('partners').update({'shop_kind': kind}).eq('id', partnerId).select('id'),
+    );
+    // Row-level security skips rows silently: nothing updated = not allowed.
+    return switch (rows) {
+      Ok(value: final r) when r.isEmpty => const Err(ForbiddenFailure(debugMessage: 'kind not updated')),
       Ok() => const Ok(null),
       Err(:final failure) => Err(failure),
     };

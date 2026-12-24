@@ -61,6 +61,7 @@ AdminShop sampleShop({
   ShopStatus status = ShopStatus.submitted,
   String id = 'p1',
   String name = 'Maa Tarini Tailors',
+  String? shopKind,
 }) => AdminShop(
   id: id,
   name: name,
@@ -73,6 +74,8 @@ AdminShop sampleShop({
   documentsPending: 1,
   submittedAt: created,
   createdAt: created,
+  vertical: shopKind == null ? 'clothing' : 'beauty',
+  shopKind: shopKind,
 );
 
 class FakeAdminRepository implements AdminRepository {
@@ -117,6 +120,7 @@ class FakeAdminRepository implements AdminRepository {
     final all = [
       sampleShop(status: this.status),
       sampleShop(status: ShopStatus.live, id: 'p2', name: 'Neel Wash & Iron'),
+      sampleShop(id: 'p3', name: 'Glow Salon', shopKind: 'hair_salon'),
     ];
     return Ok([
       for (final s in all)

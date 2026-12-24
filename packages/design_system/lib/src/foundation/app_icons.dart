@@ -33,6 +33,17 @@ abstract final class AppIcons {
   static const IconData shoeCare = LucideIcons300.footprints;
   static const IconData more = LucideIcons300.layoutGrid;
 
+  // Salons and parlours
+  static const IconData hair = LucideIcons300.scissors;
+  static const IconData skin = LucideIcons300.smile;
+  static const IconData spa = LucideIcons300.flower2;
+  static const IconData nails = LucideIcons300.hand;
+  static const IconData makeup = LucideIcons300.brush;
+  static const IconData grooming = LucideIcons300.sprayCan;
+
+  /// A salon's chairs (seats per time slot).
+  static const IconData seats = LucideIcons300.armchair;
+
   /// The icon for a service category's `icon` key (database), e.g. "laundry".
   static IconData forCategory(String key) => switch (key) {
     'tailoring' => stitching,
@@ -42,6 +53,12 @@ abstract final class AppIcons {
     'shoe_care' => shoeCare,
     'embroidery' => embroidery,
     'fabric' => fabric,
+    'hair' => hair,
+    'skin' => skin,
+    'spa' => spa,
+    'nails' => nails,
+    'makeup' => makeup,
+    'grooming' => grooming,
     _ => garment,
   };
 

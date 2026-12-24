@@ -51,6 +51,12 @@ final remoteAppConfigProvider = FutureProvider<Result<RemoteAppConfig>>(
   (ref) => ref.watch(remoteAppConfigRepositoryProvider).fetch(),
 );
 
+/// Which kinds of shop the apps show (salons only for now). Until the
+/// server answers: salons.
+final visibleVerticalsProvider = Provider<List<String>>(
+  (ref) => ref.watch(remoteAppConfigProvider).value?.valueOrNull?.visibleVerticals ?? const ['beauty'],
+);
+
 /// How long the splash shows at least, so it reads as a moment rather than
 /// a flicker. Zero in tests.
 final minimumSplashProvider = Provider<Duration>((ref) => AppMotion.splashMinimum);

@@ -4,6 +4,7 @@ import 'package:gys_core/gys_core.dart';
 import 'package:gys_design_system/gys_design_system.dart';
 import 'package:gys_l10n/gys_l10n.dart';
 import 'package:gys_shell/gys_shell.dart';
+import 'package:gys_shop/src/booking_settings.dart';
 import 'package:gys_shop/src/documents.dart';
 import 'package:gys_shop/src/fees.dart';
 import 'package:gys_shop/src/home.dart' show setupChecklistProvider;
@@ -62,7 +63,7 @@ class ShopTab extends ConsumerWidget {
           SettingsGroup(
             children: [
               SettingsTile(
-                icon: AppIcons.garment,
+                icon: shop.isSalon ? AppIcons.hair : AppIcons.garment,
                 title: l.priceList,
                 subtitle: switch (ref.watch(priceListProvider(shop.partnerId)).value?.valueOrNull) {
                   final PriceList p => l.priceListSummary(p.services.length + p.stock.length),
@@ -88,9 +89,24 @@ class ShopTab extends ConsumerWidget {
                 subtitle: _detailsSummary(l, s.details),
                 onTap: () => _open(
                   context,
-                  ShopDetailsScreen(partnerId: shop.partnerId, initial: s.details, isOwner: shop.isOwner),
+                  ShopDetailsScreen(
+                    partnerId: shop.partnerId,
+                    initial: s.details,
+                    isOwner: shop.isOwner,
+                    isSalon: shop.isSalon,
+                  ),
                 ),
               ),
+              if (shop.isSalon)
+                SettingsTile(
+                  icon: AppIcons.seats,
+                  title: l.bookingSettingsTitle,
+                  subtitle: l.bookingSettingsSummary(s.booking.seats, s.booking.slotStepMin),
+                  onTap: () => _open(
+                    context,
+                    BookingSettingsScreen(partnerId: shop.partnerId, initial: s.booking, hours: s.hours),
+                  ),
+                ),
               SettingsTile(
                 icon: AppIcons.clock,
                 title: l.openingHours,

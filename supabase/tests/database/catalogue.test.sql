@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(32);
+select plan(33);
 
 -- ------------------------------------------------------------ fixtures
 select tests.create_user('olga', '+919811111111');   -- owner
@@ -30,7 +30,9 @@ select tests.logout();
 select is((select count(*)::int from public.measurement_templates), 5, 'five measurement templates are seeded');
 select ok((select bool_and(private.is_i18n(f -> 'label')) from public.measurement_templates t, jsonb_array_elements(t.fields) f),
   'every measurement label is translated with English');
-select is((select count(*)::int from public.garment_types), 25, '25 garment types are seeded (4 shoe services added 2026-12-06)');
+select is((select count(*)::int from public.garment_types g join public.service_categories c on c.id = g.category_id
+           where c.vertical = 'clothing'), 25, '25 garment types are seeded (4 shoe services added 2026-12-06)');
+select is((select count(*)::int from public.garment_types), 51, 'plus 26 salon menu templates (2026-12-24)');
 select is((select t.slug from public.garment_types g join public.measurement_templates t on t.id = g.measurement_template_id where g.slug = 'blouse'),
   'blouse', 'a blouse uses the blouse template');
 select ok(not private.is_measurement_fields('[{"key": "bust", "label": {"en": "Bust"}, "min_mm": 900, "max_mm": 500, "required": true}]'),
@@ -40,7 +42,7 @@ select ok(not private.is_measurement_fields('[{"key": "bust", "label": {"en": "B
 select ok(not private.is_measurement_fields('[{"key": "Bust!", "label": {"en": "Bust"}, "min_mm": 1, "max_mm": 5, "required": true}]'),
   'keys are snake_case');
 select tests.as_anon();
-select is((select count(*)::int from public.garment_types), 25, 'anon reads garment types');
+select is((select count(*)::int from public.garment_types), 51, 'anon reads garment types');
 select throws_ok($$insert into public.garment_types (category_id, slug, name) values (1, 'x', '{"en": "X"}')$$, '42501', null,
   'anon cannot add garment types');
 select tests.logout();

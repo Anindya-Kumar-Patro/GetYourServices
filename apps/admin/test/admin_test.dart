@@ -140,6 +140,20 @@ void main() {
     expect(find.text('Done'), findsOneWidget);
   });
 
+  testWidgets('shops show their kind and filter by it', (tester) async {
+    await pumpAdmin(tester);
+    await tapText(tester, 'Shops');
+    expect(find.text('Hair salon'), findsWidgets);
+    await tester.tap(find.widgetWithText(AppChip, 'Hair salon'));
+    await tester.pumpAndSettle();
+    expect(find.text('Glow Salon'), findsOneWidget);
+    expect(find.text('Maa Tarini Tailors'), findsNothing);
+    await tester.tap(find.widgetWithText(AppChip, 'Tailor or laundry'));
+    await tester.pumpAndSettle();
+    expect(find.text('Glow Salon'), findsNothing);
+    expect(find.text('Maa Tarini Tailors'), findsOneWidget);
+  });
+
   testWidgets('a refused change shows the database reason', (tester) async {
     await pumpAdmin(tester);
     await tapText(tester, 'Shops');

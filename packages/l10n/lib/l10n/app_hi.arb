@@ -460,9 +460,9 @@
   "@brandName": {
     "description": "TODO(l10n-review): Hindi lockup from the brand guide"
   },
-  "brandTagline": "कारीगरी, आपके क़रीब।",
+  "brandTagline": "ज़िंदगी को आसान बनाते हैं।",
   "@brandTagline": {
-    "description": "TODO(l10n-review): machine draft of the tagline"
+    "description": "TODO(l10n-review): machine draft of the tagline \"Making life easier.\""
   },
   "continueWithGoogle": "Google से जारी रखें",
   "@continueWithGoogle": {
@@ -4615,5 +4615,181 @@
         "type": "String"
       }
     }
+  },
+  "shopKindLabel": "यह किस तरह की दुकान है?",
+  "@shopKindLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopKindHairSalon": "हेयर सैलून",
+  "@shopKindHairSalon": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopKindBeautyParlour": "ब्यूटी पार्लर",
+  "@shopKindBeautyParlour": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopKindTailor": "दर्ज़ी या लॉन्ड्री",
+  "@shopKindTailor": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "shopKindError": "दुकान का प्रकार चुनें।",
+  "@shopKindError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "whoYouServe": "आप किसे सेवा देते हैं?",
+  "@whoYouServe": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serveError": "चुनें कि आप किसे सेवा देते हैं।",
+  "@serveError": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "audienceUnisex": "यूनिसेक्स",
+  "@audienceUnisex": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "audienceLabel": "किसके लिए",
+  "@audienceLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceTemplatesLabel": "आम सेवाएँ",
+  "@serviceTemplatesLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceTemplatesHelper": "नाम, समय और किसके लिए भरने के लिए एक पर टैप करें। आप सब कुछ बदल सकते हैं।",
+  "@serviceTemplatesHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceDescriptionLabel": "क्या शामिल है",
+  "@serviceDescriptionLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "serviceDescriptionHelper": "ग्राहक बुक करने से पहले इसे पढ़ते हैं। वैकल्पिक।",
+  "@serviceDescriptionHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "durationLabel": "कितना समय लगता है",
+  "@durationLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "durationHelper": "ग्राहक वही समय बुक कर सकते हैं जब पूरी सेवा के दौरान आप खुले हों।",
+  "@durationHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "minutesShort": "{minutes} मिनट",
+  "@minutesShort": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursShort": "{hours, plural, =1{1 घंटा} other{{hours} घंटे}}",
+  "@hoursShort": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursMinutesShort": "{hours} घंटे {minutes} मिनट",
+  "@hoursMinutesShort": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesLess": "{minutes} मिनट कम",
+  "@minutesLess": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesMore": "{minutes} मिनट ज़्यादा",
+  "@minutesMore": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "seatFewer": "एक सीट कम",
+  "@seatFewer": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "seatMore": "एक सीट ज़्यादा",
+  "@seatMore": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookingSettingsTitle": "बुकिंग सेटिंग्स",
+  "@bookingSettingsTitle": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookingSettingsBody": "ग्राहक आपके साथ समय कैसे बुक करते हैं।",
+  "@bookingSettingsBody": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookingSettingsSummary": "{seats} सीट · हर {minutes} मिनट",
+  "@bookingSettingsSummary": {
+    "description": "TODO(l10n-review): machine draft",
+    "placeholders": {
+      "seats": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "seatsLabel": "सीटें",
+  "@seatsLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "seatsHelper": "एक साथ कितने ग्राहकों को सेवा दे सकते हैं।",
+  "@seatsHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "slotStepLabel": "शुरू होने का समय हर",
+  "@slotStepLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "slotStepHelper": "खुलने के समय से गिनकर ग्राहक इन समयों पर बुकिंग शुरू कर सकते हैं।",
+  "@slotStepHelper": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "slotStepOther": "अन्य",
+  "@slotStepOther": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "slotPreviewLabel": "ग्राहक देखेंगे",
+  "@slotPreviewLabel": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "slotPreviewNoHours": "समय देखने के लिए खुलने का समय सेट करें।",
+  "@slotPreviewNoHours": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "bookingSettingsSaved": "बुकिंग सेटिंग्स सेव हो गईं।",
+  "@bookingSettingsSaved": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminShopKind": "दुकान का प्रकार",
+  "@adminShopKind": {
+    "description": "TODO(l10n-review): machine draft"
+  },
+  "adminAllKinds": "सभी प्रकार",
+  "@adminAllKinds": {
+    "description": "TODO(l10n-review): machine draft"
   }
 }

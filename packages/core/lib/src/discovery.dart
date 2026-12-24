@@ -8,10 +8,19 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// A service category (Tailoring, Laundry, …), managed by the admin.
 @immutable
 class CategoryItem {
-  const new({required this.id, required this.slug, required this.names, required this.iconKey});
+  const new({
+    required this.id,
+    required this.slug,
+    required this.names,
+    required this.iconKey,
+    this.vertical = 'clothing',
+  });
 
   final int id;
   final String slug;
+
+  /// `clothing` or `beauty`; a shop only offers categories of its own.
+  final String vertical;
   final Map<String, String> names;
 
   /// `AppIcons.forCategory` key.
@@ -222,7 +231,7 @@ class SupabaseDiscoveryRepository implements DiscoveryRepository {
   Future<Result<List<CategoryItem>>> categories() => _guard(() async {
     final rows = await _client
         .from('service_categories')
-        .select('id, slug, name, icon')
+        .select('id, slug, name, icon, vertical')
         .eq('active', true)
         .order('sort', ascending: true);
     return [
@@ -232,6 +241,7 @@ class SupabaseDiscoveryRepository implements DiscoveryRepository {
           slug: r['slug'] as String,
           names: (r['name'] as Map).map((k, v) => MapEntry(k as String, v as String)),
           iconKey: r['icon'] as String,
+          vertical: r['vertical'] as String? ?? 'clothing',
         ),
     ];
   });

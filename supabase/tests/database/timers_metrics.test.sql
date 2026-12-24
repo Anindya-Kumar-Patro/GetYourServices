@@ -61,7 +61,8 @@ UPDATE public.orders set hold_expires_at = now() - interval '1 minute' where id 
 
 -- ------------------------------------------------------------ timers
 select is(private.run_timers(), '{"requests_expired": 1, "holds_expired": 1, "quotes_expired": 1, "tokens_expired": 1,
-  "reservations_expired": 0, "completed": 1, "no_show": 1, "accounts_deleted": 0}'::jsonb, 'one of each timer fires');
+  "reservations_expired": 0, "completed": 1, "no_show": 1, "accounts_deleted": 0,
+  "reminders": 0, "appointments_no_show": 0, "appointments_completed": 0}'::jsonb, 'one of each timer fires');
 select results_eq($$select status::text from public.orders where id in (tests.val('req')::uuid, tests.val('quote')::uuid, tests.val('noshow')::uuid,
   tests.val('deliv')::uuid, tests.val('hold')::uuid, tests.val('token')::uuid, tests.val('fresh')::uuid) order by code$$,
   $$values ('expired'), ('quote_expired'), ('no_show'), ('completed'), ('reservation_expired'), ('reservation_expired'), ('requested')$$,

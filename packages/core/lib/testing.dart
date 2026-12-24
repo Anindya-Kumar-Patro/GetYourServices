@@ -306,9 +306,37 @@ const onboardedProfile = Profile(
 );
 
 class FakeDiscoveryRepository implements DiscoveryRepository {
-  new({List<ShopSummary>? shops}) : allShops = shops ?? sampleShops;
+  new({List<ShopSummary>? shops, List<CategoryItem>? categories})
+    : allShops = shops ?? sampleShops,
+      allCategories = categories ?? categoryList;
 
   final List<ShopSummary> allShops;
+  final List<CategoryItem> allCategories;
+
+  /// Salon and parlour categories (vertical beauty), in admin order.
+  static const beautyCategoryList = [
+    CategoryItem(
+      id: 101,
+      slug: 'hair',
+      names: {'en': 'Hair', 'or': 'କେଶ', 'hi': 'बाल'},
+      iconKey: 'hair',
+      vertical: 'beauty',
+    ),
+    CategoryItem(
+      id: 102,
+      slug: 'skin',
+      names: {'en': 'Skin', 'or': 'ଚର୍ମ', 'hi': 'स्किन'},
+      iconKey: 'skin',
+      vertical: 'beauty',
+    ),
+    CategoryItem(
+      id: 103,
+      slug: 'spa',
+      names: {'en': 'Spa & massage', 'or': 'ସ୍ପା ଓ ମାଲିସ୍', 'hi': 'स्पा और मसाज'},
+      iconKey: 'spa',
+      vertical: 'beauty',
+    ),
+  ];
 
   /// Make the next [shops] call fail with this.
   AppFailure? failure;
@@ -408,7 +436,7 @@ class FakeDiscoveryRepository implements DiscoveryRepository {
   ];
 
   @override
-  Future<Result<List<CategoryItem>>> categories() async => const Ok(categoryList);
+  Future<Result<List<CategoryItem>>> categories() async => Ok(allCategories);
 
   @override
   Future<Result<List<ShopSummary>>> shops({
@@ -748,7 +776,7 @@ class FakeShopSetupRepository implements ShopSetupRepository {
     calls.add('saveDetails $partnerId');
     final failed = _fail<void>();
     if (failed != null) return failed;
-    shop = ShopSettings(details: details, hours: shop.hours, leave: shop.leave);
+    shop = ShopSettings(details: details, hours: shop.hours, leave: shop.leave, booking: shop.booking);
     return const Ok(null);
   }
 
@@ -771,6 +799,7 @@ class FakeShopSetupRepository implements ShopSetupRepository {
       ),
       hours: shop.hours,
       leave: shop.leave,
+      booking: shop.booking,
     );
     return const Ok(null);
   }
@@ -780,7 +809,7 @@ class FakeShopSetupRepository implements ShopSetupRepository {
     calls.add('saveHours $partnerId ${hours.length}');
     final failed = _fail<void>();
     if (failed != null) return failed;
-    shop = ShopSettings(details: shop.details, hours: List.of(hours), leave: shop.leave);
+    shop = ShopSettings(details: shop.details, hours: List.of(hours), leave: shop.leave, booking: shop.booking);
     return const Ok(null);
   }
 
@@ -796,6 +825,7 @@ class FakeShopSetupRepository implements ShopSetupRepository {
       hours: shop.hours,
       leave: [...shop.leave, ShopLeave(id: id, from: from, to: to, note: note)]
         ..sort((a, b) => a.from.compareTo(b.from)),
+      booking: shop.booking,
     );
     return Ok(id);
   }
@@ -816,6 +846,15 @@ class FakeShopSetupRepository implements ShopSetupRepository {
   }
 
   @override
+  Future<Result<void>> saveBookingSettings(String partnerId, BookingSettings settings) async {
+    calls.add('saveBookingSettings $partnerId ${settings.shopKind} ${settings.seats} ${settings.slotStepMin}');
+    final failed = _fail<void>();
+    if (failed != null) return failed;
+    shop = ShopSettings(details: shop.details, hours: shop.hours, leave: shop.leave, booking: settings);
+    return const Ok(null);
+  }
+
+  @override
   Future<Result<void>> removeLeave(int leaveId) async {
     calls.add('removeLeave $leaveId');
     final failed = _fail<void>();
@@ -827,6 +866,7 @@ class FakeShopSetupRepository implements ShopSetupRepository {
         for (final x in shop.leave)
           if (x.id != leaveId) x,
       ],
+      booking: shop.booking,
     );
     return const Ok(null);
   }
@@ -849,6 +889,50 @@ const sampleGarments = [
   GarmentOption(id: 1, categoryId: 1, names: {'en': 'Blouse', 'or': 'ବ୍ଲାଉଜ୍', 'hi': 'ब्लाउज़'}),
   GarmentOption(id: 2, categoryId: 1, names: {'en': 'Kurti', 'or': 'କୁର୍ତ୍ତି', 'hi': 'कुर्ती'}),
   GarmentOption(id: 3, categoryId: 1, names: {'en': 'Salwar suit', 'or': 'ସାଲୱାର ସୁଟ୍', 'hi': 'सलवार सूट'}),
+];
+
+/// A salon's Hair and Spa categories, with menu templates.
+const hairCategory = ShopCategory(
+  id: 101,
+  names: {'en': 'Hair', 'or': 'କେଶ', 'hi': 'बाल'},
+  iconKey: 'hair',
+  flowTypes: ['appointment'],
+);
+const spaCategory = ShopCategory(
+  id: 103,
+  names: {'en': 'Spa & massage', 'or': 'ସ୍ପା ଓ ମାଲିସ୍', 'hi': 'स्पा और मसाज'},
+  iconKey: 'spa',
+  flowTypes: ['appointment'],
+);
+const salonTemplates = [
+  GarmentOption(
+    id: 201,
+    categoryId: 101,
+    names: {'en': 'Female haircut', 'or': 'ମହିଳା ହେୟାରକଟ୍', 'hi': 'महिला हेयरकट'},
+    defaultDurationMin: 45,
+    defaultAudience: 'women',
+  ),
+  GarmentOption(
+    id: 202,
+    categoryId: 101,
+    names: {'en': 'Male haircut', 'or': 'ପୁରୁଷ ହେୟାରକଟ୍', 'hi': 'पुरुष हेयरकट'},
+    defaultDurationMin: 30,
+    defaultAudience: 'men',
+  ),
+  GarmentOption(
+    id: 203,
+    categoryId: 101,
+    names: {'en': 'Hair spa', 'or': 'ହେୟାର ସ୍ପା', 'hi': 'हेयर स्पा'},
+    defaultDurationMin: 60,
+    defaultAudience: 'unisex',
+  ),
+  GarmentOption(
+    id: 204,
+    categoryId: 103,
+    names: {'en': 'Body massage', 'or': 'ଶରୀର ମାଲିସ୍', 'hi': 'बॉडी मसाज'},
+    defaultDurationMin: 60,
+    defaultAudience: 'unisex',
+  ),
 ];
 
 class FakePriceListRepository implements PriceListRepository {

@@ -374,7 +374,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get brandName => 'Dwaartak';
 
   @override
-  String get brandTagline => 'Craft, Closer to You.';
+  String get brandTagline => 'Making life easier.';
 
   @override
   String get continueWithGoogle => 'Continue with Google';
@@ -3751,4 +3751,123 @@ class AppLocalizationsEn extends AppLocalizations {
   String shopFeeLine(String status) {
     return 'Monthly fee: $status';
   }
+
+  @override
+  String get shopKindLabel => 'What kind of shop is it?';
+
+  @override
+  String get shopKindHairSalon => 'Hair salon';
+
+  @override
+  String get shopKindBeautyParlour => 'Beauty parlour';
+
+  @override
+  String get shopKindTailor => 'Tailor or laundry';
+
+  @override
+  String get shopKindError => 'Choose what kind of shop it is.';
+
+  @override
+  String get whoYouServe => 'Who do you serve?';
+
+  @override
+  String get serveError => 'Choose who you serve.';
+
+  @override
+  String get audienceUnisex => 'Unisex';
+
+  @override
+  String get audienceLabel => 'For';
+
+  @override
+  String get serviceTemplatesLabel => 'Common services';
+
+  @override
+  String get serviceTemplatesHelper => 'Tap one to fill in the name, time and who it’s for. You can change everything.';
+
+  @override
+  String get serviceDescriptionLabel => 'What’s included';
+
+  @override
+  String get serviceDescriptionHelper => 'Customers read this before they book. Optional.';
+
+  @override
+  String get durationLabel => 'How long it takes';
+
+  @override
+  String get durationHelper => 'Customers can only book a time when you’re open for the whole service.';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String hoursShort(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(hours, locale: localeName, other: '$hours hours', one: '1 hour');
+    return '$_temp0';
+  }
+
+  @override
+  String hoursMinutesShort(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String minutesLess(int minutes) {
+    return '$minutes minutes less';
+  }
+
+  @override
+  String minutesMore(int minutes) {
+    return '$minutes minutes more';
+  }
+
+  @override
+  String get seatFewer => 'One seat fewer';
+
+  @override
+  String get seatMore => 'One seat more';
+
+  @override
+  String get bookingSettingsTitle => 'Booking settings';
+
+  @override
+  String get bookingSettingsBody => 'How customers book a time with you.';
+
+  @override
+  String bookingSettingsSummary(int seats, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(seats, locale: localeName, other: '$seats seats', one: '1 seat');
+    return '$_temp0 · every $minutes min';
+  }
+
+  @override
+  String get seatsLabel => 'Seats';
+
+  @override
+  String get seatsHelper => 'How many customers you can serve at the same time.';
+
+  @override
+  String get slotStepLabel => 'Start times every';
+
+  @override
+  String get slotStepHelper => 'Customers can start a booking at these times, counted from opening.';
+
+  @override
+  String get slotStepOther => 'Other';
+
+  @override
+  String get slotPreviewLabel => 'Customers will see';
+
+  @override
+  String get slotPreviewNoHours => 'Set your opening hours to see the times.';
+
+  @override
+  String get bookingSettingsSaved => 'Booking settings saved.';
+
+  @override
+  String get adminShopKind => 'Kind of shop';
+
+  @override
+  String get adminAllKinds => 'All kinds';
 }

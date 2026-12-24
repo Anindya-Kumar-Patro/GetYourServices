@@ -103,6 +103,8 @@ class ShopMembership {
     this.canEditPrices = false,
     this.memberId,
     this.shopCode,
+    this.vertical = 'clothing',
+    this.shopKind,
   });
 
   final String partnerId;
@@ -124,6 +126,15 @@ class ShopMembership {
 
   /// The shop's 6-character code, for password sign-in.
   final String? shopCode;
+
+  /// `clothing` (tailors, laundries) or `beauty` (salons, parlours).
+  final String vertical;
+
+  /// Beauty shops: `hair_salon` or `beauty_parlour`.
+  final String? shopKind;
+
+  /// Booked by time slot (seats, durations) instead of requests.
+  bool get isSalon => vertical == 'beauty';
 
   bool get isOwner => role == 'owner';
 
@@ -305,6 +316,8 @@ class SupabaseAccountRepository implements AccountRepository {
           canEditPrices: r['can_edit_prices'] as bool? ?? false,
           memberId: r['member_id'] as String?,
           shopCode: r['shop_code'] as String?,
+          vertical: r['vertical'] as String? ?? 'clothing',
+          shopKind: r['shop_kind'] as String?,
         ),
     ];
   });

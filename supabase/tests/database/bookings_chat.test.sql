@@ -68,8 +68,9 @@ select tests.remember('o2', public.create_order_request(tests.val('shop')::uuid,
   p_pickup_address => 'ignored for drop-off')::text);
 select results_eq($$select pickup_fee_paise, pickup_address from public.orders where id = tests.val('o2')::uuid$$,
   $$values (0::bigint, null::text)$$, 'drop-off has no pickup fee or address');
-select is(public.get_order_bill(tests.val('o1')::uuid) - 'lines' - 'express_pct' - 'express_paise' - 'order_code' - 'status' - 'paid_at' - 'payee_name',
-  jsonb_build_object('basis', 'estimate', 'items_paise', 24000, 'discount_pct', 10, 'discount_paise', 2400,
+select is(public.get_order_bill(tests.val('o1')::uuid) - 'lines' - 'express_pct' - 'express_paise' - 'order_code' - 'status' - 'paid_at' - 'payee_name'
+    - 'offer_title' - 'offer_code',
+  jsonb_build_object('basis', 'estimate', 'items_paise', 24000, 'offer_paise', 0, 'discount_pct', 10, 'discount_paise', 2400,
                      'pickup_fee_paise', 3000, 'total_paise', 24600, 'amount_paid_paise', null, 'payment_mode', null, 'upi_id', null),
   'estimate bill: 3 kg x Rs 80 = 240, less 10 % = 216, + Rs 30 pickup = Rs 246; no UPI ID yet');
 select is(jsonb_array_length(public.get_order_bill(tests.val('o1')::uuid) -> 'lines'), 1, 'the bill lists the items');

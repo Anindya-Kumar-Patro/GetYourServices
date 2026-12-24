@@ -94,6 +94,8 @@ select tests.logout();
 UPDATE public.profiles set language = 'or' where id = tests.uid('olga');
 -- Only this test's notifications are due.
 UPDATE public.notifications set push_status = 'skipped' where order_id is distinct from tests.val('o1')::uuid;
+-- Due now whatever the time of day (quiet hours move non-urgent ones to 08:00).
+UPDATE public.notifications set push_after = now() where order_id = tests.val('o1')::uuid;
 
 set local role service_role;
 CREATE temp table claimed as select * from public.claim_push_batch(500);

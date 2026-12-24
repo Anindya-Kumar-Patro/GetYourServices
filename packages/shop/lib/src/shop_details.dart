@@ -52,13 +52,17 @@ class DiscardGuard extends StatelessWidget {
 /// express and (owner only) the app-booking discount. One save for the
 /// whole form.
 class ShopDetailsScreen extends ConsumerStatefulWidget {
-  const new({required this.partnerId, required this.initial, this.isOwner = false, super.key});
+  const new({required this.partnerId, required this.initial, this.isOwner = false, this.isSalon = false, super.key});
 
   final String partnerId;
   final ShopDetails initial;
 
   /// Only the owner sets the app discount (a money setting).
   final bool isOwner;
+
+  /// Salons don't measure at home, pick up or do express, and use offers
+  /// instead of the app discount: those rows are left out.
+  final bool isSalon;
 
   @override
   ConsumerState<ShopDetailsScreen> createState() => _ShopDetailsScreenState();
@@ -259,68 +263,70 @@ class _ShopDetailsScreenState extends ConsumerState<ShopDetailsScreen> {
                 ),
             ],
           ),
-          gap,
-          SettingsGroup(
-            children: [
-              SettingsTile.toggle(
-                icon: AppIcons.alteration,
-                title: l.filterHomeMeasurement,
-                subtitle: l.homeMeasureSub,
-                switchValue: _home,
-                onSwitch: (v) => setState(() => _home = v),
-              ),
-            ],
-          ),
-          if (_home) indented([kmField(_homeKm), const SizedBox(height: AppSpacing.s16), feeField(_homeFee)]),
-          gap,
-          SettingsGroup(
-            children: [
-              SettingsTile.toggle(
-                icon: AppIcons.pin,
-                title: l.filterPickup,
-                subtitle: l.pickupSub,
-                switchValue: _pickup,
-                onSwitch: (v) => setState(() => _pickup = v),
-              ),
-            ],
-          ),
-          if (_pickup) indented([kmField(_pickupKm), const SizedBox(height: AppSpacing.s16), feeField(_pickupFee)]),
-          gap,
-          SettingsGroup(
-            children: [
-              SettingsTile.toggle(
-                icon: AppIcons.dateRevised,
-                title: l.filterExpress,
-                subtitle: l.expressSub,
-                switchValue: _express,
-                onSwitch: (v) => setState(() => _express = v),
-              ),
-            ],
-          ),
-          if (_express)
-            indented([
+          if (!widget.isSalon) ...[
+            gap,
+            SettingsGroup(
+              children: [
+                SettingsTile.toggle(
+                  icon: AppIcons.alteration,
+                  title: l.filterHomeMeasurement,
+                  subtitle: l.homeMeasureSub,
+                  switchValue: _home,
+                  onSwitch: (v) => setState(() => _home = v),
+                ),
+              ],
+            ),
+            if (_home) indented([kmField(_homeKm), const SizedBox(height: AppSpacing.s16), feeField(_homeFee)]),
+            gap,
+            SettingsGroup(
+              children: [
+                SettingsTile.toggle(
+                  icon: AppIcons.pin,
+                  title: l.filterPickup,
+                  subtitle: l.pickupSub,
+                  switchValue: _pickup,
+                  onSwitch: (v) => setState(() => _pickup = v),
+                ),
+              ],
+            ),
+            if (_pickup) indented([kmField(_pickupKm), const SizedBox(height: AppSpacing.s16), feeField(_pickupFee)]),
+            gap,
+            SettingsGroup(
+              children: [
+                SettingsTile.toggle(
+                  icon: AppIcons.dateRevised,
+                  title: l.filterExpress,
+                  subtitle: l.expressSub,
+                  switchValue: _express,
+                  onSwitch: (v) => setState(() => _express = v),
+                ),
+              ],
+            ),
+            if (_express)
+              indented([
+                AppTextField(
+                  label: l.fieldExpressPct,
+                  controller: _expressPct,
+                  suffixText: '%',
+                  error: _tried && _pct(_expressPct.text) == null ? l.expressPctError : null,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(3)],
+                  onChanged: changed,
+                ),
+              ]),
+            if (widget.isOwner) ...[
+              gap,
               AppTextField(
-                label: l.fieldExpressPct,
-                controller: _expressPct,
+                label: l.appDiscountLabel,
+                helper: l.appDiscountHelper,
+                controller: _discount,
                 suffixText: '%',
-                error: _tried && _pct(_expressPct.text) == null ? l.expressPctError : null,
+                error: _tried && _discountPct(_discount.text) == null ? l.appDiscountError : null,
                 keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(3)],
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(2)],
                 onChanged: changed,
               ),
-            ]),
-          if (widget.isOwner) ...[
-            gap,
-            AppTextField(
-              label: l.appDiscountLabel,
-              helper: l.appDiscountHelper,
-              controller: _discount,
-              suffixText: '%',
-              error: _tried && _discountPct(_discount.text) == null ? l.appDiscountError : null,
-              keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(2)],
-              onChanged: changed,
-            ),
+            ],
           ],
         ],
       ),

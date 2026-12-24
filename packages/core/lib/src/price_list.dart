@@ -55,8 +55,11 @@ class ShopCategory {
   final Map<String, String> names;
   final String iconKey;
 
-  /// custom_order, quick_job, catalogue.
+  /// custom_order, quick_job, catalogue, appointment.
   final List<String> flowTypes;
+
+  /// Salon services: booked by time slot, with a length and an audience.
+  bool get isAppointment => serviceFlow == 'appointment';
 
   bool get sellsStock => flowTypes.contains('catalogue');
   bool get hasServices => flowTypes.any((f) => f != 'catalogue');
@@ -68,14 +71,25 @@ class ShopCategory {
   String nameFor(String lang) => _pick(names, lang);
 }
 
-/// A garment or job from the admin list (Blouse, Kurta, Wash & iron…).
+/// A garment or job from the admin list (Blouse, Kurta, Wash & iron…), or
+/// a salon menu template (Female haircut, 45 min, women).
 @immutable
 class GarmentOption {
-  const new({required this.id, required this.categoryId, required this.names});
+  const new({
+    required this.id,
+    required this.categoryId,
+    required this.names,
+    this.defaultDurationMin,
+    this.defaultAudience,
+  });
 
   final int id;
   final int categoryId;
   final Map<String, String> names;
+
+  /// Salon templates: the suggested length and audience.
+  final int? defaultDurationMin;
+  final String? defaultAudience;
 
   String nameFor(String lang) => _pick(names, lang);
 }
@@ -92,6 +106,9 @@ class ServiceDraft {
     this.customName,
     this.pricePaise,
     this.expressAllowed = false,
+    this.description,
+    this.durationMin,
+    this.audience,
   });
 
   final int categoryId;
@@ -112,6 +129,15 @@ class ServiceDraft {
   /// How many of these the shop takes a day.
   final int dailyCapacity;
   final bool expressAllowed;
+
+  /// What's included, up to 500 characters (salon services).
+  final String? description;
+
+  /// Salon services: how long it takes, in minutes.
+  final int? durationMin;
+
+  /// Salon services: `women`, `men` or `unisex`.
+  final String? audience;
 }
 
 /// One line of the shop's own price list (hidden ones included).
@@ -246,7 +272,11 @@ class SupabasePriceListRepository implements PriceListRepository {
 
   static Map<String, dynamic> _serviceRow(ServiceDraft d) {
     final name = d.customName?.trim();
+    final about = d.description?.trim();
     return {
+      'description': about == null || about.isEmpty ? null : about,
+      'duration_min': d.durationMin,
+      'audience': d.audience,
       'garment_type_id': d.garmentTypeId,
       'custom_name': name == null || name.isEmpty ? null : name,
       'pricing_mode': d.mode.db,
@@ -291,7 +321,7 @@ class SupabasePriceListRepository implements PriceListRepository {
       else
         _client
             .from('garment_types')
-            .select('id, category_id, name')
+            .select('id, category_id, name, default_duration_min, default_audience')
             .inFilter('category_id', ids)
             .eq('active', true)
             .order('sort', ascending: true),
@@ -299,7 +329,7 @@ class SupabasePriceListRepository implements PriceListRepository {
           .from('services')
           .select(
             'id, category_id, garment_type_id, custom_name, pricing_mode, price_paise, turnaround_days, '
-            'daily_capacity, express_allowed, active, version, garment_types(name)',
+            'daily_capacity, express_allowed, active, version, description, duration_min, audience, garment_types(name)',
           )
           .eq('partner_id', partnerId)
           .order('created_at', ascending: true),
@@ -315,7 +345,13 @@ class SupabasePriceListRepository implements PriceListRepository {
       categories: categories,
       garments: [
         for (final g in results[0])
-          GarmentOption(id: n(g['id']), categoryId: n(g['category_id']), names: _i18n(g['name'])),
+          GarmentOption(
+            id: n(g['id']),
+            categoryId: n(g['category_id']),
+            names: _i18n(g['name']),
+            defaultDurationMin: (g['default_duration_min'] as num?)?.toInt(),
+            defaultAudience: g['default_audience'] as String?,
+          ),
       ],
       services: [
         for (final s in results[1])
@@ -333,6 +369,9 @@ class SupabasePriceListRepository implements PriceListRepository {
               turnaroundDays: n(s['turnaround_days']),
               dailyCapacity: n(s['daily_capacity']),
               expressAllowed: s['express_allowed'] as bool,
+              description: s['description'] as String?,
+              durationMin: (s['duration_min'] as num?)?.toInt(),
+              audience: s['audience'] as String?,
             ),
           ),
       ],

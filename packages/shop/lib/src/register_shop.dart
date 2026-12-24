@@ -15,9 +15,34 @@ final shopCategoriesProvider = FutureProvider<Result<List<CategoryItem>>>(
 /// "are you at the shop?" (area centres are approximate).
 const _farFromAreaMetres = 5000.0;
 
-/// Register a shop: name, what it offers, area, address, landmark, the
-/// shop's spot ("I'm at the shop") and its public phone. Creates a draft;
-/// Home then shows the setup checklist.
+/// The kind of shop picked at registration. [tailor] is offered only while
+/// tailoring is shown (`app_config.visible_verticals`).
+enum RegisterKind {
+  hairSalon('hair_salon', 'beauty'),
+  beautyParlour('beauty_parlour', 'beauty'),
+  tailor(null, 'clothing');
+
+  new(this.db, this.vertical);
+
+  /// `partners.shop_kind`.
+  final String? db;
+  final String vertical;
+}
+
+/// Who a salon serves: one choice, stored as `partners.serves`.
+enum ServeChoice {
+  women(['women']),
+  men(['men']),
+  unisex(['men', 'women']);
+
+  new(this.serves);
+  final List<String> serves;
+}
+
+/// Register a shop: name, what kind of shop it is (and, for a salon, who it
+/// serves), what it offers, area, address, landmark, the shop's spot ("I'm
+/// at the shop") and its public phone. Creates a draft; Home then shows the
+/// setup checklist.
 class RegisterShopScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -31,6 +56,8 @@ class _RegisterShopScreenState extends ConsumerState<RegisterShopScreen> {
   final _landmark = TextEditingController();
   final _phone = TextEditingController();
   final _categories = <int>{};
+  RegisterKind? _kind;
+  ServeChoice? _serve;
   int? _areaId;
   LocationResult? _spot;
   bool _locating = false;
@@ -73,9 +100,13 @@ class _RegisterShopScreenState extends ConsumerState<RegisterShopScreen> {
     final l = context.l10n;
     setState(() => _tried = true);
     final areaId = _areaId;
+    final kind = _kind;
+    final salon = kind != null && kind.vertical == 'beauty';
     if (_nameError(l) != null ||
         _addressError(l) != null ||
         _phoneError(l) != null ||
+        kind == null ||
+        (salon && _serve == null) ||
         _categories.isEmpty ||
         areaId == null) {
       return;
@@ -94,6 +125,8 @@ class _RegisterShopScreenState extends ConsumerState<RegisterShopScreen> {
             lat: spot is LocationFound ? spot.lat : null,
             lng: spot is LocationFound ? spot.lng : null,
             phone: _phoneE164,
+            shopKind: kind.db,
+            serves: salon ? _serve!.serves : const [],
           ),
         );
     if (!mounted) return;
@@ -116,7 +149,16 @@ class _RegisterShopScreenState extends ConsumerState<RegisterShopScreen> {
     final t = AppTypography.of(context);
     final lang = Localizations.localeOf(context).languageCode;
     final areas = ref.watch(areasProvider).value?.valueOrNull ?? const <AreaItem>[];
-    final categories = ref.watch(shopCategoriesProvider).value?.valueOrNull ?? const <CategoryItem>[];
+    final visible = ref.watch(visibleVerticalsProvider);
+    final kinds = [
+      for (final k in RegisterKind.values)
+        if (visible.contains(k.vertical)) k,
+    ];
+    final kind = _kind;
+    final categories = [
+      for (final cat in ref.watch(shopCategoriesProvider).value?.valueOrNull ?? const <CategoryItem>[])
+        if (kind != null && cat.vertical == kind.vertical) cat,
+    ];
     final area = areas.where((a) => a.id == _areaId).firstOrNull;
 
     Widget label(String text) => Padding(
@@ -140,21 +182,67 @@ class _RegisterShopScreenState extends ConsumerState<RegisterShopScreen> {
           onChanged: (_) => setState(() {}),
         ),
         gap,
-        label(l.whatYouOffer),
+        label(l.shopKindLabel),
         Wrap(
           spacing: AppSpacing.s8,
           runSpacing: AppSpacing.s8,
           children: [
-            for (final cat in categories)
+            for (final k in kinds)
               AppChip(
-                label: cat.nameFor(lang),
-                icon: AppIcons.forCategory(cat.iconKey),
-                selected: _categories.contains(cat.id),
-                onSelected: (on) => setState(() => on ? _categories.add(cat.id) : _categories.remove(cat.id)),
+                label: switch (k) {
+                  RegisterKind.hairSalon => l.shopKindHairSalon,
+                  RegisterKind.beautyParlour => l.shopKindBeautyParlour,
+                  RegisterKind.tailor => l.shopKindTailor,
+                },
+                selected: _kind == k,
+                onSelected: (_) => setState(() {
+                  // Categories of another vertical no longer fit.
+                  if (_kind?.vertical != k.vertical) _categories.clear();
+                  _kind = k;
+                }),
               ),
           ],
         ),
-        if (_tried && _categories.isEmpty) AppFieldError(l.offerError),
+        if (_tried && _kind == null) AppFieldError(l.shopKindError),
+        if (kind != null && kind.vertical == 'beauty') ...[
+          gap,
+          label(l.whoYouServe),
+          Wrap(
+            spacing: AppSpacing.s8,
+            runSpacing: AppSpacing.s8,
+            children: [
+              for (final s in ServeChoice.values)
+                AppChip(
+                  label: switch (s) {
+                    ServeChoice.women => l.serveWomen,
+                    ServeChoice.men => l.serveMen,
+                    ServeChoice.unisex => l.audienceUnisex,
+                  },
+                  selected: _serve == s,
+                  onSelected: (_) => setState(() => _serve = s),
+                ),
+            ],
+          ),
+          if (_tried && _serve == null) AppFieldError(l.serveError),
+        ],
+        if (kind != null) ...[
+          gap,
+          label(l.whatYouOffer),
+          Wrap(
+            spacing: AppSpacing.s8,
+            runSpacing: AppSpacing.s8,
+            children: [
+              for (final cat in categories)
+                AppChip(
+                  label: cat.nameFor(lang),
+                  icon: AppIcons.forCategory(cat.iconKey),
+                  selected: _categories.contains(cat.id),
+                  onSelected: (on) => setState(() => on ? _categories.add(cat.id) : _categories.remove(cat.id)),
+                ),
+            ],
+          ),
+          if (_tried && _categories.isEmpty) AppFieldError(l.offerError),
+        ],
         gap,
         label(l.shopAreaLabel),
         AreaPicker(
